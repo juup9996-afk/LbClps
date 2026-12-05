@@ -35,6 +35,7 @@ const MUSIC = ['none', 'calm', 'keys', 'pulse'];
 /* Shared settings (state.json -> settings, synced to every device and read by Claude) */
 const DEFAULT_SETTINGS = {
   brand: { name: 'Fact Drop', handle: '' },
+  tiktok: { clientKey: '' },
   languages: ['en'],
   production: { times: ['08:00', '17:00'], tz: 'Europe/Berlin' },
   posting: { mode: 'swipe', times: ['12:00', '19:00'] },
@@ -46,7 +47,7 @@ function settings() {
   return {
     brand: { ...d.brand, ...(st.brand || {}) }, languages: st.languages?.length ? st.languages : d.languages,
     production: { ...d.production, ...(st.production || {}) }, posting: { ...d.posting, ...(st.posting || {}) },
-    music: st.music || d.music, voices: st.voices || {},
+    music: st.music || d.music, voices: st.voices || {}, tiktok: { ...d.tiktok, ...(st.tiktok || {}) },
   };
 }
 const voiceKey = v => v?.model || v?.voice || '';
@@ -680,7 +681,7 @@ function openSettings(focus) {
   const st = S.store; const cfg = settings(); const voices = cfg.voices;
   const seg = (id, val, opts) => `<div class="seg" id="${id}">${opts.map(([v, l, ic]) => `<button data-v="${v}" class="${val === v ? 'on' : ''}">${ic ? icon(ic, 15) : ''}${l}</button>`).join('')}</div>`;
   const sw = (id, on) => `<label class="switch"><input type="checkbox" id="${id}" ${on ? 'checked' : ''}><span></span></label>`;
-  const tikKey = S.config.tiktok?.clientKey;
+  const tikKey = tiktokClientKey();
   const voiceNote = o => o.note || `${o.region} · ${t('voiceQ.' + o.q)}`;
   const voiceList = lang => VOICES[lang].map((o, i) => `<div class="voice-opt"><label><input type="radio" name="voice-${lang}" value="${o.key}" ${(voiceKey(voices[lang]) || DEFAULT_VOICE[lang]) === o.key ? 'checked' : ''}><span><b>${lang === 'en' ? `${i + 1} · ` : ''}${esc(o.name)}</b> <span class="muted" style="font-size:13px">${esc(voiceNote(o))}</span></span></label><button class="icon-btn" data-play="voices/${o.key}" aria-label="play">${icon('play', 16)}</button></div>`).join('');
   const timeInputs = (kind, times, labels) => times.map((tm, i) => `<label class="time-field">${labels ? `<span>${labels[i]}</span>` : ''}<input type="time" class="input" data-${kind}="${i}" value="${esc(tm)}">${!labels && times.length > 1 ? `<button class="icon-btn sm" data-rm${kind}="${i}" aria-label="${t('removeTime')}">${icon('x', 15)}</button>` : ''}</label>`).join('');
@@ -746,7 +747,9 @@ function openSettings(focus) {
       <div class="set-row col"><span class="lbl">${t('sRepo')}</span><input class="input" id="sRepo" placeholder="besitzer/repo" value="${esc(st.owner && st.repo ? `${st.owner}/${st.repo}` : '')}"></div>
       <div class="set-row col"><span class="lbl">${t('sToken')}<small>${t('sTokenHint')}</small></span><input class="input" id="sToken" type="password" autocomplete="off" placeholder="github_pat_…" value="${esc(st.token)}">
         <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm primary" id="sSaveConn">${icon('check', 15)}${t('save')}</button><button class="btn sm" id="sTest">${icon('refresh-cw', 15)}${t('sTest')}</button><button class="btn sm" id="sLink" ${st.token ? '' : 'disabled'}>${icon('copy', 15)}${t('sDeviceLink')}</button></div></div>
-      <div class="set-row"><span class="lbl">${t('sTikTok')}<small>${S.account ? `${t('sTikTokConnected')} ${esc(S.account.nickname || '')}` : tikKey ? '' : t('sTikTokMissingKey')}</small></span>
+      <div class="set-row col"><span class="lbl">${t('sTikTokKey')}<small>${t('sTikTokKeyHint')}</small></span>
+        <input class="input" id="sTikKey" autocomplete="off" spellcheck="false" placeholder="aw…" value="${esc(tikKey)}" ${S.config.tiktok?.clientKey ? 'disabled' : ''}></div>
+      <div class="set-row"><span class="lbl">${t('sTikTok')}<small>${S.accountError ? `<span style="color:var(--nope)">${esc(S.accountError)}</span>` : S.account ? `${t('sTikTokConnected')} ${esc(S.account.nickname || S.account.username || '')}` : tikKey ? t('sTikTokReady') : t('sTikTokMissingKey')}</small></span>
         <button class="btn sm ${S.account ? '' : 'primary'}" id="sTik" ${tikKey && st.mode !== 'device' ? '' : 'disabled'}>${icon(S.account ? 'refresh-cw' : 'link', 15)}${t('sTikTokConnect')}</button></div>
     </div>
 
@@ -830,12 +833,14 @@ function openSettings(focus) {
     const url = `${location.origin}${location.pathname}#connect=${payload}`;
     try { await navigator.clipboard.writeText(url); toast(`${t('copied')} ${t('sDeviceLinkWarn')}`); } catch { prompt(t('sDeviceLink'), url); }
   };
+  $('#sTikKey', sheet).onchange = e => { saveSettings({ tiktok: { clientKey: e.target.value.trim() } }, 'TikTok Client Key'); reopen(); };
   $('#sTik', sheet).onclick = startTikTokAuth;
   $('#sSync', sheet).onclick = () => refresh(true);
 }
 
+function tiktokClientKey() { return (S.config.tiktok?.clientKey || settings().tiktok.clientKey || '').trim(); }
 function startTikTokAuth() {
-  const cfg = S.config.tiktok || {};
+  const cfg = { ...(S.config.tiktok || {}), clientKey: tiktokClientKey() };
   const stateTok = Math.random().toString(36).slice(2) + Date.now().toString(36);
   const redirect = cfg.redirectUri || new URL('callback.html', location.href).href.split('#')[0].split('?')[0];
   LS.set('fs.oauth', JSON.stringify({ state: stateTok, redirect }));
@@ -851,7 +856,7 @@ async function refresh(manual = false) {
   try {
     const [cat, files] = await Promise.all([S.store.loadCatalog(), S.store.loadStateFiles()]);
     S.videos = cat.videos; S.plan = cat.plan;
-    S.state = files['state.json']; S.log = files['publish-log.json'] || { items: {} }; S.account = files['tiktok-account.json'] || null;
+    S.state = files['state.json']; S.log = files['publish-log.json'] || { items: {} }; const acc = files['tiktok-account.json']; S.account = acc && !acc.error ? acc : null; S.accountError = acc?.error || null;
     S.store.setStatus('ok');
     // keep the card that is currently playing: only re-render when the visible queue changed
     const topId = $('.card:not(.back)')?.dataset.id;

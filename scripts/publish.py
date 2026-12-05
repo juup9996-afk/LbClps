@@ -66,6 +66,7 @@ def main():
     a = ap.parse_args()
 
     sd, docs = Path(a.state_dir), Path(a.docs)
+    tiktok.use_state_settings(sd)
     state = load(sd / "state.json", {"items": {}})
     log_path = sd / "publish-log.json"
     log = load(log_path, {"items": {}})

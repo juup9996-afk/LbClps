@@ -30,8 +30,31 @@ def _now() -> float:
 # On GitHub the token lives encrypted on the app-state branch (key = secret TIKTOK_TOKEN_KEY).
 # Locally (server/serve.py) it may be stored unencrypted in .local-state/ if no key is set.
 
+def use_state_settings(state_dir: Path) -> None:
+    """The client key may be entered on the website (state.json -> settings.tiktok.clientKey)
+    or in docs/config.json – then only the secret TIKTOK_CLIENT_SECRET is needed on GitHub."""
+    if os.environ.get("TIKTOK_CLIENT_KEY"):
+        return
+    candidates = []
+    try:
+        candidates.append(((json.loads((state_dir / "state.json").read_text()).get("settings") or {}).get("tiktok") or {}).get("clientKey"))
+    except (OSError, ValueError):
+        pass
+    try:
+        cfg = Path(__file__).resolve().parent.parent / "docs" / "config.json"
+        candidates.append((json.loads(cfg.read_text()).get("tiktok") or {}).get("clientKey"))
+    except (OSError, ValueError):
+        pass
+    for ck in candidates:
+        if ck and ck.strip():
+            os.environ["TIKTOK_CLIENT_KEY"] = ck.strip()
+            return
+
+
 def _fernet():
-    key = os.environ.get("TIKTOK_TOKEN_KEY", "")
+    # own secret TIKTOK_TOKEN_KEY if set, otherwise derived from the client secret (one secret less to manage)
+    key = os.environ.get("TIKTOK_TOKEN_KEY", "") or (
+        "token-key:" + os.environ["TIKTOK_CLIENT_SECRET"] if os.environ.get("TIKTOK_CLIENT_SECRET") else "")
     if not key:
         return None
     from cryptography.fernet import Fernet
@@ -45,7 +68,7 @@ def save_token(state_dir: Path, tok: dict) -> None:
     if f:
         (state_dir / "tiktok-token.enc").write_bytes(f.encrypt(raw))
     elif os.environ.get("GITHUB_ACTIONS"):
-        raise TikTokError("Secret TIKTOK_TOKEN_KEY fehlt – siehe README, Schritt TikTok.")
+        raise TikTokError("Secret TIKTOK_CLIENT_SECRET fehlt – siehe README, Schritt TikTok.")
     else:
         (state_dir / "tiktok-token.json").write_bytes(raw)
 
@@ -65,7 +88,7 @@ def load_token(state_dir: Path) -> dict | None:
 def _client():
     ck, cs = os.environ.get("TIKTOK_CLIENT_KEY"), os.environ.get("TIKTOK_CLIENT_SECRET")
     if not ck or not cs:
-        raise TikTokError("TIKTOK_CLIENT_KEY / TIKTOK_CLIENT_SECRET fehlen (GitHub Secrets bzw. .env).")
+        raise TikTokError("TikTok Client Key (Webseite → Einstellungen) oder Secret TIKTOK_CLIENT_SECRET (GitHub) fehlt.")
     return ck, cs
 
 

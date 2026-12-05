@@ -22,6 +22,7 @@ def main():
     ap.add_argument("--redirect-uri", required=True)
     a = ap.parse_args()
     sd = Path(a.state_dir)
+    tiktok.use_state_settings(sd)
     acc_path = sd / "tiktok-account.json"
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     try:
