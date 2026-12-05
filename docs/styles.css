@@ -337,3 +337,6 @@ main { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 4px var
 .chip.idea { cursor: pointer; height: auto; min-height: 32px; padding: 6px 12px; text-align: left; }
 .chip.idea:hover { border-color: var(--accent); }
 .idea-actions { display: flex; flex-direction: column; gap: 10px; }
+
+.row-card .inbox-steps { font-size: 12.5px; }
+.row-card .inbox-steps svg { vertical-align: -2px; }

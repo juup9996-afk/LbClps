@@ -877,7 +877,9 @@ function renderPublished(view) {
       <div class="line">${esc((post.text || '').slice(0, 120))}${(post.text || '').length > 120 ? '…' : ''}</div>
       <div class="line">${(post.lang || '').toUpperCase()} · ${esc(t('privacy.' + (post.privacy || 'PUBLIC_TO_EVERYONE')))}${post.mode === 'inbox' ? ' · ' + t('postDrafts') : ''}${lg.at ? ' · ' + timeFmt(lg.at) : ''}${lg.auto && !it.post ? ` · ${icon('timer', 13)} ${t('autoPosted')}` : ''}</div>
       ${s === 'failed' && lg.error ? `<div class="line" style="color:var(--nope)">${esc(lg.error)}</div>` : ''}
+      ${s === 'inbox' ? `<div class="line inbox-steps">${icon('inbox', 13)} ${t('inboxSteps')}</div>` : ''}
       <div class="btns">
+        ${s === 'inbox' ? `<button class="btn sm primary" data-act="copy">${icon('copy', 15)}${t('copyCaption')}</button>` : ''}
         ${s === 'published' && lg.url ? `<a class="btn sm" href="${esc(lg.url)}" target="_blank" rel="noopener">${icon('external-link', 15)}${t('openTikTok')}</a>` : ''}
         ${s === 'failed' ? `<button class="btn sm primary" data-act="retry">${icon('refresh-cw', 15)}${t('retry')}</button>` : ''}
         ${s === 'queued' || s === 'failed' ? `<button class="btn sm" data-act="edit">${icon('pencil', 15)}${t('editFeedback').split(' ')[0] === 'Feedback' ? 'Bearbeiten' : 'Edit'}</button>${it.status ? `<button class="btn sm danger" data-act="withdraw">${icon('undo-2', 15)}${t('undoQueue')}</button>` : ''}` : ''}
@@ -891,6 +893,12 @@ function renderPublished(view) {
         if (S.state.items[v.id]?.post) await commit({ type: 'status', id: v.id, status: 'queued', retry: true }, `Erneut posten: ${v.id}`);
         else await commit({ type: 'decide', id: v.id, status: 'queued', post: { ...defaultPost(v, lg.post?.lang), ...(lg.post || {}), scheduleAt: null }, retry: true }, `Erneut posten: ${v.id}`);
         try { await S.store.triggerPublish(v.id); } catch (e) { console.warn(e); } schedulePoll();
+      }
+      if (a === 'copy') {
+        const post = S.state.items[v.id]?.post || lg.post || {}; const L = v.langs[post.lang || langOf(v)] || v.langs[langOf(v)];
+        const text = post.text || `${L.caption || L.title || ''}${(L.hashtags || []).length ? '\n\n' + L.hashtags.join(' ') : ''}`;
+        try { await navigator.clipboard.writeText(text); toast(t('copiedCaption')); }
+        catch { prompt(t('copyCaption'), text); }
       }
       if (a === 'withdraw') commit({ type: 'clear', id: v.id }, `Zurückgezogen: ${v.id}`);
       if (a === 'edit') openPost(v, { existing: S.state.items[v.id]?.post || (lg.post && { ...lg.post, scheduleAt: null }) });
