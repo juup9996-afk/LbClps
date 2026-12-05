@@ -75,12 +75,12 @@
       "tz": "Europe/Berlin"
     },
     "posting": {
-      "mode": "swipe",
+      "mode": "time",
       "times": [
         "10:47"
       ]
     }
   },
   "requests": [],
-  "updatedAt": "2026-12-05T10:07:27.605Z"
+  "updatedAt": "2026-12-05T10:07:32.350Z"
 }
