@@ -6,13 +6,13 @@
   "username": "didyouknowfactdrop",
   "avatarUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/ad527f292bc88c6030d85d9a72a1bd86~tplv-tiktokx-cropcenter:168:168.webp?dr=10397&refresh_token=c59d6b9e&x-expires=1796637600&x-signature=9nIAeb9R14bycLHzOAfkZsJo9Bs%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=bbadf38d&idc=no1a",
   "privacyOptions": [
-    "FOLLOWER_OF_CREATOR",
+    "PUBLIC_TO_EVERYONE",
     "MUTUAL_FOLLOW_FRIENDS",
     "SELF_ONLY"
   ],
   "commentDisabled": false,
-  "duetDisabled": true,
-  "stitchDisabled": true,
+  "duetDisabled": false,
+  "stitchDisabled": false,
   "maxDurationSec": 3600,
-  "checkedAt": "2026-12-05T10:07:11+00:00"
+  "checkedAt": "2026-12-05T10:28:40+00:00"
 }

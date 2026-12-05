@@ -19,7 +19,12 @@
       "publishId": "v_pub_file~v2-1.7715759332759095318",
       "postId": null,
       "url": null
+    },
+    "2026-12-06-1": {
+      "status": "failed",
+      "error": "Sichtbarkeit FOLLOWER_OF_CREATOR ist für dieses Konto nicht erlaubt (PUBLIC_TO_EVERYONE, MUTUAL_FOLLOW_FRIENDS, SELF_ONLY)",
+      "at": "2026-12-05T10:28:40+00:00"
     }
   },
-  "updatedAt": "2026-12-05T10:07:17+00:00"
+  "updatedAt": "2026-12-05T10:28:40+00:00"
 }
