@@ -97,7 +97,8 @@
         "model": "de-eva_k-x-low",
         "length_scale": 1.1
       }
-    }
+    },
+    "speed": 1.1
   },
   "requests": [
     {
@@ -105,7 +106,7 @@
       "at": "2026-12-05T10:12:52.380Z"
     }
   ],
-  "updatedAt": "2026-12-05T10:25:42.600Z",
+  "updatedAt": "2026-12-05T10:25:44.150Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
