@@ -99,14 +99,14 @@
         "de": "Im Motor des BMW M4 Competition steckt ein 3D-Druck-Teil",
         "en": "The BMW M4 Competition's engine is built with a 3D-printed part"
       },
-      "facts": "S58-Reihensechszylinder (3,0 l, Biturbo, je nach Version 510–530 PS); der Zylinderkopf wird um einen 3D-gedruckten Sandkern gegossen → Kühlkanäle, die klassisch nicht gießbar wären, und weniger Gewicht",
+      "facts": "S58-Reihensechszylinder (M3/M4): Zylinderkopf wird um einen 3D-gedruckten Sandkern gegossen, Sand wird herausgeschüttelt → Kühlkanäle in Formen, die klassisch nicht gießbar wären; leichter, bessere Kühlung",
       "visualIdea": "Motor-Icon, Schnitt durch den Zylinderkopf mit Kühlkanälen, Zähler bis 510 PS, Split klassischer Guss vs. 3D-Druck-Kern",
       "sources": [
+        "https://www.press.bmwgroup.com/usa/photo/detail/P90335309/production-in-3d-printing-process-of-the-sand-core-for-the-water-jacket-of-the-all-new-high",
         "https://www.voxelmatters.com/bmw-s58-engine-3d-printed-cylinder/",
-        "https://www.3dnatives.com/de/bmw-erstellt-zylinderkopf-mit-3d-druck-190220191/amp/",
-        "https://www.slashgear.com/1567986/s58-engine-bmw-what-makes-special/"
+        "https://www.3dnatives.com/de/bmw-erstellt-zylinderkopf-mit-3d-druck-190220191/"
       ],
-      "status": "planned",
+      "status": "produced",
       "requestAt": "2026-12-05T10:12:52.380Z"
     },
     {

@@ -1,0 +1,87 @@
+{
+  "id": "2026-12-07-1",
+  "date": "2026-12-07",
+  "slot": 1,
+  "version": 1,
+  "revisionOf": null,
+  "topic": { "de": "Im Motor des BMW M4 Competition steckt ein 3D-Druck-Teil", "en": "The BMW M4 Competition's engine is built with a 3D-printed part" },
+  "category": { "de": "Technik", "en": "Tech" },
+  "summary": {
+    "de": "Der Zylinderkopf des S58-Motors (M3/M4) wird um einen 3D-gedruckten Sandkern gegossen. Danach wird der Sand entfernt – zurück bleiben Kühlkanäle in Formen, die klassisch nicht gießbar wären, und der Kopf wird leichter.",
+    "en": "The S58 engine's cylinder head (M3/M4) is cast around a 3D-printed sand core. The sand is then removed, leaving coolant channels in shapes ordinary casting can't make – and a lighter head."
+  },
+  "sources": [
+    { "title": "BMW Group PressClub – 3D printing of the sand core for the water jacket of the new M six-cylinder engine", "url": "https://www.press.bmwgroup.com/usa/photo/detail/P90335309/production-in-3d-printing-process-of-the-sand-core-for-the-water-jacket-of-the-all-new-high" },
+    { "title": "VoxelMatters – BMW S58 engine cylinder head made with a 3D printed core", "url": "https://www.voxelmatters.com/bmw-s58-engine-3d-printed-cylinder/" },
+    { "title": "3Dnatives – BMW nutzt additive Fertigung für den Zylinderkopf des S58", "url": "https://www.3dnatives.com/de/bmw-erstellt-zylinderkopf-mit-3d-druck-190220191/" }
+  ],
+  "coverAt": 1.6,
+  "post": {
+    "de": {
+      "title": "Im Motor des BMW M4 Competition steckt 3D-Druck 🏎️",
+      "caption": "Der Zylinderkopf im BMW M4 Competition wird um einen 3D-gedruckten Sandkern gegossen 🏎️🖨️ Hättest du's gewusst?",
+      "hashtags": ["#wusstestdu", "#fakten", "#technik", "#bmw", "#3ddruck", "#lernenmittiktok"]
+    },
+    "en": {
+      "title": "The BMW M4 Competition's engine is made with 3D printing 🏎️",
+      "caption": "The cylinder head of the BMW M4 Competition is cast around a 3D-printed sand core 🏎️🖨️ Did you know?",
+      "hashtags": ["#didyouknow", "#facts", "#tech", "#bmw", "#3dprinting", "#learnontiktok"]
+    }
+  },
+  "scenes": [
+    {
+      "type": "hook", "visual": "car", "titleSize": "sm",
+      "title": { "de": "Im Motor des BMW M4 Competition steckt *3D-Druck*", "en": "The BMW M4 Competition's engine is made with *3D printing*" },
+      "say": {
+        "de": "Wusstest du, dass beim Motor des BMW M4 Competition ein 3D-Drucker mithilft?",
+        "en": "Did you know that a 3D printer helps build the engine of the BMW M4 Competition?"
+      }
+    },
+    {
+      "type": "text", "visual": "printer", "size": "md",
+      "text": { "de": "Gedruckt wird kein Metall – sondern *Sand*", "en": "It doesn't print metal – it prints *sand*" },
+      "sub": { "de": "ein Sandkern für den Zylinderkopf", "en": "a sand core for the cylinder head" },
+      "say": {
+        "de": "Der Drucker druckt aber kein Metall. Er druckt einen Kern aus Sand.",
+        "en": "But the printer doesn't print metal. It prints a core made of sand."
+      }
+    },
+    {
+      "type": "list", "sync": true,
+      "title": { "de": "So entsteht der *Zylinderkopf*", "en": "How the *cylinder head* is made" },
+      "items": [
+        { "visual": "flame", "text": { "de": "Flüssiges Metall *umfließt* den Sandkern", "en": "Molten metal is cast *around* the core" } },
+        { "visual": "wind", "text": { "de": "Der Sand wird *herausgeschüttelt*", "en": "The sand is *shaken out*" } },
+        { "visual": "droplets", "text": { "de": "Zurück bleiben *Kühlkanäle*", "en": "*Coolant channels* are left behind" } }
+      ],
+      "say": {
+        "de": "Flüssiges Metall wird um diesen Kern gegossen. Danach wird der Sand herausgeschüttelt. Zurück bleiben hohle Kanäle für das Kühlwasser.",
+        "en": "Molten metal is cast around that core. Then the sand is shaken out. What's left are hollow channels for the coolant."
+      }
+    },
+    {
+      "type": "split", "verdict": "right", "verdictSentence": 0,
+      "left": {
+        "visual": "box",
+        "title": { "de": "Normaler Guss", "en": "Normal casting" },
+        "sub": { "de": "einfache Kanäle", "en": "simple channels" }
+      },
+      "right": {
+        "visual": "printer",
+        "title": { "de": "Gedruckter Kern", "en": "Printed core" },
+        "sub": { "de": "freie Formen, leichter", "en": "free shapes, lighter" }
+      },
+      "say": {
+        "de": "Mit gedrucktem Kern können diese Kanäle Formen haben, die normaler Guss nicht schafft. So bleibt der Motor kühler, und der Kopf wird leichter.",
+        "en": "With a printed core, these channels can take shapes that normal casting can't. That keeps the engine cooler and the head lighter."
+      }
+    },
+    {
+      "type": "outro", "visual": "sparkles",
+      "title": { "de": "Hättest du das *gedacht*?", "en": "Would you have *guessed* that?" },
+      "sub": { "de": "Jeden Tag zwei neue Fakten", "en": "Two new facts every day" },
+      "cta": { "de": "Folgen", "en": "Follow" },
+      "say": { "de": "Hättest du das gedacht? Folge für jeden Tag zwei neue Fakten.", "en": "Would you have guessed that? Follow for two new facts every day." }
+    }
+  ]
+}

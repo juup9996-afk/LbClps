@@ -207,7 +207,61 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-07-1",
+      "date": "2026-12-07",
+      "slot": 1,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-05T11:55:50+00:00",
+      "topic": {
+        "de": "Im Motor des BMW M4 Competition steckt ein 3D-Druck-Teil",
+        "en": "The BMW M4 Competition's engine is built with a 3D-printed part"
+      },
+      "category": {
+        "de": "Technik",
+        "en": "Tech"
+      },
+      "summary": {
+        "de": "Der Zylinderkopf des S58-Motors (M3/M4) wird um einen 3D-gedruckten Sandkern gegossen. Danach wird der Sand entfernt – zurück bleiben Kühlkanäle in Formen, die klassisch nicht gießbar wären, und der Kopf wird leichter.",
+        "en": "The S58 engine's cylinder head (M3/M4) is cast around a 3D-printed sand core. The sand is then removed, leaving coolant channels in shapes ordinary casting can't make – and a lighter head."
+      },
+      "sources": [
+        {
+          "title": "BMW Group PressClub – 3D printing of the sand core for the water jacket of the new M six-cylinder engine",
+          "url": "https://www.press.bmwgroup.com/usa/photo/detail/P90335309/production-in-3d-printing-process-of-the-sand-core-for-the-water-jacket-of-the-all-new-high"
+        },
+        {
+          "title": "VoxelMatters – BMW S58 engine cylinder head made with a 3D printed core",
+          "url": "https://www.voxelmatters.com/bmw-s58-engine-3d-printed-cylinder/"
+        },
+        {
+          "title": "3Dnatives – BMW nutzt additive Fertigung für den Zylinderkopf des S58",
+          "url": "https://www.3dnatives.com/de/bmw-erstellt-zylinderkopf-mit-3d-druck-190220191/"
+        }
+      ],
+      "coverMs": 1600,
+      "script": "content/2026-12-07-1/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-07-1/en.mp4",
+          "cover": "media/2026-12-07-1/cover-en.jpg",
+          "duration": 32.182,
+          "sizeBytes": 3060180,
+          "title": "The BMW M4 Competition's engine is made with 3D printing 🏎️",
+          "caption": "The cylinder head of the BMW M4 Competition is cast around a 3D-printed sand core 🏎️🖨️ Did you know?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#tech",
+            "#bmw",
+            "#3dprinting",
+            "#learnontiktok"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-05T11:14:54+00:00"
+  "updatedAt": "2026-12-05T11:55:50+00:00"
 }
