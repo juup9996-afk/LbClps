@@ -1,6 +1,37 @@
 {
   "version": 1,
-  "items": {},
+  "items": {
+    "2026-12-05-1": {
+      "status": "queued",
+      "decidedAt": "2026-12-05T09:37:09.523Z",
+      "updatedAt": "2026-12-05T09:37:09.523Z",
+      "post": {
+        "lang": "en",
+        "description": "An octopus has three hearts 🐙💙 – and one of them briefly stops when it swims. Did you know?",
+        "hashtags": [
+          "#didyouknow",
+          "#facts",
+          "#octopus",
+          "#animals",
+          "#science",
+          "#learnontiktok"
+        ],
+        "privacy": "SELF_ONLY",
+        "allowComments": true,
+        "allowDuet": true,
+        "allowStitch": true,
+        "aigc": true,
+        "disclose": false,
+        "yourBrand": false,
+        "branded": false,
+        "coverMs": 1600,
+        "mode": "direct",
+        "scheduleAt": null,
+        "text": "An octopus has three hearts 🐙💙 – and one of them briefly stops when it swims. Did you know?\n\n#didyouknow #facts #octopus #animals #science #learnontiktok"
+      },
+      "queuedAt": "2026-12-05T09:37:09.523Z"
+    }
+  },
   "settings": {
     "music": "calm",
     "tiktok": {
@@ -8,5 +39,5 @@
     }
   },
   "requests": [],
-  "updatedAt": "2026-12-05T09:31:53.407Z"
+  "updatedAt": "2026-12-05T09:37:09.960Z"
 }
