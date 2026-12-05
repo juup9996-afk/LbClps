@@ -45,9 +45,13 @@
       "tz": "Europe/Berlin"
     },
     "posting": {
-      "mode": "time"
+      "mode": "time",
+      "times": [
+        "10:40",
+        "19:00"
+      ]
     }
   },
   "requests": [],
-  "updatedAt": "2026-12-05T09:38:16.926Z"
+  "updatedAt": "2026-12-05T09:38:26.216Z"
 }
