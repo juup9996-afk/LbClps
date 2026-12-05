@@ -2,8 +2,11 @@
   "version": 1,
   "items": {},
   "settings": {
-    "music": "calm"
+    "music": "calm",
+    "tiktok": {
+      "clientKey": "sbawe1uxou2ha3we2e"
+    }
   },
   "requests": [],
-  "updatedAt": "2026-12-05T09:03:40.224Z"
+  "updatedAt": "2026-12-05T09:31:53.407Z"
 }
