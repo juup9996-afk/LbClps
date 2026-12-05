@@ -11,6 +11,7 @@ du bewertest sie auf dieser Webseite wie bei Tinder:
 | **Plan → „Zeit festlegen“** | Eigene Posting-Zeit für genau dieses Video (z. B. „in 5 Min“ zum Testen) – geht dann ohne Swipe raus, in beiden Modi. Ist die Webseite zu der Zeit offen, startet sie den Upload selbst; sonst braucht es den Zeitgeber. |
 | **Plan → Themen-Wunsch / Ideen-Pool** | Wunsch eintippen oder Idee antippen → **„In den Plan“** (Tag + Morgens/Abends wählen, erscheint sofort als gestrichelter Block) oder **„Jetzt als Video“** (Claude recherchiert und erstellt es sofort bzw. beim nächsten Lauf). |
 | **Herunterladen** | Reiter „Gepostet“ (jede Zeile) und ⓘ auf der Swipe-Karte. Am Handy öffnet sich das Teilen-Menü → „Video sichern“ legt es in die Fotos. Ältere gepostete Videos liegen im GitHub-Release „archiv“. |
+| **Plan → Trends** | Trends aus TikTok Studio → Inspiration (Themen, Hashtags) und Trend-Sounds reinkopieren oder als Screenshot hochladen. Claude plant passende Trend-Fakten (🔥-Chip), nimmt passende Hashtags und schlägt pro Video einen Trend-Sound vor – den fügst du beim Fertigstellen des Entwurfs in der TikTok-App hinzu (Lautstärke 0 %). |
 | **Autopilot** (Post = Zeit) | Zu jeder Posting-Zeit geht automatisch das älteste noch nicht bewertete Video raus – **ganz ohne Swipe**. Nach links swipen = wird nicht gepostet. Die Swipe-Karte zeigt, wann das Video drankommt. |
 | **← links / ✕** | Landet unter **„Verbessern“**. Mit Feedback baut Claude eine neue Version und merkt sich, was dir nicht gefällt; ohne Feedback wird es nur abgelegt |
 

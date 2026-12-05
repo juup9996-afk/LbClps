@@ -81,6 +81,27 @@ export class Store {
     }
   }
 
+  /** binary file (e.g. a trend screenshot) on the app-state branch – GitHub connection only */
+  async putStateFile(path, base64, message) {
+    if (this.mode !== 'github') throw new Error('Nur mit GitHub-Verbindung');
+    await this.ensureStateBranch();
+    await this.gh(`/contents/${path}`, { method: 'PUT', body: JSON.stringify({ message: `${message} [web]`, content: base64, branch: this.stateBranch }) });
+  }
+  async deleteStateFile(path, message) {
+    if (this.mode !== 'github') return;
+    try {
+      const j = await this.gh(`/contents/${path}?ref=${encodeURIComponent(this.stateBranch)}`);
+      await this.gh(`/contents/${path}`, { method: 'DELETE', body: JSON.stringify({ message: `${message} [web]`, sha: j.sha, branch: this.stateBranch }) });
+    } catch (e) { if (e.status !== 404) throw e; }
+  }
+  /** object URL for a file on the app-state branch (for thumbnails) */
+  async stateFileUrl(path) {
+    if (this.mode !== 'github') return null;
+    const r = await fetch(`https://api.github.com/repos/${this.owner}/${this.repo}/contents/${path}?ref=${encodeURIComponent(this.stateBranch)}`,
+      { headers: { Accept: 'application/vnd.github.raw', Authorization: `Bearer ${this.token}` } });
+    return r.ok ? URL.createObjectURL(await r.blob()) : null;
+  }
+
   async ensureStateBranch() {
     try { await this.gh(`/git/ref/heads/${this.stateBranch}`); return; } catch (e) { if (e.status !== 404) throw e; }
     // orphan branch containing only the state files

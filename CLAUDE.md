@@ -78,6 +78,18 @@ Arbeite die Schritte der Reihe nach ab. Sprache in Commits/Notizen: Deutsch.
      - ID = `<datum>-<slot>`; ist sie schon von einem fertigen Video belegt, `b`, `c`, … anhängen (z. B. `2026-12-05-2b`).
      - Wünsche mit Marken/Produkten (z. B. ein Automodell) sind erlaubt, weil der Besitzer sie ausdrücklich will –
        sachlich bleiben, keine Werbesprache.
+   - **Trends** (`trends` in `/tmp/state.json`: `text` + `images` = Screenshots aus TikTok Studio → Inspiration bzw. der
+     Sound-Auswahl, liegen auf dem Branch `app-state`: `git show origin/app-state:<pfad> > /tmp/<datei>.jpg`, dann ansehen).
+     Nur nutzen, wenn `trends.at` jünger als 10 Tage ist. Danach in `plan.json` `"trendsAt": "<trends.at>"` setzen.
+     - **Trend-Fakten:** Hat ein Trend-Thema einen soliden, zeitlosen Lern-Fakt (z. B. GTA VI → Verkaufsrekord von GTA V,
+       Hunger Games → echtes historisches Vorbild), ihn bevorzugt in den nächsten noch nicht produzierten Slot einbauen
+       (höchstens 1 Trend-Video pro Tag), Plan-Eintrag bekommt `"trend": "<Trend-Name>"`. Keine Promi-Gerüchte,
+       keine Nachrichten-Berichterstattung, keine Politik, nichts über Privatpersonen. Passt nichts → kein Trend-Video.
+     - **Hashtags:** bis zu 2 Trend-Hashtags zusätzlich, aber nur, wenn sie wirklich zum Video passen.
+     - **Trend-Sound:** passt ein Sound aus der Liste/den Screenshots zur ruhigen Stimmung (oder ist neutral), in
+       `post.<lang>.sound = {"title": "…", "artist": "…", "volume": "stumm" | "leise", "note": "optional"}` eintragen.
+       Der Besitzer fügt ihn beim Fertigstellen in der TikTok-App hinzu (die Schnittstelle kann keine Sounds anhängen).
+       **Niemals** Trend-Musik selbst ins MP4 mischen (Urheberrecht) – unsere Hintergrundmusik bleibt `music.py`.
    - **Recherche mit WebSearch**: Fakt mit mindestens 2 seriösen Quellen prüfen (Behörden, Unis, Fachmedien,
      große Zeitungen; keine Content-Farmen). Zahlen vorsichtig runden, Unsicherheiten ehrlich formulieren
      („about“, „probably“). Wenn sich der Fakt als Mythos herausstellt: Thema tauschen oder als Mythos-Video umbauen.

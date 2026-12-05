@@ -140,6 +140,7 @@ function applyOp(st, op) {
       if (r) { if (op.place) r.place = op.place; else delete r.place; if (op.postAt !== undefined) { if (op.postAt) r.postAt = op.postAt; else delete r.postAt; } }
       delete st.items[op.id]; break;
     }
+    case 'trends': st.trends = { ...(st.trends || {}), ...(op.text !== undefined ? { text: op.text } : {}), ...(op.images ? { images: op.images } : {}), at: op.at }; delete st.items[op.id]; break;
     case 'wishPostAt': { const r = st.requests.find(x => x.at === op.reqAt); if (r) { if (op.when) r.postAt = op.when; else delete r.postAt; } delete st.items[op.id]; break; }
     case 'createRequest': {
       const r = st.requests.find(x => x.at === op.reqAt);
@@ -348,6 +349,7 @@ function toggleInfo(card) {
   const p = html(`<div class="info-panel"><h4>${t('summary')}</h4><p>${esc(pickL(v.summary))}</p>
     <h4>Caption</h4><p>${esc(L.caption)}<br><span style="opacity:.7">${esc((L.hashtags || []).join(' '))}</span></p>
     <h4>${t('sources')}</h4>${(v.sources || []).map(s => `<p><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.url)}</a></p>`).join('') || '<p>–</p>'}
+    ${L.sound ? `<h4>${t('trendSound')}</h4><p>${esc(soundName(L.sound))}${L.sound.note ? `<br><span style="opacity:.7">${esc(L.sound.note)}</span>` : ''}</p>` : ''}
     <p><button class="btn sm dl-btn">${icon('download', 15)}${t('download')}</button></p></div>`);
   p.querySelector('.dl-btn').onclick = e => { e.stopPropagation(); downloadVideo(v, lang); };
   p.onclick = e => { if (!e.target.closest('a, button')) p.remove(); };
@@ -750,6 +752,7 @@ function renderPlan(view) {
         <div class="time"><b>${esc(cfg.production.times[(p.slot || 1) - 1] || p.time || '')}</b><span>${p.slot === 2 ? t('slot2') : t('slot1')}</span></div>
         <div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="chip">${esc(pickL(p.category))}</span>${stChip(p)}
           ${p.requestAt ? `<span class="chip wish-chip">${icon('lightbulb', 13)}${t('wishChip')}</span>` : ''}
+          ${p.trend ? `<span class="chip trend-chip" title="${esc(p.trend)}">${icon('flame', 13)}${t('trendChip')}</span>` : ''}
           ${!videoById(p.id) && d >= today ? ((S.state.createRequests || []).some(r => r.id === p.id)
             ? `<button class="icon-btn sm create-btn" data-uncreate="${esc(p.id)}" title="${t('createCancel')}" aria-label="${t('createCancel')}">${icon('x', 15)}</button>`
             : `<button class="btn sm create-btn" data-create="${esc(p.id)}">${icon('sparkles', 15)}${t('createNow')}</button>`) : ''}</div>
@@ -777,6 +780,7 @@ function renderPlan(view) {
       <div class="plan-note">${icon('clapperboard', 17)}<span>${t('planSchedule').replace('{a}', ta).replace('{b}', tb)} ${postLine}</span><button class="btn sm" id="planEdit">${icon('settings', 15)}</button></div></div>
     ${Object.keys(byDay).sort().map(d => `<div class="day"><div class="day-head"><b>${dayLabel(d)}</b><span class="muted">${dateFmt(d)}</span></div>
       ${byDay[d].sort((a, b) => (a.slot || 1) - (b.slot || 1) || (a.wish ? -1 : 0)).map(p => p.wish ? wishCard(p) : planCard(p, d)).join('')}</div>`).join('')}
+    ${trendsBox()}
     <div class="list"><div class="section-title">${icon('lightbulb', 16)}${t('planRequest')}</div></div>
     <div class="request-box"><input class="input" id="reqIn" placeholder="${esc(t('planRequestPh'))}"><button class="btn primary" id="reqAdd" title="${t('planRequestAdd')}" aria-label="${t('planRequestAdd')}">${icon('plus', 18)}</button></div>
     ${(S.state.requests || []).length ? `<div class="list" style="margin-top:12px">${S.state.requests.map(wishRow).join('')}</div>` : ''}
@@ -793,6 +797,7 @@ function renderPlan(view) {
   $$('[data-wishplace]').forEach(b => b.onclick = () => openPlace({ req: reqByAt(b.dataset.wishplace) }));
   $$('[data-wishcreate]').forEach(b => b.onclick = async () => { b.disabled = true; await commit({ type: 'createRequest', id: '_req', reqAt: b.dataset.wishcreate }, 'Wunsch sofort als Video'); toast(t('wishCreateToast')); });
   $$('[data-idea]').forEach(b => b.onclick = () => openIdea(b.dataset.idea));
+  bindTrends(view);
   $$('[data-wishtime]').forEach(b => b.onclick = () => {
     const r = reqByAt(b.dataset.wishtime); const pl = r && wishPlanned(r);
     // once Claude built the plan entry, a time set there wins – otherwise the time lives on the wish
@@ -877,6 +882,55 @@ function planPostLine(p, upcoming, plan) {
     <button class="btn sm" data-postat="${esc(p.id)}">${icon('clock', 14)}${own ? t('postAtChange') : t('postAtSet')}</button></div>`;
 }
 
+/* ================================================================ trends (TikTok Studio → Inspiration, trend sounds) */
+const soundName = s => typeof s === 'string' ? s : [s.title && `„${s.title}“`, s.artist].filter(Boolean).join(' – ');
+function trendsBox() {
+  const tr = S.state.trends || {}; const seen = S.plan.trendsAt && tr.at && S.plan.trendsAt >= tr.at;
+  return `<div class="list"><div class="section-title">${icon('flame', 16)}${t('trendsTitle')}</div></div>
+    <div class="trend-box">
+      <p class="muted">${t('trendsIntro')}</p>
+      <textarea class="textarea" id="trText" rows="4" placeholder="${esc(t('trendsPh'))}">${esc(tr.text || '')}</textarea>
+      <div class="trend-imgs" id="trImgs">${(tr.images || []).map(i => `<div class="trend-img" data-path="${esc(i)}"><img alt=""><button class="glass" data-trdel="${esc(i)}" aria-label="${t('delete')}">${icon('x', 14)}</button></div>`).join('')}</div>
+      <div class="btns">
+        <label class="btn sm">${icon('image', 15)}${t('trendsShots')}<input type="file" id="trFiles" accept="image/*" multiple hidden></label>
+        <button class="btn sm primary" id="trSave">${icon('check', 15)}${t('save')}</button>
+      </div>
+      ${tr.at ? `<span class="line">${t('trendsUpdated')} ${timeFmt(tr.at)} · ${seen ? `<span class="status ok">${icon('check', 13)}${t('trendsSeen')}</span>` : `<span class="status warn">${t('trendsPending')}</span>`}</span>` : ''}
+    </div>`;
+}
+/** shrink a screenshot to a JPEG (max 1600 px) and return it base64-encoded */
+async function shrinkImage(file) {
+  const img = await createImageBitmap(file); const k = Math.min(1, 1600 / Math.max(img.width, img.height));
+  const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.82));
+  const bytes = new Uint8Array(await blob.arrayBuffer()); let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+function bindTrends(view) {
+  $$('.trend-img', view).forEach(async el => { const u = await S.store.stateFileUrl(el.dataset.path); if (u) el.querySelector('img').src = u; });
+  $('#trSave', view).onclick = async () => { await commit({ type: 'trends', id: '_trends', text: $('#trText', view).value.trim() }, 'Trends'); toast(t('trendsSaved')); };
+  $('#trFiles', view).onchange = async e => {
+    const files = [...e.target.files]; if (!files.length) return;
+    if (S.store.mode !== 'github') { toast(t('trendsNeedGh')); return; }
+    toast(t('trendsUploading'));
+    const stamp = new Date().toISOString().replace(/\D/g, '').slice(0, 14); const paths = [];
+    try {
+      for (const [i, f] of files.entries()) { const path = `trends/${stamp}-${i + 1}.jpg`; await S.store.putStateFile(path, await shrinkImage(f), 'Trend-Screenshot'); paths.push(path); }
+    } catch (err) { toast(`${t('errSave')}: ${err.message}`); }
+    if (paths.length) {
+      await commit({ type: 'trends', id: '_trends', text: $('#trText', view)?.value.trim() ?? S.state.trends?.text, images: [...(S.state.trends?.images || []), ...paths] }, 'Trend-Screenshots');
+      toast(t('trendsSaved'));
+    }
+  };
+  $$('[data-trdel]', view).forEach(b => b.onclick = async () => {
+    const path = b.dataset.trdel; b.closest('.trend-img').remove();
+    await commit({ type: 'trends', id: '_trends', images: (S.state.trends?.images || []).filter(x => x !== path) }, 'Trend-Screenshot entfernt');
+    S.store.deleteStateFile(path, 'Trend-Screenshot löschen').catch(e => console.warn(e));
+  });
+}
+
 /* ================================================================ improve view */
 function renderImprove(view) {
   const items = S.videos.filter(v => ['rejected', 'discarded'].includes(statusOf(v.id))).sort((a, b) => (S.state.items[b.id]?.decidedAt || '').localeCompare(S.state.items[a.id]?.decidedAt || ''));
@@ -932,6 +986,7 @@ function renderPublished(view) {
       <div class="line">${(post.lang || '').toUpperCase()} · ${esc(t('privacy.' + (post.privacy || 'PUBLIC_TO_EVERYONE')))}${post.mode === 'inbox' ? ' · ' + t('postDrafts') : ''}${lg.at ? ' · ' + timeFmt(lg.at) : ''}${lg.auto && !it.post ? ` · ${icon('timer', 13)} ${t('autoPosted')}` : ''}</div>
       ${s === 'failed' && lg.error ? `<div class="line" style="color:var(--nope)">${esc(lg.error)}</div>` : ''}
       ${s === 'inbox' ? `<div class="line inbox-steps">${icon('inbox', 13)} ${t('inboxSteps')}</div>` : ''}
+      ${s === 'inbox' && L.sound ? `<div class="line inbox-steps sound-step">${icon('music', 13)} ${t('soundStep').replace('{sound}', esc(soundName(L.sound))).replace('{vol}', L.sound.volume === 'leise' ? t('soundQuiet') : '0 %')}</div>` : ''}
       <div class="btns">
         ${s === 'inbox' ? `<button class="btn sm primary" data-act="copy">${icon('copy', 15)}${t('copyCaption')}</button>` : ''}
         <button class="btn sm" data-act="download" ${videoFile(v, post.lang || langOf(v)) ? '' : 'disabled'}>${icon('download', 15)}${t('download')}</button>

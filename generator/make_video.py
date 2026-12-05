@@ -306,6 +306,7 @@ def main():
                 "video": f"media/{mdir}/{lang}.mp4", "cover": f"media/{mdir}/cover-{lang}.jpg",
                 "duration": b["duration"], "sizeBytes": out.stat().st_size,
                 "title": post.get("title", ""), "caption": post.get("caption", ""), "hashtags": post.get("hashtags", []),
+                **({"sound": post["sound"]} if post.get("sound") else {}),
             }
 
     if args.snap:
