@@ -30,36 +30,6 @@
         "text": "An octopus has three hearts 🐙💙 – and one of them briefly stops when it swims. Did you know?\n\n#didyouknow #facts #octopus #animals #science #learnontiktok"
       },
       "queuedAt": "2026-12-05T09:37:09.523Z"
-    },
-    "2026-12-05-2": {
-      "status": "queued",
-      "decidedAt": "2026-12-05T09:43:40.814Z",
-      "updatedAt": "2026-12-05T09:43:40.814Z",
-      "post": {
-        "lang": "en",
-        "description": "On Venus, a day lasts longer than a whole year 🪐 – and the Sun rises in the west. Did you know?",
-        "hashtags": [
-          "#didyouknow",
-          "#facts",
-          "#space",
-          "#venus",
-          "#astronomy",
-          "#learnontiktok"
-        ],
-        "privacy": "SELF_ONLY",
-        "allowComments": true,
-        "allowDuet": false,
-        "allowStitch": false,
-        "aigc": true,
-        "disclose": false,
-        "yourBrand": false,
-        "branded": false,
-        "coverMs": 1600,
-        "mode": "direct",
-        "scheduleAt": "2026-12-06T00:00:00.000Z",
-        "text": "On Venus, a day lasts longer than a whole year 🪐 – and the Sun rises in the west. Did you know?\n\n#didyouknow #facts #space #venus #astronomy #learnontiktok"
-      },
-      "queuedAt": "2026-12-05T09:43:40.814Z"
     }
   },
   "settings": {
@@ -83,5 +53,5 @@
     }
   },
   "requests": [],
-  "updatedAt": "2026-12-05T09:43:57.700Z"
+  "updatedAt": "2026-12-05T09:44:00.931Z"
 }
