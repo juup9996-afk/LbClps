@@ -213,7 +213,8 @@ def main():
             inbox = post.get("mode") == "inbox"
             privacy = post.get("privacy") or "SELF_ONLY"
             if not inbox and info["privacyOptions"] and privacy not in info["privacyOptions"]:
-                raise tiktok.TikTokError(f"Sichtbarkeit {privacy} ist für dieses Konto nicht erlaubt ({', '.join(info['privacyOptions'])})")
+                raise tiktok.TikTokError(f"Sichtbarkeit {privacy} gibt es für dein Konto gerade nicht (erlaubt: {', '.join(info['privacyOptions'])}) – "
+                                         "wurde das Konto zwischen privat/öffentlich umgestellt? Unter „Bearbeiten“ neu wählen.")
             post_info = None if inbox else {
                 "title": (post.get("text") or post.get("description") or "")[:2200],
                 "privacy_level": privacy,

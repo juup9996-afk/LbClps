@@ -490,6 +490,8 @@ const fullText = p => `${p.description.trim()}${p.hashtags.length ? '\n\n' + p.h
 
 function openPost(v, { onCancel, existing } = {}) {
   let post = existing ? { ...defaultPost(v), ...existing } : defaultPost(v);
+  const opts0 = S.account?.privacyOptions;
+  if (opts0?.length && !opts0.includes(post.privacy)) post.privacy = opts0.includes('SELF_ONLY') ? 'SELF_ONLY' : opts0[0];
   let edited = !!existing;
   const el = html(`<div class="post" id="postOverlay"></div>`);
   document.body.appendChild(el);
@@ -533,11 +535,15 @@ function openPost(v, { onCancel, existing } = {}) {
           <div class="group post-rows" style="margin-top:16px">
             <div class="set-row"><span class="ic">${icon('languages', 20)}</span><span class="lbl">${t('postLang')}</span>
               <div class="seg" id="pLang">${Object.keys(v.langs).map(l => `<button data-v="${l}" class="${post.lang === l ? 'on' : ''}">${l.toUpperCase()}</button>`).join('')}</div></div>
+            ${post.mode === 'inbox' ? `<div class="set-row"><span class="ic">${icon('info', 20)}</span><span class="lbl"><small style="margin:0">${t('postInboxHint')}</small></span></div>` : ''}
+            ${post.mode !== 'inbox' && acc?.privacyOptions?.includes('PUBLIC_TO_EVERYONE') ? `<div class="set-row"><span class="ic">${icon('info', 20)}</span><span class="lbl"><small style="margin:0">${t('postPublicHint')}</small></span></div>` : ''}
+            <div class="${post.mode === 'inbox' ? 'dimmed' : ''}">
             <div class="set-row"><span class="ic">${icon('globe', 20)}</span><span class="lbl">${t('postWho')}</span>
               <select class="select" id="pPriv" style="width:auto;min-height:38px;padding:6px 12px">${privOpts.map(o => `<option value="${o}" ${post.privacy === o ? 'selected' : ''}>${esc(t('privacy.' + o))}</option>`).join('')}</select></div>
             <div class="set-row"><span class="ic">${icon('message-circle', 20)}</span><span class="lbl">${t('postComments')}</span>${sw('pCom', post.allowComments, acc?.commentDisabled)}</div>
             <div class="set-row"><span class="ic">${icon('users', 20)}</span><span class="lbl">${t('postDuet')}</span>${sw('pDuet', post.allowDuet, acc?.duetDisabled)}</div>
             <div class="set-row"><span class="ic">${icon('scissors', 20)}</span><span class="lbl">${t('postStitch')}</span>${sw('pStitch', post.allowStitch, acc?.stitchDisabled)}</div>
+            </div>
             <div class="set-row"><span class="ic">${icon('bot', 20)}</span><span class="lbl">${t('postAigc')}</span>${sw('pAigc', post.aigc)}</div>
             <div class="set-row"><span class="ic">${icon('megaphone', 20)}</span><span class="lbl">${t('postDisclose')}</span>${sw('pDisc', post.disclose)}</div>
             ${post.disclose ? `

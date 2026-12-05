@@ -307,3 +307,4 @@ main { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 4px var
 .range-labels { width: 100%; display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: -4px; }
 .st-real { width: min(100%, 260px); aspect-ratio: 9 / 16; border-radius: 18px; background: #000; }
 .nav button span { white-space: nowrap; }
+.dimmed { opacity: .4; pointer-events: none; }
