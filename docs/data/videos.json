@@ -99,7 +99,61 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-06-1",
+      "date": "2026-12-06",
+      "slot": 1,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-05T10:14:54+00:00",
+      "topic": {
+        "de": "Kleopatra lebte näher an der Mondlandung als am Pyramidenbau",
+        "en": "Cleopatra lived closer to the Moon landing than to the pyramids"
+      },
+      "category": {
+        "de": "Geschichte",
+        "en": "History"
+      },
+      "summary": {
+        "de": "Cheops-Pyramide ≈ 2560 v. Chr., Kleopatra geb. 69 v. Chr., Mondlandung 1969 – ≈ 2.500 vs. ≈ 2.000 Jahre Abstand.",
+        "en": "Great Pyramid ≈ 2560 BC, Cleopatra born 69 BC, Moon landing 1969 – ≈ 2,500 vs ≈ 2,000 years apart."
+      },
+      "sources": [
+        {
+          "title": "Britannica – Great Pyramid of Giza",
+          "url": "https://www.britannica.com/place/Great-Pyramid-of-Giza"
+        },
+        {
+          "title": "World History Encyclopedia – Great Pyramid of Giza (c. 2560 BCE)",
+          "url": "https://www.worldhistory.org/Great_Pyramid_of_Giza/"
+        },
+        {
+          "title": "WorldAtlas – Did Cleopatra live closer to the Moon landing than the pyramids?",
+          "url": "https://www.worldatlas.com/articles/so-cleopatra-lived-closer-in-time-to-the-first-lunar-landing-than-the-great-pyramids.html"
+        }
+      ],
+      "coverMs": 1600,
+      "script": "content/2026-12-06-1/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-06-1/en.mp4",
+          "cover": "media/2026-12-06-1/cover-en.jpg",
+          "duration": 31.45,
+          "sizeBytes": 2872710,
+          "title": "Cleopatra lived closer to the Moon landing than to the pyramids 👑",
+          "caption": "Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid 👑🚀 Did you know?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#history",
+            "#cleopatra",
+            "#ancientegypt",
+            "#learnontiktok"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-05T08:43:32+00:00"
+  "updatedAt": "2026-12-05T10:14:54+00:00"
 }

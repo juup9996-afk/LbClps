@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T07:00:00+00:00",
+  "updatedAt": "2026-12-05T10:14:54+00:00",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -58,9 +58,11 @@
       "facts": "Cheops-Pyramide ~2560 v. Chr., Kleopatra 69–30 v. Chr., Apollo 11 1969",
       "visualIdea": "Zeitstrahl mit proportionalen Abständen + Klammern ≈2.500 vs ≈2.000 Jahre",
       "sources": [
+        "https://www.britannica.com/place/Great-Pyramid-of-Giza",
+        "https://www.worldhistory.org/Great_Pyramid_of_Giza/",
         "https://www.worldatlas.com/articles/so-cleopatra-lived-closer-in-time-to-the-first-lunar-landing-than-the-great-pyramids.html"
       ],
-      "status": "planned"
+      "status": "produced"
     },
     {
       "id": "2026-12-06-2",

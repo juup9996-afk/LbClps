@@ -1,0 +1,74 @@
+{
+  "id": "2026-12-06-1",
+  "date": "2026-12-06",
+  "slot": 1,
+  "version": 1,
+  "revisionOf": null,
+  "topic": { "de": "Kleopatra lebte näher an der Mondlandung als am Pyramidenbau", "en": "Cleopatra lived closer to the Moon landing than to the pyramids" },
+  "category": { "de": "Geschichte", "en": "History" },
+  "summary": {
+    "de": "Cheops-Pyramide ≈ 2560 v. Chr., Kleopatra geb. 69 v. Chr., Mondlandung 1969 – ≈ 2.500 vs. ≈ 2.000 Jahre Abstand.",
+    "en": "Great Pyramid ≈ 2560 BC, Cleopatra born 69 BC, Moon landing 1969 – ≈ 2,500 vs ≈ 2,000 years apart."
+  },
+  "sources": [
+    { "title": "Britannica – Great Pyramid of Giza", "url": "https://www.britannica.com/place/Great-Pyramid-of-Giza" },
+    { "title": "World History Encyclopedia – Great Pyramid of Giza (c. 2560 BCE)", "url": "https://www.worldhistory.org/Great_Pyramid_of_Giza/" },
+    { "title": "WorldAtlas – Did Cleopatra live closer to the Moon landing than the pyramids?", "url": "https://www.worldatlas.com/articles/so-cleopatra-lived-closer-in-time-to-the-first-lunar-landing-than-the-great-pyramids.html" }
+  ],
+  "coverAt": 1.6,
+  "post": {
+    "de": {
+      "title": "Kleopatra lebte näher an der Mondlandung als am Pyramidenbau 👑",
+      "caption": "Kleopatra lebte zeitlich näher an der Mondlandung als am Bau der großen Pyramide 👑🚀 Hättest du's gewusst?",
+      "hashtags": ["#wusstestdu", "#fakten", "#geschichte", "#kleopatra", "#ägypten", "#lernenmittiktok"]
+    },
+    "en": {
+      "title": "Cleopatra lived closer to the Moon landing than to the pyramids 👑",
+      "caption": "Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid 👑🚀 Did you know?",
+      "hashtags": ["#didyouknow", "#facts", "#history", "#cleopatra", "#ancientegypt", "#learnontiktok"]
+    }
+  },
+  "scenes": [
+    {
+      "type": "hook", "visual": "crown", "titleSize": "sm",
+      "title": { "de": "Kleopatra lebte näher an der *Mondlandung* als am Pyramidenbau", "en": "Cleopatra lived closer to the *Moon landing* than to the pyramids" },
+      "say": {
+        "de": "Wusstest du, dass Kleopatra zeitlich näher an der Mondlandung lebte als am Bau der großen Pyramide?",
+        "en": "Did you know that Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid?"
+      }
+    },
+    {
+      "type": "timeline", "sync": true,
+      "title": { "de": "Auf dem Zeitstrahl", "en": "On a timeline" },
+      "items": [
+        { "label": { "de": "Cheops-Pyramide", "en": "Great Pyramid" }, "sub": { "de": "≈ 2560 v. Chr.", "en": "≈ 2560 BC" }, "value": -2560 },
+        { "label": { "de": "Kleopatra", "en": "Cleopatra" }, "sub": { "de": "geb. 69 v. Chr.", "en": "born 69 BC" }, "value": -69 },
+        { "label": { "de": "Mondlandung", "en": "Moon landing" }, "sub": { "de": "1969", "en": "1969" }, "value": 1969 }
+      ],
+      "spans": [
+        { "from": 0, "to": 1, "label": { "de": "≈ 2.500 Jahre", "en": "≈ 2,500 years" }, "sentence": 1 },
+        { "from": 1, "to": 2, "label": { "de": "≈ 2.000 Jahre", "en": "≈ 2,000 years" }, "sentence": 2 }
+      ],
+      "say": {
+        "de": "Die große Pyramide war um {2560 vor Christus|zweitausendfünfhundertsechzig vor Christus} fertig. Kleopatra kam rund {2500|zweieinhalbtausend} Jahre später zur Welt. Die erste Mondlandung folgte nur etwa {2000|zweitausend} Jahre nach ihr.",
+        "en": "The Great Pyramid was finished around {2560 BC|twenty-five sixty BC}. Cleopatra was born roughly {2,500|twenty-five hundred} years later. The first Moon landing came only about {2,000|two thousand} years after her."
+      }
+    },
+    {
+      "type": "text", "visual": "pyramid", "size": "md",
+      "text": { "de": "Für Kleopatra waren die Pyramiden *uralt*", "en": "To Cleopatra, the pyramids were *ancient*" },
+      "sub": { "de": "Für sie älter als sie heute für uns", "en": "Older to her than she is to us" },
+      "say": {
+        "de": "Für Kleopatra waren die Pyramiden also schon uralte Geschichte. Sie waren für sie älter, als Kleopatra es heute für uns ist.",
+        "en": "So for Cleopatra, the pyramids were already ancient history. They were older to her than she is to us today."
+      }
+    },
+    {
+      "type": "outro", "visual": "sparkles",
+      "title": { "de": "Hättest du das *gewusst*?", "en": "Did you *know* that?" },
+      "sub": { "de": "Jeden Tag zwei neue Fakten", "en": "Two new facts every day" },
+      "cta": { "de": "Folgen", "en": "Follow" },
+      "say": { "de": "Folge für jeden Tag zwei neue Fakten.", "en": "Follow for two new facts every day." }
+    }
+  ]
+}
