@@ -10,6 +10,6 @@
   "tiktok": {
     "clientKey": "",
     "scopes": "user.info.basic,video.publish,video.upload",
-    "redirectUri": ""
+    "redirectUri": "https://juup9996-afk.github.io/LbClps/callback.html"
   }
 }
