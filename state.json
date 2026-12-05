@@ -99,7 +99,7 @@
     }
   },
   "settings": {
-    "music": "calm",
+    "music": "keys",
     "tiktok": {
       "clientKey": "sbawe1uxou2ha3we2e"
     },
@@ -147,7 +147,7 @@
       }
     }
   ],
-  "updatedAt": "2026-12-05T12:55:34.483Z",
+  "updatedAt": "2026-12-05T12:55:37.046Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
