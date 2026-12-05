@@ -13,6 +13,7 @@ Die Webseite speichert sie im Branch `app-state` in `state.json` → `settings`:
 | Feld | Bedeutung | Standard |
 |---|---|---|
 | `production.times`, `production.tz` | Uhrzeiten, zu denen die Videos fertig sein sollen (Slot 1 = morgens, 2 = abends) | `08:00`, `17:00`, `Europe/Berlin` |
+| `production.length` | Video-Länge: `short` = kurz (25–35 s), `long` = **über 1 Minute** (62–80 s, für TikToks Creator-Rewards-Programm), `mix` = Slot 1 kurz, Slot 2 lang. Gilt für neue Videos und Revisionen – siehe „Lange Videos“ im Stil-Leitfaden | `short` |
 | `languages` | Sprachen, die gerendert werden | `["en"]` |
 | `brand.name`, `brand.handle` | wird klein im Video gezeigt (Handle hat Vorrang) | `Fact Drop` |
 | `music` | Hintergrundmusik `none`/`calm`/`keys`/`pulse` | `calm` (Ruhig) |
@@ -21,7 +22,8 @@ Die Webseite speichert sie im Branch `app-state` in `state.json` → `settings`:
 | `posting.mode`, `posting.times`, `posting.privacy`, `posting.upload` | Post = Swipe / Post = Zeit (Autopilot: postet zu jeder Zeit das älteste unbewertete Video – erledigt `publish.yml`, nichts zu tun) | `swipe` |
 | `postAt` (oberste Ebene, nicht in `settings`) | Eigene Posting-Zeit pro Video `{id: ISO-Zeit}` aus dem Plan – `publish.py` postet das Video dann (bis 12 Std. danach), nichts zu tun. Gleiches gilt für `requests[].postAt` (Zeit an einem Wunsch) – darum beim Einplanen immer `requestAt` setzen | – |
 
-`make_video.py --state /tmp/state.json` übernimmt Sprachen, Name, Musik, Musik-Lautstärke, Stimme und Sprechtempo automatisch.
+`make_video.py --state /tmp/state.json` übernimmt Sprachen, Name, Musik, Musik-Lautstärke, Stimme und Sprechtempo automatisch
+und prüft die Länge (Ausgabe `Länge … – Ziel kurz/lang`; bei `!! AUSSERHALB` das Skript kürzen bzw. ausbauen).
 Vorschau-Clips für den Reiter „Test-Video“: `python3 generator/make_previews.py` (nur nötig, wenn neue Stimmen dazukommen).
 
 ## Tagesroutine (jeder geplante Lauf)
@@ -102,7 +104,8 @@ Arbeite die Schritte der Reihe nach ab. Sprache in Commits/Notizen: Deutsch.
      Zu viel Text? Dann Skript anpassen und erneut prüfen.
    - Vollständig: `python3 generator/make_video.py content/<id>/script.json --state /tmp/state.json` (≈ 2 Min. pro Sprache,
      schreibt `docs/media/<id>/` und `docs/data/videos.json`).
-   - **Länge 25–35 s** (Ziel ≈ 30 s). Datei < 10 MB.
+   - **Länge laut `production.length`**: kurz 25–35 s (Ziel ≈ 30 s), lang 62–80 s (Ziel ≈ 65–70 s, **nie ≤ 60 s** –
+     sonst zählt es nicht fürs Creator-Rewards-Programm). Steht beim Schnellcheck `!! AUSSERHALB`, Skript anpassen. Datei < 10 MB.
 
 5. **Plan pflegen** – `docs/data/plan.json`:
    - Status des produzierten Eintrags auf `"produced"` setzen; `time` = Produktionszeit des Slots.
@@ -128,10 +131,16 @@ Arbeite die Schritte der Reihe nach ab. Sprache in Commits/Notizen: Deutsch.
 ## Stil-Leitfaden
 
 - Zielgruppe: Neugierige 14–40. Ton: ruhig, freundlich, staunend – keine Clickbait-Übertreibung.
-- **Länge 25–35 s** – kurze Lern-Videos haben um 21–34 s die beste Durchschau-Rate; nur länger, wenn das Thema es wirklich braucht.
+- **Länge 25–35 s** – kurze Lern-Videos haben um 21–34 s die beste Durchschau-Rate (außer `production.length` = `long`/`mix`, siehe unten).
 - Aufbau: **Hook in den ersten 1–2 Sekunden** (die überraschende Aussage selbst, nicht „Heute erkläre ich…“)
   → 2–4 Erklär-Szenen (je **eine** Idee) → Outro mit Frage an die Zuschauer + kurzer Follow-Aufforderung.
-- 4–6 Szenen, ≈ 70–90 gesprochene Wörter, max. ~2 Sätze pro Szene. Kurze Sätze (gut für TTS und Untertitel).
+- Kurz: 4–6 Szenen, ≈ 70–90 gesprochene Wörter, max. ~2 Sätze pro Szene. Kurze Sätze (gut für TTS und Untertitel).
+- **Lange Videos** (`production.length` = `long`, bzw. `mix` im Abend-Slot): **62–80 s**, 8–11 Szenen, ≈ 150–185 Wörter.
+  Die Länge kommt aus **mehr Inhalt**, nie aus langsamerem Sprechen, Pausen oder Füllsätzen. Aufbau:
+  Hook (1–2 s) → Kern-Fakt erklären (2–3 Szenen) → **Re-Hook bei ≈ 25–30 s** („But it gets even stranger…“,
+  „Here's the twist…“) → zweiter, verwandter Aha-Fakt oder „Wie hat man das herausgefunden?“ (2–3 Szenen) →
+  kurze Zusammenfassung in einem Satz → Outro mit Frage. Alle 5–7 s ein Szenenwechsel, damit es nicht zäh wird.
+  Für den zweiten Fakt gelten dieselben Recherche-Regeln (2 seriöse Quellen).
 - Name/Handle (`settings.brand`) setzt der Renderer automatisch klein ins Bild – nicht ins Skript schreiben.
 - Deutsch (falls aktiv) ist **keine** Wort-für-Wort-Übersetzung, sondern natürlich formuliert.
 - Visualisierung schlicht, dunkelblau, „Erklär-Grafik“: Zahlen, Vergleiche, Zeitstrahlen, Icons. Keine Fotos.

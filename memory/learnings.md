@@ -21,4 +21,4 @@ Neue Regeln unten anhängen: `- (Datum) Regel – Anlass`.
 - Posten standardmäßig direkt nach dem Swipe; alternativ „Post = Zeit“ (feste Posting-Zeiten).
 
 ## Aus Feedback gelernt
-- (noch keine)
+- (05.12.2026) Besitzer will monetarisieren (TikTok Creator Rewards: nur Videos über 1 Minute) → Länge ist auf der Webseite einstellbar (`production.length`). Bei „Lang“ immer über 60 s, ohne die Videos künstlich zu strecken.

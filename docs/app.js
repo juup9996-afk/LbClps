@@ -37,7 +37,7 @@ const DEFAULT_SETTINGS = {
   brand: { name: 'Fact Drop', handle: '' },
   tiktok: { clientKey: '' },
   languages: ['en'],
-  production: { times: ['08:00', '17:00'], tz: 'Europe/Berlin' },
+  production: { times: ['08:00', '17:00'], tz: 'Europe/Berlin', length: 'short' },
   posting: { mode: 'swipe', times: ['12:00', '19:00'] },
   music: 'calm',
 };
@@ -55,6 +55,8 @@ function settings() {
   };
 }
 const voiceKey = v => v?.model || v?.voice || '';
+/** video length of a production slot: short (~30 s), long (> 1 min, TikTok Creator Rewards) or mixed (morning short, evening long) */
+const isLongSlot = slot => { const l = settings().production.length; return l === 'long' || (l === 'mix' && slot === 2); };
 
 /* ================================================================ helpers */
 const $ = (s, r = document) => r.querySelector(s);
@@ -735,10 +737,15 @@ function renderPlan(view) {
     return `<span class="status ${cls}">${esc(t('planStatus.' + st))}</span>`;
   };
   const cfg = settings(); const [ta, tb] = cfg.production.times; const plan = autoPlan();
+  const lenChip = p => {
+    const v = videoById(p.id); const d = v && v.langs[langOf(v)]?.duration;
+    const long = d ? d > 60 : isLongSlot(p.slot || 1);
+    return `<span class="chip len-chip ${long ? 'long' : ''}" title="${esc(t(long ? 'lenLongTitle' : 'lenShortTitle'))}">${icon('timer', 13)}${d ? secs(d) : t(long ? 'lenChipLong' : 'lenChipShort')}</span>`;
+  };
   const postLine = cfg.posting.mode === 'time' ? t('planPostTime').replace('{times}', cfg.posting.times.join(' · ')) : t('planPostSwipe');
   const wishCard = p => { const r = p.wish; const order = wishOrder(r); return `<div class="plan-card wish">
         <div class="time"><b>${esc(cfg.production.times[(p.slot || 1) - 1] || '')}</b><span>${p.slot === 2 ? t('slot2') : t('slot1')}</span></div>
-        <div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="chip wish-chip">${icon('lightbulb', 13)}${t('wishChip')}</span>
+        <div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="chip wish-chip">${icon('lightbulb', 13)}${t('wishChip')}</span>${lenChip(p)}
           ${order ? `<span class="status warn">${icon('loader-circle', 13, 'spin')}${t('creating')}</span>
               <button class="icon-btn sm create-btn" data-uncreate="${esc(order.id)}" title="${t('createCancel')}" aria-label="${t('createCancel')}">${icon('x', 15)}</button>`
             : `<span class="status warn">${t('wishPlacing')}</span><button class="btn sm create-btn" data-wishcreate="${esc(r.at)}">${icon('sparkles', 15)}${t('createNow')}</button>`}</div>
@@ -752,7 +759,7 @@ function renderPlan(view) {
         <div class="time"><b>${esc(cfg.production.times[(p.slot || 1) - 1] || p.time || '')}</b><span>${p.slot === 2 ? t('slot2') : t('slot1')}</span></div>
         <div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="chip">${esc(pickL(p.category))}</span>${stChip(p)}
           ${p.requestAt ? `<span class="chip wish-chip">${icon('lightbulb', 13)}${t('wishChip')}</span>` : ''}
-          ${p.trend ? `<span class="chip trend-chip" title="${esc(p.trend)}">${icon('flame', 13)}${t('trendChip')}</span>` : ''}
+          ${p.trend ? `<span class="chip trend-chip" title="${esc(p.trend)}">${icon('flame', 13)}${t('trendChip')}</span>` : ''}${lenChip(p)}
           ${!videoById(p.id) && d >= today ? ((S.state.createRequests || []).some(r => r.id === p.id)
             ? `<button class="icon-btn sm create-btn" data-uncreate="${esc(p.id)}" title="${t('createCancel')}" aria-label="${t('createCancel')}">${icon('x', 15)}</button>`
             : `<button class="btn sm create-btn" data-create="${esc(p.id)}">${icon('sparkles', 15)}${t('createNow')}</button>`) : ''}</div>
@@ -1199,6 +1206,8 @@ function openSettings(focus) {
     <div class="group">
       <div class="set-row col"><span class="lbl">${t('sProdTimes')}<small>${t('sProdTimesHint')}</small></span>
         <div class="times">${timeInputs('prod', cfg.production.times, [t('slot1'), t('slot2')])}</div></div>
+      <div class="set-row col"><span class="lbl">${t('sLength')}<small>${t('sLengthHint')}</small></span>
+        ${seg('sLength', cfg.production.length, [['short', t('lenShort')], ['long', t('lenLong'), 'badge-euro'], ['mix', t('lenMix')]])}</div>
       <div class="set-row"><span class="lbl">${t('sLangs')}<small>${t('sLangsHint')}</small></span>
         <div class="seg" id="sLangs">${[['en', t('langEn')], ['de', t('langDe')]].map(([v, l]) => `<button data-v="${v}" class="${cfg.languages.includes(v) ? 'on' : ''}">${cfg.languages.includes(v) ? icon('check', 14) : ''}${l}</button>`).join('')}</div></div>
       <div class="set-row col"><span class="lbl">${t('sBrand')}</span><input class="input" id="sBrandName" maxlength="28" value="${esc(cfg.brand.name)}" placeholder="Fact Drop"></div>
@@ -1263,6 +1272,7 @@ function openSettings(focus) {
     let tz = cur.production.tz; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch { /* keep */ }
     saveSettings({ production: { times, tz } }, `Produktionszeiten: ${times.join(', ')}`);
   });
+  segBind('sLength', v => { saveSettings({ production: { length: v } }, `Video-Länge: ${v}`); render(); });
   $$('#sLangs button', sheet).forEach(b => b.onclick = () => {
     const set = new Set(settings().languages); set.has(b.dataset.v) ? set.delete(b.dataset.v) : set.add(b.dataset.v);
     if (!set.size) return;

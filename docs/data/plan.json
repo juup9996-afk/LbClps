@@ -222,14 +222,8 @@
       "facts": "Shannon-Zahl ~10^120 vs. ~10^80 Atome",
       "visualIdea": "Kreis-Größenvergleich / Zehnerpotenzen",
       "sources": [
-        {
-          "title": "Wolfram MathWorld – Shannon Number",
-          "url": "https://mathworld.wolfram.com/ShannonNumber.html"
-        },
-        {
-          "title": "Peter Norvig – How many atoms are in the universe?",
-          "url": "https://norvig.com/atoms.html"
-        }
+        "https://mathworld.wolfram.com/ShannonNumber.html",
+        "https://norvig.com/atoms.html"
       ],
       "status": "produced"
     },

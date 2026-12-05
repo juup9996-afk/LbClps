@@ -27,6 +27,7 @@ import tts  # noqa: E402
 
 MARK = re.compile(r"\{([^|{}]+)\|([^{}]+)\}")  # {display|spoken}
 LANGS = ("de", "en")
+LENGTHS = ("short", "long", "mix")
 
 
 def load_config(state_path: str | None) -> dict:
@@ -47,7 +48,23 @@ def load_config(state_path: str | None) -> dict:
             cfg["musicLevel"] = max(-30.0, min(-4.0, float(st["musicLevel"])))
         if isinstance(st.get("speed"), (int, float)):
             cfg["speed"] = max(0.75, min(1.25, float(st["speed"])))
+        if (st.get("production") or {}).get("length") in LENGTHS:
+            cfg["length"] = st["production"]["length"]
     return cfg
+
+
+def length_target(cfg: dict, script: dict) -> tuple[str, float, float]:
+    """Wanted video length (settings.production.length): short ~30 s, long > 1 min (TikTok Creator Rewards
+    only counts videos over 60 s, so keep a safety margin), mix = morning short, evening long."""
+    mode = cfg.get("length", "short")
+    long = mode == "long" or (mode == "mix" and script.get("slot") == 2)
+    return ("lang", 62.0, 80.0) if long else ("kurz", 25.0, 35.0)
+
+
+def check_length(vid: str, lang: str, duration: float, cfg: dict, script: dict) -> None:
+    kind, lo, hi = length_target(cfg, script)
+    ok = lo <= duration <= hi
+    print(f"[{vid}] {lang}: Länge {duration:.1f} s – Ziel {kind} ({lo:.0f}–{hi:.0f} s){'' if ok else '  !! AUSSERHALB – Skript anpassen'}")
 
 
 def voice_for(cfg: dict, lang: str) -> dict:
@@ -291,6 +308,7 @@ def main():
         for lang in langs:
             print(f"[{vid}] {lang}: Sprachaufnahme …")
             b = build_language(script, lang, cfg, work)
+            check_length(vid, lang, b["duration"], cfg, script)
             if args.snap:
                 out_snap = args.snap.replace(".jpg", f"-{lang}.jpg")
                 subprocess.run(["node", str(HERE / "snap.mjs"), str(b["timeline"]), out_snap], check=True)
