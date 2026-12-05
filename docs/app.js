@@ -115,7 +115,7 @@ const waitsForRework = v => statusOf(v.id) === 'rejected' && !revisionOf(v.id) &
 
 /* ---------------------------------------------------------------- operations (applied locally + remotely) */
 function applyOp(st, op) {
-  st.items ||= {}; st.settings ||= {}; st.requests ||= [];
+  st.items ||= {}; st.settings ||= {}; st.requests ||= []; st.createRequests ||= [];
   const it = (st.items[op.id] ||= {});
   switch (op.type) {
     case 'decide':
@@ -129,6 +129,8 @@ function applyOp(st, op) {
     case 'clear': delete st.items[op.id]; break;
     case 'request': st.requests.push({ text: op.text, at: op.at }); delete st.items[op.id]; break;
     case 'removeRequest': st.requests = st.requests.filter(r => r.at !== op.at); delete st.items[op.id]; break;
+    case 'createNow': if (!st.createRequests.some(r => r.id === op.planId)) st.createRequests.push({ id: op.planId, at: op.at }); delete st.items[op.id]; break;
+    case 'cancelCreate': st.createRequests = st.createRequests.filter(r => r.id !== op.planId); delete st.items[op.id]; break;
     case 'voices': st.settings.voices = { ...(st.settings.voices || {}), ...op.voices }; delete st.items[op.id]; break;
     case 'settings':
       for (const [k, v] of Object.entries(op.patch)) st.settings[k] = (v && typeof v === 'object' && !Array.isArray(v)) ? { ...(st.settings[k] || {}), ...v } : v;
@@ -609,6 +611,7 @@ function renderPlan(view) {
   items.forEach(p => (byDay[p.date] ||= []).push(p));
   const stChip = p => {
     const v = videoById(p.id); let st = p.status || 'planned';
+    if (!v && (S.state.createRequests || []).some(r => r.id === p.id)) return `<span class="status warn">${icon('loader-circle', 13, 'spin')}${t('creating')}</span>`;
     if (v) { const s = statusOf(p.id); st = s === 'published' || s === 'inbox' ? 'published' : s === 'queued' || s === 'publishing' ? 'queued' : s === 'rejected' ? 'rejected' : 'produced'; }
     const cls = { produced: 'acc', published: 'ok', queued: 'warn', rejected: 'bad', researching: 'warn' }[st] || '';
     return `<span class="status ${cls}">${esc(t('planStatus.' + st))}</span>`;
@@ -621,7 +624,10 @@ function renderPlan(view) {
     ${Object.keys(byDay).sort().map(d => `<div class="day"><div class="day-head"><b>${dayLabel(d)}</b><span class="muted">${dateFmt(d)}</span></div>
       ${byDay[d].sort((a, b) => a.slot - b.slot).map(p => `<div class="plan-card ${d < today ? 'done' : ''}">
         <div class="time"><b>${esc(cfg.production.times[(p.slot || 1) - 1] || p.time || '')}</b><span>${p.slot === 2 ? t('slot2') : t('slot1')}</span></div>
-        <div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="chip">${esc(pickL(p.category))}</span>${stChip(p)}</div>
+        <div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="chip">${esc(pickL(p.category))}</span>${stChip(p)}
+          ${!videoById(p.id) && d >= today ? ((S.state.createRequests || []).some(r => r.id === p.id)
+            ? `<button class="icon-btn sm create-btn" data-uncreate="${esc(p.id)}" title="${t('createCancel')}" aria-label="${t('createCancel')}">${icon('x', 15)}</button>`
+            : `<button class="btn sm create-btn" data-create="${esc(p.id)}">${icon('sparkles', 15)}${t('createNow')}</button>`) : ''}</div>
           <h3>${esc(pickL(p.topic))}</h3>
           <dl><dt>${t('planFacts')}</dt><dd>${esc(p.facts || '')}</dd><dt>${t('planVisual')}</dt><dd>${esc(p.visualIdea || '')}</dd>
           ${(p.sources || []).length ? `<dt>${t('sources')}</dt><dd>${p.sources.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname.replace('www.', ''))}</a>`).join(', ')}</dd>` : ''}</dl>
@@ -634,6 +640,8 @@ function renderPlan(view) {
   $('#planEdit').onclick = () => openSettings('production');
   $('#reqAdd').onclick = add; $('#reqIn').onkeydown = e => { if (e.key === 'Enter') add(); };
   $$('[data-rmreq]').forEach(b => b.onclick = () => commit({ type: 'removeRequest', id: '_req', at: b.dataset.rmreq }, 'Wunsch entfernt'));
+  $$('[data-create]').forEach(b => b.onclick = async () => { b.disabled = true; await commit({ type: 'createNow', id: '_create', planId: b.dataset.create }, `Jetzt erstellen: ${b.dataset.create}`); toast(t('createToast')); });
+  $$('[data-uncreate]').forEach(b => b.onclick = () => commit({ type: 'cancelCreate', id: '_create', planId: b.dataset.uncreate }, `Erstellen abgebrochen: ${b.dataset.uncreate}`));
 }
 
 /* ================================================================ improve view */

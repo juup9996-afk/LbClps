@@ -6,6 +6,7 @@ du bewertest sie auf dieser Webseite wie bei Tinder:
 | Geste | Was passiert |
 |---|---|
 | **→ rechts / ♥** | Posting-Fenster im TikTok-Stil (Text, Hashtags, Cover, Sichtbarkeit …) → **Posten** → wird automatisch auf TikTok hochgeladen – sofort (**Post = Swipe**) oder zur nächsten festen Uhrzeit (**Post = Zeit**) |
+| **Plan → „Jetzt erstellen“** | Auftrag an Claude, dieses Thema sofort zu produzieren (läuft eine Claude-Sitzung, sonst beim nächsten geplanten Lauf). |
 | **Autopilot** (Post = Zeit) | Zu jeder Posting-Zeit geht automatisch das älteste noch nicht bewertete Video raus – **ganz ohne Swipe**. Nach links swipen = wird nicht gepostet. Die Swipe-Karte zeigt, wann das Video drankommt. |
 | **← links / ✕** | Landet unter **„Verbessern“**. Mit Feedback baut Claude eine neue Version und merkt sich, was dir nicht gefällt; ohne Feedback wird es nur abgelegt |
 

@@ -53,6 +53,10 @@ Arbeite die Schritte der Reihe nach ab. Sprache in Commits/Notizen: Deutsch.
 
 3. **Neues Video** (genau eins pro Lauf) – im `docs/data/plan.json` den nächsten Eintrag ab heute nehmen,
    für den es noch kein Video gibt.
+   - **Sofort-Aufträge zuerst:** `createRequests` in `/tmp/state.json` (Button „Jetzt erstellen“ im Plan der Webseite),
+     Einträge `{id, at}` = Plan-ID. Alle, für die es noch kein Video gibt, haben Vorrang vor dem nächsten Plan-Eintrag.
+     Höchstens **2 neue Videos pro Lauf** (Aufträge + regulär zusammen). Erledigte Aufträge nicht aus `app-state` löschen –
+     die Webseite erkennt sie am fertigen Video.
    - Themenwünsche des Besitzers (`requests` in `/tmp/state.json`) haben Vorrang: in den Plan einbauen
      (Plan-Eintrag bekommt `"requestAt": "<at des Wunsches>"`).
    - **Recherche mit WebSearch**: Fakt mit mindestens 2 seriösen Quellen prüfen (Behörden, Unis, Fachmedien,
