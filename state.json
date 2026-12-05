@@ -36,8 +36,15 @@
     "music": "calm",
     "tiktok": {
       "clientKey": "sbawe1uxou2ha3we2e"
+    },
+    "production": {
+      "times": [
+        "10:40",
+        "17:00"
+      ],
+      "tz": "Europe/Berlin"
     }
   },
   "requests": [],
-  "updatedAt": "2026-12-05T09:37:09.960Z"
+  "updatedAt": "2026-12-05T09:38:13.150Z"
 }
