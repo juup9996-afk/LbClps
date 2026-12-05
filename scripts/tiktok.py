@@ -123,6 +123,20 @@ def fresh_token(state_dir: Path) -> str:
 
 # ------------------------------------------------------------------ API calls
 
+# German hints for the errors the owner is most likely to see (shown in the app's publish log)
+HINTS = {
+    "unaudited_client_can_only_post_to_private_accounts":
+        "Solange die TikTok-App nicht geprüft ist, geht Posten nur mit privatem Konto "
+        "(TikTok → Einstellungen → Privatsphäre → Privates Konto) und Sichtbarkeit „Nur ich“",
+    "privacy_level_option_mismatch": "Diese Sichtbarkeit ist für das Konto gerade nicht erlaubt – „Nur ich“ wählen",
+    "spam_risk_too_many_posts": "TikTok-Tageslimit für Posts erreicht – später erneut versuchen",
+    "spam_risk_user_banned_from_posting": "TikTok hat das Posten für dieses Konto vorübergehend gesperrt",
+    "reached_active_user_cap": "Tageslimit der TikTok-App erreicht – morgen erneut versuchen",
+    "access_token_invalid": "TikTok-Verbindung abgelaufen – in der App neu verbinden",
+    "scope_not_authorized": "Berechtigung fehlt – in der App neu mit TikTok verbinden",
+}
+
+
 def _post(path: str, token: str, body: dict | None = None) -> dict:
     r = requests.post(f"{API}{path}", timeout=TIMEOUT, json=body or {},
                       headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json; charset=UTF-8"})
@@ -132,7 +146,8 @@ def _post(path: str, token: str, body: dict | None = None) -> dict:
         raise TikTokError(f"HTTP {r.status_code}: {r.text[:200]}")
     err = j.get("error", {})
     if err.get("code") not in (None, "ok"):
-        raise TikTokError(f"{err.get('code')}: {err.get('message')} (log_id {err.get('log_id')})")
+        hint = HINTS.get(err.get("code"))
+        raise TikTokError(f"{hint + ' – ' if hint else ''}{err.get('code')}: {err.get('message')} (log_id {err.get('log_id')})")
     return j.get("data", {})
 
 
