@@ -17,9 +17,11 @@ Die Webseite speichert sie im Branch `app-state` in `state.json` → `settings`:
 | `brand.name`, `brand.handle` | wird klein im Video gezeigt (Handle hat Vorrang) | `Fact Drop` |
 | `music` | Hintergrundmusik `none`/`calm`/`keys`/`pulse` | `calm` (Ruhig) |
 | `voices.en`, `voices.de` | gewählte Stimme | Bella (`af_bella`) / Kerstin |
+| `speed`, `musicLevel` | Sprechtempo (1.0 = normal) und Musik-Lautstärke in dB unter der Stimme – `make_video.py` übernimmt beides | `1.0`, `-13` |
 | `posting.mode`, `posting.times`, `posting.privacy`, `posting.upload` | Post = Swipe / Post = Zeit (Autopilot: postet zu jeder Zeit das älteste unbewertete Video – erledigt `publish.yml`, nichts zu tun) | `swipe` |
 
-`make_video.py --state /tmp/state.json` übernimmt Sprachen, Name, Musik und Stimme automatisch.
+`make_video.py --state /tmp/state.json` übernimmt Sprachen, Name, Musik, Musik-Lautstärke, Stimme und Sprechtempo automatisch.
+Vorschau-Clips für den Reiter „Test-Video“: `python3 generator/make_previews.py` (nur nötig, wenn neue Stimmen dazukommen).
 
 ## Tagesroutine (jeder geplante Lauf)
 
@@ -57,6 +59,10 @@ Arbeite die Schritte der Reihe nach ab. Sprache in Commits/Notizen: Deutsch.
      Einträge `{id, at}` = Plan-ID. Alle, für die es noch kein Video gibt, haben Vorrang vor dem nächsten Plan-Eintrag.
      Höchstens **2 neue Videos pro Lauf** (Aufträge + regulär zusammen). Erledigte Aufträge nicht aus `app-state` löschen –
      die Webseite erkennt sie am fertigen Video.
+   - **Test-Video-Auftrag** (`createRequests`-Eintrag mit `id: "test"`, Reiter „Test-Video“): erledigt, wenn
+     `docs/data/test.json` → `createdAt` neuer ist als `at`. Sonst zuerst (geht schnell, zählt nicht als neues Video):
+     `python3 generator/make_video.py <Skript des neuesten Videos aus docs/data/videos.json> --state /tmp/state.json --test`
+     → schreibt `docs/media/test/` + `docs/data/test.json` (Katalog bleibt unverändert), committen.
    - Themenwünsche des Besitzers (`requests` in `/tmp/state.json`) haben Vorrang: in den Plan einbauen
      (Plan-Eintrag bekommt `"requestAt": "<at des Wunsches>"`).
    - **Recherche mit WebSearch**: Fakt mit mindestens 2 seriösen Quellen prüfen (Behörden, Unis, Fachmedien,

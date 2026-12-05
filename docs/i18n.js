@@ -2,6 +2,13 @@
 export const STRINGS = {
   de: {
     appName: 'Fact Drop',
+    tabStudio: 'Test‑Video', stIntro: 'Alles hier gilt sofort für alle neuen Videos. Drück ▶ auf dem Handy-Bild für die Live-Vorschau.',
+    stNote: 'Live-Vorschau: Musik, Lautstärke, Tempo und Name werden direkt im Browser drübergelegt – das fertige Video klingt fast genauso.',
+    stLang: 'Sprache', stSpeed: 'Sprechtempo', stSlower: 'ruhiger', stFaster: 'schneller', stLevel: 'Musik-Lautstärke', stQuiet: 'leise', stLoud: 'laut',
+    stBrandTitle: 'Name im Video', stHandleHint: 'Hat Vorrang vor dem Namen. Leer lassen = Name wird gezeigt.',
+    stRealTitle: 'Echtes Test-Video', stRealBtn: 'Echtes Test-Video erstellen', stRealLast: 'Letztes Test-Video',
+    stRealHint: 'Claude rendert das neueste Video komplett neu – mit genau diesen Einstellungen. Dauert ca. 5 Min., solange eine Claude-Sitzung läuft (sonst beim nächsten geplanten Lauf).',
+    stRealToast: 'Auftrag ist raus – das Test-Video erscheint hier, sobald Claude fertig ist.', stClipSoon: 'Vorschau folgt', stNoClips: 'Vorschau-Clips werden gerade erstellt …',
     tabSwipe: 'Swipen', tabPlan: 'Plan', tabImprove: 'Verbessern', tabPublished: 'Gepostet',
     settings: 'Einstellungen', close: 'Schließen', save: 'Speichern', cancel: 'Abbrechen', skip: 'Überspringen', back: 'Zurück',
     match: 'Match', nope: 'Verbessern', stampMatch: 'POSTEN', stampNope: 'VERBESSERN',
@@ -74,6 +81,13 @@ export const STRINGS = {
   },
   en: {
     appName: 'Fact Drop',
+    tabStudio: 'Test video', stIntro: 'Everything here applies to all new videos right away. Press ▶ on the phone for the live preview.',
+    stNote: 'Live preview: music, volume, tempo and name are layered on in the browser – the finished video sounds almost the same.',
+    stLang: 'Language', stSpeed: 'Speaking tempo', stSlower: 'calmer', stFaster: 'faster', stLevel: 'Music volume', stQuiet: 'quiet', stLoud: 'loud',
+    stBrandTitle: 'Name in the video', stHandleHint: 'Wins over the name. Leave empty = the name is shown.',
+    stRealTitle: 'Real test video', stRealBtn: 'Create real test video', stRealLast: 'Latest test video',
+    stRealHint: 'Claude re-renders the newest video with exactly these settings. Takes about 5 min while a Claude session is running (otherwise at the next scheduled run).',
+    stRealToast: 'Request sent – the test video shows up here once Claude is done.', stClipSoon: 'preview coming', stNoClips: 'Preview clips are being created …',
     tabSwipe: 'Swipe', tabPlan: 'Plan', tabImprove: 'Improve', tabPublished: 'Posted',
     settings: 'Settings', close: 'Close', save: 'Save', cancel: 'Cancel', skip: 'Skip', back: 'Back',
     match: 'Match', nope: 'Improve', stampMatch: 'POST', stampNope: 'IMPROVE',

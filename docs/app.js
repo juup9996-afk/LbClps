@@ -51,6 +51,7 @@ function settings() {
     brand: { ...d.brand, ...(st.brand || {}) }, languages: st.languages?.length ? st.languages : d.languages,
     production: { ...d.production, ...(st.production || {}) }, posting: { ...d.posting, ...(st.posting || {}) },
     music: st.music || d.music, voices: st.voices || {}, tiktok: { ...d.tiktok, ...(st.tiktok || {}) },
+    speed: typeof st.speed === 'number' ? st.speed : 1, musicLevel: typeof st.musicLevel === 'number' ? st.musicLevel : -13,
   };
 }
 const voiceKey = v => v?.model || v?.voice || '';
@@ -129,7 +130,7 @@ function applyOp(st, op) {
     case 'clear': delete st.items[op.id]; break;
     case 'request': st.requests.push({ text: op.text, at: op.at }); delete st.items[op.id]; break;
     case 'removeRequest': st.requests = st.requests.filter(r => r.at !== op.at); delete st.items[op.id]; break;
-    case 'createNow': if (!st.createRequests.some(r => r.id === op.planId)) st.createRequests.push({ id: op.planId, at: op.at }); delete st.items[op.id]; break;
+    case 'createNow': st.createRequests = st.createRequests.filter(r => r.id !== op.planId); st.createRequests.push({ id: op.planId, at: op.at }); delete st.items[op.id]; break;
     case 'cancelCreate': st.createRequests = st.createRequests.filter(r => r.id !== op.planId); delete st.items[op.id]; break;
     case 'voices': st.settings.voices = { ...(st.settings.voices || {}), ...op.voices }; delete st.items[op.id]; break;
     case 'settings':
@@ -139,10 +140,10 @@ function applyOp(st, op) {
   if (st.items[op.id] && !Object.keys(st.items[op.id]).length) delete st.items[op.id];
   return st;
 }
-async function commit(op, message) {
+async function commit(op, message, { quiet = false } = {}) {
   op.at ||= nowIso();
   applyOp(S.state, structuredClone(op));
-  render();
+  if (quiet) updateBadges(); else render();  // quiet: the live studio must keep playing
   try { await S.store.updateState(st => applyOp(st, structuredClone(op)), message); }
   catch (e) { console.error(e); toast(`${t('errSave')}: ${e.message}`); }
 }
@@ -182,7 +183,7 @@ function navHtml() {
   const pending = S.videos.filter(v => statusOf(v.id) === 'pending').length;
   const improve = S.videos.filter(waitsForRework).length;
   const tab = (view, ic, label, badge) => `<button data-view="${view}" class="${S.view === view ? 'active' : ''}">${icon(ic, 20)}<span>${label}</span>${badge ? `<span class="badge">${badge}</span>` : ''}</button>`;
-  return `<nav class="nav">${tab('swipe', 'layers', t('tabSwipe'), pending)}${tab('plan', 'calendar-days', t('tabPlan'))}${tab('improve', 'wrench', t('tabImprove'), improve)}${tab('published', 'send', t('tabPublished'))}</nav>`;
+  return `<nav class="nav">${tab('swipe', 'layers', t('tabSwipe'), pending)}${tab('plan', 'calendar-days', t('tabPlan'))}${tab('improve', 'wrench', t('tabImprove'), improve)}${tab('published', 'send', t('tabPublished'))}${tab('studio', 'clapperboard', t('tabStudio'))}</nav>`;
 }
 function syncText() {
   const s = S.store.status;
@@ -198,11 +199,13 @@ function updateBadges() {
 
 function render() {
   const view = $('#view'); if (!view) return;
+  if (S.view !== 'studio') stopStudio();
   updateBadges();
   const banner = S.store.mode === 'device' ? `<div class="banner">${icon('info', 18)}<span>${t('readOnly')}</span><button class="btn sm primary" id="bannerConnect">${icon('link', 16)}GitHub</button></div>` : '';
   if (S.view === 'swipe') renderSwipe(view, banner);
   else if (S.view === 'plan') renderPlan(view);
   else if (S.view === 'improve') renderImprove(view);
+  else if (S.view === 'studio') renderStudio(view);
   else renderPublished(view);
   $('#bannerConnect')?.addEventListener('click', openSettings);
 }
@@ -719,6 +722,147 @@ function renderPublished(view) {
   });
 }
 
+/* ================================================================ test video (live studio) */
+const LEVEL = { min: -25, max: -7 };  // music level in dB under the voice (generator/music.py mix)
+const musicGain = db => Math.min(1, Math.pow(10, (db - 3) / 20));  // preview: about as loud as the real (ducked) mix
+const ST = { lang: null, playing: false, audio: null, preview: null, test: null };
+const brandOf = cfg => (cfg.brand.handle ? '@' + cfg.brand.handle.replace(/^@*/, '') : '') || cfg.brand.name || '';
+const saveSetting = (patch, msg) => { commit({ type: 'settings', id: '_settings', patch }, msg, { quiet: true }); toast(t('saved')); };
+
+function stopStudio() { ST.playing = false; ST.audio?.pause(); $('#stVideo')?.pause(); }
+function studioClip(lang, key) {
+  const clips = ST.preview?.clips?.[lang] || {};
+  return clips[key] || Object.values(clips)[0] || null;
+}
+function testPending() {
+  const req = (S.state.createRequests || []).find(r => r.id === 'test');
+  return !!req && (!ST.test?.createdAt || new Date(ST.test.createdAt) < new Date(req.at));
+}
+/** refresh only the "real test video" box (background polling must not restart the preview) */
+async function studioStatus() {
+  const box = $('#stReal'); if (!box) return;
+  const before = ST.test?.createdAt;
+  ST.test = await S.store.loadData('test.json');
+  if (ST.test?.createdAt !== before || !!box.dataset.pending !== testPending()) { box.outerHTML = studioRealHtml(); bindStudioReal(); }
+}
+function studioRealHtml() {
+  const pend = testPending(); const tv = ST.test; const L = tv && (tv.langs[ST.lang] || Object.values(tv.langs)[0]);
+  const vName = key => Object.values(VOICES).flat().find(o => o.key === key)?.name || key;
+  const used = tv ? [Object.values(tv.settings?.voices || {}).map(v => vName(v.voice || v.model)).join(', '), t('music.' + (tv.settings?.music || 'none')), tv.settings?.brand].filter(Boolean).join(' · ') : '';
+  return `<div class="group" id="stReal" ${pend ? 'data-pending="1"' : ''}>
+    <div class="set-row col"><span class="lbl">${t('stRealTitle')}<small>${t('stRealHint')}</small></span>
+      <button class="btn ${pend ? '' : 'primary'}" id="stMake" ${pend ? 'disabled' : ''}>${pend ? icon('loader-circle', 17, 'spin') + t('creating') : icon('clapperboard', 17) + t('stRealBtn')}</button></div>
+    ${L ? `<div class="set-row col"><span class="lbl">${t('stRealLast')}<small>${timeFmt(tv.createdAt)}${used ? ' · ' + esc(used) : ''}</small></span>
+      <video class="st-real" controls playsinline preload="metadata" poster="${mediaUrl(L.cover)}?v=${encodeURIComponent(tv.createdAt)}" src="${mediaUrl(L.video)}?v=${encodeURIComponent(tv.createdAt)}"></video></div>` : ''}
+  </div>`;
+}
+function bindStudioReal() {
+  $('#stMake')?.addEventListener('click', async () => {
+    await commit({ type: 'createNow', id: '_create', planId: 'test' }, 'Test-Video erstellen', { quiet: true });
+    toast(t('stRealToast')); const box = $('#stReal'); if (box) { box.outerHTML = studioRealHtml(); bindStudioReal(); }
+  });
+  $('.st-real')?.addEventListener('play', () => { if (ST.playing) togglePreview(); });
+}
+
+async function renderStudio(view) {
+  stopStudio();
+  const cfg = settings();
+  ST.lang ||= cfg.languages[0] || 'en';
+  view.innerHTML = `<div class="empty"><div class="big-ic">${icon('loader-circle', 28, 'spin')}</div></div>`;
+  [ST.preview, ST.test] = await Promise.all([ST.preview || S.store.loadData('preview.json'), S.store.loadData('test.json')]);
+  if (S.view !== 'studio') return;
+  const lang = ST.lang; const cur = voiceKey(cfg.voices?.[lang]) || DEFAULT_VOICE[lang]; const clip = studioClip(lang, cur);
+  const lvlPct = l => Math.round((l - LEVEL.min) / (LEVEL.max - LEVEL.min) * 100);
+  const segH = (id, val, opts) => `<div class="seg" id="${id}">${opts.map(([v, l]) => `<button data-v="${v}" class="${val === v ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  view.innerHTML = `<div class="studio">
+    <div class="st-left">
+      <div class="st-phone" id="stPhone">
+        ${clip ? `<video id="stVideo" playsinline loop preload="auto" poster="${mediaUrl(clip.cover)}" src="${mediaUrl(clip.video)}"></video>` : `<div class="empty"><p class="muted">${t('stNoClips')}</p></div>`}
+        <div class="st-brand" id="stBrand">${esc(brandOf(cfg))}</div>
+        <button class="st-play" id="stPlay" aria-label="${t('play')}">${icon('play', 34)}</button>
+      </div>
+      <p class="muted st-note">${t('stNote')}</p>
+    </div>
+    <div class="st-right">
+      <div class="plan-note">${icon('info', 17)}<span>${t('stIntro')}</span></div>
+      <div class="group-title">${icon('mic', 15)}${t('sVoice')}</div>
+      <div class="group">
+        <div class="set-row"><span class="lbl">${t('stLang')}</span>${segH('stLang', lang, [['en', 'English'], ['de', 'Deutsch']])}</div>
+        <div class="voice-grid">${VOICES[lang].map((o, i) => `<button class="voice-chip ${o.key === cur ? 'on' : ''}" data-voice="${o.key}"><b>${i + 1}. ${esc(o.name)}</b><small>${esc(o.region || o.note || '')}${(ST.preview?.clips?.[lang] || {})[o.key] ? '' : ' · ' + t('stClipSoon')}</small></button>`).join('')}</div>
+        <div class="set-row col"><span class="lbl">${t('stSpeed')}<small id="stSpeedVal">${Math.round(cfg.speed * 100)} %</small></span>
+          <input type="range" class="range wide" id="stSpeed" min="0.85" max="1.15" step="0.05" value="${cfg.speed}">
+          <div class="range-labels"><span>${t('stSlower')}</span><span>${t('stFaster')}</span></div></div>
+      </div>
+      <div class="group-title">${icon('music', 15)}${t('sMusic')}</div>
+      <div class="group">
+        <div class="set-row">${segH('stMusic', cfg.music, MUSIC.map(m => [m, t('music.' + m)]))}</div>
+        <div class="set-row col"><span class="lbl">${t('stLevel')}<small id="stLevelVal">${lvlPct(cfg.musicLevel)} %</small></span>
+          <input type="range" class="range wide" id="stLevel" min="${LEVEL.min}" max="${LEVEL.max}" step="1" value="${cfg.musicLevel}" ${cfg.music === 'none' ? 'disabled' : ''}>
+          <div class="range-labels"><span>${t('stQuiet')}</span><span>${t('stLoud')}</span></div></div>
+      </div>
+      <div class="group-title">${icon('type', 15)}${t('stBrandTitle')}</div>
+      <div class="group">
+        <div class="set-row col"><span class="lbl">${t('sBrand')}</span><input class="input" id="stName" maxlength="28" value="${esc(cfg.brand.name)}" placeholder="Fact Drop"></div>
+        <div class="set-row col"><span class="lbl">${t('sHandle')}<small>${t('stHandleHint')}</small></span><input class="input" id="stHandle" maxlength="30" value="${esc(cfg.brand.handle)}" placeholder="@…"></div>
+      </div>
+      <div class="group-title">${icon('clapperboard', 15)}${t('stRealTitle')}</div>
+      ${studioRealHtml()}
+    </div>
+  </div>`;
+
+  const video = $('#stVideo'); const phone = $('#stPhone');
+  const setSpeed = k => { if (video) { video.defaultPlaybackRate = k; video.playbackRate = k; } };
+  setSpeed(cfg.speed);
+  const setMusic = m => {
+    ST.audio?.pause(); ST.audio = null;
+    if (m !== 'none') {
+      const a = ST.audio = new Audio(`media/music/${m}-long.mp3`); a.loop = true; a.volume = musicGain(settings().musicLevel);
+      a.addEventListener('error', () => { a.src = `media/music/${m}.mp3`; if (ST.playing && ST.audio === a) a.play().catch(() => {}); }, { once: true });
+    }
+    if (ST.playing && ST.audio) ST.audio.play().catch(() => {});
+  };
+  setMusic(cfg.music);
+  const syncPlayBtn = () => { $('#stPlay').innerHTML = icon(ST.playing ? 'pause' : 'play', 34); phone.classList.toggle('playing', ST.playing); };
+  window.togglePreview = () => {
+    if (!video) return;
+    ST.playing = !ST.playing;
+    if (ST.playing) {
+      video.muted = false; video.currentTime = 0; setSpeed(settings().speed); video.play().catch(() => {});
+      if (ST.audio) { ST.audio.currentTime = 0; ST.audio.play().catch(() => {}); }
+      $('.st-real')?.pause();
+    } else { video.pause(); ST.audio?.pause(); }
+    syncPlayBtn();
+  };
+  $('#stPlay').onclick = e => { e.stopPropagation(); togglePreview(); };
+  phone.onclick = () => togglePreview();
+
+  $$('#stLang button').forEach(b => b.onclick = () => { ST.lang = b.dataset.v; renderStudio(view); });
+  $$('[data-voice]').forEach(b => b.onclick = () => {
+    const o = VOICES[lang].find(x => x.key === b.dataset.voice); if (!o) return;
+    $$('[data-voice]').forEach(x => x.classList.toggle('on', x === b));
+    commit({ type: 'voices', id: '_settings', voices: { [lang]: o.v } }, `Stimme ${lang}: ${o.name}`, { quiet: true }); toast(`${t('saved')} – ${o.name}`);
+    const c = (ST.preview?.clips?.[lang] || {})[o.key];
+    if (!c) { toast(t('stClipSoon')); return; }
+    if (video) { video.src = mediaUrl(c.video); setSpeed(settings().speed); if (ST.playing) { video.play().catch(() => {}); if (ST.audio) { ST.audio.currentTime = 0; ST.audio.play().catch(() => {}); } } }
+  });
+  $('#stSpeed').oninput = e => { const k = +e.target.value; setSpeed(k); $('#stSpeedVal').textContent = `${Math.round(k * 100)} %`; };
+  $('#stSpeed').onchange = e => saveSetting({ speed: +e.target.value }, `Sprechtempo: ${Math.round(e.target.value * 100)} %`);
+  $$('#stMusic button').forEach(b => b.onclick = () => {
+    $$('#stMusic button').forEach(x => x.classList.toggle('on', x === b));
+    saveSetting({ music: b.dataset.v }, `Musik: ${b.dataset.v}`); $('#stLevel').disabled = b.dataset.v === 'none';
+    setMusic(b.dataset.v);
+  });
+  $('#stLevel').oninput = e => { const db = +e.target.value; if (ST.audio) ST.audio.volume = musicGain(db); $('#stLevelVal').textContent = `${lvlPct(db)} %`; };
+  $('#stLevel').onchange = e => saveSetting({ musicLevel: +e.target.value }, `Musik-Lautstärke: ${e.target.value} dB`);
+  const brandLive = () => { const h = $('#stHandle').value.trim().replace(/^@*/, ''); $('#stBrand').textContent = h ? '@' + h : $('#stName').value.trim(); };
+  $('#stName').oninput = brandLive; $('#stHandle').oninput = brandLive;
+  $('#stName').onchange = e => { saveSetting({ brand: { name: e.target.value.trim() } }, 'Name im Video'); renderShellKeepView(); };
+  $('#stHandle').onchange = e => { const h = e.target.value.trim().replace(/^@*/, ''); saveSetting({ brand: { handle: h ? '@' + h : '' } }, 'TikTok-Name'); };
+  bindStudioReal();
+}
+/** header shows the brand name – update it without re-rendering (and stopping) the studio */
+function renderShellKeepView() { const b = $('.topbar .brand span'); if (b) b.textContent = settings().brand.name || S.config.appName || t('appName'); }
+
 /* ================================================================ settings */
 function openSettings(focus) {
   if (typeof focus !== 'string') focus = null;
@@ -904,7 +1048,8 @@ async function refresh(manual = false) {
     S.store.setStatus('ok');
     // keep the card that is currently playing: only re-render when the visible queue changed
     const topId = $('.card:not(.back)')?.dataset.id;
-    if (!(S.view === 'swipe' && topId && queue()[0]?.id === topId && !manual)) render(); else updateBadges();
+    if (S.view === 'studio' && !manual) { updateBadges(); studioStatus(); }
+    else if (!(S.view === 'swipe' && topId && queue()[0]?.id === topId && !manual)) render(); else updateBadges();
   } catch (e) {
     console.error(e); S.store.setStatus('error'); if (manual) toast(`${t('offline')}: ${e.message}`);
   } finally { S.refreshing = false; }

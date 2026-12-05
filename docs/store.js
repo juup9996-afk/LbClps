@@ -94,6 +94,14 @@ export class Store {
   }
 
   // ---------------------------------------------------------------- reading
+  /** any JSON file under docs/data (fresh from GitHub when connected, else from the website) */
+  async loadData(name) {
+    if (this.mode === 'github') {
+      try { const v = await this.ghGetFile(`${this.docsDir ? this.docsDir + '/' : ''}data/${name}`, this.branch); if (v !== undefined) return v; } catch (e) { console.warn(e); }
+    }
+    try { const r = await fetch(`data/${name}?t=${Date.now()}`, { cache: 'no-store' }); return r.ok ? r.json() : null; } catch { return null; }
+  }
+
   async loadCatalog() {
     const read = async name => {
       if (this.mode === 'github') {

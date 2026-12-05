@@ -1,0 +1,79 @@
+{
+  "clips": {
+    "en": {
+      "af_bella": {
+        "video": "media/preview/en-af_bella.mp4",
+        "cover": "media/preview/cover-en.jpg",
+        "duration": 9.889
+      },
+      "af_heart": {
+        "video": "media/preview/en-af_heart.mp4",
+        "cover": "media/preview/cover-en.jpg",
+        "duration": 9.845
+      },
+      "af_nicole": {
+        "video": "media/preview/en-af_nicole.mp4",
+        "cover": "media/preview/cover-en.jpg",
+        "duration": 13.361
+      },
+      "bf_emma": {
+        "video": "media/preview/en-bf_emma.mp4",
+        "cover": "media/preview/cover-en.jpg",
+        "duration": 9.951
+      },
+      "af_aoede": {
+        "video": "media/preview/en-af_aoede.mp4",
+        "cover": "media/preview/cover-en.jpg",
+        "duration": 9.656
+      },
+      "af_kore": {
+        "video": "media/preview/en-af_kore.mp4",
+        "cover": "media/preview/cover-en.jpg",
+        "duration": 9.81
+      },
+      "af_sarah": {
+        "video": "media/preview/en-af_sarah.mp4",
+        "cover": "media/preview/cover-en.jpg",
+        "duration": 9.855
+      },
+      "af_alloy": {
+        "video": "media/preview/en-af_alloy.mp4",
+        "cover": "media/preview/cover-en.jpg",
+        "duration": 10.999
+      },
+      "af_nova": {
+        "video": "media/preview/en-af_nova.mp4",
+        "cover": "media/preview/cover-en.jpg",
+        "duration": 10.818
+      },
+      "af_sky": {
+        "video": "media/preview/en-af_sky.mp4",
+        "cover": "media/preview/cover-en.jpg",
+        "duration": 10.51
+      },
+      "bf_isabella": {
+        "video": "media/preview/en-bf_isabella.mp4",
+        "cover": "media/preview/cover-en.jpg",
+        "duration": 9.988
+      }
+    },
+    "de": {
+      "de-kerstin-low": {
+        "video": "media/preview/de-de-kerstin-low.mp4",
+        "cover": "media/preview/cover-de.jpg",
+        "duration": 10.514
+      },
+      "de-ramona-low": {
+        "video": "media/preview/de-de-ramona-low.mp4",
+        "cover": "media/preview/cover-de.jpg",
+        "duration": 10.351
+      },
+      "de-eva_k-x-low": {
+        "video": "media/preview/de-de-eva_k-x-low.mp4",
+        "cover": "media/preview/cover-de.jpg",
+        "duration": 11.016
+      }
+    }
+  },
+  "updatedAt": "2026-12-05T10:22:32+00:00"
+}

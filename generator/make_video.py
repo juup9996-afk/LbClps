@@ -43,7 +43,22 @@ def load_config(state_path: str | None) -> dict:
             cfg["brand"] = {**cfg.get("brand", {}), **{k: v for k, v in st["brand"].items() if v is not None}}
         if st.get("music"):
             cfg["music"] = st["music"]
+        if isinstance(st.get("musicLevel"), (int, float)):
+            cfg["musicLevel"] = max(-30.0, min(-4.0, float(st["musicLevel"])))
+        if isinstance(st.get("speed"), (int, float)):
+            cfg["speed"] = max(0.75, min(1.25, float(st["speed"])))
     return cfg
+
+
+def voice_for(cfg: dict, lang: str) -> dict:
+    """Voice of a language with the owner's speaking tempo (settings.speed, 1.0 = normal) applied."""
+    v = dict(cfg["voices"][lang])
+    k = float(cfg.get("speed", 1.0))
+    if v.get("provider") == "kokoro":
+        v["speed"] = round(v.get("speed", 0.9) * k, 3)
+    elif v.get("provider") == "piper":
+        v["length_scale"] = round(v.get("length_scale", 1.12) / k, 3)
+    return v
 
 
 def brand_text(cfg: dict) -> str:
@@ -161,7 +176,7 @@ def icon_svgs(names: set) -> dict:
 
 def build_language(script: dict, lang: str, cfg: dict, workdir: Path) -> dict:
     gaps = cfg["gaps"]
-    voice = cfg["voices"][lang]
+    voice = voice_for(cfg, lang)
     audio: list[np.ndarray] = []
     t = 0.0
 
@@ -226,7 +241,7 @@ def build_language(script: dict, lang: str, cfg: dict, workdir: Path) -> dict:
     style = cfg.get("music") or "none"
     if style != "none":
         bed = music.make(style, duration, workdir / f"music-{lang}.wav")
-        final = music.mix(final, bed, workdir / f"mix-{lang}.wav")
+        final = music.mix(final, bed, workdir / f"mix-{lang}.wav", level_db=float(cfg.get("musicLevel", -13.0)))
 
     icons = set()
     collect_icons(script["scenes"], icons)
@@ -251,6 +266,8 @@ def main():
     ap.add_argument("--brand", help="override name/handle shown in the video")
     ap.add_argument("--keep", action="store_true", help="keep temp files (timeline/audio)")
     ap.add_argument("--snap", metavar="OUT.jpg", help="only build timeline and save a contact sheet (fast check, no video)")
+    ap.add_argument("--test", action="store_true",
+                    help="test render with the current settings: docs/media/test/ + docs/data/test.json, catalog untouched")
     args = ap.parse_args()
 
     script_path = Path(args.script).resolve()
@@ -263,7 +280,7 @@ def main():
     if args.brand is not None:
         cfg["brand"] = args.brand
     vid = script["id"]
-    media = ROOT / "docs" / "media" / vid
+    media = ROOT / "docs" / "media" / ("test" if args.test else vid)
     media.mkdir(parents=True, exist_ok=True)
     langs = args.lang or cfg.get("langs", list(LANGS))
 
@@ -284,13 +301,25 @@ def main():
             subprocess.run(["node", str(HERE / "capture.mjs"), str(b["timeline"]), str(b["audio"]), str(out),
                             str(cover_at), str(media / f"cover-{lang}.jpg")], check=True)
             post = pick(script.get("post", {}), lang) or {}
+            mdir = "test" if args.test else vid
             entry_langs[lang] = {
-                "video": f"media/{vid}/{lang}.mp4", "cover": f"media/{vid}/cover-{lang}.jpg",
+                "video": f"media/{mdir}/{lang}.mp4", "cover": f"media/{mdir}/cover-{lang}.jpg",
                 "duration": b["duration"], "sizeBytes": out.stat().st_size,
                 "title": post.get("title", ""), "caption": post.get("caption", ""), "hashtags": post.get("hashtags", []),
             }
 
     if args.snap:
+        return
+    if args.test:
+        test = {
+            "createdAt": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "source": vid,
+            "topic": script.get("topic"),
+            "settings": {"voices": {l: cfg["voices"][l] for l in entry_langs}, "speed": cfg.get("speed", 1.0),
+                         "music": cfg.get("music"), "musicLevel": cfg.get("musicLevel", -13.0), "brand": brand_text(cfg)},
+            "langs": entry_langs,
+        }
+        (ROOT / "docs" / "data" / "test.json").write_text(json.dumps(test, ensure_ascii=False, indent=2) + "\n")
+        print("Test-Video fertig → docs/media/test/")
         return
     data_file = ROOT / "docs" / "data" / "videos.json"
     data = json.loads(data_file.read_text()) if data_file.exists() else {"videos": []}
