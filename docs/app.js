@@ -207,7 +207,7 @@ function render() {
   else if (S.view === 'improve') renderImprove(view);
   else if (S.view === 'studio') renderStudio(view);
   else renderPublished(view);
-  $('#bannerConnect')?.addEventListener('click', openSettings);
+  $('#bannerConnect')?.addEventListener('click', () => openSettings('connection'));
 }
 
 /* ================================================================ swipe view */
@@ -935,11 +935,11 @@ function openSettings(focus) {
       <div class="set-row col"><span class="lbl">${t('voiceDe')}</span>${voiceList('de')}</div>
     </div>
 
-    <div class="group-title">${icon('link', 15)}${t('sConnection')}</div>
+    <div class="group-title" id="sec-connection">${icon('link', 15)}${t('sConnection')}</div>
     <div class="group">
       <div class="set-row"><span class="lbl">${t('sMode')}<small>${{ github: t('modeGithub'), local: t('modeLocal'), device: t('modeDevice') }[st.mode]}</small></span><span class="status ${st.mode === 'device' ? 'warn' : 'ok'}">${st.mode}</span></div>
       <div class="set-row col"><span class="lbl">${t('sRepo')}</span><input class="input" id="sRepo" placeholder="besitzer/repo" value="${esc(st.owner && st.repo ? `${st.owner}/${st.repo}` : '')}"></div>
-      <div class="set-row col"><span class="lbl">${t('sToken')}<small>${t('sTokenHint')}</small></span><input class="input" id="sToken" type="password" autocomplete="off" placeholder="github_pat_…" value="${esc(st.token)}">
+      <div class="set-row col"><span class="lbl">${t('sToken')}<small>${t('sTokenHint')}</small></span><input class="input" id="sToken" type="password" autocomplete="off" placeholder="${esc(t('sTokenPh'))}" value="${esc(st.token)}">
         <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm primary" id="sSaveConn">${icon('check', 15)}${t('save')}</button><button class="btn sm" id="sTest">${icon('refresh-cw', 15)}${t('sTest')}</button><button class="btn sm" id="sLink" ${st.token ? '' : 'disabled'}>${icon('copy', 15)}${t('sDeviceLink')}</button></div></div>
       <div class="set-row col"><span class="lbl">${t('sTikTokKey')}<small>${t('sTikTokKeyHint')}</small></span>
         <input class="input" id="sTikKey" autocomplete="off" spellcheck="false" placeholder="aw…" value="${esc(tikKey)}" ${S.config.tiktok?.clientKey ? 'disabled' : ''}></div>
@@ -1009,6 +1009,11 @@ function openSettings(focus) {
   }));
 
   // connection
+  // pasting a device link into the token field connects right away (home-screen apps on iPhone have their own storage)
+  $('#sToken', sheet).addEventListener('input', e => {
+    const c = parseDeviceLink(e.target.value); if (!c) return;
+    $('#sRepo', sheet).value = `${c.owner}/${c.repo}`; e.target.value = c.token; $('#sSaveConn', sheet).click();
+  });
   $('#sSaveConn', sheet).onclick = async () => {
     const [owner, repo] = $('#sRepo', sheet).value.trim().split('/');
     st.saveConn({ owner: owner || '', repo: repo || '', token: $('#sToken', sheet).value.trim() });
@@ -1067,14 +1072,22 @@ function schedulePoll() {
   pollTimer = setTimeout(async () => { if (document.visibilityState === 'visible') await refresh(); schedulePoll(); }, busy ? 15000 : 90000);
 }
 
+/** device link "…#connect=<base64 {owner, repo, token}>" -> connection (also pasted as text, e.g. in the home-screen app) */
+function parseDeviceLink(text) {
+  const m = String(text || '').match(/connect=([A-Za-z0-9+/=%_-]+)/);
+  if (!m) return null;
+  try { const c = JSON.parse(atob(decodeURIComponent(m[1]))); return c?.token ? c : null; } catch { return null; }
+}
+
 /* ================================================================ boot */
 async function boot() {
   applyPrefs();
   try { S.config = await (await fetch('config.json', { cache: 'no-store' })).json(); } catch { S.config = {}; }
   S.store = new Store(S.config);
   // device link: #connect=<base64 {owner, repo, token}>
-  const m = location.hash.match(/connect=([^&]+)/);
-  if (m) { try { const c = JSON.parse(atob(decodeURIComponent(m[1]))); S.store.saveConn(c); } catch { /* ignore */ } history.replaceState(null, '', location.pathname + location.search); }
+  const c = parseDeviceLink(location.hash);
+  if (c) S.store.saveConn(c);
+  if (/connect=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
   await S.store.detectMode();
   S.store.onStatus(() => { const p = $('#syncPill'); if (p) { p.dataset.s = S.store.status; p.querySelector('.txt').textContent = syncText(); } });
   renderShell();
