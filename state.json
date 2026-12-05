@@ -149,9 +149,13 @@
     {
       "text": "Ein Tag auf dem Merkur",
       "at": "2026-12-05T14:03:42.158Z"
+    },
+    {
+      "text": "Wasser kann gleichzeitig kochen und gefrieren (Tripelpunkt)",
+      "at": "2026-12-05T14:03:56.403Z"
     }
   ],
-  "updatedAt": "2026-12-05T14:03:42.602Z",
+  "updatedAt": "2026-12-05T14:03:56.803Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
