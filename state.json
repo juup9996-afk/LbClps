@@ -131,8 +131,8 @@
       },
       "de": {
         "provider": "piper",
-        "model": "de-kerstin-low",
-        "length_scale": 1.12
+        "model": "de-eva_k-x-low",
+        "length_scale": 1.1
       }
     },
     "speed": 1
@@ -147,7 +147,7 @@
       }
     }
   ],
-  "updatedAt": "2026-12-05T12:55:06.979Z",
+  "updatedAt": "2026-12-05T12:55:09.741Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
