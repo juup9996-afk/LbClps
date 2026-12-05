@@ -91,6 +91,11 @@
         "provider": "kokoro",
         "voice": "af_kore",
         "speed": 0.9
+      },
+      "de": {
+        "provider": "piper",
+        "model": "de-ramona-low",
+        "length_scale": 1.1
       }
     }
   },
@@ -100,7 +105,7 @@
       "at": "2026-12-05T10:12:52.380Z"
     }
   ],
-  "updatedAt": "2026-12-05T10:25:31.001Z",
+  "updatedAt": "2026-12-05T10:25:33.396Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
