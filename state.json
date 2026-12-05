@@ -96,6 +96,35 @@
       "status": "rejected",
       "decidedAt": "2026-12-05T12:01:05.539Z",
       "updatedAt": "2026-12-05T12:01:05.539Z"
+    },
+    "2026-12-10-1": {
+      "status": "queued",
+      "decidedAt": "2026-12-05T14:21:02.778Z",
+      "updatedAt": "2026-12-05T14:21:02.778Z",
+      "post": {
+        "lang": "en",
+        "description": "There are probably more possible chess games than atoms in the observable universe ♟️🌌 What's your favorite first move?",
+        "hashtags": [
+          "#didyouknow",
+          "#facts",
+          "#chess",
+          "#math",
+          "#learnontiktok"
+        ],
+        "privacy": "PUBLIC_TO_EVERYONE",
+        "allowComments": true,
+        "allowDuet": true,
+        "allowStitch": true,
+        "aigc": true,
+        "disclose": false,
+        "yourBrand": false,
+        "branded": false,
+        "coverMs": 1600,
+        "mode": "inbox",
+        "scheduleAt": "2026-12-05T15:30:00.000Z",
+        "text": "There are probably more possible chess games than atoms in the observable universe ♟️🌌 What's your favorite first move?\n\n#didyouknow #facts #chess #math #learnontiktok"
+      },
+      "queuedAt": "2026-12-05T14:21:02.778Z"
     }
   },
   "settings": {
@@ -163,7 +192,7 @@
       "at": "2026-12-05T14:04:14.008Z"
     }
   ],
-  "updatedAt": "2026-12-05T14:04:14.303Z",
+  "updatedAt": "2026-12-05T14:21:03.096Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
