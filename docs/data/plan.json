@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T14:05:57Z",
+  "updatedAt": "2026-12-05T14:07:09Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -119,15 +119,14 @@
         "en": "Animals"
       },
       "topic": {
-        "de": "Wombats machen würfelförmigen Kot",
-        "en": "Wombats poop cubes"
+        "de": "Kühe haben beste Freundinnen",
+        "en": "Cows have best friends"
       },
-      "facts": "Form entsteht im letzten Darmabschnitt durch steife/flexible Darmwand-Zonen (Georgia Tech, 2018)",
-      "visualIdea": "Würfel-Icons, Darm als Linie mit steifen/flexiblen Zonen",
-      "sources": [
-        "https://www.pbs.org/wgbh/nova/article/wombats-poop-cubes"
-      ],
-      "status": "planned"
+      "facts": "Studie Univ. Northampton (K. McLennan): Jungkühe mit ihrer bevorzugten Partnerin zeigten in Isolation niedrigere Herzfrequenz/Stresszeichen als mit einer fremden Kuh – vorsichtig formulieren („studies suggest“)",
+      "visualIdea": "zwei Kuh-Emojis, Herzfrequenz-Kurve ruhig vs. hoch",
+      "sources": [],
+      "status": "planned",
+      "requestAt": "2026-12-05T14:04:07.571Z"
     },
     {
       "id": "2026-12-08-1",
@@ -155,19 +154,18 @@
       "slot": 2,
       "time": "17:00",
       "category": {
-        "de": "Essen",
-        "en": "Food"
+        "de": "Weltall",
+        "en": "Space"
       },
       "topic": {
-        "de": "Honig verdirbt (fast) nie",
-        "en": "Honey (almost) never spoils"
+        "de": "Auf dem Merkur dauert ein Tag zwei Jahre",
+        "en": "On Mercury, one day lasts two years"
       },
-      "facts": "Wenig Wasser, sauer, Wasserstoffperoxid; essbarer Honig in altägyptischen Gräbern",
-      "visualIdea": "Liste der 3 Gründe, Zähler 3.000 Jahre",
-      "sources": [
-        "https://www.smithsonianmag.com/science-nature/the-science-behind-honeys-eternal-shelf-life-1218690/"
-      ],
-      "status": "planned"
+      "facts": "Sonnentag ~176 Erdtage = 2 Merkurjahre (je ~88 Tage); Sonne kann am Himmel kurz anhalten und rückwärts laufen; ~430 °C bis −180 °C. Anderer Blickwinkel als das Venus-Video",
+      "visualIdea": "Umlaufbahn mit Sonnen-Icon, Zeitstrahl Tag vs. Jahr",
+      "sources": [],
+      "status": "planned",
+      "requestAt": "2026-12-05T14:03:42.158Z"
     },
     {
       "id": "2026-12-09-1",
@@ -199,13 +197,14 @@
         "en": "Physics"
       },
       "topic": {
-        "de": "Der Eiffelturm wächst im Sommer",
-        "en": "The Eiffel Tower grows in summer"
+        "de": "Wasser kann gleichzeitig kochen und gefrieren",
+        "en": "Water can boil and freeze at the same time"
       },
-      "facts": "Wärmeausdehnung von Stahl: bis zu ~15 cm (wird bei Produktion verifiziert)",
-      "visualIdea": "Zähler in cm, Thermometer, Turm-Icon",
+      "facts": "Tripelpunkt: 0,01 °C und ~611 Pa (≈ 0,6 % des Luftdrucks) – Eis, Wasser und Dampf gleichzeitig; im Vakuum-Experiment sichtbar",
+      "visualIdea": "Drei Icons (Schneeflocke, Tropfen, Dampf), Druck-Zähler",
       "sources": [],
-      "status": "planned"
+      "status": "planned",
+      "requestAt": "2026-12-05T14:03:56.403Z"
     },
     {
       "id": "2026-12-10-1",
@@ -262,13 +261,14 @@
         "en": "Space"
       },
       "topic": {
-        "de": "Ein Zuckerwürfel Neutronenstern wiegt 1 Mrd. Tonnen",
-        "en": "A sugar cube of neutron star weighs a billion tons"
+        "de": "Das Sonnenlicht ist über 8 Minuten alt",
+        "en": "Sunlight is over 8 minutes old"
       },
-      "facts": "Extreme Dichte (NASA)",
-      "visualIdea": "Würfel-Icon, Zähler, Vergleich mit Mount Everest?",
+      "facts": "Licht braucht ~8 Min. 20 s von der Sonnenoberfläche zur Erde; die Energie aus dem Kern braucht davor Zehntausende Jahre bis zur Oberfläche (Schätzungen schwanken stark)",
+      "visualIdea": "Zeitstrahl Kern → Oberfläche → Erde, Counter 8:20",
       "sources": [],
-      "status": "planned"
+      "status": "planned",
+      "requestAt": "2026-12-05T14:04:14.008Z"
     },
     {
       "id": "2026-12-11-2",
@@ -307,18 +307,95 @@
         "https://www.livescience.com/animals/sharks/are-sharks-really-older-than-trees"
       ],
       "status": "planned"
+    },
+    {
+      "id": "2026-12-12-2",
+      "date": "2026-12-12",
+      "slot": 2,
+      "time": "15:30",
+      "category": {
+        "de": "Essen",
+        "en": "Food"
+      },
+      "topic": {
+        "de": "Honig verdirbt (fast) nie",
+        "en": "Honey (almost) never spoils"
+      },
+      "facts": "Wenig Wasser, sauer, Wasserstoffperoxid; essbarer Honig in altägyptischen Gräbern",
+      "visualIdea": "Liste der 3 Gründe, Zähler 3.000 Jahre",
+      "sources": [
+        "https://www.smithsonianmag.com/science-nature/the-science-behind-honeys-eternal-shelf-life-1218690/"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "2026-12-13-1",
+      "date": "2026-12-13",
+      "slot": 1,
+      "time": "07:00",
+      "category": {
+        "de": "Tiere",
+        "en": "Animals"
+      },
+      "topic": {
+        "de": "Wombats machen würfelförmigen Kot",
+        "en": "Wombats poop cubes"
+      },
+      "facts": "Form entsteht im letzten Darmabschnitt durch steife/flexible Darmwand-Zonen (Georgia Tech, 2018)",
+      "visualIdea": "Würfel-Icons, Darm als Linie mit steifen/flexiblen Zonen",
+      "sources": [
+        "https://www.pbs.org/wgbh/nova/article/wombats-poop-cubes"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "2026-12-13-2",
+      "date": "2026-12-13",
+      "slot": 2,
+      "time": "15:30",
+      "category": {
+        "de": "Physik",
+        "en": "Physics"
+      },
+      "topic": {
+        "de": "Der Eiffelturm wächst im Sommer",
+        "en": "The Eiffel Tower grows in summer"
+      },
+      "facts": "Wärmeausdehnung von Stahl: bis zu ~15 cm (wird bei Produktion verifiziert)",
+      "visualIdea": "Zähler in cm, Thermometer, Turm-Icon",
+      "sources": [],
+      "status": "planned"
+    },
+    {
+      "id": "2026-12-14-1",
+      "date": "2026-12-14",
+      "slot": 1,
+      "time": "07:00",
+      "category": {
+        "de": "Weltall",
+        "en": "Space"
+      },
+      "topic": {
+        "de": "Ein Zuckerwürfel Neutronenstern wiegt 1 Mrd. Tonnen",
+        "en": "A sugar cube of neutron star weighs a billion tons"
+      },
+      "facts": "Extreme Dichte (NASA)",
+      "visualIdea": "Würfel-Icon, Zähler, Vergleich mit Mount Everest?",
+      "sources": [],
+      "status": "planned"
     }
   ],
   "ideas": [
     "Warum ist der Himmel blau? (Rayleigh-Streuung)",
-    "Kühe haben beste Freunde (Stress-Studie)",
-    "Ein Tag auf dem Merkur",
     "Warum Flamingos rosa sind",
     "Wie viele Bakterien in deinem Körper leben",
     "Die kürzeste Kriegsdauer der Geschichte (Anglo-Sansibar-Krieg, ~38 Min.)",
     "Warum wir Gänsehaut bekommen",
-    "Licht der Sonne ist 8 Minuten alt",
     "Ameisen gesamt vs. Menschen gesamt (Biomasse)",
-    "Wasser kann gleichzeitig kochen und gefrieren (Tripelpunkt)"
-  ]
+    "Ein Teelöffel Erde enthält mehr Lebewesen als es Menschen gibt",
+    "Adeliepinguine schenken ihrer Partnerin Steine",
+    "Der Mount Everest wächst noch – ein paar Millimeter pro Jahr",
+    "Warum Zwiebeln uns zum Weinen bringen"
+  ],
+  "trendsAt": "2026-12-05T14:03:25.872Z"
 }
