@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TikTok verbinden</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="empty" style="margin-top:14vh">
+  <div class="big-ic" id="ic">⏳</div>
+  <h2 id="title">TikTok wird verbunden…</h2>
+  <p class="muted" id="msg">Einen Moment.</p>
+  <p><a class="btn primary" href="./" id="back" style="text-decoration:none">Zurück zur App</a></p>
+</div>
+<script type="module">
+import { Store, LS } from './store.js';
+const $ = s => document.querySelector(s);
+const set = (ic, title, msg) => { $('#ic').textContent = ic; $('#title').textContent = title; $('#msg').textContent = msg; };
+const prefs = JSON.parse(LS.get('fs.prefs') || '{}');
+document.documentElement.style.setProperty('--accent', prefs.accent || '#3b82f6');
+const q = new URLSearchParams(location.search);
+const saved = JSON.parse(LS.get('fs.oauth') || '{}');
+(async () => {
+  if (q.get('error')) return set('✕', 'Abgebrochen', q.get('error_description') || q.get('error'));
+  const code = q.get('code');
+  if (!code) return set('✕', 'Kein Code erhalten', 'Bitte in der App erneut auf „TikTok verbinden“ tippen.');
+  if (!saved.state || saved.state !== q.get('state')) return set('✕', 'Sicherheitsprüfung fehlgeschlagen', 'Der Anmelde-Vorgang wurde nicht von dieser App gestartet. Bitte erneut versuchen.');
+  history.replaceState(null, '', location.pathname);
+  const config = await (await fetch('config.json', { cache: 'no-store' })).json();
+  const store = new Store(config);
+  await store.detectMode();
+  try {
+    await store.triggerTikTokConnect(code, saved.redirect);
+    LS.remove('fs.oauth');
+    set('⏳', 'Fast fertig…', 'Der Code wird jetzt sicher gegen einen Zugangsschlüssel getauscht. Das dauert ca. 30–60 Sekunden.');
+    for (let i = 0; i < 30; i++) {
+      await new Promise(r => setTimeout(r, 5000));
+      const files = await store.loadStateFiles();
+      const acc = files['tiktok-account.json'];
+      if (acc && acc.connectedAt && Date.now() - new Date(acc.connectedAt).getTime() < 10 * 60e3) {
+        return set('✓', 'TikTok verbunden', `Angemeldet als ${acc.nickname || acc.username || 'dein Konto'}. Du kannst jetzt direkt aus der App posten.`);
+      }
+      if (acc && acc.error) return set('✕', 'Verbindung fehlgeschlagen', acc.error);
+    }
+    set('⏳', 'Dauert länger als gedacht', 'Schau in GitHub → Actions → „TikTok verbinden“ nach dem Ergebnis.');
+  } catch (e) { set('✕', 'Fehler', e.message); }
+})();
+</script>
+</body>
+</html>

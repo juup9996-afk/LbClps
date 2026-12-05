@@ -1,0 +1,33 @@
+{
+  "brand": {
+    "name": "Fact Drop",
+    "handle": ""
+  },
+  "fps": 30,
+  "langs": [
+    "en"
+  ],
+  "music": "calm",
+  "voices": {
+    "de": {
+      "provider": "piper",
+      "model": "de-kerstin-low",
+      "length_scale": 1.12
+    },
+    "en": {
+      "provider": "kokoro",
+      "voice": "af_bella",
+      "speed": 0.9
+    }
+  },
+  "header": {
+    "de": "Wusstest du?",
+    "en": "Did you know?"
+  },
+  "gaps": {
+    "lead": 0.35,
+    "sentence": 0.22,
+    "scene": 0.4,
+    "tail": 1.2
+  }
+}

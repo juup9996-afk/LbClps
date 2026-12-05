@@ -1,0 +1,15 @@
+{
+  "appName": "Fact Drop",
+  "github": {
+    "owner": "juup9996-afk",
+    "repo": "LbClps",
+    "branch": "main",
+    "stateBranch": "app-state",
+    "docsDir": "docs"
+  },
+  "tiktok": {
+    "clientKey": "",
+    "scopes": "user.info.basic,video.publish,video.upload",
+    "redirectUri": ""
+  }
+}

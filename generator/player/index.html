@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Video Player</title>
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg"></canvas>
+  <div id="header">
+    <div class="pill"><span class="dot"></span><span id="kicker"></span><span class="cat" id="cat"></span></div>
+    <div id="progress"><i></i></div>
+  </div>
+  <div id="scenes"></div>
+  <div id="captions"></div>
+  <div id="brand"></div>
+</div>
+<!-- preload font weights so the first frame is correct -->
+<div style="position:absolute;opacity:0;pointer-events:none;font-family:InterDisplay">
+  <b style="font-weight:600">a</b><b style="font-weight:700">a</b><b style="font-weight:800">a</b>
+  <span style="font-family:'Noto Color Emoji'">🐙</span>
+</div>
+<script src="player.js"></script>
+</body>
+</html>

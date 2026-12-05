@@ -1,0 +1,105 @@
+{
+  "videos": [
+    {
+      "id": "2026-12-05-1",
+      "date": "2026-12-05",
+      "slot": 1,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-05T08:42:13+00:00",
+      "topic": {
+        "de": "Der Oktopus hat drei Herzen",
+        "en": "The octopus has three hearts"
+      },
+      "category": {
+        "de": "Tiere",
+        "en": "Animals"
+      },
+      "summary": {
+        "de": "Zwei Kiemenherzen, ein Körperherz, blaues Blut – und beim Schwimmen setzt ein Herz kurz aus.",
+        "en": "Two gill hearts, one body heart, blue blood – and one heart briefly pauses while swimming."
+      },
+      "sources": [
+        {
+          "title": "Live Science – How many hearts does an octopus have?",
+          "url": "https://www.livescience.com/how-many-hearts-does-an-octopus-have"
+        },
+        {
+          "title": "Smithsonian – Ten wild facts about octopuses",
+          "url": "https://www.smithsonianmag.com/science-nature/ten-wild-facts-about-octopuses-they-have-three-hearts-big-brains-and-blue-blood-7625828/"
+        }
+      ],
+      "coverMs": 1600,
+      "script": "content/2026-12-05-1/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-05-1/en.mp4",
+          "cover": "media/2026-12-05-1/cover-en.jpg",
+          "duration": 32.896,
+          "sizeBytes": 2992383,
+          "title": "An octopus has 3 hearts 🐙💙",
+          "caption": "An octopus has three hearts 🐙💙 – and one of them briefly stops when it swims. Did you know?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#octopus",
+            "#animals",
+            "#science",
+            "#learnontiktok"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-05-2",
+      "date": "2026-12-05",
+      "slot": 2,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-05T08:43:32+00:00",
+      "topic": {
+        "de": "Auf der Venus ist ein Tag länger als ein Jahr",
+        "en": "On Venus a day is longer than a year"
+      },
+      "category": {
+        "de": "Weltall",
+        "en": "Space"
+      },
+      "summary": {
+        "de": "Eine Drehung dauert 243 Erdtage, ein Umlauf nur 225 – und die Sonne geht im Westen auf.",
+        "en": "One rotation takes 243 Earth days, one orbit only 225 – and the Sun rises in the west."
+      },
+      "sources": [
+        {
+          "title": "NASA Space Place – All About Venus",
+          "url": "https://spaceplace.nasa.gov/all-about-venus/"
+        },
+        {
+          "title": "Snopes – One day on Venus is longer than a year",
+          "url": "https://www.snopes.com/fact-check/one-day-on-venus-is-longer-than-a-year-on-venus/"
+        }
+      ],
+      "coverMs": 1600,
+      "script": "content/2026-12-05-2/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-05-2/en.mp4",
+          "cover": "media/2026-12-05-2/cover-en.jpg",
+          "duration": 33.68,
+          "sizeBytes": 2963414,
+          "title": "On Venus a day is longer than a year 🪐",
+          "caption": "On Venus, a day lasts longer than a whole year 🪐 – and the Sun rises in the west. Did you know?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#space",
+            "#venus",
+            "#astronomy",
+            "#learnontiktok"
+          ]
+        }
+      }
+    }
+  ],
+  "updatedAt": "2026-12-05T08:43:32+00:00"
+}

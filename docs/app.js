@@ -1,0 +1,851 @@
+import { STRINGS } from './i18n.js';
+import { icon } from './icons.js';
+import { Store, LS } from './store.js';
+
+/* ================================================================ prefs (per device) */
+const PREFS_KEY = 'fs.prefs';
+const DEFAULT_PREFS = {
+  theme: 'dark', accent: '#3b82f6', radius: 22, layout: 'stack', nav: 'bottom', density: 'normal',
+  uiLang: 'de', videoLang: 'en',
+  showOverlay: true, defaultPrivacy: 'PUBLIC_TO_EVERYONE', defaultMode: 'direct',
+};
+let prefs = { ...DEFAULT_PREFS, ...JSON.parse(LS.get(PREFS_KEY) || '{}') };
+const savePrefs = patch => { prefs = { ...prefs, ...patch }; LS.set(PREFS_KEY, JSON.stringify(prefs)); applyPrefs(); };
+const ACCENTS = ['#3b82f6', '#06b6d4', '#8b5cf6', '#ec4899', '#fe2c55', '#f97316', '#22c55e', '#64748b'];
+
+// English voices: same numbering as the voice sample reel (voice-samples.mp4)
+const kok = (voice, name, region, q) => ({ key: voice, name, region, q, v: { provider: 'kokoro', voice, speed: region === 'UK' ? 0.92 : 0.9 } });
+const VOICES = {
+  en: [
+    kok('af_heart', 'Heart', 'US', 'a'), kok('af_bella', 'Bella', 'US', 'a'), kok('af_nicole', 'Nicole', 'US', 'b'),
+    kok('bf_emma', 'Emma', 'UK', 'b'), kok('af_aoede', 'Aoede', 'US', 'c'), kok('af_kore', 'Kore', 'US', 'c'),
+    kok('af_sarah', 'Sarah', 'US', 'c'), kok('af_alloy', 'Alloy', 'US', 'c'), kok('af_nova', 'Nova', 'US', 'c'),
+    kok('af_sky', 'Sky', 'US', 'c'), kok('bf_isabella', 'Isabella', 'UK', 'c'),
+  ],
+  de: [
+    { key: 'de-kerstin-low', name: 'Kerstin', note: 'ruhig, klar', v: { provider: 'piper', model: 'de-kerstin-low', length_scale: 1.12 } },
+    { key: 'de-ramona-low', name: 'Ramona', note: 'weich', v: { provider: 'piper', model: 'de-ramona-low', length_scale: 1.1 } },
+    { key: 'de-eva_k-x-low', name: 'Eva', note: 'hell', v: { provider: 'piper', model: 'de-eva_k-x-low', length_scale: 1.1 } },
+  ],
+};
+const MUSIC = ['none', 'calm', 'keys', 'pulse'];
+
+/* Shared settings (state.json -> settings, synced to every device and read by Claude) */
+const DEFAULT_SETTINGS = {
+  brand: { name: 'Fact Drop', handle: '' },
+  languages: ['en'],
+  production: { times: ['08:00', '17:00'], tz: 'Europe/Berlin' },
+  posting: { mode: 'swipe', times: ['12:00', '19:00'] },
+  music: 'calm',
+};
+const DEFAULT_VOICE = { en: 'af_bella', de: 'de-kerstin-low' };  // owner's choice: voice 2 (Bella)
+function settings() {
+  const st = S.state.settings || {}; const d = DEFAULT_SETTINGS;
+  return {
+    brand: { ...d.brand, ...(st.brand || {}) }, languages: st.languages?.length ? st.languages : d.languages,
+    production: { ...d.production, ...(st.production || {}) }, posting: { ...d.posting, ...(st.posting || {}) },
+    music: st.music || d.music, voices: st.voices || {},
+  };
+}
+const voiceKey = v => v?.model || v?.voice || '';
+
+/* ================================================================ helpers */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const html = str => { const t = document.createElement('template'); t.innerHTML = str.trim(); return t.content.firstElementChild; };
+const t = key => key.split('.').reduce((o, k) => o?.[k], STRINGS[prefs.uiLang]) ?? key.split('.').reduce((o, k) => o?.[k], STRINGS.de) ?? key;
+const pickL = (obj, lang = prefs.uiLang) => (obj && typeof obj === 'object') ? (obj[lang] ?? obj.de ?? obj.en ?? '') : (obj ?? '');
+const nowIso = () => new Date().toISOString();
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const isoDay = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+function dayLabel(dateStr) {
+  const d = new Date(dateStr + 'T12:00:00'); const today = new Date(); today.setHours(12, 0, 0, 0);
+  const diff = Math.round((d - today) / 864e5);
+  if (diff === 0) return t('today'); if (diff === 1) return t('tomorrow'); if (diff === -1) return t('yesterday');
+  return d.toLocaleDateString(prefs.uiLang === 'de' ? 'de-DE' : 'en-US', { weekday: 'long' });
+}
+const dateFmt = s => new Date(s + 'T12:00:00').toLocaleDateString(prefs.uiLang === 'de' ? 'de-DE' : 'en-US', { day: 'numeric', month: 'long' });
+const timeFmt = iso => new Date(iso).toLocaleString(prefs.uiLang === 'de' ? 'de-DE' : 'en-US', { dateStyle: 'medium', timeStyle: 'short' });
+const secs = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+
+function toast(msg, action) {
+  $$('#toasts .toast').forEach(x => { if (x.dataset.msg === msg) x.remove(); });  // no stacks of identical toasts
+  const el = html(`<div class="toast"><span>${esc(msg)}</span>${action ? `<button>${esc(action.label)}</button>` : ''}</div>`);
+  el.dataset.msg = msg;
+  if (action) el.querySelector('button').onclick = () => { action.fn(); el.remove(); };
+  $('#toasts').appendChild(el);
+  setTimeout(() => el.remove(), action ? 6000 : 3200);
+}
+
+/* ================================================================ app state */
+const S = {
+  config: {}, store: null, videos: [], plan: { items: [], ideas: [] },
+  state: { items: {}, settings: {}, requests: [] }, log: { items: {} }, account: null,
+  view: 'swipe', muted: true, lastDecision: null, refreshing: false,
+};
+
+function videoById(id) { return S.videos.find(v => v.id === id); }
+function langOf(v, lang = prefs.videoLang) { return v?.langs?.[lang] ? lang : Object.keys(v?.langs || {})[0]; }
+function mediaUrl(path) { return path; }
+function rawUrl(path) { return S.store.owner && S.store.repo ? `https://raw.githubusercontent.com/${S.store.owner}/${S.store.repo}/${S.store.branch}/${S.store.docsDir}/${path}` : path; }
+
+/** Combined status of a video: decision from state.json + upload status from publish-log.json */
+function statusOf(id) {
+  const it = S.state.items?.[id]; const lg = S.log.items?.[id];
+  if (lg && (!it?.retryAt || (lg.at || '') > it.retryAt)) {
+    if (lg.status === 'published') return 'published';
+    if (lg.status === 'inbox') return 'inbox';
+    if (lg.status === 'failed') return 'failed';
+    if (['uploading', 'processing'].includes(lg.status)) return 'publishing';
+  }
+  if (!it) return 'pending';
+  return it.status || 'pending';
+}
+const revisionOf = id => S.videos.find(v => v.revisionOf === id);
+const hasFeedback = it => !!(it?.feedback && ((it.feedback.text || '').trim() || (it.feedback.tags || []).length));
+/** Claude only reworks rejected videos the owner wrote feedback for */
+const waitsForRework = v => statusOf(v.id) === 'rejected' && !revisionOf(v.id) && hasFeedback(S.state.items?.[v.id]);
+
+/* ---------------------------------------------------------------- operations (applied locally + remotely) */
+function applyOp(st, op) {
+  st.items ||= {}; st.settings ||= {}; st.requests ||= [];
+  const it = (st.items[op.id] ||= {});
+  switch (op.type) {
+    case 'decide':
+      Object.assign(it, { status: op.status, decidedAt: op.at, updatedAt: op.at });
+      if (op.post) { it.post = op.post; it.queuedAt = op.at; }
+      if (op.feedback) it.feedback = op.feedback;
+      break;
+    case 'feedback': it.feedback = op.feedback; it.updatedAt = op.at; if (!it.status) it.status = 'rejected'; break;
+    case 'status': it.status = op.status; it.updatedAt = op.at; if (op.retry) it.retryAt = op.at; break;
+    case 'clear': delete st.items[op.id]; break;
+    case 'request': st.requests.push({ text: op.text, at: op.at }); delete st.items[op.id]; break;
+    case 'removeRequest': st.requests = st.requests.filter(r => r.at !== op.at); delete st.items[op.id]; break;
+    case 'voices': st.settings.voices = { ...(st.settings.voices || {}), ...op.voices }; delete st.items[op.id]; break;
+    case 'settings':
+      for (const [k, v] of Object.entries(op.patch)) st.settings[k] = (v && typeof v === 'object' && !Array.isArray(v)) ? { ...(st.settings[k] || {}), ...v } : v;
+      delete st.items[op.id]; break;
+  }
+  if (st.items[op.id] && !Object.keys(st.items[op.id]).length) delete st.items[op.id];
+  return st;
+}
+async function commit(op, message) {
+  op.at ||= nowIso();
+  applyOp(S.state, structuredClone(op));
+  render();
+  try { await S.store.updateState(st => applyOp(st, structuredClone(op)), message); }
+  catch (e) { console.error(e); toast(`${t('errSave')}: ${e.message}`); }
+}
+
+/* ================================================================ theme / prefs */
+function applyPrefs() {
+  const root = document.documentElement;
+  const theme = prefs.theme === 'auto' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : prefs.theme;
+  root.dataset.theme = theme; root.dataset.nav = prefs.nav; root.dataset.density = prefs.density; root.lang = prefs.uiLang;
+  root.style.setProperty('--accent', prefs.accent);
+  root.style.setProperty('--r', prefs.radius + 'px');
+  // readable text on the accent color
+  const c = prefs.accent.replace('#', ''); const [r, g, b] = [0, 2, 4].map(i => parseInt(c.substr(i, 2), 16));
+  root.style.setProperty('--accent-ink', (0.299 * r + 0.587 * g + 0.114 * b) > 170 ? '#0b1220' : '#ffffff');
+  $('meta[name=theme-color]')?.setAttribute('content', theme === 'light' ? '#f3f5fa' : '#0a0e16');
+}
+
+/* ================================================================ shell */
+function renderShell() {
+  const app = $('#app');
+  app.innerHTML = `
+    <header class="topbar">
+      <div class="brand"><div class="logo">${icon('sparkles', 19)}</div><span>${esc(settings().brand.name || S.config.appName || t('appName'))}</span></div>
+      <div class="spacer"></div>
+      <button class="sync-pill" id="syncPill" data-s="${S.store.status}" title="${t('syncNow')}"><span class="dot"></span><span class="txt">${syncText()}</span></button>
+      <button class="icon-btn" id="settingsBtn" aria-label="${t('settings')}">${icon('settings', 20)}</button>
+    </header>
+    ${prefs.nav === 'top' ? navHtml() : ''}
+    <main id="view"></main>
+    ${prefs.nav === 'bottom' ? navHtml() : ''}
+    <div class="toasts" id="toasts"></div>`;
+  $('#settingsBtn').onclick = openSettings;
+  $('#syncPill').onclick = () => refresh(true);
+  $$('.nav button').forEach(b => b.onclick = () => { S.view = b.dataset.view; renderShell(); render(); });
+}
+function navHtml() {
+  const pending = S.videos.filter(v => statusOf(v.id) === 'pending').length;
+  const improve = S.videos.filter(waitsForRework).length;
+  const tab = (view, ic, label, badge) => `<button data-view="${view}" class="${S.view === view ? 'active' : ''}">${icon(ic, 20)}<span>${label}</span>${badge ? `<span class="badge">${badge}</span>` : ''}</button>`;
+  return `<nav class="nav">${tab('swipe', 'layers', t('tabSwipe'), pending)}${tab('plan', 'calendar-days', t('tabPlan'))}${tab('improve', 'wrench', t('tabImprove'), improve)}${tab('published', 'send', t('tabPublished'))}</nav>`;
+}
+function syncText() {
+  const s = S.store.status;
+  if (S.store.mode === 'device') return t('deviceOnly');
+  return s === 'busy' ? t('syncing') : s === 'error' ? t('offline') : t('synced');
+}
+function updateBadges() {
+  const pending = S.videos.filter(v => statusOf(v.id) === 'pending').length;
+  const improve = S.videos.filter(waitsForRework).length;
+  const set = (view, n) => { const b = $(`.nav button[data-view=${view}]`); if (!b) return; let el = b.querySelector('.badge'); if (!n) { el?.remove(); return; } if (!el) { el = html('<span class="badge"></span>'); b.appendChild(el); } el.textContent = n; };
+  set('swipe', pending); set('improve', improve);
+}
+
+function render() {
+  const view = $('#view'); if (!view) return;
+  updateBadges();
+  const banner = S.store.mode === 'device' ? `<div class="banner">${icon('info', 18)}<span>${t('readOnly')}</span><button class="btn sm primary" id="bannerConnect">${icon('link', 16)}GitHub</button></div>` : '';
+  if (S.view === 'swipe') renderSwipe(view, banner);
+  else if (S.view === 'plan') renderPlan(view);
+  else if (S.view === 'improve') renderImprove(view);
+  else renderPublished(view);
+  $('#bannerConnect')?.addEventListener('click', openSettings);
+}
+
+/* ================================================================ swipe view */
+function queue() {
+  return S.videos.filter(v => statusOf(v.id) === 'pending').sort((a, b) => (a.date || '').localeCompare(b.date || '') || String(a.slot).localeCompare(String(b.slot)));
+}
+
+function renderSwipe(view, banner) {
+  const q = queue();
+  if (!q.length) {
+    const next = (S.plan.items || []).find(p => p.date >= isoDay(new Date()) && !videoById(p.id));
+    view.innerHTML = `${banner}<div class="empty"><div class="big-ic">${icon('party-popper', 30)}</div><h2>${t('emptyTitle')}</h2>
+      <p class="muted">${next ? t('emptyText') : t('emptyNoPlan')}</p>
+      ${next ? `<p><b>${esc(pickL(next.topic))}</b><br><span class="muted">${dayLabel(next.date)}, ${esc(next.time || '')}</span></p><button class="btn" id="toPlan">${icon('calendar-days', 18)}${t('tabPlan')}</button>` : ''}</div>`;
+    $('#toPlan')?.addEventListener('click', () => { S.view = 'plan'; renderShell(); render(); });
+    return;
+  }
+  if (prefs.layout === 'grid') return renderGrid(view, banner, q);
+  view.innerHTML = `${banner}<div class="swipe-wrap${banner ? ' has-banner' : ''}">
+      <div class="stack" id="stack"></div>
+      <div class="actions">
+        <button class="round small" id="undoBtn" title="${t('undo')}" ${S.lastDecision ? '' : 'disabled style="opacity:.35"'}>${icon('undo-2', 22)}</button>
+        <button class="round big nope" id="nopeBtn" title="${t('nope')} (←)">${icon('x', 34)}</button>
+        <button class="round big yes" id="yesBtn" title="${t('match')} (→)">${icon('heart', 32)}</button>
+        <button class="round small" id="infoBtn" title="${t('summary')}">${icon('info', 22)}</button>
+      </div>
+    </div>`;
+  const stack = $('#stack');
+  if (q[1]) stack.appendChild(buildCard(q[1], true));
+  const top = buildCard(q[0], false); stack.appendChild(top);
+  $('#nopeBtn').onclick = () => flyOut(top, -1);
+  $('#yesBtn').onclick = () => flyOut(top, 1);
+  $('#infoBtn').onclick = () => toggleInfo(top);
+  $('#undoBtn').onclick = undo;
+}
+
+function buildCard(v, back) {
+  const lang = langOf(v); const L = v.langs[lang];
+  const card = html(`<div class="card ${back ? 'back' : ''}" data-id="${v.id}">
+      ${back ? `<img class="cover" src="${mediaUrl(L.cover)}" alt="">` : `<video playsinline loop ${S.muted ? 'muted' : ''} preload="auto" poster="${mediaUrl(L.cover)}" src="${mediaUrl(L.video)}"></video>`}
+      <div class="stamp yes">${t('stampMatch')}</div><div class="stamp no">${t('stampNope')}</div>
+      <div class="top-ctrls">
+        <button class="glass wide lang-btn">${icon('languages', 15)}${lang.toUpperCase()}</button>
+        <button class="glass mute-btn" aria-label="mute">${icon(S.muted ? 'volume-x' : 'volume-2', 18)}</button>
+      </div>
+      <div class="shade"></div>
+      <div class="meta">
+        <span class="chip">${esc(pickL(v.category))}</span>
+        <h3>${esc(pickL(v.topic))}</h3>
+        <div class="sub"><span>${dayLabel(v.date)} · ${v.slot === 2 ? t('slot2') : t('slot1')}</span><span>${secs(L.duration || 0)}</span>${v.version > 1 ? `<span>${t('version')} ${v.version}</span>` : ''}</div>
+      </div>
+      <div class="progress"><i></i></div>
+    </div>`);
+  if (back) return card;
+  const video = card.querySelector('video');
+  video.addEventListener('error', () => { if (!video.dataset.fallback) { video.dataset.fallback = 1; video.src = rawUrl(L.video); } }, { once: false });
+  video.addEventListener('timeupdate', () => { card.classList.toggle('playing', video.currentTime > 3 && video.currentTime < (video.duration || 99) - 0.5);
+    card.querySelector('.progress i').style.width = (video.currentTime / (video.duration || 1) * 100) + '%'; });
+  video.play().catch(() => {});
+  card.querySelector('.mute-btn').onclick = e => { e.stopPropagation(); toggleMute(card); };
+  card.querySelector('.lang-btn').onclick = e => {
+    e.stopPropagation();
+    const other = Object.keys(v.langs).find(l => l !== lang); if (!other) return;
+    savePrefs({ videoLang: other }); render();
+  };
+  attachDrag(card);
+  return card;
+}
+function toggleMute(card) {
+  S.muted = !S.muted; const v = card.querySelector('video'); if (!v) return;
+  v.muted = S.muted; if (!S.muted) v.play().catch(() => {});
+  card.querySelector('.mute-btn').innerHTML = icon(S.muted ? 'volume-x' : 'volume-2', 18);
+}
+function toggleInfo(card) {
+  const ex = card.querySelector('.info-panel'); if (ex) { ex.remove(); return; }
+  const v = videoById(card.dataset.id); const L = v.langs[langOf(v)];
+  const p = html(`<div class="info-panel"><h4>${t('summary')}</h4><p>${esc(pickL(v.summary))}</p>
+    <h4>Caption</h4><p>${esc(L.caption)}<br><span style="opacity:.7">${esc((L.hashtags || []).join(' '))}</span></p>
+    <h4>${t('sources')}</h4>${(v.sources || []).map(s => `<p><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.url)}</a></p>`).join('') || '<p>–</p>'}</div>`);
+  p.onclick = e => { if (e.target.tagName !== 'A') p.remove(); };
+  card.appendChild(p);
+}
+
+function attachDrag(card) {
+  let x0 = 0, y0 = 0, dx = 0, t0 = 0, dragging = false, pid = null;
+  const yes = card.querySelector('.stamp.yes'), no = card.querySelector('.stamp.no');
+  card.addEventListener('pointerdown', e => {
+    if (e.target.closest('button, a, .info-panel')) return;
+    x0 = e.clientX; y0 = e.clientY; dx = 0; t0 = performance.now(); dragging = true; pid = e.pointerId;
+    card.style.transition = 'none';
+  });
+  card.addEventListener('pointermove', e => {
+    if (!dragging || e.pointerId !== pid) return;
+    dx = e.clientX - x0; const dy = e.clientY - y0;
+    if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) card.setPointerCapture(pid);
+    card.style.transform = `translate(${dx}px, ${dy * 0.15}px) rotate(${dx / 18}deg)`;
+    yes.style.opacity = Math.max(0, Math.min(1, dx / 110)); no.style.opacity = Math.max(0, Math.min(1, -dx / 110));
+  });
+  const end = e => {
+    if (!dragging || e.pointerId !== pid) return; dragging = false;
+    const dt = performance.now() - t0; const vel = Math.abs(dx) / Math.max(dt, 1);
+    if (Math.abs(dx) > 110 || (vel > 0.6 && Math.abs(dx) > 40)) flyOut(card, Math.sign(dx));
+    else {
+      card.style.transition = 'transform .35s cubic-bezier(.2,.9,.3,1.2)'; card.style.transform = ''; yes.style.opacity = 0; no.style.opacity = 0;
+      if (Math.abs(dx) < 6 && dt < 350 && e.type === 'pointerup') toggleMute(card);
+    }
+  };
+  card.addEventListener('pointerup', end); card.addEventListener('pointercancel', end);
+}
+
+function flyOut(card, dir) {
+  if (!card || card.dataset.gone) return;
+  const id = card.dataset.id; const v = videoById(id);
+  card.dataset.gone = 1;
+  card.style.transition = 'transform .4s ease-in, opacity .4s'; card.style.transform = `translate(${dir * 130}vw, 40px) rotate(${dir * 30}deg)`;
+  card.querySelector(dir > 0 ? '.stamp.yes' : '.stamp.no').style.opacity = 1;
+  card.querySelector('video')?.pause();
+  setTimeout(() => card.style.visibility = 'hidden', 420);
+  setTimeout(() => {
+    if (dir > 0) {
+      if (prefs.showOverlay) openPost(v, { onCancel: () => render() });
+      else queuePost(v, defaultPost(v));
+    } else {
+      S.lastDecision = { id };
+      commit({ type: 'decide', id, status: 'rejected' }, `Abgelehnt: ${id}`);
+      openFeedback(v);
+    }
+  }, 260);
+}
+
+async function undo() {
+  const d = S.lastDecision; if (!d) return;
+  S.lastDecision = null;
+  await commit({ type: 'clear', id: d.id }, `Rückgängig: ${d.id}`);
+}
+
+function renderGrid(view, banner, q) {
+  view.innerHTML = `${banner}<div class="vgrid">${q.map(v => { const L = v.langs[langOf(v)]; return `
+    <div class="vtile" data-id="${v.id}"><video muted playsinline loop preload="metadata" poster="${mediaUrl(L.cover)}" src="${mediaUrl(L.video)}"></video>
+      <div class="meta">${esc(pickL(v.topic))}<div class="acts"><button class="n" title="${t('nope')}">${icon('x', 20)}</button><button class="y" title="${t('match')}">${icon('heart', 19)}</button></div></div></div>`; }).join('')}</div>`;
+  $$('.vtile').forEach(tile => {
+    const v = videoById(tile.dataset.id); const vid = tile.querySelector('video');
+    tile.onmouseenter = () => vid.play().catch(() => {}); tile.onmouseleave = () => vid.pause();
+    vid.onclick = () => { vid.muted = !vid.muted; vid.paused ? vid.play() : null; };
+    tile.querySelector('.y').onclick = () => prefs.showOverlay ? openPost(v) : queuePost(v, defaultPost(v));
+    tile.querySelector('.n').onclick = () => { commit({ type: 'decide', id: v.id, status: 'rejected' }, `Abgelehnt: ${v.id}`); openFeedback(v); };
+  });
+}
+
+/* ================================================================ feedback sheet */
+function openFeedback(v, { edit = false } = {}) {
+  const cur = S.state.items?.[v.id]?.feedback || { tags: [], text: '' };
+  const tags = new Set(cur.tags || []);
+  const sheet = openSheet(`
+    <div class="sheet-head"><h2>${t('fbTitle')}</h2><button class="icon-btn" data-close>${icon('x', 18)}</button></div>
+    <p class="muted" style="margin-top:-6px">${esc(pickL(v.topic))}</p>
+    <div class="tagpick">${Object.entries(t('fbTags')).map(([k, l]) => `<button data-tag="${k}" class="${tags.has(k) ? 'on' : ''}">${esc(l)}</button>`).join('')}</div>
+    <textarea class="textarea" id="fbText" placeholder="${esc(t('fbPlaceholder'))}">${esc(cur.text || '')}</textarea>
+    <p class="muted" style="font-size:13px">${t('fbHint')}</p>
+    <div style="display:flex;gap:10px;margin-top:14px">
+      <button class="btn" data-close style="flex:1">${edit ? t('cancel') : t('skip')}</button>
+      <button class="btn primary" id="fbSave" style="flex:2">${icon('check', 18)}${t('save')}</button>
+    </div>`);
+  $$('.tagpick button', sheet).forEach(b => b.onclick = () => { b.classList.toggle('on'); b.classList.contains('on') ? tags.add(b.dataset.tag) : tags.delete(b.dataset.tag); });
+  $('#fbSave', sheet).onclick = () => {
+    const text = $('#fbText', sheet).value.trim();
+    closeSheet();
+    commit({ type: 'feedback', id: v.id, feedback: { tags: [...tags], text, at: nowIso() } }, `Feedback: ${v.id}`);
+    toast(t('fbSaved'));
+  };
+  if (!edit) toast(t('nope') + ': ' + pickL(v.topic).slice(0, 40), { label: t('undo'), fn: () => { closeSheet(); undo(); } });
+}
+
+/* ================================================================ sheets */
+function openSheet(inner, cls = '') {
+  closeSheet();
+  const bd = html(`<div class="backdrop" id="sheetBd"><div class="sheet ${cls}"><div class="grabber"></div>${inner}</div></div>`);
+  bd.addEventListener('click', e => { if (e.target === bd || e.target.closest('[data-close]')) closeSheet(); });
+  document.body.appendChild(bd);
+  return bd.querySelector('.sheet');
+}
+function closeSheet() { $('#sheetBd')?.remove(); }
+
+/* ================================================================ publish overlay */
+function defaultPost(v, lang = langOf(v)) {
+  const L = v.langs[lang];
+  const opts = S.account?.privacyOptions;
+  let privacy = prefs.defaultPrivacy;
+  if (opts?.length && !opts.includes(privacy)) privacy = opts.includes('SELF_ONLY') ? 'SELF_ONLY' : opts[0];
+  return {
+    lang, description: L.caption || L.title || '', hashtags: [...(L.hashtags || [])], privacy,
+    allowComments: !S.account?.commentDisabled, allowDuet: !S.account?.duetDisabled, allowStitch: !S.account?.stitchDisabled,
+    aigc: true, disclose: false, yourBrand: false, branded: false, coverMs: v.coverMs || 1000, mode: prefs.defaultMode,
+    scheduleAt: settings().posting.mode === 'time' ? nextPostSlot(v.id) : null,
+  };
+}
+/** next posting time (Settings -> Post = Zeit) that no other queued video occupies yet */
+function nextPostSlot(exceptId) {
+  const times = [...new Set(settings().posting.times || [])].filter(x => /^\d\d:\d\d$/.test(x)).sort();
+  if (!times.length) return null;
+  const taken = new Set(Object.entries(S.state.items || {})
+    .filter(([id, it]) => id !== exceptId && it.post?.scheduleAt && statusOf(id) === 'queued')
+    .map(([, it]) => new Date(it.post.scheduleAt).getTime()));
+  const earliest = Date.now() + 5 * 60e3;
+  for (let d = 0; d < 60; d++) for (const tm of times) {
+    const [h, m] = tm.split(':').map(Number); const at = new Date(); at.setDate(at.getDate() + d); at.setHours(h, m, 0, 0);
+    if (at.getTime() > earliest && !taken.has(at.getTime())) return at.toISOString();
+  }
+  return null;
+}
+const fullText = p => `${p.description.trim()}${p.hashtags.length ? '\n\n' + p.hashtags.join(' ') : ''}`;
+
+function openPost(v, { onCancel, existing } = {}) {
+  let post = existing ? { ...defaultPost(v), ...existing } : defaultPost(v);
+  let edited = !!existing;
+  const el = html(`<div class="post" id="postOverlay"></div>`);
+  document.body.appendChild(el);
+  const close = cancelled => { el.querySelector('video')?.pause(); el.remove(); document.removeEventListener('keydown', onKey); if (cancelled) onCancel?.(); };
+  const onKey = e => { if (e.key === 'Escape') close(true); };
+  document.addEventListener('keydown', onKey);
+
+  const draw = () => {
+    const L = v.langs[post.lang]; const acc = S.account;
+    const text = fullText(post); const count = [...text].length;
+    const privOpts = acc?.privacyOptions?.length ? acc.privacyOptions : ['PUBLIC_TO_EVERYONE', 'FOLLOWER_OF_CREATOR', 'MUTUAL_FOLLOW_FRIENDS', 'SELF_ONLY'];
+    const brandedBad = post.disclose && post.branded && post.privacy === 'SELF_ONLY';
+    const sw = (id, on, dis) => `<label class="switch"><input type="checkbox" id="${id}" ${on ? 'checked' : ''} ${dis ? 'disabled' : ''}><span></span></label>`;
+    const localDT = post.scheduleAt ? new Date(new Date(post.scheduleAt).getTime() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 16) : '';
+    el.innerHTML = `
+      <div class="post-head"><button class="icon-btn" id="pBack" aria-label="${t('back')}">${icon('arrow-left', 20)}</button><h2>${t('postTitle')}</h2><span style="width:42px"></span></div>
+      <div class="post-body"><div class="post-inner">
+        <div class="post-preview">
+          <div class="phone"><video id="pVideo" playsinline loop muted autoplay src="${mediaUrl(L.video)}" poster="${mediaUrl(L.cover)}"></video>
+            <div class="ui"><div class="side"><span>${icon('heart', 20)}</span><span>${icon('message-circle', 20)}</span><span>${icon('send', 18)}</span></div>
+            <div class="acc"><b>@${esc(acc?.username || acc?.nickname || 'dein_account')}</b>${esc(text.slice(0, 140))}${text.length > 140 ? '…' : ''}</div></div>
+          </div>
+          <div class="cover-pick"><div style="display:flex;justify-content:space-between;font-size:13px"><b>${t('postCoverPick')}</b><span class="muted" id="pCoverT">${(post.coverMs / 1000).toFixed(1)}s</span></div>
+            <input type="range" id="pCover" min="0" max="${Math.floor((L.duration || 30) * 1000)}" step="100" value="${post.coverMs}"></div>
+        </div>
+        <div>
+          <div class="group" style="padding:12px 16px"><div class="account">
+            ${acc?.avatarUrl ? `<img src="${esc(acc.avatarUrl)}" alt="">` : `<div class="av">${icon('user', 20)}</div>`}
+            <div style="flex:1"><b>${esc(acc?.nickname || t('notConnected'))}</b><div class="muted" style="font-size:13px">${acc ? '@' + esc(acc.username || '') : t('sTikTokMissingKey').split('(')[0]}</div></div>
+            ${acc ? icon('badge-check', 20) : `<button class="btn sm" id="pConnect">${t('connectNow')}</button>`}
+          </div></div>
+          <div class="desc-wrap">
+            <textarea id="pDesc" maxlength="2200" placeholder="${esc(t('postDescPh'))}">${esc(post.description)}</textarea>
+            <button class="cover-btn" id="pCoverBtn"><img src="${mediaUrl(L.cover)}" alt=""><span>${t('postCover')}</span></button>
+          </div>
+          <div class="desc-tools">
+            ${post.hashtags.map((h, i) => `<span class="hash-chip">${esc(h)}<button data-rm="${i}" aria-label="remove">${icon('x', 14)}</button></span>`).join('')}
+            <input class="hash-add" id="pTag" placeholder="# ${esc(t('addTag'))}">
+            <span class="count" style="${count > 2200 ? 'color:var(--nope)' : ''}">${count}/2200</span>
+          </div>
+          <div class="group post-rows" style="margin-top:16px">
+            <div class="set-row"><span class="ic">${icon('languages', 20)}</span><span class="lbl">${t('postLang')}</span>
+              <div class="seg" id="pLang">${Object.keys(v.langs).map(l => `<button data-v="${l}" class="${post.lang === l ? 'on' : ''}">${l.toUpperCase()}</button>`).join('')}</div></div>
+            <div class="set-row"><span class="ic">${icon('globe', 20)}</span><span class="lbl">${t('postWho')}</span>
+              <select class="select" id="pPriv" style="width:auto;min-height:38px;padding:6px 12px">${privOpts.map(o => `<option value="${o}" ${post.privacy === o ? 'selected' : ''}>${esc(t('privacy.' + o))}</option>`).join('')}</select></div>
+            <div class="set-row"><span class="ic">${icon('message-circle', 20)}</span><span class="lbl">${t('postComments')}</span>${sw('pCom', post.allowComments, acc?.commentDisabled)}</div>
+            <div class="set-row"><span class="ic">${icon('users', 20)}</span><span class="lbl">${t('postDuet')}</span>${sw('pDuet', post.allowDuet, acc?.duetDisabled)}</div>
+            <div class="set-row"><span class="ic">${icon('scissors', 20)}</span><span class="lbl">${t('postStitch')}</span>${sw('pStitch', post.allowStitch, acc?.stitchDisabled)}</div>
+            <div class="set-row"><span class="ic">${icon('bot', 20)}</span><span class="lbl">${t('postAigc')}</span>${sw('pAigc', post.aigc)}</div>
+            <div class="set-row"><span class="ic">${icon('megaphone', 20)}</span><span class="lbl">${t('postDisclose')}</span>${sw('pDisc', post.disclose)}</div>
+            ${post.disclose ? `
+              <div class="set-row"><span class="ic"></span><span class="lbl">${t('postYourBrand')}</span>${sw('pYour', post.yourBrand)}</div>
+              <div class="set-row"><span class="ic"></span><span class="lbl">${t('postBranded')}${brandedBad ? `<small style="color:var(--nope)">${t('postBrandedHint')}</small>` : ''}</span>${sw('pBrand', post.branded)}</div>` : ''}
+            <div class="set-row"><span class="ic">${icon('clock', 20)}</span><span class="lbl">${t('postWhen')}</span>
+              <div class="seg" id="pWhen"><button data-v="now" class="${!post.scheduleAt ? 'on' : ''}">${t('postNow')}</button><button data-v="later" class="${post.scheduleAt ? 'on' : ''}">${t('postLater')}</button></div></div>
+            ${post.scheduleAt ? `<div class="set-row"><span class="ic"></span><input class="input" type="datetime-local" id="pAt" value="${localDT}"></div>` : ''}
+            <div class="set-row"><span class="ic">${icon('upload', 20)}</span><span class="lbl">${t('postMode')}</span>
+              <div class="seg" id="pMode"><button data-v="direct" class="${post.mode === 'direct' ? 'on' : ''}">${t('postModeDirect').split(' ')[0]}</button><button data-v="inbox" class="${post.mode === 'inbox' ? 'on' : ''}">${t('postDrafts')}</button></div></div>
+          </div>
+        </div>
+      </div></div>
+      <p class="consent">${t('postConsent')}</p>
+      <div class="post-foot">
+        <button class="btn" id="pDrafts">${icon('inbox', 18)}${t('postDrafts')}</button>
+        <button class="btn primary" id="pPost" ${count > 2200 || brandedBad || !post.privacy ? 'disabled' : ''}>${icon('send', 18)}${t('postPost')}</button>
+      </div>`;
+    bind();
+  };
+
+  const bind = () => {
+    const vid = $('#pVideo', el); vid.currentTime = post.coverMs / 1000; vid.play().catch(() => {});
+    $('#pBack', el).onclick = () => close(true);
+    $('#pConnect', el)?.addEventListener('click', () => { close(true); openSettings(); });
+    $('#pDesc', el).oninput = e => { post.description = e.target.value; edited = true; const c = [...fullText(post)].length; $('.count', el).textContent = `${c}/2200`; $('#pPost', el).disabled = c > 2200; $('.acc', el).lastChild.textContent = fullText(post).slice(0, 140); };
+    $$('[data-rm]', el).forEach(b => b.onclick = () => { post.hashtags.splice(+b.dataset.rm, 1); edited = true; draw(); });
+    $('#pTag', el).onkeydown = e => {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === ',') {
+        e.preventDefault(); let tag = e.target.value.trim().replace(/[#,\s]/g, ''); if (!tag) return;
+        post.hashtags.push('#' + tag); edited = true; draw(); $('#pTag', el).focus();
+      }
+    };
+    $$('#pLang button', el).forEach(b => b.onclick = () => {
+      const lang = b.dataset.v; if (lang === post.lang) return;
+      if (!edited) { const d = defaultPost(v, lang); post.description = d.description; post.hashtags = d.hashtags; }
+      post.lang = lang; draw();
+    });
+    $('#pPriv', el).onchange = e => { post.privacy = e.target.value; draw(); };
+    const tog = (id, key) => $(id, el)?.addEventListener('change', e => { post[key] = e.target.checked; draw(); });
+    tog('#pCom', 'allowComments'); tog('#pDuet', 'allowDuet'); tog('#pStitch', 'allowStitch'); tog('#pAigc', 'aigc'); tog('#pDisc', 'disclose'); tog('#pYour', 'yourBrand'); tog('#pBrand', 'branded');
+    $$('#pWhen button', el).forEach(b => b.onclick = () => {
+      if (b.dataset.v === 'now') post.scheduleAt = null;
+      else if (!post.scheduleAt) { const d = new Date(Date.now() + 3600e3); d.setMinutes(0, 0, 0); post.scheduleAt = d.toISOString(); }
+      draw();
+    });
+    $('#pAt', el)?.addEventListener('change', e => { post.scheduleAt = e.target.value ? new Date(e.target.value).toISOString() : null; });
+    $$('#pMode button', el).forEach(b => b.onclick = () => { post.mode = b.dataset.v; draw(); });
+    const cover = $('#pCover', el);
+    cover.oninput = () => { post.coverMs = +cover.value; vid.pause(); vid.currentTime = post.coverMs / 1000; $('#pCoverT', el).textContent = (post.coverMs / 1000).toFixed(1) + 's'; };
+    cover.onchange = () => vid.play().catch(() => {});
+    $('#pCoverBtn', el).onclick = () => cover.focus();
+    $('#pPost', el).onclick = () => { close(false); queuePost(v, post); };
+    $('#pDrafts', el).onclick = () => { close(false); queuePost(v, { ...post, mode: 'inbox' }); };
+  };
+  draw();
+}
+
+async function queuePost(v, post) {
+  if (!post.disclose) { post.yourBrand = false; post.branded = false; }
+  S.lastDecision = { id: v.id };
+  await commit({ type: 'decide', id: v.id, status: 'queued', post: { ...post, text: fullText(post) } }, `Posten: ${v.id}`);
+  if (S.store.mode === 'device') { toast(t('queuedLocalToast')); return; }
+  toast(post.scheduleAt ? t('scheduledToast').replace('{time}', timeFmt(post.scheduleAt)) : t('queuedToast'), { label: t('undo'), fn: undo });
+  try { if (!post.scheduleAt) await S.store.triggerPublish(v.id); } catch (e) { console.warn('dispatch failed, hourly fallback will pick it up', e); }
+  schedulePoll();
+}
+
+/* ================================================================ plan view */
+function renderPlan(view) {
+  const today = isoDay(new Date());
+  const items = (S.plan.items || []).filter(p => p.date >= isoDay(new Date(Date.now() - 864e5)));
+  const byDay = {};
+  items.forEach(p => (byDay[p.date] ||= []).push(p));
+  const stChip = p => {
+    const v = videoById(p.id); let st = p.status || 'planned';
+    if (v) { const s = statusOf(p.id); st = s === 'published' || s === 'inbox' ? 'published' : s === 'queued' || s === 'publishing' ? 'queued' : s === 'rejected' ? 'rejected' : 'produced'; }
+    const cls = { produced: 'acc', published: 'ok', queued: 'warn', rejected: 'bad', researching: 'warn' }[st] || '';
+    return `<span class="status ${cls}">${esc(t('planStatus.' + st))}</span>`;
+  };
+  const cfg = settings(); const [ta, tb] = cfg.production.times;
+  const postLine = cfg.posting.mode === 'time' ? t('planPostTime').replace('{times}', cfg.posting.times.join(' · ')) : t('planPostSwipe');
+  view.innerHTML = `
+    <div class="list"><div class="section-title">${icon('calendar-days', 16)}${t('planTitle')}</div>
+      <div class="plan-note">${icon('clapperboard', 17)}<span>${t('planSchedule').replace('{a}', ta).replace('{b}', tb)} ${postLine}</span><button class="btn sm" id="planEdit">${icon('settings', 15)}</button></div></div>
+    ${Object.keys(byDay).sort().map(d => `<div class="day"><div class="day-head"><b>${dayLabel(d)}</b><span class="muted">${dateFmt(d)}</span></div>
+      ${byDay[d].sort((a, b) => a.slot - b.slot).map(p => `<div class="plan-card ${d < today ? 'done' : ''}">
+        <div class="time"><b>${esc(cfg.production.times[(p.slot || 1) - 1] || p.time || '')}</b><span>${p.slot === 2 ? t('slot2') : t('slot1')}</span></div>
+        <div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="chip">${esc(pickL(p.category))}</span>${stChip(p)}</div>
+          <h3>${esc(pickL(p.topic))}</h3>
+          <dl><dt>${t('planFacts')}</dt><dd>${esc(p.facts || '')}</dd><dt>${t('planVisual')}</dt><dd>${esc(p.visualIdea || '')}</dd>
+          ${(p.sources || []).length ? `<dt>${t('sources')}</dt><dd>${p.sources.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname.replace('www.', ''))}</a>`).join(', ')}</dd>` : ''}</dl>
+        </div></div>`).join('')}</div>`).join('')}
+    <div class="list"><div class="section-title">${icon('lightbulb', 16)}${t('planRequest')}</div></div>
+    <div class="request-box"><input class="input" id="reqIn" placeholder="${esc(t('planRequestPh'))}"><button class="btn primary" id="reqAdd">${icon('plus', 18)}</button></div>
+    ${(S.state.requests || []).length ? `<div class="list" style="margin-top:12px">${S.state.requests.map(r => { const planned = (S.plan.items || []).find(p => p.requestAt === r.at); return `<div class="row-card" style="align-items:center"><div class="body"><b>${esc(r.text)}</b><span class="line">${timeFmt(r.at)}${planned ? ` · <span class="status ok">${icon('check', 13)}${dayLabel(planned.date)} ${esc(planned.time || '')}</span>` : ''}</span></div><button class="icon-btn" data-rmreq="${esc(r.at)}">${icon('trash-2', 17)}</button></div>`; }).join('')}</div>` : ''}
+    ${(S.plan.ideas || []).length ? `<div class="list"><div class="section-title">${icon('sparkles', 16)}${t('planIdeas')}</div></div><div class="ideas">${S.plan.ideas.map(i => `<span class="chip">${esc(i)}</span>`).join('')}</div>` : ''}`;
+  const add = () => { const v = $('#reqIn').value.trim(); if (!v) return; commit({ type: 'request', id: '_req', text: v }, 'Themen-Wunsch'); };
+  $('#planEdit').onclick = () => openSettings('production');
+  $('#reqAdd').onclick = add; $('#reqIn').onkeydown = e => { if (e.key === 'Enter') add(); };
+  $$('[data-rmreq]').forEach(b => b.onclick = () => commit({ type: 'removeRequest', id: '_req', at: b.dataset.rmreq }, 'Wunsch entfernt'));
+}
+
+/* ================================================================ improve view */
+function renderImprove(view) {
+  const items = S.videos.filter(v => ['rejected', 'discarded'].includes(statusOf(v.id))).sort((a, b) => (S.state.items[b.id]?.decidedAt || '').localeCompare(S.state.items[a.id]?.decidedAt || ''));
+  if (!items.length) { view.innerHTML = `<div class="empty"><div class="big-ic">${icon('wrench', 28)}</div><p class="muted">${t('improveEmpty')}</p></div>`; return; }
+  view.innerHTML = `<div class="list"><div class="section-title">${icon('wrench', 16)}${t('tabImprove')}</div>${items.map(v => {
+    const it = S.state.items[v.id]; const fb = it.feedback || {}; const rev = revisionOf(v.id); const L = v.langs[langOf(v)];
+    const fbOk = hasFeedback(it);
+    const st = it.status === 'discarded' ? `<span class="status">${t('discarded')}</span>` : rev ? `<span class="status ok">${icon('circle-check', 14)}${t('revisionReady')}</span>`
+      : fbOk ? `<span class="status warn">${icon('clock', 14)}${t('waitingRevision')}</span>` : `<span class="status">${icon('message-square-off', 14)}${t('noFeedback')}</span>`;
+    return `<div class="row-card" data-id="${v.id}"><div class="thumb"><img src="${mediaUrl(L.cover)}" alt=""></div><div class="body">
+      ${st}<h3>${esc(pickL(v.topic))}</h3>
+      ${(fb.tags || []).length ? `<div class="tags">${fb.tags.map(k => `<span class="chip">${esc(t('fbTags.' + k))}</span>`).join('')}</div>` : ''}
+      ${fb.text ? `<div class="line">„${esc(fb.text)}“</div>` : ''}
+      <div class="btns">
+        <button class="btn sm ${fbOk || it.status === 'discarded' ? '' : 'primary'}" data-act="fb">${icon('pencil', 15)}${fbOk ? t('editFeedback') : t('writeFeedback')}</button>
+        ${rev && statusOf(rev.id) === 'pending' ? `<button class="btn sm primary" data-act="see">${icon('play', 15)}${t('revisionReady')}</button>` : ''}
+        <button class="btn sm" data-act="post">${icon('send', 15)}${t('postAnyway')}</button>
+        ${it.status === 'discarded' ? `<button class="btn sm" data-act="restore">${icon('rotate-ccw', 15)}${t('restore')}</button>` : `<button class="btn sm danger" data-act="discard">${icon('trash-2', 15)}${t('discard')}</button>`}
+      </div></div></div>`; }).join('')}</div>`;
+  $$('.row-card[data-id]').forEach(row => {
+    const v = videoById(row.dataset.id);
+    row.querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
+      const a = b.dataset.act;
+      if (a === 'fb') openFeedback(v, { edit: true });
+      if (a === 'see') { S.view = 'swipe'; renderShell(); render(); }
+      if (a === 'post') openPost(v);
+      if (a === 'discard') commit({ type: 'status', id: v.id, status: 'discarded' }, `Verworfen: ${v.id}`);
+      if (a === 'restore') commit({ type: 'status', id: v.id, status: 'rejected' }, `Wiederhergestellt: ${v.id}`);
+    });
+  });
+}
+
+/* ================================================================ published view */
+function renderPublished(view) {
+  const ids = new Set([...Object.keys(S.log.items || {}), ...Object.entries(S.state.items || {}).filter(([, it]) => it.status === 'queued').map(([id]) => id)]);
+  const items = [...ids].map(videoById).filter(Boolean).sort((a, b) => (S.state.items[b.id]?.queuedAt || '').localeCompare(S.state.items[a.id]?.queuedAt || ''));
+  if (!items.length) { view.innerHTML = `<div class="empty"><div class="big-ic">${icon('send', 28)}</div><p class="muted">${t('publishedEmpty')}</p></div>`; return; }
+  view.innerHTML = `<div class="list"><div class="section-title">${icon('send', 16)}${t('tabPublished')}</div>${items.map(v => {
+    const s = statusOf(v.id); const it = S.state.items[v.id] || {}; const lg = S.log.items?.[v.id] || {}; const post = it.post || {};
+    const L = v.langs[post.lang || langOf(v)] || v.langs[langOf(v)];
+    const scheduled = s === 'queued' && post.scheduleAt && new Date(post.scheduleAt) > new Date();
+    const chip = {
+      queued: scheduled ? `<span class="status acc">${icon('clock', 14)}${t('stScheduled')} ${timeFmt(post.scheduleAt)}</span>` : `<span class="status warn">${icon('clock', 14)}${t('stQueued')}</span>`,
+      publishing: `<span class="status warn">${icon('loader-circle', 14, 'spin')}${t('stPublishing')}</span>`,
+      published: `<span class="status ok">${icon('circle-check', 14)}${t('stPublished')}</span>`,
+      inbox: `<span class="status ok">${icon('inbox', 14)}${t('stInbox')}</span>`,
+      failed: `<span class="status bad">${icon('circle-alert', 14)}${t('stFailed')}</span>`,
+    }[s] || '';
+    return `<div class="row-card" data-id="${v.id}"><div class="thumb"><img src="${mediaUrl(L.cover)}" alt=""></div><div class="body">
+      ${chip}<h3>${esc(pickL(v.topic))}</h3>
+      <div class="line">${esc((post.text || '').slice(0, 120))}${(post.text || '').length > 120 ? '…' : ''}</div>
+      <div class="line">${(post.lang || '').toUpperCase()} · ${esc(t('privacy.' + (post.privacy || 'PUBLIC_TO_EVERYONE')))}${lg.at ? ' · ' + timeFmt(lg.at) : ''}</div>
+      ${s === 'failed' && lg.error ? `<div class="line" style="color:var(--nope)">${esc(lg.error)}</div>` : ''}
+      <div class="btns">
+        ${s === 'published' && lg.url ? `<a class="btn sm" href="${esc(lg.url)}" target="_blank" rel="noopener">${icon('external-link', 15)}${t('openTikTok')}</a>` : ''}
+        ${s === 'failed' ? `<button class="btn sm primary" data-act="retry">${icon('refresh-cw', 15)}${t('retry')}</button>` : ''}
+        ${s === 'queued' || s === 'failed' ? `<button class="btn sm" data-act="edit">${icon('pencil', 15)}${t('editFeedback').split(' ')[0] === 'Feedback' ? 'Bearbeiten' : 'Edit'}</button><button class="btn sm danger" data-act="withdraw">${icon('undo-2', 15)}${t('undoQueue')}</button>` : ''}
+      </div></div></div>`; }).join('')}</div>`;
+  $$('.row-card[data-id]').forEach(row => {
+    const v = videoById(row.dataset.id);
+    row.querySelectorAll('[data-act]').forEach(b => b.onclick = async () => {
+      const a = b.dataset.act;
+      if (a === 'retry') { await commit({ type: 'status', id: v.id, status: 'queued', retry: true }, `Erneut posten: ${v.id}`); try { await S.store.triggerPublish(v.id); } catch (e) { console.warn(e); } schedulePoll(); }
+      if (a === 'withdraw') commit({ type: 'clear', id: v.id }, `Zurückgezogen: ${v.id}`);
+      if (a === 'edit') openPost(v, { existing: S.state.items[v.id]?.post });
+    });
+  });
+}
+
+/* ================================================================ settings */
+function openSettings(focus) {
+  if (typeof focus !== 'string') focus = null;
+  const st = S.store; const cfg = settings(); const voices = cfg.voices;
+  const seg = (id, val, opts) => `<div class="seg" id="${id}">${opts.map(([v, l, ic]) => `<button data-v="${v}" class="${val === v ? 'on' : ''}">${ic ? icon(ic, 15) : ''}${l}</button>`).join('')}</div>`;
+  const sw = (id, on) => `<label class="switch"><input type="checkbox" id="${id}" ${on ? 'checked' : ''}><span></span></label>`;
+  const tikKey = S.config.tiktok?.clientKey;
+  const voiceNote = o => o.note || `${o.region} · ${t('voiceQ.' + o.q)}`;
+  const voiceList = lang => VOICES[lang].map((o, i) => `<div class="voice-opt"><label><input type="radio" name="voice-${lang}" value="${o.key}" ${(voiceKey(voices[lang]) || DEFAULT_VOICE[lang]) === o.key ? 'checked' : ''}><span><b>${lang === 'en' ? `${i + 1} · ` : ''}${esc(o.name)}</b> <span class="muted" style="font-size:13px">${esc(voiceNote(o))}</span></span></label><button class="icon-btn" data-play="voices/${o.key}" aria-label="play">${icon('play', 16)}</button></div>`).join('');
+  const timeInputs = (kind, times, labels) => times.map((tm, i) => `<label class="time-field">${labels ? `<span>${labels[i]}</span>` : ''}<input type="time" class="input" data-${kind}="${i}" value="${esc(tm)}">${!labels && times.length > 1 ? `<button class="icon-btn sm" data-rm${kind}="${i}" aria-label="${t('removeTime')}">${icon('x', 15)}</button>` : ''}</label>`).join('');
+  const posting = cfg.posting;
+  const sheet = openSheet(`
+    <div class="sheet-head"><h2>${t('settings')}</h2><button class="icon-btn" data-close>${icon('x', 18)}</button></div>
+
+    <div class="group-title">${icon('palette', 15)}${t('sDesign')}</div>
+    <div class="group">
+      <div class="set-row"><span class="lbl">${t('sTheme')}</span>${seg('sTheme', prefs.theme, [['dark', t('themeDark'), 'moon'], ['light', t('themeLight'), 'sun'], ['auto', t('themeAuto'), 'monitor']])}</div>
+      <div class="set-row col"><span class="lbl">${t('sAccent')}</span><div class="swatches">
+        ${ACCENTS.map(c => `<button class="swatch ${prefs.accent === c ? 'on' : ''}" data-c="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}
+        <span class="swatch ${ACCENTS.includes(prefs.accent) ? '' : 'on'}" style="background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)" title="${t('sCustom')}"><input type="color" id="sColor" value="${prefs.accent}"></span>
+      </div></div>
+      <div class="set-row"><span class="lbl">${t('sRadius')}</span><input type="range" class="range" id="sRadius" min="6" max="34" value="${prefs.radius}"></div>
+    </div>
+
+    <div class="group-title">${icon('layout-grid', 15)}${t('sLayout')}</div>
+    <div class="group">
+      <div class="set-row"><span class="lbl">${t('sLayout')}</span>${seg('sLayoutSeg', prefs.layout, [['stack', t('layoutStack'), 'layers'], ['grid', t('layoutGrid'), 'layout-grid']])}</div>
+      <div class="set-row"><span class="lbl">${t('sNav')}</span>${seg('sNav', prefs.nav, [['bottom', t('navBottom')], ['top', t('navTop')]])}</div>
+      <div class="set-row"><span class="lbl">${t('sDensity')}</span>${sw('sDensity', prefs.density === 'compact')}</div>
+    </div>
+
+    <div class="group-title">${icon('languages', 15)}${t('sLanguage')}</div>
+    <div class="group">
+      <div class="set-row"><span class="lbl">${t('sUiLang')}</span>${seg('sUi', prefs.uiLang, [['de', 'Deutsch'], ['en', 'English']])}</div>
+      <div class="set-row"><span class="lbl">${t('sVideoLang')}</span>${seg('sVid', prefs.videoLang, [['en', 'English'], ['de', 'Deutsch']])}</div>
+    </div>
+
+    <div class="group-title" id="sec-production">${icon('clapperboard', 15)}${t('sProduction')}</div>
+    <div class="group">
+      <div class="set-row col"><span class="lbl">${t('sProdTimes')}<small>${t('sProdTimesHint')}</small></span>
+        <div class="times">${timeInputs('prod', cfg.production.times, [t('slot1'), t('slot2')])}</div></div>
+      <div class="set-row"><span class="lbl">${t('sLangs')}<small>${t('sLangsHint')}</small></span>
+        <div class="seg" id="sLangs">${[['en', t('langEn')], ['de', t('langDe')]].map(([v, l]) => `<button data-v="${v}" class="${cfg.languages.includes(v) ? 'on' : ''}">${cfg.languages.includes(v) ? icon('check', 14) : ''}${l}</button>`).join('')}</div></div>
+      <div class="set-row col"><span class="lbl">${t('sBrand')}</span><input class="input" id="sBrandName" maxlength="28" value="${esc(cfg.brand.name)}" placeholder="Fact Drop"></div>
+      <div class="set-row col"><span class="lbl">${t('sHandle')}<small>${t('sHandleHint')}</small></span><input class="input" id="sHandle" maxlength="30" value="${esc(cfg.brand.handle)}" placeholder="@…"></div>
+      <div class="set-row col"><span class="lbl">${t('sMusic')}<small>${t('sMusicHint')}</small></span>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${seg('sMusic', cfg.music, MUSIC.map(m => [m, t('music.' + m)]))}
+        <button class="icon-btn" id="sMusicPlay" aria-label="play" ${cfg.music === 'none' ? 'disabled style="opacity:.35"' : ''}>${icon('play', 16)}</button></div></div>
+    </div>
+
+    <div class="group-title" id="sec-publishing">${icon('send', 15)}${t('sPublishing')}</div>
+    <div class="group">
+      <div class="set-row"><span class="lbl">${t('sPostWhen')}</span>${seg('sPostMode', posting.mode, [['swipe', t('postSwipe'), 'hand'], ['time', t('postTime'), 'clock']])}</div>
+      ${posting.mode === 'time' ? `<div class="set-row col"><span class="lbl">${t('sPostTimes')}<small>${t('sPostTimesHint')}</small></span>
+        <div class="times">${timeInputs('post', posting.times)}${posting.times.length < 4 ? `<button class="btn sm" id="sAddPostTime">${icon('plus', 15)}${t('addTime')}</button>` : ''}</div></div>` : ''}
+      <div class="set-row"><span class="lbl">${t('sShowOverlay')}</span>${sw('sOverlay', prefs.showOverlay)}</div>
+      <div class="set-row"><span class="lbl">${t('sDefaultPrivacy')}</span><select class="select" id="sPriv" style="width:auto;min-height:38px;padding:6px 12px">${['PUBLIC_TO_EVERYONE', 'FOLLOWER_OF_CREATOR', 'MUTUAL_FOLLOW_FRIENDS', 'SELF_ONLY'].map(o => `<option value="${o}" ${prefs.defaultPrivacy === o ? 'selected' : ''}>${t('privacy.' + o)}</option>`).join('')}</select></div>
+      <div class="set-row"><span class="lbl">${t('sDefaultMode')}</span>${seg('sMode', prefs.defaultMode, [['direct', t('postModeDirect').split(' ')[0]], ['inbox', t('postDrafts')]])}</div>
+    </div>
+
+    <div class="group-title" id="sec-voice">${icon('mic', 15)}${t('sVoice')}</div>
+    <div class="group">
+      <div class="set-row col"><span class="lbl">${t('voiceEn')}<small>${t('voiceNote')}</small></span>${voiceList('en')}</div>
+      <div class="set-row col"><span class="lbl">${t('voiceDe')}</span>${voiceList('de')}</div>
+    </div>
+
+    <div class="group-title">${icon('link', 15)}${t('sConnection')}</div>
+    <div class="group">
+      <div class="set-row"><span class="lbl">${t('sMode')}<small>${{ github: t('modeGithub'), local: t('modeLocal'), device: t('modeDevice') }[st.mode]}</small></span><span class="status ${st.mode === 'device' ? 'warn' : 'ok'}">${st.mode}</span></div>
+      <div class="set-row col"><span class="lbl">${t('sRepo')}</span><input class="input" id="sRepo" placeholder="besitzer/repo" value="${esc(st.owner && st.repo ? `${st.owner}/${st.repo}` : '')}"></div>
+      <div class="set-row col"><span class="lbl">${t('sToken')}<small>${t('sTokenHint')}</small></span><input class="input" id="sToken" type="password" autocomplete="off" placeholder="github_pat_…" value="${esc(st.token)}">
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm primary" id="sSaveConn">${icon('check', 15)}${t('save')}</button><button class="btn sm" id="sTest">${icon('refresh-cw', 15)}${t('sTest')}</button><button class="btn sm" id="sLink" ${st.token ? '' : 'disabled'}>${icon('copy', 15)}${t('sDeviceLink')}</button></div></div>
+      <div class="set-row"><span class="lbl">${t('sTikTok')}<small>${S.account ? `${t('sTikTokConnected')} ${esc(S.account.nickname || '')}` : tikKey ? '' : t('sTikTokMissingKey')}</small></span>
+        <button class="btn sm ${S.account ? '' : 'primary'}" id="sTik" ${tikKey && st.mode !== 'device' ? '' : 'disabled'}>${icon(S.account ? 'refresh-cw' : 'link', 15)}${t('sTikTokConnect')}</button></div>
+    </div>
+
+    <div class="group-title">${icon('info', 15)}${t('sAbout')}</div>
+    <div class="group"><div class="set-row"><span class="lbl">${t('lastSync')}<small>${st.lastSync ? timeFmt(st.lastSync.toISOString()) : '–'}</small></span><button class="btn sm" id="sSync">${icon('refresh-cw', 15)}${t('syncNow')}</button></div></div>
+  `);
+  if (focus) requestAnimationFrame(() => $(`#sec-${focus}`, sheet)?.scrollIntoView({ block: 'start' }));
+  const reopen = () => { const top = sheet.scrollTop; openSettings(); const s2 = $('#sheetBd .sheet'); if (s2) { s2.style.animation = 'none'; s2.scrollTop = top; } };
+  const saveSettings = (patch, msg) => { commit({ type: 'settings', id: '_settings', patch }, msg); toast(t('saved')); };
+  const segBind = (id, fn) => $$(`#${id} button`, sheet).forEach(b => b.onclick = () => { $$(`#${id} button`, sheet).forEach(x => x.classList.toggle('on', x === b)); fn(b.dataset.v); });
+  segBind('sTheme', v => savePrefs({ theme: v }));
+  segBind('sLayoutSeg', v => { savePrefs({ layout: v }); render(); });
+  segBind('sNav', v => { savePrefs({ nav: v }); renderShell(); render(); });
+  segBind('sUi', v => { savePrefs({ uiLang: v }); renderShell(); render(); openSettings(); });
+  segBind('sVid', v => { savePrefs({ videoLang: v }); render(); });
+  segBind('sMode', v => savePrefs({ defaultMode: v }));
+  $$('.swatch[data-c]', sheet).forEach(b => b.onclick = () => { savePrefs({ accent: b.dataset.c }); $$('.swatch', sheet).forEach(x => x.classList.toggle('on', x === b)); });
+  $('#sColor', sheet).oninput = e => savePrefs({ accent: e.target.value });
+  $('#sRadius', sheet).oninput = e => savePrefs({ radius: +e.target.value });
+  $('#sDensity', sheet).onchange = e => savePrefs({ density: e.target.checked ? 'compact' : 'normal' });
+  $('#sOverlay', sheet).onchange = e => savePrefs({ showOverlay: e.target.checked });
+  $('#sPriv', sheet).onchange = e => savePrefs({ defaultPrivacy: e.target.value });
+
+  // production (read by Claude on every run)
+  $$('[data-prod]', sheet).forEach(inp => inp.onchange = () => {
+    if (!inp.value) return;
+    const cur = settings(); const times = [...cur.production.times]; times[+inp.dataset.prod] = inp.value;
+    let tz = cur.production.tz; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch { /* keep */ }
+    saveSettings({ production: { times, tz } }, `Produktionszeiten: ${times.join(', ')}`);
+  });
+  $$('#sLangs button', sheet).forEach(b => b.onclick = () => {
+    const set = new Set(settings().languages); set.has(b.dataset.v) ? set.delete(b.dataset.v) : set.add(b.dataset.v);
+    if (!set.size) return;
+    saveSettings({ languages: ['en', 'de'].filter(l => set.has(l)) }, `Video-Sprachen: ${[...set].join(', ')}`); reopen();
+  });
+  $('#sBrandName', sheet).onchange = e => { saveSettings({ brand: { name: e.target.value.trim() } }, 'Name im Video'); renderShell(); render(); };
+  $('#sHandle', sheet).onchange = e => { const h = e.target.value.trim().replace(/^@*/, ''); saveSettings({ brand: { handle: h ? '@' + h : '' } }, 'TikTok-Name'); };
+  segBind('sMusic', v => { saveSettings({ music: v }, `Musik: ${v}`); const pb = $('#sMusicPlay', sheet); pb.disabled = v === 'none'; pb.style.opacity = v === 'none' ? .35 : 1; });
+  let audio;
+  const play = path => { audio?.pause(); audio = new Audio(`media/${path}.mp3`); audio.play().catch(() => toast('–')); };
+  $('#sMusicPlay', sheet).onclick = () => { const m = $('#sMusic button.on', sheet)?.dataset.v; if (m && m !== 'none') play(`music/${m}`); };
+  sheet.closest('.backdrop').addEventListener('click', e => { if (e.target.closest('[data-close]') || e.target.classList.contains('backdrop')) audio?.pause(); });
+
+  // posting
+  segBind('sPostMode', v => { saveSettings({ posting: { mode: v } }, v === 'time' ? 'Post = Zeit' : 'Post = Swipe'); reopen(); });
+  $$('[data-post]', sheet).forEach(inp => inp.onchange = () => {
+    if (!inp.value) return;
+    const times = [...settings().posting.times]; times[+inp.dataset.post] = inp.value;
+    saveSettings({ posting: { times: [...new Set(times)].sort() } }, 'Posting-Zeiten');
+  });
+  $$('[data-rmpost]', sheet).forEach(b => b.onclick = () => { saveSettings({ posting: { times: settings().posting.times.filter((_, i) => i !== +b.dataset.rmpost) } }, 'Posting-Zeit entfernt'); reopen(); });
+  $('#sAddPostTime', sheet)?.addEventListener('click', () => {
+    const cur = settings().posting.times; const last = cur[cur.length - 1] || '12:00'; const h = (+last.slice(0, 2) + 3) % 24;
+    saveSettings({ posting: { times: [...new Set([...cur, `${String(h).padStart(2, '0')}:00`])].sort() } }, 'Posting-Zeit hinzugefügt'); reopen();
+  });
+
+  // voices
+  $$('[data-play]', sheet).forEach(b => b.onclick = () => play(b.dataset.play));
+  ['de', 'en'].forEach(lang => $$(`input[name=voice-${lang}]`, sheet).forEach(r => r.onchange = () => {
+    const o = VOICES[lang].find(x => x.key === r.value);
+    commit({ type: 'voices', id: '_settings', voices: { [lang]: o.v } }, `Stimme ${lang}: ${o.name}`);
+    toast(t('saved'));
+  }));
+
+  // connection
+  $('#sSaveConn', sheet).onclick = async () => {
+    const [owner, repo] = $('#sRepo', sheet).value.trim().split('/');
+    st.saveConn({ owner: owner || '', repo: repo || '', token: $('#sToken', sheet).value.trim() });
+    await st.detectMode();
+    if (st.mode === 'github') { try { await st.ensureStateBranch(); await st.flushDeviceState(); } catch (e) { toast(t('connFail') + ': ' + e.message); } }
+    toast(t('saved')); closeSheet(); await refresh(true); renderShell(); render();
+  };
+  $('#sTest', sheet).onclick = async () => {
+    const [owner, repo] = $('#sRepo', sheet).value.trim().split('/');
+    st.saveConn({ owner: owner || '', repo: repo || '', token: $('#sToken', sheet).value.trim() });
+    try { const r = await st.testConnection(); toast(r.push ? `${t('connOk')} (${r.name})` : `${r.name}: nur Lesen – Token braucht „Contents: write“`); }
+    catch (e) { toast(`${t('connFail')}: ${e.status || e.message}`); }
+  };
+  $('#sLink', sheet).onclick = async () => {
+    const payload = btoa(JSON.stringify({ owner: st.owner, repo: st.repo, token: st.token }));
+    const url = `${location.origin}${location.pathname}#connect=${payload}`;
+    try { await navigator.clipboard.writeText(url); toast(`${t('copied')} ${t('sDeviceLinkWarn')}`); } catch { prompt(t('sDeviceLink'), url); }
+  };
+  $('#sTik', sheet).onclick = startTikTokAuth;
+  $('#sSync', sheet).onclick = () => refresh(true);
+}
+
+function startTikTokAuth() {
+  const cfg = S.config.tiktok || {};
+  const stateTok = Math.random().toString(36).slice(2) + Date.now().toString(36);
+  const redirect = cfg.redirectUri || new URL('callback.html', location.href).href.split('#')[0].split('?')[0];
+  LS.set('fs.oauth', JSON.stringify({ state: stateTok, redirect }));
+  const u = new URL('https://www.tiktok.com/v2/auth/authorize/');
+  u.search = new URLSearchParams({ client_key: cfg.clientKey, response_type: 'code', scope: cfg.scopes || 'user.info.basic,video.publish,video.upload', redirect_uri: redirect, state: stateTok }).toString();
+  location.href = u.toString();
+}
+
+/* ================================================================ data loading */
+async function refresh(manual = false) {
+  if (S.refreshing) return; S.refreshing = true;
+  S.store.setStatus('busy');
+  try {
+    const [cat, files] = await Promise.all([S.store.loadCatalog(), S.store.loadStateFiles()]);
+    S.videos = cat.videos; S.plan = cat.plan;
+    S.state = files['state.json']; S.log = files['publish-log.json'] || { items: {} }; S.account = files['tiktok-account.json'] || null;
+    S.store.setStatus('ok');
+    // keep the card that is currently playing: only re-render when the visible queue changed
+    const topId = $('.card:not(.back)')?.dataset.id;
+    if (!(S.view === 'swipe' && topId && queue()[0]?.id === topId && !manual)) render(); else updateBadges();
+  } catch (e) {
+    console.error(e); S.store.setStatus('error'); if (manual) toast(`${t('offline')}: ${e.message}`);
+  } finally { S.refreshing = false; }
+}
+let pollTimer = null;
+function schedulePoll() {
+  clearTimeout(pollTimer);
+  const busy = Object.keys(S.state.items || {}).some(id => ['queued', 'publishing'].includes(statusOf(id)) && !(S.state.items[id]?.post?.scheduleAt && new Date(S.state.items[id].post.scheduleAt) > new Date()));
+  pollTimer = setTimeout(async () => { if (document.visibilityState === 'visible') await refresh(); schedulePoll(); }, busy ? 15000 : 90000);
+}
+
+/* ================================================================ boot */
+async function boot() {
+  applyPrefs();
+  try { S.config = await (await fetch('config.json', { cache: 'no-store' })).json(); } catch { S.config = {}; }
+  S.store = new Store(S.config);
+  // device link: #connect=<base64 {owner, repo, token}>
+  const m = location.hash.match(/connect=([^&]+)/);
+  if (m) { try { const c = JSON.parse(atob(decodeURIComponent(m[1]))); S.store.saveConn(c); } catch { /* ignore */ } history.replaceState(null, '', location.pathname + location.search); }
+  await S.store.detectMode();
+  S.store.onStatus(() => { const p = $('#syncPill'); if (p) { p.dataset.s = S.store.status; p.querySelector('.txt').textContent = syncText(); } });
+  renderShell();
+  $('#view').innerHTML = `<div class="empty"><div class="big-ic">${icon('loader-circle', 28, 'spin')}</div></div>`;
+  await refresh(true);
+  schedulePoll();
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refresh(); });
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change', applyPrefs);
+  document.addEventListener('keydown', e => {
+    if (S.view !== 'swipe' || $('#sheetBd') || $('#postOverlay') || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) return;
+    const top = $('.card:not(.back)');
+    if (e.key === 'ArrowRight') flyOut(top, 1);
+    if (e.key === 'ArrowLeft') flyOut(top, -1);
+    if (e.key === 'm' && top) toggleMute(top);
+    if (e.key === ' ' && top) { e.preventDefault(); const v = top.querySelector('video'); v.paused ? v.play() : v.pause(); }
+  });
+}
+boot();

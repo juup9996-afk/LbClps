@@ -1,0 +1,73 @@
+name: TikTok verbinden
+run-name: TikTok verbinden
+
+on:
+  workflow_dispatch:        # wird von docs/callback.html nach dem TikTok-Login gestartet
+    inputs:
+      code:
+        description: "OAuth-Code (kommt automatisch von callback.html)"
+        required: true
+      redirect_uri:
+        description: "Redirect-URI"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tiktok-publish
+  cancel-in-progress: false
+
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Code maskieren
+        env:
+          CODE: ${{ inputs.code }}
+        run: echo "::add-mask::$CODE"
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: App-Status holen
+        run: |
+          git fetch --depth=1 origin app-state:app-state
+          git worktree add state app-state
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install --quiet requests cryptography
+
+      - name: Code gegen Token tauschen
+        id: connect
+        continue-on-error: true
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_TOKEN_KEY: ${{ secrets.TIKTOK_TOKEN_KEY }}
+          CODE: ${{ inputs.code }}
+          REDIRECT: ${{ inputs.redirect_uri }}
+        run: python scripts/tiktok_connect.py --state-dir state --code "$CODE" --redirect-uri "$REDIRECT"
+
+      - name: Speichern
+        working-directory: state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A tiktok-account.json tiktok-token.enc 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "TikTok-Verbindung aktualisiert"
+          for i in 1 2 3 4 5; do
+            git push origin HEAD:app-state && exit 0
+            sleep $((i * 3)); git pull --rebase origin app-state
+          done
+          exit 1
+
+      - name: Ergebnis
+        if: steps.connect.outcome == 'failure'
+        run: exit 1

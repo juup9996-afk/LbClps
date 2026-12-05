@@ -1,0 +1,146 @@
+# Fact Drop – Arbeitsanweisung für Claude
+
+Dieses Repo produziert täglich **2 kurze Lern-TikToks** („Did you know?“-Fakten).
+**Englisch zuerst** – welche Sprachen gerendert werden, stellt der Besitzer auf der Webseite ein
+(⚙️ → Produktion → Video-Sprachen; später evtl. Deutsch für ein zweites Konto).
+Der Besitzer bewertet die Videos auf der Webseite (`docs/`, GitHub Pages) per Swipe:
+rechts = posten (läuft automatisch über `.github/workflows/publish.yml`), links = „verbessern“.
+
+## Einstellungen von der Webseite (immer beachten)
+
+Die Webseite speichert sie im Branch `app-state` in `state.json` → `settings`:
+
+| Feld | Bedeutung | Standard |
+|---|---|---|
+| `production.times`, `production.tz` | Uhrzeiten, zu denen die Videos fertig sein sollen (Slot 1 = morgens, 2 = abends) | `08:00`, `17:00`, `Europe/Berlin` |
+| `languages` | Sprachen, die gerendert werden | `["en"]` |
+| `brand.name`, `brand.handle` | wird klein im Video gezeigt (Handle hat Vorrang) | `Fact Drop` |
+| `music` | Hintergrundmusik `none`/`calm`/`keys`/`pulse` | `calm` (Ruhig) |
+| `voices.en`, `voices.de` | gewählte Stimme | Bella (`af_bella`) / Kerstin |
+| `posting.mode`, `posting.times` | Post = Swipe / Post = Zeit (erledigt die Webseite + Action, nichts zu tun) | `swipe` |
+
+`make_video.py --state /tmp/state.json` übernimmt Sprachen, Name, Musik und Stimme automatisch.
+
+## Tagesroutine (jeder geplante Lauf)
+
+Arbeite die Schritte der Reihe nach ab. Sprache in Commits/Notizen: Deutsch.
+
+0. **Zeitplan abgleichen** (nur in geplanten Sitzungen)
+   - Nach Schritt 1 (State gelesen): `settings.production.times` = `[morgens, abends]`, `tz` (Standard `Europe/Berlin`).
+   - `list_triggers` → die geplanten Aufgaben **„Fact Drop – Video morgens“** und **„Fact Drop – Video abends“** suchen.
+   - Soll-Startzeit = eingestellte Zeit **minus 12 Minuten** (damit das Video zur eingestellten Zeit fertig ist),
+     Cron: `CRON_TZ=<tz> <min> <std> * * *` (z. B. 08:00 → `CRON_TZ=Europe/Berlin 48 7 * * *`).
+   - Weicht `cron_expression` ab → `update_trigger` mit dem neuen Cron. Sonst nichts ändern.
+     Im Commit/Abschluss kurz erwähnen, wenn du eine Zeit angepasst hast.
+
+1. **Vorbereiten**
+   - `bash generator/setup.sh` (installiert Stimmen/Abhängigkeiten, idempotent)
+   - `git pull --rebase`
+   - App-Status lesen: `git fetch origin app-state && git show origin/app-state:state.json > /tmp/state.json`
+     (Falls der Branch fehlt: noch niemand hat geswiped – weiter mit den Standardwerten.)
+   - `memory/learnings.md` lesen – das sind die gesammelten Vorlieben des Besitzers. **Immer befolgen.**
+
+2. **Feedback zuerst** – in `/tmp/state.json` alle `items` mit `status: "rejected"`, **die Feedback haben**
+   (`feedback.text` nicht leer **oder** mindestens ein `feedback.tags`-Eintrag) und für die es noch **keine** Revision gibt
+   (kein Video in `docs/data/videos.json` mit `revisionOf` = diese ID):
+   - **Ohne Feedback abgelehnte Videos werden NICHT überarbeitet** – nur abgelegt (Wunsch des Besitzers).
+   - Skript nach `content/<id>-r<N>/script.json` kopieren, `id`, `version` (+1) und `revisionOf` setzen,
+     das Feedback konkret umsetzen, rendern (Schritt 4).
+   - Verallgemeinerbare Erkenntnisse (z. B. „Zahlen im Einstieg größer zeigen“) als kurze Regel in
+     `memory/learnings.md` eintragen (mit Datum). Einmal-Wünsche nicht verallgemeinern.
+   - `status: "discarded"` = nicht überarbeiten.
+   - Höchstens 2 Revisionen pro Lauf; danach weiter mit Schritt 3.
+
+3. **Neues Video** (genau eins pro Lauf) – im `docs/data/plan.json` den nächsten Eintrag ab heute nehmen,
+   für den es noch kein Video gibt.
+   - Themenwünsche des Besitzers (`requests` in `/tmp/state.json`) haben Vorrang: in den Plan einbauen
+     (Plan-Eintrag bekommt `"requestAt": "<at des Wunsches>"`).
+   - **Recherche mit WebSearch**: Fakt mit mindestens 2 seriösen Quellen prüfen (Behörden, Unis, Fachmedien,
+     große Zeitungen; keine Content-Farmen). Zahlen vorsichtig runden, Unsicherheiten ehrlich formulieren
+     („about“, „probably“). Wenn sich der Fakt als Mythos herausstellt: Thema tauschen oder als Mythos-Video umbauen.
+   - Skript schreiben (Format unten), Ordner `content/<datum>-<slot>/script.json`.
+     Texte für alle Sprachen aus `settings.languages` (Standard nur `en`).
+
+4. **Rendern & prüfen**
+   - Schnellcheck: `python3 generator/make_video.py content/<id>/script.json --state /tmp/state.json --snap /tmp/check.jpg`
+     → `/tmp/check-en.jpg` (bzw. `-de`) **ansehen** (Read-Tool). Text abgeschnitten? Überlappungen?
+     Zu viel Text? Dann Skript anpassen und erneut prüfen.
+   - Vollständig: `python3 generator/make_video.py content/<id>/script.json --state /tmp/state.json` (≈ 2 Min. pro Sprache,
+     schreibt `docs/media/<id>/` und `docs/data/videos.json`).
+   - **Länge 25–35 s** (Ziel ≈ 30 s). Datei < 10 MB.
+
+5. **Plan pflegen** – `docs/data/plan.json`:
+   - Status des produzierten Eintrags auf `"produced"` setzen; `time` = Produktionszeit des Slots.
+   - Immer mindestens **7 Tage (14 Slots)** im Voraus geplant halten; Abwechslung bei Kategorien
+     (Tiere, Weltall, Körper, Geschichte, Physik, Natur, Technik, Essen, Mathe, Psychologie, Erde/Geografie).
+     Nicht zwei gleiche Kategorien direkt hintereinander. `topic`/`category` immer mit `de` + `en`
+     (die Webseite zeigt dem Besitzer Deutsch).
+   - `ideas` als Ideen-Pool ergänzen (8–15 Einträge).
+   - `updatedAt` setzen.
+
+6. **Aufräumen** – Für Videos, die laut `origin/app-state:publish-log.json` seit > 14 Tagen veröffentlicht sind
+   oder seit > 14 Tagen `discarded`/durch eine Revision ersetzt wurden: `docs/media/<id>/*.mp4` löschen
+   (Cover und Katalogeintrag bleiben; im Katalog `"archived": true` setzen).
+
+7. **Speichern** – `git add -A && git commit -m "Video <id>: <Thema>"` und `git push` (bei Konflikt `git pull --rebase`, erneut pushen).
+   **Niemals** auf den Branch `app-state` schreiben – der gehört der Webseite und den Actions.
+
+## Stil-Leitfaden
+
+- Zielgruppe: Neugierige 14–40. Ton: ruhig, freundlich, staunend – keine Clickbait-Übertreibung.
+- **Länge 25–35 s** – kurze Lern-Videos haben um 21–34 s die beste Durchschau-Rate; nur länger, wenn das Thema es wirklich braucht.
+- Aufbau: **Hook in den ersten 1–2 Sekunden** (die überraschende Aussage selbst, nicht „Heute erkläre ich…“)
+  → 2–4 Erklär-Szenen (je **eine** Idee) → Outro mit Frage an die Zuschauer + kurzer Follow-Aufforderung.
+- 4–6 Szenen, ≈ 70–90 gesprochene Wörter, max. ~2 Sätze pro Szene. Kurze Sätze (gut für TTS und Untertitel).
+- Name/Handle (`settings.brand`) setzt der Renderer automatisch klein ins Bild – nicht ins Skript schreiben.
+- Deutsch (falls aktiv) ist **keine** Wort-für-Wort-Übersetzung, sondern natürlich formuliert.
+- Visualisierung schlicht, dunkelblau, „Erklär-Grafik“: Zahlen, Vergleiche, Zeitstrahlen, Icons. Keine Fotos.
+- Hervorhebung im Bild mit `*Wort*` (blau). Pro Titel höchstens 1–2 Hervorhebungen.
+- Caption: 1 Satz + 1–2 Emojis + Frage. 4–6 Hashtags (EN: `#didyouknow #facts #learnontiktok …`, DE: `#wusstestdu #fakten …`).
+- Kein medizinischer Rat, keine Politik, nichts Verletzendes, keine Marken.
+
+## Skript-Format (`content/<id>/script.json`)
+
+Text-Felder sind `{ "en": "...", "de": "..." }` – `de` nur nötig, wenn Deutsch in `settings.languages` aktiv ist. Zahlen/Icons sind sprachneutral.
+`topic`, `category` und `summary` trotzdem immer mit `de` + `en` (die Webseite zeigt sie dem Besitzer auf Deutsch).
+
+```jsonc
+{
+  "id": "2026-12-06-1", "date": "2026-12-06", "slot": 1,          // slot 1 = morgens, 2 = abends
+  "version": 1, "revisionOf": null,                                 // bei Überarbeitung: Original-ID
+  "topic": {...}, "category": {...}, "summary": {...},
+  "sources": [{ "title": "NASA – …", "url": "https://…" }],
+  "coverAt": 1.6,                                                   // Sekunde fürs Cover
+  "post": { "en": { "title": "…", "caption": "…", "hashtags": ["#…"] }, "de": {...} },
+  "scenes": [ { "type": "hook", "visual": "orbit", "title": {...}, "say": {...} }, ... ]
+}
+```
+
+`say` = gesprochener Text der Szene (wird auch Untertitel). Aussprache abweichend vom Untertitel:
+`{Anzeige|Aussprache}`, z. B. `{10^80|ten to the power of eighty}`.
+
+`visual`: Lucide-Iconname (https://lucide.dev, z. B. `heart`, `sun`, `rocket`, `brain`, `globe`, `zap`)
+oder Emoji als `"emoji:🐙"` (wird automatisch blau eingefärbt).
+
+| type | Felder | Wofür |
+|---|---|---|
+| `hook` | `visual`, `title`, `subtitle?`, `titleSize?` (`md`/`sm`) | Einstieg mit großem Icon im Ring |
+| `text` | `text`, `visual?`, `sub?`, `size?` | Aussage-Karte |
+| `counter` | `value`, `from?`, `decimals?`, `prefix?`, `suffix?`, `label`, `visual?`, `sub?` | hochzählende Zahl |
+| `icons` | `visual`/`visuals[]`, `count`, `steps:[{highlight:[i], label, sentence?}]` | Icon-Raster, Schritt für Schritt hervorheben |
+| `compare` | `title?`, `items:[{label, value, visual?, unit?, display?, dim?}]`, `sync?` | Balkenvergleich |
+| `scale` | `title?`, `items:[{label, value, visual?, sub?}]`, `mode?` (`area`/`diameter`) | Größenvergleich mit Kreisen |
+| `timeline` | `title?`, `items:[{label, sub?, value?}]`, `spans:[{from, to, label, sentence?}]`, `sync?` | Zeitstrahl (mit `value` proportional) |
+| `split` | `left/right:{visual, title, sub}`, `verdict?` (`left`/`right`), `verdictSentence?`, `vs?` | Gegenüberstellung |
+| `list` | `title?`, `items:[{visual?, text}]`, `sync?` | Aufzählung |
+| `outro` | `title`, `sub?`, `cta`, `visual?` | Abschluss mit Folgen-Button |
+
+`sync: true` / `sentence: n` = Element erscheint genau, wenn Satz n der Szene gesprochen wird.
+Jede Szene darf `minDuration` (Sekunden) haben.
+
+## Wichtige Dateien
+
+- `generator/` – Renderer (`make_video.py`, `tts.py`, `music.py`, `player/`, `capture.mjs`, `config.json` = Standardwerte)
+- `docs/` – Webseite + `data/videos.json` (Katalog), `data/plan.json` (Plan), `media/` (Videos)
+- `scripts/publish.py`, `scripts/tiktok.py` – Upload zu TikTok (läuft in GitHub Actions)
+- `memory/learnings.md` – Vorlieben/Feedback-Regeln des Besitzers

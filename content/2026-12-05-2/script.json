@@ -1,0 +1,73 @@
+{
+  "id": "2026-12-05-2",
+  "date": "2026-12-05",
+  "slot": 2,
+  "version": 1,
+  "topic": { "de": "Auf der Venus ist ein Tag länger als ein Jahr", "en": "On Venus a day is longer than a year" },
+  "category": { "de": "Weltall", "en": "Space" },
+  "summary": {
+    "de": "Eine Drehung dauert 243 Erdtage, ein Umlauf nur 225 – und die Sonne geht im Westen auf.",
+    "en": "One rotation takes 243 Earth days, one orbit only 225 – and the Sun rises in the west."
+  },
+  "sources": [
+    { "title": "NASA Space Place – All About Venus", "url": "https://spaceplace.nasa.gov/all-about-venus/" },
+    { "title": "Snopes – One day on Venus is longer than a year", "url": "https://www.snopes.com/fact-check/one-day-on-venus-is-longer-than-a-year-on-venus/" }
+  ],
+  "coverAt": 1.6,
+  "post": {
+    "de": {
+      "title": "Auf der Venus ist ein Tag länger als ein Jahr 🪐",
+      "caption": "Auf der Venus dauert ein Tag länger als ein ganzes Jahr 🪐 – und die Sonne geht im Westen auf. Hättest du's gewusst?",
+      "hashtags": ["#wusstestdu", "#fakten", "#weltall", "#venus", "#astronomie", "#lernenmittiktok"]
+    },
+    "en": {
+      "title": "On Venus a day is longer than a year 🪐",
+      "caption": "On Venus, a day lasts longer than a whole year 🪐 – and the Sun rises in the west. Did you know?",
+      "hashtags": ["#didyouknow", "#facts", "#space", "#venus", "#astronomy", "#learnontiktok"]
+    }
+  },
+  "scenes": [
+    {
+      "type": "hook", "visual": "orbit",
+      "title": { "de": "Auf der Venus ist ein *Tag länger* als ein Jahr", "en": "On Venus, a *day is longer* than a year" },
+      "titleSize": "md",
+      "say": { "de": "Wusstest du, dass auf der Venus ein Tag länger dauert als ein ganzes Jahr?", "en": "Did you know that on Venus, a day lasts longer than a whole year?" }
+    },
+    {
+      "type": "compare", "sync": true,
+      "title": { "de": "Gemessen in Erdtagen", "en": "Measured in Earth days" },
+      "items": [
+        { "label": { "de": "Eine Drehung", "en": "One spin" }, "value": 243, "visual": "rotate-ccw", "unit": { "de": "Tage", "en": "days" } },
+        { "label": { "de": "Ein Jahr", "en": "One year" }, "value": 225, "visual": "sun", "unit": { "de": "Tage", "en": "days" }, "dim": true }
+      ],
+      "say": {
+        "de": "Für eine einzige Drehung um sich selbst braucht die Venus etwa 243 Erdtage. Einmal um die Sonne schafft sie dagegen schon in 225 Tagen.",
+        "en": "Venus needs about 243 Earth days to spin around just once. But it travels all the way around the Sun in only 225 days."
+      }
+    },
+    {
+      "type": "text", "visual": "sunrise", "size": "md",
+      "text": { "de": "Sie dreht sich *rückwärts*", "en": "It spins *backwards*" },
+      "sub": { "de": "Die Sonne geht im Westen auf", "en": "The Sun rises in the west" },
+      "say": {
+        "de": "Und sie dreht sich auch noch rückwärts. Auf der Venus geht die Sonne deshalb im Westen auf und im Osten unter.",
+        "en": "And it spins backwards, too. So on Venus, the Sun rises in the west and sets in the east."
+      }
+    },
+    {
+      "type": "counter", "value": 117, "visual": "sun",
+      "label": { "de": "Erdtage von Sonnenaufgang zu Sonnenaufgang", "en": "Earth days from one sunrise to the next" },
+      "say": {
+        "de": "Durch diese langsame Rückwärtsdrehung dauert es von einem Sonnenaufgang bis zum nächsten rund 117 Erdtage.",
+        "en": "Because of this slow, backwards spin, it takes about 117 Earth days from one sunrise to the next."
+      }
+    },
+    {
+      "type": "outro", "visual": "sparkles",
+      "title": { "de": "Hättest du das *gewusst*?", "en": "Did you *know* that?" },
+      "sub": { "de": "Jeden Tag zwei neue Fakten", "en": "Two new facts every day" },
+      "cta": { "de": "Folgen", "en": "Follow" },
+      "say": { "de": "Folge für jeden Tag zwei neue Fakten.", "en": "Follow for two new facts every day." }
+    }
+  ]
+}

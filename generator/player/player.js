@@ -1,0 +1,383 @@
+/* Deterministic video player: renderAt(t) draws the exact frame for time t.
+   Fed by window.TIMELINE (built by make_video.py). No real-time animations. */
+(() => {
+  const TL = window.TIMELINE;
+  const $ = (s, r = document) => r.querySelector(s);
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const prog = (t, start, dur) => clamp((t - start) / dur);
+  const ease = {
+    out: k => 1 - Math.pow(1 - k, 3),
+    inOut: k => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2),
+    back: k => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); },
+  };
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const fmt = s => esc(s).replace(/\*(.+?)\*/g, '<span class="hl">$1</span>');
+  const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const set = (e, o, y = 0, s = 1) => { e.style.opacity = o; e.style.transform = `translateY(${y}px) scale(${s})`; };
+  const pop = (e, k) => { const b = ease.back(clamp(k)); e.style.opacity = clamp(k * 2.2); e.style.transform = `scale(${lerp(0.4, 1, b)})`; };
+  const rise = (e, k, dist = 40) => { const o = ease.out(clamp(k)); set(e, o, (1 - o) * dist); };
+
+  function visual(v, size) {
+    const box = h('div', 'vis');
+    box.style.width = box.style.height = size + 'px';
+    if (!v) return box;
+    let kind = 'icon', val = v;
+    if (typeof v === 'object') { if (v.emoji) { kind = 'emoji'; val = v.emoji; } else val = v.icon; }
+    else if (v.startsWith('emoji:')) { kind = 'emoji'; val = v.slice(6); }
+    else if (v.startsWith('icon:')) val = v.slice(5);
+    else if (/[^\x00-\x7F]/.test(v)) kind = 'emoji';
+    if (kind === 'emoji') { const s = h('span', 'emoji' + (TL.emojiStyle === 'color' ? '' : ' tint'), esc(val)); s.style.fontSize = Math.round(size * 0.82) + 'px'; box.appendChild(s); }
+    else box.innerHTML = (TL.icons && TL.icons[val]) || (TL.icons && TL.icons['sparkles']) || '';
+    return box;
+  }
+
+  // start time (scene-local) of sentence k; fallback = fraction of scene
+  function at(p, k, d, frac) { return (p.sent && p.sent[k] != null) ? p.sent[k] : frac * d; }
+
+  function numberFmt(n, decimals, lang) {
+    return Number(n).toLocaleString(lang === 'de' ? 'de-DE' : 'en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  }
+
+  /* ---------------- scene builders ---------------- */
+  const SCENES = {
+    hook(p, d) {
+      const root = h('div', 'scene');
+      const ring = h('div', 'ring'); const sz = p.size || 380; ring.style.width = ring.style.height = sz + 'px';
+      const halo = h('div', 'halo'); ring.appendChild(halo);
+      const v = visual(p.visual, Math.round(sz * 0.55)); ring.appendChild(v);
+      const title = h('div', 'title' + (p.titleSize ? ' ' + p.titleSize : ''), fmt(p.title));
+      const sub = p.subtitle ? h('div', 'sub', fmt(p.subtitle)) : null;
+      root.append(ring, title); if (sub) root.append(sub);
+      return { root, update(t) {
+        pop(ring, prog(t, 0, 0.7));
+        const pulse = 1 + 0.06 * Math.sin(t * 2.6);
+        halo.style.transform = `scale(${pulse})`; halo.style.opacity = 0.45 + 0.25 * Math.sin(t * 2.6);
+        v.style.transform = `translateY(${Math.sin(t * 1.8) * 8}px) rotate(${Math.sin(t * 1.2) * 3}deg)`;
+        rise(title, prog(t, 0.25, 0.6));
+        if (sub) rise(sub, prog(t, 0.7, 0.6));
+      } };
+    },
+
+    counter(p, d) {
+      const root = h('div', 'scene');
+      const v = p.visual ? visual(p.visual, 200) : null;
+      const num = h('div', 'num');
+      const label = p.label ? h('div', 'label', fmt(p.label)) : null;
+      const sub = p.sub ? h('div', 'sub', fmt(p.sub)) : null;
+      if (v) root.append(v); root.append(num); if (label) root.append(label); if (sub) root.append(sub);
+      const from = p.from ?? 0, to = p.value, dec = p.decimals ?? 0;
+      const countDur = Math.min(2.4, Math.max(1.0, d * 0.45));
+      return { root, update(t) {
+        if (v) pop(v, prog(t, 0, 0.6));
+        rise(num, prog(t, 0.1, 0.5));
+        const k = ease.out(prog(t, 0.2, countDur));
+        const val = lerp(from, to, k);
+        num.innerHTML = `${p.prefix ? `<span class="affix">${esc(p.prefix)}</span>` : ''}${numberFmt(val, dec, TL.lang)}${p.suffix ? `<span class="affix">${esc(p.suffix)}</span>` : ''}`;
+        if (label) rise(label, prog(t, 0.5, 0.6));
+        if (sub) rise(sub, prog(t, 0.9, 0.6));
+      } };
+    },
+
+    icons(p, d) {
+      const root = h('div', 'scene');
+      const n = p.count || 3;
+      const size = n <= 3 ? 230 : n <= 8 ? 170 : n <= 15 ? 130 : 100;
+      const grid = h('div', 'grid'); grid.style.gap = (n <= 8 ? 34 : 22) + 'px';
+      const cells = [];
+      for (let i = 0; i < n; i++) {
+        const c = h('div', 'cell'); c.style.width = c.style.height = size + 'px'; c.style.borderRadius = Math.round(size * 0.26) + 'px';
+        const vis = (p.visuals && p.visuals[i]) || p.visual;
+        c.appendChild(visual(vis, Math.round(size * 0.6))); grid.appendChild(c); cells.push(c);
+      }
+      // steps: [{highlight:[..], label:".."}] – each step starts with the matching sentence of the narration
+      const stagger = Math.min(0.28, (d * 0.4) / n);
+      const steps = (p.steps || [{ highlight: p.highlight, label: p.label }]).map((st, i) => ({
+        hl: st.highlight ? new Set(st.highlight) : null,
+        at: i === 0 ? (p.highlightAt != null ? p.highlightAt * d : Math.min(d * 0.5, 0.3 + n * stagger + 0.3)) : at(p, st.sentence ?? i, d, i / (p.steps.length)),
+        label: st.label ? h('div', 'label', fmt(st.label)) : null,
+      }));
+      const labels = h('div'); labels.style.cssText = 'position:relative;width:900px;height:150px';
+      steps.forEach(st => { if (st.label) { st.label.style.cssText = 'position:absolute;left:0;right:0;top:0;margin:auto'; labels.appendChild(st.label); } });
+      root.append(grid, labels);
+      return { root, update(t) {
+        let cur = 0; steps.forEach((st, i) => { if (t >= st.at) cur = i; });
+        const st = steps[cur];
+        cells.forEach((c, i) => {
+          pop(c, prog(t, 0.05 + i * stagger, 0.45));
+          if (t < steps[0].at) { c.classList.remove('on'); return; }
+          const on = st.hl ? st.hl.has(i) : true;
+          c.classList.toggle('on', on);
+          if (st.hl && !on) c.style.opacity = 0.35;
+          if (on && st.hl) c.style.transform = `scale(${1 + 0.05 * Math.sin((t - st.at) * 4)})`;
+        });
+        steps.forEach((s2, i) => {
+          if (!s2.label) return;
+          const showFrom = i === 0 ? 0.25 + n * stagger * 0.5 : s2.at;
+          const k = i === cur ? prog(t, showFrom, 0.45) : 0;
+          rise(s2.label, k, 24);
+        });
+      } };
+    },
+
+    compare(p, d) {
+      const root = h('div', 'scene');
+      const title = p.title ? h('div', 'title sm', fmt(p.title)) : null;
+      const wrap = h('div', 'bars');
+      const max = p.max || Math.max(...p.items.map(i => i.value));
+      const rows = p.items.map(it => {
+        const row = h('div', 'bar-row' + (it.dim ? ' dim' : ''));
+        const head = h('div', 'bar-head');
+        const name = h('div', 'name'); if (it.visual) name.appendChild(visual(it.visual, 64)); name.appendChild(h('span', null, fmt(it.label)));
+        const val = h('div', 'val');
+        head.append(name, val);
+        const track = h('div', 'bar-track'); const fill = h('div', 'bar-fill'); track.appendChild(fill);
+        row.append(head, track); wrap.appendChild(row);
+        return { row, val, fill, it };
+      });
+      if (title) root.append(title); root.append(wrap);
+      const stagger = Math.min(0.6, (d * 0.45) / rows.length);
+      return { root, update(t) {
+        if (title) rise(title, prog(t, 0, 0.5));
+        rows.forEach((r, i) => {
+          const st = p.sync ? at(p, i, d, 0.1 + i * 0.3) : 0.2 + i * stagger;
+          rise(r.row, prog(t, st, 0.45));
+          const k = ease.out(prog(t, st + 0.2, 1.2));
+          r.fill.style.width = Math.max(2, (r.it.value / max) * 100 * k) + '%';
+          const shown = r.it.display != null && k >= 1 ? r.it.display : numberFmt(r.it.value * k, r.it.decimals ?? 0, TL.lang) + (r.it.unit ? ' ' + r.it.unit : (p.unit ? ' ' + p.unit : ''));
+          r.val.textContent = shown;
+        });
+      } };
+    },
+
+    scale(p, d) {
+      const root = h('div', 'scene');
+      const title = p.title ? h('div', 'title sm', fmt(p.title)) : null;
+      const area = h('div', 'circles');
+      const items = p.items;
+      const maxR = p.maxRadius || 250;
+      const vmax = Math.max(...items.map(i => i.value));
+      const radius = v => Math.max(10, p.mode === 'diameter' ? (v / vmax) * maxR : Math.sqrt(v / vmax) * maxR);
+      const rs = items.map(i => radius(i.value));
+      const gap = 60; const total = rs.reduce((a, r) => a + 2 * r, 0) + gap * (items.length - 1);
+      let x = (900 - total) / 2; const base = 470;
+      const parts = items.map((it, i) => {
+        const r = rs[i];
+        const c = h('div', 'circle'); c.style.width = c.style.height = 2 * r + 'px'; c.style.left = x + 'px'; c.style.top = base - 2 * r + 'px';
+        if (it.visual && r > 50) c.appendChild(visual(it.visual, Math.round(r * 1.0)));
+        const lab = h('div', 'circle-label', `${fmt(it.label)}${it.sub ? `<small>${fmt(it.sub)}</small>` : ''}`);
+        lab.style.left = (x + r - 210) + 'px'; lab.style.top = (base + 30) + 'px';
+        area.append(c, lab); x += 2 * r + gap;
+        return { c, lab };
+      });
+      if (title) root.append(title); root.append(area);
+      const stagger = Math.min(0.9, (d * 0.5) / items.length);
+      return { root, update(t) {
+        if (title) rise(title, prog(t, 0, 0.5));
+        parts.forEach((pt, i) => {
+          const st = p.sync ? at(p, i, d, 0.1 + i * 0.3) : 0.2 + i * stagger;
+          const k = prog(t, st, 0.8); const b = ease.back(k);
+          pt.c.style.opacity = clamp(k * 2); pt.c.style.transform = `scale(${lerp(0.2, 1, b)})`; pt.c.style.transformOrigin = '50% 100%';
+          rise(pt.lab, prog(t, st + 0.3, 0.5), 20);
+        });
+      } };
+    },
+
+    timeline(p, d) {
+      const root = h('div', 'scene');
+      const title = p.title ? h('div', 'title sm', fmt(p.title)) : null;
+      const tl = h('div', 'tl');
+      const H = p.height || 760; tl.style.height = H + 'px';
+      const line = h('div', 'line'); tl.appendChild(line);
+      const items = p.items;
+      const hasVal = items.every(i => typeof i.value === 'number');
+      const vmin = hasVal ? Math.min(...items.map(i => i.value)) : 0, vmax = hasVal ? Math.max(...items.map(i => i.value)) : 1;
+      const top = 50, bot = H - 50;
+      const yOf = (i) => hasVal ? lerp(top, bot, (items[i].value - vmin) / ((vmax - vmin) || 1)) : lerp(top, bot, items.length > 1 ? i / (items.length - 1) : 0.5);
+      const pts = items.map((it, i) => {
+        const pt = h('div', 'pt'); pt.style.top = yOf(i) + 'px'; pt.style.left = '96px';
+        const dw = h('div', 'dotw'); dw.appendChild(h('div', 'd'));
+        pt.append(dw, h('div', 'txt', `${fmt(it.label)}${it.sub ? `<small>${fmt(it.sub)}</small>` : ''}`));
+        tl.appendChild(pt); return pt;
+      });
+      const spans = (p.spans || []).map(sp => {
+        const y1 = yOf(sp.from), y2 = yOf(sp.to);
+        const s = h('div', 'span'); s.style.top = (y1 + 46) + 'px'; s.style.left = '150px';
+        const br = h('div', 'br'); br.style.height = Math.max(20, y2 - y1 - 92) + 'px';
+        s.append(br, h('div', 'sl', fmt(sp.label))); tl.appendChild(s); return s;
+      });
+      if (title) root.append(title); root.append(tl);
+      const stagger = Math.min(0.9, (d * 0.45) / items.length);
+      const spanStart = 0.5 + items.length * stagger;
+      const spanStagger = spans.length ? Math.min(1.2, Math.max(0.4, (d - spanStart - 0.5) / spans.length)) : 0;
+      return { root, update(t) {
+        if (title) rise(title, prog(t, 0, 0.5));
+        const lk = ease.inOut(prog(t, 0.1, 0.9)); line.style.transform = `scaleY(${lk})`;
+        pts.forEach((e, i) => { const k = ease.out(prog(t, p.sync ? at(p, i, d, 0.1 + i * 0.2) : 0.3 + i * stagger, 0.5)); e.style.opacity = k; e.style.transform = `translateY(-50%) translateX(${(1 - k) * 30}px)`; });
+        spans.forEach((s, i) => { const k = ease.out(prog(t, (p.spans[i].sentence != null) ? at(p, p.spans[i].sentence, d, 0.7) : spanStart + i * spanStagger, 0.5)); s.style.opacity = k; s.style.transform = `translateX(${(1 - k) * 24}px)`; });
+      } };
+    },
+
+    split(p, d) {
+      const root = h('div', 'scene');
+      const title = p.title ? h('div', 'title sm', fmt(p.title)) : null;
+      const sp = h('div', 'split');
+      const mk = (side) => {
+        const s = h('div', 'side');
+        if (side.visual) s.appendChild(visual(side.visual, 150));
+        s.appendChild(h('div', 't', fmt(side.title)));
+        if (side.sub) s.appendChild(h('div', 's', fmt(side.sub)));
+        const badge = h('div', 'badge'); badge.style.opacity = 0; s.appendChild(badge);
+        return { s, badge };
+      };
+      const L = mk(p.left), R = mk(p.right);
+      const vs = h('div', 'vs', esc(p.vs || 'VS'));
+      sp.append(L.s, R.s, vs);
+      if (title) root.append(title); root.append(sp);
+      const vAt = p.verdictSentence != null ? at(p, p.verdictSentence, d, 0.6) : (p.verdictAt ?? 0.6) * d;
+      return { root, update(t) {
+        if (title) rise(title, prog(t, 0, 0.5));
+        rise(L.s, prog(t, 0.2, 0.5), 60); rise(R.s, prog(t, 0.55, 0.5), 60); pop(vs, prog(t, 0.4, 0.5));
+        if (p.verdict) {
+          const on = t >= vAt; const k = prog(t, vAt, 0.4);
+          const win = p.verdict === 'left' ? L : R, lose = p.verdict === 'left' ? R : L;
+          win.s.classList.toggle('win', on); lose.s.classList.toggle('lose', on);
+          win.badge.className = 'badge ok'; win.badge.textContent = '✓'; lose.badge.className = 'badge no'; lose.badge.textContent = '✕';
+          pop(win.badge, k); pop(lose.badge, k);
+        }
+      } };
+    },
+
+    list(p, d) {
+      const root = h('div', 'scene');
+      const title = p.title ? h('div', 'title sm', fmt(p.title)) : null;
+      const list = h('div', 'list');
+      const rows = p.items.map(it => {
+        const r = h('div', 'item');
+        if (it.visual) { const ic = h('div', 'ic'); ic.appendChild(visual(it.visual, 62)); r.appendChild(ic); }
+        r.appendChild(h('div', 't', fmt(it.text))); list.appendChild(r); return r;
+      });
+      if (title) root.append(title); root.append(list);
+      const stagger = Math.min(1.2, (d * 0.7) / rows.length);
+      return { root, update(t) {
+        if (title) rise(title, prog(t, 0, 0.5));
+        rows.forEach((r, i) => rise(r, prog(t, p.sync ? at(p, i, d, 0.1 + i * 0.2) : 0.2 + i * stagger, 0.5), 50));
+      } };
+    },
+
+    text(p, d) {
+      const root = h('div', 'scene');
+      const v = p.visual ? visual(p.visual, p.visualSize || 220) : null;
+      const title = h('div', 'title ' + (p.size || 'md'), fmt(p.text));
+      const sub = p.sub ? h('div', 'sub', fmt(p.sub)) : null;
+      if (v) root.append(v); root.append(title); if (sub) root.append(sub);
+      return { root, update(t) {
+        if (v) { pop(v, prog(t, 0, 0.6)); v.style.transform += ` translateY(${Math.sin(t * 1.8) * 6}px)`; }
+        rise(title, prog(t, 0.2, 0.6)); if (sub) rise(sub, prog(t, 0.7, 0.6));
+      } };
+    },
+
+    outro(p, d) {
+      const root = h('div', 'scene');
+      const v = visual(p.visual || 'sparkles', 170);
+      const title = h('div', 'title md', fmt(p.title));
+      const sub = p.sub ? h('div', 'sub', fmt(p.sub)) : null;
+      const btn = h('div', 'follow', `${(TL.icons && TL.icons['bell']) || ''}<span>${fmt(p.cta)}</span>`);
+      root.append(v, title); if (sub) root.append(sub); root.append(btn);
+      return { root, update(t) {
+        pop(v, prog(t, 0, 0.6));
+        rise(title, prog(t, 0.2, 0.6)); if (sub) rise(sub, prog(t, 0.5, 0.6));
+        const k = prog(t, 0.8, 0.6); pop(btn, k);
+        if (k >= 1) btn.style.transform = `scale(${1 + 0.035 * Math.sin((t - 1.4) * 4)})`;
+      } };
+    },
+  };
+
+  /* ---------------- background ---------------- */
+  const canvas = $('#bg'); canvas.width = 1080; canvas.height = 1920; const ctx = canvas.getContext('2d');
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const particles = Array.from({ length: 70 }, () => ({ x: rnd() * 1080, y: rnd() * 1920, r: 1 + rnd() * 2.6, sp: 8 + rnd() * 22, ph: rnd() * 6.28, a: 0.2 + rnd() * 0.5 }));
+  const blobs = [
+    { x: 300, y: 600, r: 620, c: '37,99,235', a: 0.30, fx: 0.11, fy: 0.07 },
+    { x: 820, y: 1250, r: 560, c: '14,165,233', a: 0.20, fx: 0.08, fy: 0.12 },
+    { x: 540, y: 1700, r: 700, c: '30,64,175', a: 0.22, fx: 0.06, fy: 0.05 },
+  ];
+  function drawBg(t) {
+    const g = ctx.createRadialGradient(540, 760, 50, 540, 900, 1500);
+    g.addColorStop(0, '#0b2150'); g.addColorStop(0.45, '#061433'); g.addColorStop(1, '#01040b');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1920);
+    for (const b of blobs) {
+      const x = b.x + Math.sin(t * b.fx * 6.28) * 120, y = b.y + Math.cos(t * b.fy * 6.28) * 90;
+      const rg = ctx.createRadialGradient(x, y, 0, x, y, b.r);
+      rg.addColorStop(0, `rgba(${b.c},${b.a})`); rg.addColorStop(1, `rgba(${b.c},0)`);
+      ctx.fillStyle = rg; ctx.fillRect(0, 0, 1080, 1920);
+    }
+    // faint grid
+    ctx.strokeStyle = 'rgba(120,170,255,0.045)'; ctx.lineWidth = 1;
+    const off = (t * 12) % 90;
+    for (let y = -90 + off; y < 1920; y += 90) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1080, y); ctx.stroke(); }
+    for (let x = 0; x < 1080; x += 90) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 1920); ctx.stroke(); }
+    for (const p of particles) {
+      const y = ((p.y - t * p.sp) % 1920 + 1920) % 1920; const x = p.x + Math.sin(t * 0.6 + p.ph) * 14;
+      const a = p.a * (0.6 + 0.4 * Math.sin(t * 1.7 + p.ph));
+      ctx.beginPath(); ctx.arc(x, y, p.r, 0, 6.283); ctx.fillStyle = `rgba(170,210,255,${a})`; ctx.fill();
+    }
+    const v = ctx.createRadialGradient(540, 960, 600, 540, 960, 1250);
+    v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.55)');
+    ctx.fillStyle = v; ctx.fillRect(0, 0, 1080, 1920);
+  }
+
+  /* ---------------- build ---------------- */
+  $('#kicker').textContent = TL.header.kicker;
+  $('#cat').textContent = TL.header.category ? '· ' + TL.header.category : '';
+  $('#brand').textContent = TL.brand || '';
+  const host = $('#scenes');
+  const built = TL.scenes.map(sc => {
+    const b = SCENES[sc.type] ? SCENES[sc.type](sc.p, sc.end - sc.start) : SCENES.text({ text: sc.type }, sc.end - sc.start);
+    host.appendChild(b.root); return { ...b, sc };
+  });
+
+  const capBox = $('#captions'); let capIdx = -1; let capWords = [];
+  function renderCaptions(t) {
+    const caps = TL.captions; let idx = -1;
+    for (let i = 0; i < caps.length; i++) { if (t >= caps[i].s && t < caps[i].hold) { idx = i; break; } }
+    if (idx !== capIdx) {
+      capIdx = idx; capBox.innerHTML = '';
+      if (idx >= 0) {
+        const chunk = h('div', 'chunk');
+        capWords = caps[idx].words.map((w, i) => { const s = h('span', 'w', esc(w.t)); chunk.appendChild(s); if (i < caps[idx].words.length - 1) chunk.appendChild(document.createTextNode(' ')); return s; });
+        capBox.appendChild(chunk);
+      } else capWords = [];
+    }
+    if (idx >= 0) {
+      const c = caps[idx];
+      const k = ease.out(prog(t, c.s, 0.18));
+      capBox.firstChild.style.opacity = k; capBox.firstChild.style.transform = `translateY(${(1 - k) * 16}px)`;
+      c.words.forEach((w, i) => { capWords[i].className = 'w ' + (t >= w.e ? 'past' : t >= w.s ? 'now' : 'future'); });
+    }
+  }
+
+  window.renderAt = function (t) {
+    drawBg(t);
+    $('#progress i').style.width = (clamp(t / TL.duration) * 100) + '%';
+    const hk = ease.out(prog(t, 0, 0.6)); $('#header').style.opacity = hk; $('#header').style.transform = `translateY(${(1 - hk) * -20}px)`;
+    for (const b of built) {
+      const { start, end } = b.sc;
+      if (t < start - 0.01 || t > end + 0.01) { b.root.style.opacity = 0; b.root.style.display = 'none'; continue; }
+      b.root.style.display = 'flex';
+      const lt = t - start;
+      const fin = ease.out(clamp(lt / 0.3)), fout = clamp((end - t) / 0.22);
+      b.root.style.opacity = Math.min(fin, fout);
+      b.root.style.transform = `translateY(${(1 - fin) * 30 - (1 - fout) * 30}px)`;
+      b.update(lt);
+    }
+    renderCaptions(t);
+  };
+
+  window.PLAYER_READY = document.fonts.ready.then(() => { window.renderAt(0); return true; });
+
+  // Preview mode in a normal browser: ?play
+  if (location.search.includes('play')) {
+    const t0 = performance.now(); const loop = () => { const t = (performance.now() - t0) / 1000 % TL.duration; window.renderAt(t); requestAnimationFrame(loop); }; loop();
+  }
+})();

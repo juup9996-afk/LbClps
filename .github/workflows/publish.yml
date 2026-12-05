@@ -1,0 +1,79 @@
+name: TikTok posten
+run-name: "Posten ${{ inputs.video_id || '(Zeitplan-Prüfung)' }}"
+
+on:
+  workflow_dispatch:        # wird von der Webseite direkt nach dem Swipe gestartet
+    inputs:
+      video_id:
+        description: "Video-ID (nur zur Info – es werden alle fälligen Videos gepostet)"
+        required: false
+        default: ""
+  schedule:
+    - cron: "7,22,37,52 * * * *"   # alle 15 Min.: Posts mit fester Uhrzeit (Post = Zeit) & Nachzügler
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tiktok-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: App-Status (Branch app-state) holen
+        id: state
+        run: |
+          if git fetch --depth=1 origin app-state:app-state 2>/dev/null; then
+            git worktree add state app-state
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Noch kein Branch app-state – die Webseite legt ihn beim ersten Swipe an."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-python@v5
+        if: steps.state.outputs.ok == 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Abhängigkeiten
+        if: steps.state.outputs.ok == 'true'
+        run: pip install --quiet requests cryptography
+
+      - name: Fällige Videos posten
+        if: steps.state.outputs.ok == 'true'
+        id: post
+        continue-on-error: true
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_TOKEN_KEY: ${{ secrets.TIKTOK_TOKEN_KEY }}
+        run: python scripts/publish.py --state-dir state --docs docs
+
+      - name: Ergebnis speichern
+        if: steps.state.outputs.ok == 'true'
+        working-directory: state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A publish-log.json tiktok-account.json tiktok-token.enc 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Nichts zu speichern"; exit 0; fi
+          git commit -m "Upload-Status aktualisiert"
+          for i in 1 2 3 4 5; do
+            git push origin HEAD:app-state && exit 0
+            sleep $((i * 3)); git pull --rebase origin app-state
+          done
+          exit 1
+
+      - name: Fehler melden
+        if: steps.post.outcome == 'failure'
+        run: |
+          echo "::error::Mindestens ein Video konnte nicht gepostet werden – Details in der App unter „Gepostet“ oder im Log oben."
+          exit 1

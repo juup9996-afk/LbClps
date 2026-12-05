@@ -1,0 +1,286 @@
+{
+  "updatedAt": "2026-12-05T07:00:00+00:00",
+  "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
+  "items": [
+    {
+      "id": "2026-12-05-1",
+      "date": "2026-12-05",
+      "slot": 1,
+      "time": "08:00",
+      "category": {
+        "de": "Tiere",
+        "en": "Animals"
+      },
+      "topic": {
+        "de": "Der Oktopus hat drei Herzen",
+        "en": "The octopus has three hearts"
+      },
+      "facts": "Zwei Kiemenherzen + ein Körperherz, blaues Blut, Herz setzt beim Schwimmen kurz aus",
+      "visualIdea": "Icons (3 Herzen), Tropfen, Schwimmen vs. Krabbeln",
+      "sources": [
+        "https://www.livescience.com/how-many-hearts-does-an-octopus-have"
+      ],
+      "status": "produced"
+    },
+    {
+      "id": "2026-12-05-2",
+      "date": "2026-12-05",
+      "slot": 2,
+      "time": "17:00",
+      "category": {
+        "de": "Weltall",
+        "en": "Space"
+      },
+      "topic": {
+        "de": "Auf der Venus ist ein Tag länger als ein Jahr",
+        "en": "On Venus a day is longer than a year"
+      },
+      "facts": "Drehung 243 Erdtage, Umlauf 225; dreht rückwärts; Sonnentag ~117 Erdtage",
+      "visualIdea": "Balkenvergleich 243 vs 225, Sonnenaufgang im Westen",
+      "sources": [
+        "https://spaceplace.nasa.gov/all-about-venus/"
+      ],
+      "status": "produced"
+    },
+    {
+      "id": "2026-12-06-1",
+      "date": "2026-12-06",
+      "slot": 1,
+      "time": "08:00",
+      "category": {
+        "de": "Geschichte",
+        "en": "History"
+      },
+      "topic": {
+        "de": "Kleopatra lebte näher an der Mondlandung als am Pyramidenbau",
+        "en": "Cleopatra lived closer to the Moon landing than to the pyramids"
+      },
+      "facts": "Cheops-Pyramide ~2560 v. Chr., Kleopatra 69–30 v. Chr., Apollo 11 1969",
+      "visualIdea": "Zeitstrahl mit proportionalen Abständen + Klammern ≈2.500 vs ≈2.000 Jahre",
+      "sources": [
+        "https://www.worldatlas.com/articles/so-cleopatra-lived-closer-in-time-to-the-first-lunar-landing-than-the-great-pyramids.html"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "2026-12-06-2",
+      "date": "2026-12-06",
+      "slot": 2,
+      "time": "17:00",
+      "category": {
+        "de": "Natur",
+        "en": "Nature"
+      },
+      "topic": {
+        "de": "Bananen sind Beeren – Erdbeeren nicht",
+        "en": "Bananas are berries – strawberries aren't"
+      },
+      "facts": "Botanische Beere: aus einem Fruchtknoten, Samen im Fruchtfleisch; Erdbeere = Sammelnussfrucht",
+      "visualIdea": "Split: Banane ✓ vs Erdbeere ✕, Liste weiterer 'Beeren' (Gurke, Tomate)",
+      "sources": [],
+      "status": "planned"
+    },
+    {
+      "id": "2026-12-07-1",
+      "date": "2026-12-07",
+      "slot": 1,
+      "time": "08:00",
+      "category": {
+        "de": "Evolution",
+        "en": "Evolution"
+      },
+      "topic": {
+        "de": "Haie sind älter als Bäume",
+        "en": "Sharks are older than trees"
+      },
+      "facts": "Hai-Schuppen ~450 Mio. Jahre (umstritten, sicher ~420), erste Bäume ~385–390 Mio. Jahre",
+      "visualIdea": "Zeitstrahl in Mio. Jahren, Hai- und Baum-Icon",
+      "sources": [
+        "https://www.livescience.com/animals/sharks/are-sharks-really-older-than-trees"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "2026-12-07-2",
+      "date": "2026-12-07",
+      "slot": 2,
+      "time": "17:00",
+      "category": {
+        "de": "Tiere",
+        "en": "Animals"
+      },
+      "topic": {
+        "de": "Wombats machen würfelförmigen Kot",
+        "en": "Wombats poop cubes"
+      },
+      "facts": "Form entsteht im letzten Darmabschnitt durch steife/flexible Darmwand-Zonen (Georgia Tech, 2018)",
+      "visualIdea": "Würfel-Icons, Darm als Linie mit steifen/flexiblen Zonen",
+      "sources": [
+        "https://www.pbs.org/wgbh/nova/article/wombats-poop-cubes"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "2026-12-08-1",
+      "date": "2026-12-08",
+      "slot": 1,
+      "time": "08:00",
+      "category": {
+        "de": "Physik",
+        "en": "Physics"
+      },
+      "topic": {
+        "de": "Ein Blitz ist heißer als die Sonnenoberfläche",
+        "en": "Lightning is hotter than the Sun's surface"
+      },
+      "facts": "Blitzkanal ~30.000 °C vs. Sonnenoberfläche ~5.500 °C (≈5×)",
+      "visualIdea": "Balkenvergleich Temperaturen, Zähler",
+      "sources": [
+        "https://www.weather.gov/safety/lightning-science-overview"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "2026-12-08-2",
+      "date": "2026-12-08",
+      "slot": 2,
+      "time": "17:00",
+      "category": {
+        "de": "Essen",
+        "en": "Food"
+      },
+      "topic": {
+        "de": "Honig verdirbt (fast) nie",
+        "en": "Honey (almost) never spoils"
+      },
+      "facts": "Wenig Wasser, sauer, Wasserstoffperoxid; essbarer Honig in altägyptischen Gräbern",
+      "visualIdea": "Liste der 3 Gründe, Zähler 3.000 Jahre",
+      "sources": [
+        "https://www.smithsonianmag.com/science-nature/the-science-behind-honeys-eternal-shelf-life-1218690/"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "2026-12-09-1",
+      "date": "2026-12-09",
+      "slot": 1,
+      "time": "08:00",
+      "category": {
+        "de": "Geschichte",
+        "en": "History"
+      },
+      "topic": {
+        "de": "Die Uni Oxford ist älter als das Aztekenreich",
+        "en": "Oxford University is older than the Aztec Empire"
+      },
+      "facts": "Lehre in Oxford ab 1096, Gründung Tenochtitlans 1325",
+      "visualIdea": "Zeitstrahl 1096 → 1325",
+      "sources": [
+        "https://www.ox.ac.uk/about/organisation/history"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "2026-12-09-2",
+      "date": "2026-12-09",
+      "slot": 2,
+      "time": "17:00",
+      "category": {
+        "de": "Physik",
+        "en": "Physics"
+      },
+      "topic": {
+        "de": "Der Eiffelturm wächst im Sommer",
+        "en": "The Eiffel Tower grows in summer"
+      },
+      "facts": "Wärmeausdehnung von Stahl: bis zu ~15 cm (wird bei Produktion verifiziert)",
+      "visualIdea": "Zähler in cm, Thermometer, Turm-Icon",
+      "sources": [],
+      "status": "planned"
+    },
+    {
+      "id": "2026-12-10-1",
+      "date": "2026-12-10",
+      "slot": 1,
+      "time": "08:00",
+      "category": {
+        "de": "Mathe",
+        "en": "Maths"
+      },
+      "topic": {
+        "de": "Mehr Schachpartien als Atome im Universum",
+        "en": "More chess games than atoms in the universe"
+      },
+      "facts": "Shannon-Zahl ~10^120 vs. ~10^80 Atome",
+      "visualIdea": "Kreis-Größenvergleich / Zehnerpotenzen",
+      "sources": [],
+      "status": "planned"
+    },
+    {
+      "id": "2026-12-10-2",
+      "date": "2026-12-10",
+      "slot": 2,
+      "time": "17:00",
+      "category": {
+        "de": "Tiere",
+        "en": "Animals"
+      },
+      "topic": {
+        "de": "Faultiere können 40 Minuten die Luft anhalten",
+        "en": "Sloths can hold their breath for 40 minutes"
+      },
+      "facts": "Herzschlag-Verlangsamung beim Tauchen (wird bei Produktion verifiziert)",
+      "visualIdea": "Zähler 40 Min. vs Mensch ~1 Min.",
+      "sources": [],
+      "status": "planned"
+    },
+    {
+      "id": "2026-12-11-1",
+      "date": "2026-12-11",
+      "slot": 1,
+      "time": "08:00",
+      "category": {
+        "de": "Weltall",
+        "en": "Space"
+      },
+      "topic": {
+        "de": "Ein Zuckerwürfel Neutronenstern wiegt 1 Mrd. Tonnen",
+        "en": "A sugar cube of neutron star weighs a billion tons"
+      },
+      "facts": "Extreme Dichte (NASA)",
+      "visualIdea": "Würfel-Icon, Zähler, Vergleich mit Mount Everest?",
+      "sources": [],
+      "status": "planned"
+    },
+    {
+      "id": "2026-12-11-2",
+      "date": "2026-12-11",
+      "slot": 2,
+      "time": "17:00",
+      "category": {
+        "de": "Körper",
+        "en": "Body"
+      },
+      "topic": {
+        "de": "Deine Nerven sind schneller als ein Rennwagen",
+        "en": "Your nerves are faster than a race car"
+      },
+      "facts": "Schnellste Nervensignale ~120 m/s ≈ 430 km/h",
+      "visualIdea": "Balkenvergleich km/h",
+      "sources": [],
+      "status": "planned"
+    }
+  ],
+  "ideas": [
+    "Warum ist der Himmel blau? (Rayleigh-Streuung)",
+    "Kühe haben beste Freunde (Stress-Studie)",
+    "Ein Tag auf dem Merkur",
+    "Warum Flamingos rosa sind",
+    "Wie viele Bakterien in deinem Körper leben",
+    "Die kürzeste Kriegsdauer der Geschichte (Anglo-Sansibar-Krieg, ~38 Min.)",
+    "Warum wir Gänsehaut bekommen",
+    "Licht der Sonne ist 8 Minuten alt",
+    "Ameisen gesamt vs. Menschen gesamt (Biomasse)",
+    "Wasser kann gleichzeitig kochen und gefrieren (Tripelpunkt)"
+  ]
+}

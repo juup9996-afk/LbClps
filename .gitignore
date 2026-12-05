@@ -1,0 +1,14 @@
+# Generator
+generator/node_modules/
+generator/.models/
+.work/
+__pycache__/
+*.pyc
+
+# Lokaler Betrieb
+.local-state/
+.env
+
+# System
+.DS_Store
+Thumbs.db

@@ -1,0 +1,24 @@
+# Vorlieben & Lernregeln
+
+Diese Regeln stammen aus dem Feedback des Besitzers. Bei jedem neuen Video befolgen.
+Neue Regeln unten anhängen: `- (Datum) Regel – Anlass`.
+
+## Grundauftrag (05.12.2026)
+- Thema: „Random Facts“ / Dinge, die man nicht weiß, aber spannend sind – zur Weiterbildung.
+- Animationen einfach, nicht aufwendig – nur zum Verständnis und zur schönen bildlichen Veranschaulichung.
+- Look: dunkel, blau.
+- Stimme: ruhig, weiblich.
+- 2 Videos pro Tag; Plan für die nächsten Tage sichtbar halten.
+
+## Antworten des Besitzers (05.12.2026)
+- **Englisch zuerst.** Deutsch kommt evtl. später als eigenes, zweites Konto (Einstellung „Video-Sprachen“ auf der Webseite).
+- Name: englisch und „nicht komisch“ → Arbeitsname **Fact Drop** (auf der Webseite änderbar); klein ins Video.
+- Länge wie erfolgreiche kurze Lern-TikToks: 25–35 s, Hook in den ersten 1–2 s.
+- Stimme: **Nr. 2 – Bella** (`af_bella`), Musik: **Ruhig** (`calm`) – vom Besitzer nach den Beispielen gewählt (05.12.2026). Beides auf der Webseite änderbar.
+- Themenmix wie im Plan ist gut.
+- Abgelehnte Videos **nur überarbeiten, wenn Feedback geschrieben wurde.**
+- Produktionszeiten 08:00 und 17:00 (Europe/Berlin), auf der Webseite änderbar.
+- Posten standardmäßig direkt nach dem Swipe; alternativ „Post = Zeit“ (feste Posting-Zeiten).
+
+## Aus Feedback gelernt
+- (noch keine)

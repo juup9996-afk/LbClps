@@ -1,0 +1,169 @@
+{
+  "id": "2026-12-05-1",
+  "date": "2026-12-05",
+  "slot": 1,
+  "version": 1,
+  "topic": {
+    "de": "Der Oktopus hat drei Herzen",
+    "en": "The octopus has three hearts"
+  },
+  "category": {
+    "de": "Tiere",
+    "en": "Animals"
+  },
+  "summary": {
+    "de": "Zwei Kiemenherzen, ein Körperherz, blaues Blut – und beim Schwimmen setzt ein Herz kurz aus.",
+    "en": "Two gill hearts, one body heart, blue blood – and one heart briefly pauses while swimming."
+  },
+  "sources": [
+    {
+      "title": "Live Science – How many hearts does an octopus have?",
+      "url": "https://www.livescience.com/how-many-hearts-does-an-octopus-have"
+    },
+    {
+      "title": "Smithsonian – Ten wild facts about octopuses",
+      "url": "https://www.smithsonianmag.com/science-nature/ten-wild-facts-about-octopuses-they-have-three-hearts-big-brains-and-blue-blood-7625828/"
+    }
+  ],
+  "coverAt": 1.6,
+  "post": {
+    "de": {
+      "title": "Ein Oktopus hat 3 Herzen 🐙💙",
+      "caption": "Ein Oktopus hat drei Herzen 🐙💙 – und eins davon setzt beim Schwimmen kurz aus. Hättest du's gewusst?",
+      "hashtags": [
+        "#wusstestdu",
+        "#fakten",
+        "#oktopus",
+        "#tiere",
+        "#wissen",
+        "#lernenmittiktok"
+      ]
+    },
+    "en": {
+      "title": "An octopus has 3 hearts 🐙💙",
+      "caption": "An octopus has three hearts 🐙💙 – and one of them briefly stops when it swims. Did you know?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#octopus",
+        "#animals",
+        "#science",
+        "#learnontiktok"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "visual": "emoji:🐙",
+      "title": {
+        "de": "Ein Oktopus hat *drei Herzen*",
+        "en": "An octopus has *three hearts*"
+      },
+      "say": {
+        "de": "Wusstest du, dass ein Oktopus drei Herzen hat?",
+        "en": "Did you know that an octopus has three hearts?"
+      }
+    },
+    {
+      "type": "icons",
+      "visual": "heart",
+      "count": 3,
+      "highlightAt": 0.05,
+      "steps": [
+        {
+          "highlight": [
+            0,
+            1
+          ],
+          "label": {
+            "de": "*Zwei* pumpen Blut durch die Kiemen",
+            "en": "*Two* pump blood through the gills"
+          }
+        },
+        {
+          "highlight": [
+            2
+          ],
+          "sentence": 2,
+          "label": {
+            "de": "*Eins* versorgt den ganzen Körper",
+            "en": "*One* supplies the whole body"
+          }
+        }
+      ],
+      "say": {
+        "de": "Zwei kleine Herzen pumpen das Blut durch seine Kiemen. Dort nimmt es frischen Sauerstoff auf. Das dritte, größere Herz schickt das Blut danach durch den ganzen Körper.",
+        "en": "Two small hearts pump blood through its gills. That's where it picks up fresh oxygen. The third, larger heart then sends that blood through the rest of the body."
+      }
+    },
+    {
+      "type": "text",
+      "visual": "droplet",
+      "size": "md",
+      "text": {
+        "de": "Sein Blut ist *blau*",
+        "en": "Its blood is *blue*"
+      },
+      "sub": {
+        "de": "Kupfer statt Eisen transportiert den Sauerstoff",
+        "en": "Copper instead of iron carries the oxygen"
+      },
+      "say": {
+        "de": "Und sein Blut ist blau. Denn bei ihm transportiert ein kupferhaltiges Eiweiß den Sauerstoff, nicht Eisen wie bei uns.",
+        "en": "And its blood is blue. A copper-based protein carries the oxygen, instead of iron like in our blood."
+      }
+    },
+    {
+      "type": "split",
+      "verdict": "right",
+      "left": {
+        "visual": "waves",
+        "title": {
+          "de": "Schwimmen",
+          "en": "Swimming"
+        },
+        "sub": {
+          "de": "Körperherz setzt kurz aus",
+          "en": "Body heart briefly stops"
+        }
+      },
+      "right": {
+        "visual": "footprints",
+        "title": {
+          "de": "Krabbeln",
+          "en": "Crawling"
+        },
+        "sub": {
+          "de": "Herz schlägt ruhig weiter",
+          "en": "Heart keeps beating calmly"
+        }
+      },
+      "say": {
+        "de": "Das Verrückteste: Beim Schwimmen setzt sein Körperherz kurz aus. Vermutlich krabbelt er deshalb lieber über den Meeresboden.",
+        "en": "The wildest part: when it swims, its body heart briefly stops. That's probably why octopuses prefer to crawl along the sea floor."
+      },
+      "verdictSentence": 1
+    },
+    {
+      "type": "outro",
+      "visual": "sparkles",
+      "title": {
+        "de": "Hättest du das *gewusst*?",
+        "en": "Did you *know* that?"
+      },
+      "sub": {
+        "de": "Jeden Tag zwei neue Fakten",
+        "en": "Two new facts every day"
+      },
+      "cta": {
+        "de": "Folgen",
+        "en": "Follow"
+      },
+      "say": {
+        "de": "Folge für jeden Tag zwei neue Fakten.",
+        "en": "Follow for two new facts every day."
+      }
+    }
+  ]
+}
