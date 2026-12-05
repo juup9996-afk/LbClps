@@ -104,6 +104,11 @@ Arbeite die Schritte der Reihe nach ab. Sprache in Commits/Notizen: Deutsch.
 6. **Aufräumen** – Für Videos, die laut `origin/app-state:publish-log.json` seit > 14 Tagen veröffentlicht sind
    oder seit > 14 Tagen `discarded`/durch eine Revision ersetzt wurden: `docs/media/<id>/*.mp4` löschen
    (Cover und Katalogeintrag bleiben; im Katalog `"archived": true` setzen).
+   **Gepostete Videos vorher archivieren** (der Besitzer lädt sie auf der Webseite herunter):
+   `gh release view archiv >/dev/null 2>&1 || gh release create archiv --title "Video-Archiv" --notes "Gepostete Fact-Drop-Videos"`,
+   dann je Sprache `cp docs/media/<id>/<lang>.mp4 /tmp/<id>-<lang>.mp4 && gh release upload archiv /tmp/<id>-<lang>.mp4 --clobber`
+   und im Katalog `langs.<lang>.archiveUrl = "https://github.com/<owner>/<repo>/releases/download/archiv/<id>-<lang>.mp4"` setzen.
+   Klappt der Upload nicht, die MP4 **nicht** löschen.
 
 7. **Speichern** – `git add -A && git commit -m "Video <id>: <Thema>"` und `git push` (bei Konflikt `git pull --rebase`, erneut pushen).
    **Niemals** auf den Branch `app-state` schreiben – der gehört der Webseite und den Actions.

@@ -344,12 +344,31 @@ function syncPlay(card) {
 }
 function toggleInfo(card) {
   const ex = card.querySelector('.info-panel'); if (ex) { ex.remove(); return; }
-  const v = videoById(card.dataset.id); const L = v.langs[langOf(v)];
+  const v = videoById(card.dataset.id); const lang = langOf(v); const L = v.langs[lang];
   const p = html(`<div class="info-panel"><h4>${t('summary')}</h4><p>${esc(pickL(v.summary))}</p>
     <h4>Caption</h4><p>${esc(L.caption)}<br><span style="opacity:.7">${esc((L.hashtags || []).join(' '))}</span></p>
-    <h4>${t('sources')}</h4>${(v.sources || []).map(s => `<p><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.url)}</a></p>`).join('') || '<p>–</p>'}</div>`);
-  p.onclick = e => { if (e.target.tagName !== 'A') p.remove(); };
+    <h4>${t('sources')}</h4>${(v.sources || []).map(s => `<p><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.url)}</a></p>`).join('') || '<p>–</p>'}
+    <p><button class="btn sm dl-btn">${icon('download', 15)}${t('download')}</button></p></div>`);
+  p.querySelector('.dl-btn').onclick = e => { e.stopPropagation(); downloadVideo(v, lang); };
+  p.onclick = e => { if (!e.target.closest('a, button')) p.remove(); };
   card.appendChild(p);
+}
+
+/** file of a video for download: GitHub Pages, or the release archive once the cleanup removed it from the site */
+const videoFile = (v, lang) => v.archived ? v.langs[lang]?.archiveUrl : mediaUrl(v.langs[lang]?.video);
+/** download a video – on phones via the share sheet ("Video sichern" puts it into Photos), else as a file */
+async function downloadVideo(v, lang = langOf(v)) {
+  const url = videoFile(v, lang); const name = `FactDrop-${v.id}-${lang}.mp4`;
+  if (!url) { toast(t('downloadGone')); return; }
+  if (!v.archived && navigator.canShare && matchMedia('(pointer: coarse)').matches) {
+    try {
+      toast(t('downloadPrep'));
+      const file = new File([await (await fetch(url)).blob()], name, { type: 'video/mp4' });
+      if (navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return; }
+    } catch (e) { if (e.name === 'AbortError') return; console.warn('share failed, falling back to download', e); }
+  }
+  const a = document.createElement('a'); a.href = url; a.download = name; a.target = '_blank'; a.rel = 'noopener';
+  document.body.append(a); a.click(); a.remove();
 }
 
 function attachDrag(card) {
@@ -915,6 +934,7 @@ function renderPublished(view) {
       ${s === 'inbox' ? `<div class="line inbox-steps">${icon('inbox', 13)} ${t('inboxSteps')}</div>` : ''}
       <div class="btns">
         ${s === 'inbox' ? `<button class="btn sm primary" data-act="copy">${icon('copy', 15)}${t('copyCaption')}</button>` : ''}
+        <button class="btn sm" data-act="download" ${videoFile(v, post.lang || langOf(v)) ? '' : 'disabled'}>${icon('download', 15)}${t('download')}</button>
         ${s === 'published' && lg.url ? `<a class="btn sm" href="${esc(lg.url)}" target="_blank" rel="noopener">${icon('external-link', 15)}${t('openTikTok')}</a>` : ''}
         ${s === 'failed' ? `<button class="btn sm primary" data-act="retry">${icon('refresh-cw', 15)}${t('retry')}</button>` : ''}
         ${s === 'queued' || s === 'failed' ? `<button class="btn sm" data-act="edit">${icon('pencil', 15)}${t('editFeedback').split(' ')[0] === 'Feedback' ? 'Bearbeiten' : 'Edit'}</button>${it.status ? `<button class="btn sm danger" data-act="withdraw">${icon('undo-2', 15)}${t('undoQueue')}</button>` : ''}` : ''}
@@ -929,6 +949,7 @@ function renderPublished(view) {
         else await commit({ type: 'decide', id: v.id, status: 'queued', post: { ...defaultPost(v, lg.post?.lang), ...(lg.post || {}), scheduleAt: null }, retry: true }, `Erneut posten: ${v.id}`);
         try { await S.store.triggerPublish(v.id); } catch (e) { console.warn(e); } schedulePoll();
       }
+      if (a === 'download') downloadVideo(v, (S.state.items[v.id]?.post || lg.post || {}).lang || langOf(v));
       if (a === 'copy') {
         const post = S.state.items[v.id]?.post || lg.post || {}; const L = v.langs[post.lang || langOf(v)] || v.langs[langOf(v)];
         const text = post.text || `${L.caption || L.title || ''}${(L.hashtags || []).length ? '\n\n' + L.hashtags.join(' ') : ''}`;
