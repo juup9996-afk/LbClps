@@ -89,8 +89,8 @@
     "voices": {
       "en": {
         "provider": "kokoro",
-        "voice": "af_nicole",
-        "speed": 0.9
+        "voice": "bf_emma",
+        "speed": 0.92
       }
     }
   },
@@ -100,7 +100,7 @@
       "at": "2026-12-05T10:12:52.380Z"
     }
   ],
-  "updatedAt": "2026-12-05T10:25:21.444Z",
+  "updatedAt": "2026-12-05T10:25:23.174Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
