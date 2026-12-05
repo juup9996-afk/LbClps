@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T10:14:54+00:00",
+  "updatedAt": "2026-12-05T11:47:49+00:00",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -90,21 +90,24 @@
       "id": "2026-12-07-1",
       "date": "2026-12-07",
       "slot": 1,
-      "time": "08:00",
+      "time": "07:00",
       "category": {
-        "de": "Evolution",
-        "en": "Evolution"
+        "de": "Technik",
+        "en": "Tech"
       },
       "topic": {
-        "de": "Haie sind älter als Bäume",
-        "en": "Sharks are older than trees"
+        "de": "Im Motor des BMW M4 Competition steckt ein 3D-Druck-Teil",
+        "en": "The BMW M4 Competition's engine is built with a 3D-printed part"
       },
-      "facts": "Hai-Schuppen ~450 Mio. Jahre (umstritten, sicher ~420), erste Bäume ~385–390 Mio. Jahre",
-      "visualIdea": "Zeitstrahl in Mio. Jahren, Hai- und Baum-Icon",
+      "facts": "S58-Reihensechszylinder (3,0 l, Biturbo, je nach Version 510–530 PS); der Zylinderkopf wird um einen 3D-gedruckten Sandkern gegossen → Kühlkanäle, die klassisch nicht gießbar wären, und weniger Gewicht",
+      "visualIdea": "Motor-Icon, Schnitt durch den Zylinderkopf mit Kühlkanälen, Zähler bis 510 PS, Split klassischer Guss vs. 3D-Druck-Kern",
       "sources": [
-        "https://www.livescience.com/animals/sharks/are-sharks-really-older-than-trees"
+        "https://www.voxelmatters.com/bmw-s58-engine-3d-printed-cylinder/",
+        "https://www.3dnatives.com/de/bmw-erstellt-zylinderkopf-mit-3d-druck-190220191/amp/",
+        "https://www.slashgear.com/1567986/s58-engine-bmw-what-makes-special/"
       ],
-      "status": "planned"
+      "status": "planned",
+      "requestAt": "2026-12-05T10:12:52.380Z"
     },
     {
       "id": "2026-12-07-2",
@@ -274,6 +277,26 @@
       "facts": "Schnellste Nervensignale ~120 m/s ≈ 430 km/h",
       "visualIdea": "Balkenvergleich km/h",
       "sources": [],
+      "status": "planned"
+    },
+    {
+      "id": "2026-12-12-1",
+      "date": "2026-12-12",
+      "slot": 1,
+      "time": "07:00",
+      "category": {
+        "de": "Evolution",
+        "en": "Evolution"
+      },
+      "topic": {
+        "de": "Haie sind älter als Bäume",
+        "en": "Sharks are older than trees"
+      },
+      "facts": "Hai-Schuppen ~450 Mio. Jahre (umstritten, sicher ~420), erste Bäume ~385–390 Mio. Jahre",
+      "visualIdea": "Zeitstrahl in Mio. Jahren, Hai- und Baum-Icon",
+      "sources": [
+        "https://www.livescience.com/animals/sharks/are-sharks-really-older-than-trees"
+      ],
       "status": "planned"
     }
   ],
