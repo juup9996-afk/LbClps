@@ -108,8 +108,8 @@
     "posting": {
       "mode": "time",
       "times": [
-        "08:03",
-        "17:00"
+        "01:00",
+        "16:30"
       ],
       "privacy": "PUBLIC_TO_EVERYONE",
       "upload": "inbox"
@@ -138,7 +138,7 @@
       "at": "2026-12-05T10:12:52.380Z"
     }
   ],
-  "updatedAt": "2026-12-05T11:25:11.063Z",
+  "updatedAt": "2026-12-05T11:25:13.720Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
