@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T11:47:49+00:00",
+  "updatedAt": "2026-12-05T14:05:57Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -211,7 +211,7 @@
       "id": "2026-12-10-1",
       "date": "2026-12-10",
       "slot": 1,
-      "time": "08:00",
+      "time": "07:00",
       "category": {
         "de": "Mathe",
         "en": "Maths"
@@ -222,8 +222,17 @@
       },
       "facts": "Shannon-Zahl ~10^120 vs. ~10^80 Atome",
       "visualIdea": "Kreis-Größenvergleich / Zehnerpotenzen",
-      "sources": [],
-      "status": "planned"
+      "sources": [
+        {
+          "title": "Wolfram MathWorld – Shannon Number",
+          "url": "https://mathworld.wolfram.com/ShannonNumber.html"
+        },
+        {
+          "title": "Peter Norvig – How many atoms are in the universe?",
+          "url": "https://norvig.com/atoms.html"
+        }
+      ],
+      "status": "produced"
     },
     {
       "id": "2026-12-10-2",

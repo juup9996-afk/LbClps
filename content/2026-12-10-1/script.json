@@ -1,0 +1,163 @@
+{
+  "id": "2026-12-10-1",
+  "date": "2026-12-10",
+  "slot": 1,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Mehr Schachpartien als Atome im Universum",
+    "en": "More chess games than atoms in the universe"
+  },
+  "category": {
+    "de": "Mathe",
+    "en": "Maths"
+  },
+  "summary": {
+    "de": "Schon nach drei Zügen pro Seite gibt es rund 119 Millionen mögliche Partien. Claude Shannon schätzte 1950 die Zahl möglicher Schachpartien auf etwa 10¹²⁰ – das beobachtbare Universum hat nur rund 10⁸⁰ Atome.",
+    "en": "After just three moves each there are about 119 million possible games. In 1950 Claude Shannon estimated around 10¹²⁰ possible chess games – the observable universe has only about 10⁸⁰ atoms."
+  },
+  "sources": [
+    {
+      "title": "Wolfram MathWorld – Shannon Number",
+      "url": "https://mathworld.wolfram.com/ShannonNumber.html"
+    },
+    {
+      "title": "Wikipedia – Shannon number (Shannon 1950, game-tree complexity, OEIS A048987)",
+      "url": "https://en.wikipedia.org/wiki/Shannon_number"
+    },
+    {
+      "title": "Peter Norvig – How many atoms are in the universe?",
+      "url": "https://norvig.com/atoms.html"
+    },
+    {
+      "title": "Live Science – How many atoms are in the observable universe?",
+      "url": "https://www.livescience.com/how-many-atoms-in-universe.html"
+    }
+  ],
+  "coverAt": 1.6,
+  "post": {
+    "de": {
+      "title": "Mehr Schachpartien als Atome im Universum ♟️",
+      "caption": "Es gibt wohl mehr mögliche Schachpartien als Atome im beobachtbaren Universum ♟️🌌 Was ist dein Lieblings-Eröffnungszug?",
+      "hashtags": [
+        "#wusstestdu",
+        "#fakten",
+        "#schach",
+        "#mathe",
+        "#lernenmittiktok"
+      ]
+    },
+    "en": {
+      "title": "More chess games than atoms in the universe ♟️",
+      "caption": "There are probably more possible chess games than atoms in the observable universe ♟️🌌 What's your favorite first move?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#chess",
+        "#math",
+        "#learnontiktok"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "visual": "chess-knight",
+      "titleSize": "sm",
+      "title": {
+        "de": "Es gibt mehr Schachpartien als *Atome* im Universum",
+        "en": "There are more chess games than *atoms* in the universe"
+      },
+      "say": {
+        "de": "Es gibt wohl mehr mögliche Schachpartien als Atome im Universum.",
+        "en": "There are probably more possible chess games than atoms in the universe."
+      }
+    },
+    {
+      "type": "counter",
+      "value": 119,
+      "visual": "chess-pawn",
+      "label": {
+        "de": "mögliche Partien nach nur *3 Zügen* pro Seite",
+        "en": "possible games after just *3 moves* each"
+      },
+      "sub": {
+        "de": "20 erste Züge × 20 Antworten × …",
+        "en": "20 first moves × 20 replies × …"
+      },
+      "say": {
+        "de": "Weiß hat zwanzig erste Züge, Schwarz zwanzig Antworten. Nach drei Zügen pro Seite gibt es schon 119 Millionen mögliche Partien.",
+        "en": "White has twenty first moves, Black twenty replies. After three moves each, there are already 119 million possible games."
+      },
+      "suffix": " million"
+    },
+    {
+      "type": "split",
+      "verdict": "right",
+      "verdictSentence": 1,
+      "left": {
+        "visual": "atom",
+        "title": {
+          "de": "10⁸⁰",
+          "en": "10⁸⁰"
+        },
+        "sub": {
+          "de": "Atome im Universum",
+          "en": "atoms in the universe"
+        }
+      },
+      "right": {
+        "visual": "chess-knight",
+        "title": {
+          "de": "10¹²⁰",
+          "en": "10¹²⁰"
+        },
+        "sub": {
+          "de": "mögliche Schachpartien",
+          "en": "possible chess games"
+        }
+      },
+      "say": {
+        "de": "Das Universum hat etwa zehn hoch achtzig Atome. Claude Shannon schätzte zehn hoch hundertzwanzig Schachpartien.",
+        "en": "The universe has about ten to the eighty atoms. Claude Shannon estimated ten to the one hundred twenty chess games."
+      }
+    },
+    {
+      "type": "text",
+      "visual": "infinity",
+      "size": "md",
+      "text": {
+        "de": "Nicht ein bisschen mehr – *10⁴⁰-mal* mehr",
+        "en": "Not a bit more – *10⁴⁰ times* more"
+      },
+      "sub": {
+        "de": "eine 1 mit 40 Nullen",
+        "en": "a 1 with 40 zeros"
+      },
+      "say": {
+        "de": "Das ist eine Eins mit vierzig Nullen mal mehr.",
+        "en": "That's a one with forty zeros times more."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "chess-king",
+      "title": {
+        "de": "Was ist dein *erster Zug*?",
+        "en": "What's your *first move*?"
+      },
+      "sub": {
+        "de": "Jeden Tag zwei neue Fakten",
+        "en": "Two new facts every day"
+      },
+      "cta": {
+        "de": "Folgen",
+        "en": "Follow"
+      },
+      "say": {
+        "de": "Was ist dein erster Zug? Folge für jeden Tag zwei neue Fakten.",
+        "en": "What's your first move? Follow for two new facts every day."
+      }
+    }
+  ]
+}

@@ -261,7 +261,64 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-10-1",
+      "date": "2026-12-10",
+      "slot": 1,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-05T14:05:52+00:00",
+      "topic": {
+        "de": "Mehr Schachpartien als Atome im Universum",
+        "en": "More chess games than atoms in the universe"
+      },
+      "category": {
+        "de": "Mathe",
+        "en": "Maths"
+      },
+      "summary": {
+        "de": "Schon nach drei Zügen pro Seite gibt es rund 119 Millionen mögliche Partien. Claude Shannon schätzte 1950 die Zahl möglicher Schachpartien auf etwa 10¹²⁰ – das beobachtbare Universum hat nur rund 10⁸⁰ Atome.",
+        "en": "After just three moves each there are about 119 million possible games. In 1950 Claude Shannon estimated around 10¹²⁰ possible chess games – the observable universe has only about 10⁸⁰ atoms."
+      },
+      "sources": [
+        {
+          "title": "Wolfram MathWorld – Shannon Number",
+          "url": "https://mathworld.wolfram.com/ShannonNumber.html"
+        },
+        {
+          "title": "Wikipedia – Shannon number (Shannon 1950, game-tree complexity, OEIS A048987)",
+          "url": "https://en.wikipedia.org/wiki/Shannon_number"
+        },
+        {
+          "title": "Peter Norvig – How many atoms are in the universe?",
+          "url": "https://norvig.com/atoms.html"
+        },
+        {
+          "title": "Live Science – How many atoms are in the observable universe?",
+          "url": "https://www.livescience.com/how-many-atoms-in-universe.html"
+        }
+      ],
+      "coverMs": 1600,
+      "script": "content/2026-12-10-1/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-10-1/en.mp4",
+          "cover": "media/2026-12-10-1/cover-en.jpg",
+          "duration": 30.631,
+          "sizeBytes": 2851902,
+          "title": "More chess games than atoms in the universe ♟️",
+          "caption": "There are probably more possible chess games than atoms in the observable universe ♟️🌌 What's your favorite first move?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#chess",
+            "#math",
+            "#learnontiktok"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-05T11:55:50+00:00"
+  "updatedAt": "2026-12-05T14:05:52+00:00"
 }
