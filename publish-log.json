@@ -27,7 +27,25 @@
       "lang": "en",
       "mode": "inbox",
       "publishId": "v_inbox_file~v2.7715766152252622870"
+    },
+    "2026-12-06-2": {
+      "status": "inbox",
+      "lang": "en",
+      "mode": "inbox",
+      "error": null,
+      "auto": true,
+      "slot": null,
+      "ownTime": "2026-12-05T11:36:00+00:00",
+      "post": {
+        "lang": "en",
+        "text": "To a botanist, a banana is a berry – but a strawberry isn't 🍌🍓 Did you know?\n\n#didyouknow #facts #nature #botany #fruit #learnontiktok",
+        "privacy": "PUBLIC_TO_EVERYONE",
+        "mode": "inbox",
+        "coverMs": 1600
+      },
+      "at": "2026-12-05T11:36:41+00:00",
+      "publishId": "v_inbox_file~v2.7715782119313901590"
     }
   },
-  "updatedAt": "2026-12-05T10:34:00+00:00"
+  "updatedAt": "2026-12-05T11:36:41+00:00"
 }
