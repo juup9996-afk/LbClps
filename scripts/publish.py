@@ -3,6 +3,7 @@
 
 Autopilot ("Post = Zeit" on the website): at every posting time the oldest video the owner has
 not decided on yet is posted automatically – no swipe needed. Swiping left before that keeps it back.
+Own time per video (Plan tab → state.postAt {id: ISO time}): that video goes out exactly then, in both modes.
 
     python3 scripts/publish.py --state-dir state --docs docs [--only <video-id>] [--dry-run]
 
@@ -26,6 +27,7 @@ import tiktok  # noqa: E402
 FINAL = {"published", "inbox"}
 RUNNING = {"uploading", "processing"}
 AUTO_WINDOW_MIN = 90  # a posting time counts as due for this long (GitHub's 15-min cron is often late)
+CUSTOM_WINDOW_H = 12  # an own time per video (Plan tab) is still posted this long after it passed
 
 
 def now_iso() -> str:
@@ -92,37 +94,72 @@ def auto_posts(state: dict, log: dict, videos: dict, docs: Path, now: dt.datetim
     if not slots:
         return []
     items = state.get("items") or {}
-    # times already covered by a video the owner scheduled himself (swipe right in "Post = Zeit")
+    custom = own_times(state, now)
+    # times already covered by a video the owner scheduled himself (swipe right in "Post = Zeit" or own time in the plan)
     taken = [parse_ts(it["post"]["scheduleAt"]) for it in items.values()
-             if it.get("status") == "queued" and (it.get("post") or {}).get("scheduleAt")]
-    langs = settings.get("languages") or ["en"]
-    posting = settings.get("posting") or {}
+             if it.get("status") == "queued" and (it.get("post") or {}).get("scheduleAt")] + list(custom.values())
     cands = [v for v in sorted(videos.values(), key=lambda v: (v.get("date") or "", str(v.get("slot") or ""), v["id"]))
-             if not v.get("archived") and v["id"] not in items and v["id"] not in log["items"]]
+             if not v.get("archived") and v["id"] not in items and v["id"] not in log["items"] and v["id"] not in custom]
     out = []
     for key, at in slots:
         if key in log.get("slots", {}) or any(abs((x - at).total_seconds()) < 600 for x in taken):
             continue
         pick = None
         while cands and not pick:
-            v = cands.pop(0)
-            lang = next((l for l in langs if l in v.get("langs", {})), next(iter(v.get("langs") or {}), None))
-            if lang and (docs / v["langs"][lang]["video"]).exists():
-                pick = (v, lang)
+            pick = auto_post(cands.pop(0), settings, docs)
         if not pick:
             break
-        v, lang = pick
-        L = v["langs"][lang]
-        desc = L.get("caption") or L.get("title") or ""
-        tags = list(L.get("hashtags") or [])
-        out.append((v["id"], {
-            "lang": lang, "description": desc, "hashtags": tags,
-            "text": desc + ("\n\n" + " ".join(tags) if tags else ""),
-            "privacy": posting.get("privacy") or "SELF_ONLY", "mode": posting.get("upload") or "direct",
-            "allowComments": True, "allowDuet": True, "allowStitch": True, "aigc": True,
-            "coverMs": v.get("coverMs", 1000), "auto": True, "slot": key,
-        }))
+        vid, post = pick
+        post["slot"] = key
+        out.append((vid, post))
     return out
+
+
+def own_times(state: dict, now: dt.datetime) -> dict[str, dt.datetime]:
+    """Own posting time per video from the Plan tab (state.postAt) that is still upcoming or at most CUSTOM_WINDOW_H old."""
+    out = {}
+    for vid, at in (state.get("postAt") or {}).items():
+        try:
+            t = parse_ts(at)
+        except (TypeError, ValueError):
+            continue
+        if now - t <= dt.timedelta(hours=CUSTOM_WINDOW_H):
+            out[vid] = t
+    return out
+
+
+def custom_posts(state: dict, log: dict, videos: dict, docs: Path, now: dt.datetime) -> list[tuple[str, dict]]:
+    """Videos whose own time (Plan tab) has come – posted like the Autopilot, in both posting modes."""
+    items = state.get("items") or {}
+    out = []
+    for vid, at in sorted(own_times(state, now).items(), key=lambda x: x[1]):
+        v = videos.get(vid)
+        if at > now or not v or v.get("archived") or vid in items or vid in log["items"]:
+            continue
+        pick = auto_post(v, state.get("settings") or {}, docs)
+        if pick:
+            pick[1]["ownTime"] = at.isoformat()
+            out.append(pick)
+    return out
+
+
+def auto_post(v: dict, settings: dict, docs: Path) -> tuple[str, dict] | None:
+    """Post settings for a video nobody swiped: caption + hashtags of the first active language, privacy/upload from settings."""
+    langs = settings.get("languages") or ["en"]
+    posting = settings.get("posting") or {}
+    lang = next((l for l in langs if l in v.get("langs", {})), next(iter(v.get("langs") or {}), None))
+    if not lang or not (docs / v["langs"][lang]["video"]).exists():
+        return None
+    L = v["langs"][lang]
+    desc = L.get("caption") or L.get("title") or ""
+    tags = list(L.get("hashtags") or [])
+    return v["id"], {
+        "lang": lang, "description": desc, "hashtags": tags,
+        "text": desc + ("\n\n" + " ".join(tags) if tags else ""),
+        "privacy": posting.get("privacy") or "SELF_ONLY", "mode": posting.get("upload") or "direct",
+        "allowComments": True, "allowDuet": True, "allowStitch": True, "aigc": True,
+        "coverMs": v.get("coverMs", 1000), "auto": True, "slot": None,
+    }
 
 
 def main():
@@ -143,10 +180,12 @@ def main():
 
     todo = [(vid, state["items"][vid]["post"]) for vid in due_items(state, log, a.only)]
     if not a.only:
-        todo += auto_posts(state, log, videos, docs, dt.datetime.now(dt.timezone.utc))
+        now = dt.datetime.now(dt.timezone.utc)
+        todo += custom_posts(state, log, videos, docs, now) + auto_posts(state, log, videos, docs, now)
     ids = [vid for vid, _ in todo]
     pending = [vid for vid, lg in log["items"].items() if lg.get("status") == "processing" and lg.get("publishId") and vid not in ids]
-    names = [vid + (" (automatisch " + p["slot"] + ")" if p.get("auto") else "") for vid, p in todo]
+    names = [vid + (f" (eigene Zeit {p['ownTime']})" if p.get("ownTime") else f" (automatisch {p['slot']})" if p.get("auto") else "")
+             for vid, p in todo]
     print(f"{len(todo)} Video(s) zu posten: {names}" + (f" · {len(pending)} in Verarbeitung" if pending else ""))
     if not todo and not pending:
         return 0
@@ -198,8 +237,10 @@ def main():
         extra = {}
         if post.get("auto"):
             # take the posting time right away: a failing video must not pull the next one into the same slot
-            log.setdefault("slots", {})[post["slot"]] = vid
-            extra = dict(auto=True, slot=post["slot"], post={k: post[k] for k in ("lang", "text", "privacy", "mode", "coverMs")})
+            if post.get("slot"):
+                log.setdefault("slots", {})[post["slot"]] = vid
+            extra = dict(auto=True, slot=post.get("slot"), ownTime=post.get("ownTime"),
+                         post={k: post[k] for k in ("lang", "text", "privacy", "mode", "coverMs")})
         try:
             if not v:
                 raise tiktok.TikTokError("Video nicht im Katalog (docs/data/videos.json)")

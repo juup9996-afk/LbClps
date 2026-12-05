@@ -228,6 +228,7 @@ export function mergeState(a, b) {
     const cur = out.items[id];
     if (!cur || (it.updatedAt || '') > (cur.updatedAt || '')) out.items[id] = it;
   }
+  out.postAt = { ...(a?.postAt || {}), ...(b?.postAt || {}) };
   const reqs = [...(a?.requests || []), ...(b?.requests || [])];
   out.requests = reqs.filter((r, i) => reqs.findIndex(x => x.text === r.text) === i);
   return out;

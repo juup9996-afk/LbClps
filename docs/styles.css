@@ -310,3 +310,13 @@ main { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 4px var
 .st-real { width: min(100%, 260px); aspect-ratio: 9 / 16; border-radius: 18px; background: #000; }
 .nav button span { white-space: nowrap; }
 .dimmed { opacity: .4; pointer-events: none; }
+
+/* own posting time per plan item */
+.plan-card .post-when { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 2px 0 4px; font-size: 13.5px; color: var(--muted); }
+.plan-card .post-when > svg { flex: none; }
+.plan-card .post-when.own { color: var(--accent); font-weight: 600; }
+.plan-card .post-when .btn { margin-left: auto; }
+#ptQuick { flex-wrap: wrap; align-self: flex-start; }
+.pt-hint { font-size: 13px; line-height: 1.45; margin: 4px 4px 0; }
+.pt-actions { display: flex; gap: 10px; margin-top: 16px; }
+.pt-actions .btn.primary { flex: 1; }

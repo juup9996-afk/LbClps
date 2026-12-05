@@ -132,6 +132,7 @@ function applyOp(st, op) {
     case 'removeRequest': st.requests = st.requests.filter(r => r.at !== op.at); delete st.items[op.id]; break;
     case 'createNow': st.createRequests = st.createRequests.filter(r => r.id !== op.planId); st.createRequests.push({ id: op.planId, at: op.at }); delete st.items[op.id]; break;
     case 'cancelCreate': st.createRequests = st.createRequests.filter(r => r.id !== op.planId); delete st.items[op.id]; break;
+    case 'postAt': st.postAt ||= {}; if (op.when) st.postAt[op.planId] = op.when; else delete st.postAt[op.planId]; delete st.items[op.id]; break;
     case 'voices': st.settings.voices = { ...(st.settings.voices || {}), ...op.voices }; delete st.items[op.id]; break;
     case 'settings':
       for (const [k, v] of Object.entries(op.patch)) st.settings[k] = (v && typeof v === 'object' && !Array.isArray(v)) ? { ...(st.settings[k] || {}), ...v } : v;
@@ -246,7 +247,7 @@ function renderSwipe(view, banner) {
 
 function buildCard(v, back) {
   const lang = langOf(v); const L = v.langs[lang];
-  const autoAt = back ? null : autoPlan()[v.id];
+  const autoAt = back ? null : autoPlan()[v.id]; const ownAt = autoAt && ownTimes()[v.id];
   const card = html(`<div class="card ${back ? 'back' : ''}" data-id="${v.id}">
       ${back ? `<img class="cover" src="${mediaUrl(L.cover)}" alt="">` : `<video playsinline loop ${S.muted ? 'muted' : ''} preload="auto" poster="${mediaUrl(L.cover)}" src="${mediaUrl(L.video)}"></video>`}
       <div class="stamp yes">${t('stampMatch')}</div><div class="stamp no">${t('stampNope')}</div>
@@ -264,7 +265,7 @@ function buildCard(v, back) {
         <span class="chip">${esc(pickL(v.category))}</span>
         <h3>${esc(pickL(v.topic))}</h3>
         <div class="sub"><span>${dayLabel(v.date)} · ${v.slot === 2 ? t('slot2') : t('slot1')}</span><span>${secs(L.duration || 0)}</span>${v.version > 1 ? `<span>${t('version')} ${v.version}</span>` : ''}</div>
-        ${autoAt ? `<div class="auto-note">${icon('timer', 14)}<span>${t('autoAt').replace('{time}', autoWhen(autoAt))}</span></div>` : ''}
+        ${autoAt ? `<div class="auto-note">${icon(ownAt ? 'calendar-clock' : 'timer', 14)}<span>${t(ownAt ? 'ownAt' : 'autoAt').replace('{time}', autoWhen(autoAt))}</span></div>` : ''}
       </div>
       <div class="seek"><div class="progress"><i></i></div></div>
     </div>`);
@@ -449,22 +450,72 @@ function defaultPost(v, lang = langOf(v)) {
   };
 }
 const slotKey = d => `${isoDay(d)} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-/** Post = Zeit (Autopilot): which posting time each not-yet-rated video will go out at, if nobody swipes */
-function autoPlan() {
-  const cfg = settings(); if (cfg.posting.mode !== 'time') return {};
-  const times = [...new Set(cfg.posting.times || [])].filter(x => /^\d\d:\d\d$/.test(x)).sort();
-  const pend = queue().map(v => v.id); const out = {};
-  if (!times.length || !pend.length) return out;
-  const used = S.log.slots || {};
-  const taken = Object.values(S.state.items || {}).filter(it => it.status === 'queued' && it.post?.scheduleAt).map(it => new Date(it.post.scheduleAt).getTime());
-  const from = Date.now() - 90 * 60e3;  // a missed time is still filled for 90 min (GitHub's timer is often late)
-  for (let d = -1; d < 60 && Object.keys(out).length < pend.length; d++) for (const tm of times) {
-    const [h, m] = tm.split(':').map(Number); const at = new Date(); at.setDate(at.getDate() + d); at.setHours(h, m, 0, 0);
-    if (at.getTime() < from || used[slotKey(at)] || taken.some(x => Math.abs(x - at.getTime()) < 600e3)) continue;
-    const id = pend[Object.keys(out).length]; if (!id) break;
-    out[id] = at;
+/** own posting time per video from the Plan tab (state.postAt) – only for videos nobody has decided on yet (mirrors publish.py) */
+function ownTimes() {
+  const out = {}; const min = Date.now() - 12 * 3600e3;
+  for (const [id, at] of Object.entries(S.state.postAt || {})) {
+    const d = new Date(at);
+    if (isNaN(d) || d.getTime() < min || S.state.items?.[id] || S.log.items?.[id]) continue;
+    out[id] = d;
   }
   return out;
+}
+/** when each not-yet-rated video will go out if nobody swipes: own time (Plan tab), else Post = Zeit (Autopilot) */
+function autoPlan() {
+  const own = ownTimes(); const pendAll = queue().map(v => v.id); const out = {};
+  for (const id of pendAll) if (own[id]) out[id] = own[id];
+  const cfg = settings(); if (cfg.posting.mode !== 'time') return out;
+  const times = [...new Set(cfg.posting.times || [])].filter(x => /^\d\d:\d\d$/.test(x)).sort();
+  const pend = pendAll.filter(id => !own[id]); let n = 0;
+  if (!times.length || !pend.length) return out;
+  const used = S.log.slots || {};
+  const taken = Object.values(S.state.items || {}).filter(it => it.status === 'queued' && it.post?.scheduleAt).map(it => new Date(it.post.scheduleAt).getTime())
+    .concat(Object.values(own).map(d => d.getTime()));
+  const from = Date.now() - 90 * 60e3;  // a missed time is still filled for 90 min (GitHub's timer is often late)
+  for (let d = -1; d < 60 && n < pend.length; d++) for (const tm of times) {
+    const [h, m] = tm.split(':').map(Number); const at = new Date(); at.setDate(at.getDate() + d); at.setHours(h, m, 0, 0);
+    if (at.getTime() < from || used[slotKey(at)] || taken.some(x => Math.abs(x - at.getTime()) < 600e3)) continue;
+    if (n >= pend.length) break;
+    out[pend[n++]] = at;
+  }
+  return out;
+}
+/** sheet: own posting time for one plan item / video */
+function openPostTime(id) {
+  const p = (S.plan.items || []).find(x => x.id === id); const v = videoById(id);
+  const cur = S.state.postAt?.[id] ? new Date(S.state.postAt[id]) : autoPlan()[id];
+  const local = d => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
+  const def = cur && cur > new Date() ? cur : (() => { const d = new Date(Date.now() + 3600e3); d.setMinutes(0, 0, 0); return d; })();
+  const sheet = openSheet(`<div class="sheet-head"><h2>${t('postAtTitle')}</h2><button class="icon-btn" data-close>${icon('x', 20)}</button></div>
+    <p class="muted" style="margin:-6px 0 14px">${esc(pickL((p || v)?.topic) || id)}</p>
+    <div class="group"><div class="set-row col"><input class="input" type="datetime-local" id="ptAt" value="${local(def)}">
+      <div class="seg" id="ptQuick">${[5, 15, 60].map(m => `<button data-m="${m}">${t('postAtIn').replace('{n}', m < 60 ? m + ' Min' : '1 h')}</button>`).join('')}</div></div></div>
+    <p class="muted pt-hint">${v ? t('postAtHint') : t('postAtHintNoVideo')} ${t('postAtMode').replace('{mode}', postUpload() === 'inbox' ? t('postAtModeInbox') : t('postAtModeDirect'))}</p>
+    <div class="pt-actions">
+      ${S.state.postAt?.[id] ? `<button class="btn" id="ptReset">${icon('rotate-ccw', 16)}${t('postAtReset')}</button>` : ''}
+      <button class="btn primary" id="ptSave">${icon('check', 17)}${t('postAtSave')}</button></div>`);
+  const inp = $('#ptAt', sheet);
+  $$('#ptQuick button', sheet).forEach(b => b.onclick = () => { inp.value = local(new Date(Date.now() + b.dataset.m * 60e3)); });
+  $('#ptSave', sheet).onclick = async () => {
+    const d = new Date(inp.value); if (isNaN(d)) return;
+    closeSheet(); await commit({ type: 'postAt', id: '_postAt', planId: id, when: d.toISOString() }, `Eigene Posting-Zeit: ${id}`);
+    toast(t('postAtToast').replace('{time}', autoWhen(d))); kickDue();
+  };
+  $('#ptReset', sheet)?.addEventListener('click', async () => { closeSheet(); await commit({ type: 'postAt', id: '_postAt', planId: id, when: null }, `Posting-Zeit zurückgesetzt: ${id}`); });
+}
+/** while the site is open it acts as a timer, too: a due own time / posting time starts the upload right away */
+function kickDue() {
+  clearTimeout(S.kickTimer);
+  const now = Date.now(); const plan = autoPlan(); let next = Infinity;
+  const done = JSON.parse(sessionStorage.getItem('fs.kicked') || '[]');
+  for (const [id, at] of Object.entries(plan)) {
+    const key = `${id}@${at.toISOString()}`;
+    if (at.getTime() > now) { next = Math.min(next, at.getTime()); continue; }
+    if (done.includes(key) || S.log.items?.[id]) continue;
+    done.push(key); sessionStorage.setItem('fs.kicked', JSON.stringify(done.slice(-50)));
+    S.store.triggerPublish(id).then(() => setTimeout(refresh, 20000)).catch(e => console.warn('timer dispatch failed', e));
+  }
+  if (next < Infinity) S.kickTimer = setTimeout(kickDue, Math.min(next - now + 15e3, 2 ** 31 - 1));
 }
 function autoWhen(at) {
   if (at <= new Date()) return t('autoSoon');
@@ -625,7 +676,7 @@ function renderPlan(view) {
     const cls = { produced: 'acc', published: 'ok', queued: 'warn', rejected: 'bad', researching: 'warn' }[st] || '';
     return `<span class="status ${cls}">${esc(t('planStatus.' + st))}</span>`;
   };
-  const cfg = settings(); const [ta, tb] = cfg.production.times;
+  const cfg = settings(); const [ta, tb] = cfg.production.times; const plan = autoPlan();
   const postLine = cfg.posting.mode === 'time' ? t('planPostTime').replace('{times}', cfg.posting.times.join(' · ')) : t('planPostSwipe');
   view.innerHTML = `
     <div class="list"><div class="section-title">${icon('calendar-days', 16)}${t('planTitle')}</div>
@@ -637,7 +688,7 @@ function renderPlan(view) {
           ${!videoById(p.id) && d >= today ? ((S.state.createRequests || []).some(r => r.id === p.id)
             ? `<button class="icon-btn sm create-btn" data-uncreate="${esc(p.id)}" title="${t('createCancel')}" aria-label="${t('createCancel')}">${icon('x', 15)}</button>`
             : `<button class="btn sm create-btn" data-create="${esc(p.id)}">${icon('sparkles', 15)}${t('createNow')}</button>`) : ''}</div>
-          <h3>${esc(pickL(p.topic))}</h3>
+          <h3>${esc(pickL(p.topic))}</h3>${planPostLine(p, d >= today, plan)}
           <dl><dt>${t('planFacts')}</dt><dd>${esc(p.facts || '')}</dd><dt>${t('planVisual')}</dt><dd>${esc(p.visualIdea || '')}</dd>
           ${(p.sources || []).length ? `<dt>${t('sources')}</dt><dd>${p.sources.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname.replace('www.', ''))}</a>`).join(', ')}</dd>` : ''}</dl>
         </div></div>`).join('')}</div>`).join('')}
@@ -651,6 +702,19 @@ function renderPlan(view) {
   $$('[data-rmreq]').forEach(b => b.onclick = () => commit({ type: 'removeRequest', id: '_req', at: b.dataset.rmreq }, 'Wunsch entfernt'));
   $$('[data-create]').forEach(b => b.onclick = async () => { b.disabled = true; await commit({ type: 'createNow', id: '_create', planId: b.dataset.create }, `Jetzt erstellen: ${b.dataset.create}`); toast(t('createToast')); });
   $$('[data-uncreate]').forEach(b => b.onclick = () => commit({ type: 'cancelCreate', id: '_create', planId: b.dataset.uncreate }, `Erstellen abgebrochen: ${b.dataset.uncreate}`));
+  $$('[data-postat]').forEach(b => b.onclick = () => openPostTime(b.dataset.postat));
+}
+/** plan card: when this video goes out (own time / Autopilot / after swipe) + button for an own time */
+function planPostLine(p, upcoming, plan) {
+  const v = videoById(p.id); const s = v ? statusOf(p.id) : 'pending';
+  if (s === 'queued') { const at = S.state.items[p.id]?.post?.scheduleAt; return at ? `<div class="post-when">${icon('send', 14)}<span>${t('postWhenQueued').replace('{time}', autoWhen(new Date(at)))}</span></div>` : ''; }
+  if (s !== 'pending' || (!v && !upcoming)) return '';
+  const own = S.state.postAt?.[p.id] && ownTimes()[p.id]; const auto = plan[p.id];
+  const text = own ? t('postWhenOwn').replace('{time}', autoWhen(own))
+    : auto ? t('postWhenAuto').replace('{time}', autoWhen(auto))
+    : settings().posting.mode === 'time' ? t('postWhenNext') : t('postWhenSwipe');
+  return `<div class="post-when ${own ? 'own' : ''}">${icon(own ? 'calendar-clock' : 'send', 14)}<span>${text}</span>
+    <button class="btn sm" data-postat="${esc(p.id)}">${icon('clock', 14)}${own ? t('postAtChange') : t('postAtSet')}</button></div>`;
 }
 
 /* ================================================================ improve view */
@@ -1059,6 +1123,7 @@ async function refresh(manual = false) {
     S.store.setStatus('ok');
     // keep the card that is currently playing: only re-render when the visible queue changed
     const topId = $('.card:not(.back)')?.dataset.id;
+    kickDue();
     if (S.view === 'studio' && !manual) { updateBadges(); studioStatus(); }
     else if (!(S.view === 'swipe' && topId && queue()[0]?.id === topId && !manual)) render(); else updateBadges();
   } catch (e) {
