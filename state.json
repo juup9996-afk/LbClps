@@ -126,7 +126,7 @@
     "voices": {
       "en": {
         "provider": "kokoro",
-        "voice": "af_bella",
+        "voice": "af_nicole",
         "speed": 0.9
       },
       "de": {
@@ -147,7 +147,7 @@
       }
     }
   ],
-  "updatedAt": "2026-12-05T12:01:05.919Z",
+  "updatedAt": "2026-12-05T12:54:15.578Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
