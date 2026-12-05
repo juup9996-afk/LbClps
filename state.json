@@ -135,10 +135,14 @@
   "requests": [
     {
       "text": "Fakten über den BMW M4 Competition",
-      "at": "2026-12-05T10:12:52.380Z"
+      "at": "2026-12-05T10:12:52.380Z",
+      "place": {
+        "date": "2026-12-05",
+        "slot": 2
+      }
     }
   ],
-  "updatedAt": "2026-12-05T11:36:49.065Z",
+  "updatedAt": "2026-12-05T11:46:56.086Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
