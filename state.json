@@ -75,7 +75,7 @@
       "tz": "Europe/Berlin"
     },
     "posting": {
-      "mode": "time",
+      "mode": "swipe",
       "times": [
         "09:00",
         "18:00"
@@ -92,7 +92,7 @@
       "at": "2026-12-05T10:12:52.380Z"
     }
   ],
-  "updatedAt": "2026-12-05T10:12:52.721Z",
+  "updatedAt": "2026-12-05T10:16:35.403Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
