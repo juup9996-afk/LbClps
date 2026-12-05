@@ -63,8 +63,8 @@
     },
     "2026-12-06-1": {
       "status": "queued",
-      "decidedAt": "2026-12-05T10:31:13.576Z",
-      "updatedAt": "2026-12-05T10:31:13.576Z",
+      "decidedAt": "2026-12-05T10:32:39.060Z",
+      "updatedAt": "2026-12-05T10:32:39.060Z",
       "post": {
         "lang": "en",
         "description": "Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid 👑🚀 Did you know?",
@@ -89,8 +89,8 @@
         "scheduleAt": null,
         "text": "Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid 👑🚀 Did you know?\n\n#didyouknow #facts #history #cleopatra #ancientegypt #learnontiktok"
       },
-      "queuedAt": "2026-12-05T10:31:13.576Z",
-      "retryAt": "2026-12-05T10:31:13.576Z"
+      "queuedAt": "2026-12-05T10:32:39.060Z",
+      "retryAt": "2026-12-05T10:32:39.060Z"
     }
   },
   "settings": {
@@ -137,7 +137,7 @@
       "at": "2026-12-05T10:12:52.380Z"
     }
   ],
-  "updatedAt": "2026-12-05T10:31:13.947Z",
+  "updatedAt": "2026-12-05T10:32:39.502Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
