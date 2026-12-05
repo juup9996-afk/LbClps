@@ -131,7 +131,7 @@
       },
       "de": {
         "provider": "piper",
-        "model": "de-eva_k-x-low",
+        "model": "de-ramona-low",
         "length_scale": 1.1
       }
     },
@@ -147,7 +147,7 @@
       }
     }
   ],
-  "updatedAt": "2026-12-05T12:54:37.871Z",
+  "updatedAt": "2026-12-05T12:54:39.907Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
