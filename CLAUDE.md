@@ -60,12 +60,24 @@ Arbeite die Schritte der Reihe nach ab. Sprache in Commits/Notizen: Deutsch.
      Einträge `{id, at}` = Plan-ID. Alle, für die es noch kein Video gibt, haben Vorrang vor dem nächsten Plan-Eintrag.
      Höchstens **2 neue Videos pro Lauf** (Aufträge + regulär zusammen). Erledigte Aufträge nicht aus `app-state` löschen –
      die Webseite erkennt sie am fertigen Video.
+   - **Wunsch sofort als Video** (`createRequests`-Eintrag mit `requestAt` + `text`, ID `req-…`; Knopf „Jetzt als Video“
+     bei Themen-Wunsch oder Ideen-Pool): Thema recherchieren, Plan-Eintrag für **heute** anlegen (Slot = nächster
+     Produktions-Slot ab jetzt, sonst Abend) mit `"requestAt": "<requestAt>"`, Video sofort erstellen. Erledigt, wenn ein
+     Plan-Eintrag mit diesem `requestAt` ein fertiges Video hat.
    - **Test-Video-Auftrag** (`createRequests`-Eintrag mit `id: "test"`, Reiter „Test-Video“): erledigt, wenn
      `docs/data/test.json` → `createdAt` neuer ist als `at`. Sonst zuerst (geht schnell, zählt nicht als neues Video):
      `python3 generator/make_video.py <Skript des neuesten Videos aus docs/data/videos.json> --state /tmp/state.json --test`
      → schreibt `docs/media/test/` + `docs/data/test.json` (Katalog bleibt unverändert), committen.
    - Themenwünsche des Besitzers (`requests` in `/tmp/state.json`) haben Vorrang: in den Plan einbauen
-     (Plan-Eintrag bekommt `"requestAt": "<at des Wunsches>"`).
+     (Plan-Eintrag bekommt `"requestAt": "<at des Wunsches>"`). Erledigt ist ein Wunsch, sobald ein Plan-Eintrag dieses `requestAt` hat.
+     - Hat der Wunsch `place: {date, slot}`, hat der Besitzer ihn selbst eingeplant → **genau dort** einbauen. Liegt dort
+       ein Eintrag ohne Video, rückt der ans Ende des Plans (neues Datum/Slot/ID). Liegt dort schon ein fertiges Video,
+       den nächsten freien Platz danach nehmen.
+     - Ohne `place`: selbst sinnvoll einplanen (bald, Kategorien-Abwechslung beachten).
+     - Kam der Wunsch aus dem Ideen-Pool (gleicher Text), die Idee aus `ideas` entfernen.
+     - ID = `<datum>-<slot>`; ist sie schon von einem fertigen Video belegt, `b`, `c`, … anhängen (z. B. `2026-12-05-2b`).
+     - Wünsche mit Marken/Produkten (z. B. ein Automodell) sind erlaubt, weil der Besitzer sie ausdrücklich will –
+       sachlich bleiben, keine Werbesprache.
    - **Recherche mit WebSearch**: Fakt mit mindestens 2 seriösen Quellen prüfen (Behörden, Unis, Fachmedien,
      große Zeitungen; keine Content-Farmen). Zahlen vorsichtig runden, Unsicherheiten ehrlich formulieren
      („about“, „probably“). Wenn sich der Fakt als Mythos herausstellt: Thema tauschen oder als Mythos-Video umbauen.

@@ -9,6 +9,7 @@ du bewertest sie auf dieser Webseite wie bei Tinder:
 | **Reiter „Test-Video“** | Live-Vorschau: Stimme, Sprechtempo, Musik, Musik-Lautstärke und Name einstellen und sofort hören/sehen – gilt für alle neuen Videos. „Echtes Test-Video erstellen“ lässt Claude das neueste Video mit diesen Einstellungen komplett neu rendern. |
 | **Plan → „Jetzt erstellen“** | Auftrag an Claude, dieses Thema sofort zu produzieren (läuft eine Claude-Sitzung, sonst beim nächsten geplanten Lauf). |
 | **Plan → „Zeit festlegen“** | Eigene Posting-Zeit für genau dieses Video (z. B. „in 5 Min“ zum Testen) – geht dann ohne Swipe raus, in beiden Modi. Ist die Webseite zu der Zeit offen, startet sie den Upload selbst; sonst braucht es den Zeitgeber. |
+| **Plan → Themen-Wunsch / Ideen-Pool** | Wunsch eintippen oder Idee antippen → **„In den Plan“** (Tag + Morgens/Abends wählen, erscheint sofort als gestrichelter Block) oder **„Jetzt als Video“** (Claude recherchiert und erstellt es sofort bzw. beim nächsten Lauf). |
 | **Autopilot** (Post = Zeit) | Zu jeder Posting-Zeit geht automatisch das älteste noch nicht bewertete Video raus – **ganz ohne Swipe**. Nach links swipen = wird nicht gepostet. Die Swipe-Karte zeigt, wann das Video drankommt. |
 | **← links / ✕** | Landet unter **„Verbessern“**. Mit Feedback baut Claude eine neue Version und merkt sich, was dir nicht gefällt; ohne Feedback wird es nur abgelegt |
 

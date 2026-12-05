@@ -128,8 +128,19 @@ function applyOp(st, op) {
     case 'feedback': it.feedback = op.feedback; it.updatedAt = op.at; if (!it.status) it.status = 'rejected'; break;
     case 'status': it.status = op.status; it.updatedAt = op.at; if (op.retry) it.retryAt = op.at; break;
     case 'clear': delete st.items[op.id]; break;
-    case 'request': st.requests.push({ text: op.text, at: op.at }); delete st.items[op.id]; break;
-    case 'removeRequest': st.requests = st.requests.filter(r => r.at !== op.at); delete st.items[op.id]; break;
+    case 'request':
+      st.requests.push({ text: op.text, at: op.at, ...(op.place ? { place: op.place } : {}) });
+      if (op.create) st.createRequests.push({ id: wishId(op.at), at: op.at, requestAt: op.at, text: op.text });
+      delete st.items[op.id]; break;
+    case 'removeRequest':
+      st.requests = st.requests.filter(r => r.at !== op.at); st.createRequests = st.createRequests.filter(c => c.requestAt !== op.at);
+      delete st.items[op.id]; break;
+    case 'placeRequest': { const r = st.requests.find(x => x.at === op.reqAt); if (r) { if (op.place) r.place = op.place; else delete r.place; } delete st.items[op.id]; break; }
+    case 'createRequest': {
+      const r = st.requests.find(x => x.at === op.reqAt);
+      if (r) { st.createRequests = st.createRequests.filter(c => c.requestAt !== r.at); st.createRequests.push({ id: wishId(r.at), at: op.at, requestAt: r.at, text: r.text }); }
+      delete st.items[op.id]; break;
+    }
     case 'createNow': st.createRequests = st.createRequests.filter(r => r.id !== op.planId); st.createRequests.push({ id: op.planId, at: op.at }); delete st.items[op.id]; break;
     case 'cancelCreate': st.createRequests = st.createRequests.filter(r => r.id !== op.planId); delete st.items[op.id]; break;
     case 'postAt': st.postAt ||= {}; if (op.when) st.postAt[op.planId] = op.when; else delete st.postAt[op.planId]; delete st.items[op.id]; break;
@@ -664,11 +675,25 @@ async function queuePost(v, post) {
 }
 
 /* ================================================================ plan view */
+/** topic wishes (Plan → Themen-Wunsch / Ideen-Pool): "req-<timestamp>" is the id of a "create now" order for one */
+const wishId = at => 'req-' + String(at).replace(/\D/g, '').slice(0, 14);
+const wishPlanned = r => (S.plan.items || []).find(p => p.requestAt === r.at);
+const wishOrder = r => (S.state.createRequests || []).find(c => c.requestAt === r.at);
+const slotLabel = slot => `${settings().production.times[(slot || 1) - 1] || ''} · ${slot === 2 ? t('slot2') : t('slot1')}`;
+
 function renderPlan(view) {
   const today = isoDay(new Date());
   const items = (S.plan.items || []).filter(p => p.date >= isoDay(new Date(Date.now() - 864e5)));
   const byDay = {};
   items.forEach(p => (byDay[p.date] ||= []).push(p));
+  // wishes the owner put into the plan or ordered as a video, as long as Claude has not built the plan entry yet
+  for (const r of S.state.requests || []) {
+    if (wishPlanned(r)) continue;
+    const order = wishOrder(r);
+    if (!r.place && !order) continue;
+    const date = r.place?.date && r.place.date >= today ? r.place.date : today;
+    (byDay[date] ||= []).push({ wish: r, id: order?.id || wishId(r.at), date, slot: r.place?.slot || (new Date().getHours() < 12 ? 1 : 2) });
+  }
   const stChip = p => {
     const v = videoById(p.id); let st = p.status || 'planned';
     if (!v && (S.state.createRequests || []).some(r => r.id === p.id)) return `<span class="status warn">${icon('loader-circle', 13, 'spin')}${t('creating')}</span>`;
@@ -678,24 +703,49 @@ function renderPlan(view) {
   };
   const cfg = settings(); const [ta, tb] = cfg.production.times; const plan = autoPlan();
   const postLine = cfg.posting.mode === 'time' ? t('planPostTime').replace('{times}', cfg.posting.times.join(' · ')) : t('planPostSwipe');
-  view.innerHTML = `
-    <div class="list"><div class="section-title">${icon('calendar-days', 16)}${t('planTitle')}</div>
-      <div class="plan-note">${icon('clapperboard', 17)}<span>${t('planSchedule').replace('{a}', ta).replace('{b}', tb)} ${postLine}</span><button class="btn sm" id="planEdit">${icon('settings', 15)}</button></div></div>
-    ${Object.keys(byDay).sort().map(d => `<div class="day"><div class="day-head"><b>${dayLabel(d)}</b><span class="muted">${dateFmt(d)}</span></div>
-      ${byDay[d].sort((a, b) => a.slot - b.slot).map(p => `<div class="plan-card ${d < today ? 'done' : ''}">
+  const wishCard = p => { const r = p.wish; const order = wishOrder(r); return `<div class="plan-card wish">
+        <div class="time"><b>${esc(cfg.production.times[(p.slot || 1) - 1] || '')}</b><span>${p.slot === 2 ? t('slot2') : t('slot1')}</span></div>
+        <div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="chip wish-chip">${icon('lightbulb', 13)}${t('wishChip')}</span>
+          ${order ? `<span class="status warn">${icon('loader-circle', 13, 'spin')}${t('creating')}</span>
+              <button class="icon-btn sm create-btn" data-uncreate="${esc(order.id)}" title="${t('createCancel')}" aria-label="${t('createCancel')}">${icon('x', 15)}</button>`
+            : `<span class="status warn">${t('wishPlacing')}</span><button class="btn sm create-btn" data-wishcreate="${esc(r.at)}">${icon('sparkles', 15)}${t('createNow')}</button>`}</div>
+          <h3>${esc(r.text)}</h3>
+          <div class="post-when">${icon('bot', 14)}<span>${t(order ? 'wishOrderNote' : 'wishNote')}</span>
+            ${r.place && !order ? `<button class="btn sm" data-wishplace="${esc(r.at)}">${icon('calendar-days', 14)}${t('wishMove')}</button>` : ''}</div>
+        </div></div>`; };
+  const planCard = (p, d) => `<div class="plan-card ${d < today ? 'done' : ''}">
         <div class="time"><b>${esc(cfg.production.times[(p.slot || 1) - 1] || p.time || '')}</b><span>${p.slot === 2 ? t('slot2') : t('slot1')}</span></div>
         <div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="chip">${esc(pickL(p.category))}</span>${stChip(p)}
+          ${p.requestAt ? `<span class="chip wish-chip">${icon('lightbulb', 13)}${t('wishChip')}</span>` : ''}
           ${!videoById(p.id) && d >= today ? ((S.state.createRequests || []).some(r => r.id === p.id)
             ? `<button class="icon-btn sm create-btn" data-uncreate="${esc(p.id)}" title="${t('createCancel')}" aria-label="${t('createCancel')}">${icon('x', 15)}</button>`
             : `<button class="btn sm create-btn" data-create="${esc(p.id)}">${icon('sparkles', 15)}${t('createNow')}</button>`) : ''}</div>
           <h3>${esc(pickL(p.topic))}</h3>${planPostLine(p, d >= today, plan)}
           <dl><dt>${t('planFacts')}</dt><dd>${esc(p.facts || '')}</dd><dt>${t('planVisual')}</dt><dd>${esc(p.visualIdea || '')}</dd>
           ${(p.sources || []).length ? `<dt>${t('sources')}</dt><dd>${p.sources.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname.replace('www.', ''))}</a>`).join(', ')}</dd>` : ''}</dl>
-        </div></div>`).join('')}</div>`).join('')}
+        </div></div>`;
+  const wishRow = r => {
+    const planned = wishPlanned(r); const order = wishOrder(r);
+    const state = planned ? `<span class="status ok">${icon('check', 13)}${dayLabel(planned.date)} · ${esc(slotLabel(planned.slot))}</span>`
+      : order ? `<span class="status warn">${icon('loader-circle', 13, 'spin')}${t('creating')}</span>`
+      : r.place ? `<span class="status acc">${icon('calendar-days', 13)}${dayLabel(r.place.date)} · ${esc(slotLabel(r.place.slot))}</span>` : '';
+    return `<div class="row-card wish-row"><div class="body"><b>${esc(r.text)}</b><span class="line">${timeFmt(r.at)}${state ? ' · ' + state : ''}</span>
+      ${planned || order ? '' : `<div class="btns"><button class="btn sm" data-wishplace="${esc(r.at)}">${icon('calendar-days', 15)}${r.place ? t('wishMove') : t('wishPlace')}</button>
+        <button class="btn sm" data-wishcreate="${esc(r.at)}">${icon('sparkles', 15)}${t('wishCreate')}</button></div>`}</div>
+      <button class="icon-btn" data-rmreq="${esc(r.at)}" title="${t('delete')}" aria-label="${t('delete')}">${icon('trash-2', 17)}</button></div>`;
+  };
+  const wanted = new Set((S.state.requests || []).map(r => r.text.trim().toLowerCase()));
+  const ideas = (S.plan.ideas || []).filter(i => !wanted.has(i.trim().toLowerCase()));
+  view.innerHTML = `
+    <div class="list"><div class="section-title">${icon('calendar-days', 16)}${t('planTitle')}</div>
+      <div class="plan-note">${icon('clapperboard', 17)}<span>${t('planSchedule').replace('{a}', ta).replace('{b}', tb)} ${postLine}</span><button class="btn sm" id="planEdit">${icon('settings', 15)}</button></div></div>
+    ${Object.keys(byDay).sort().map(d => `<div class="day"><div class="day-head"><b>${dayLabel(d)}</b><span class="muted">${dateFmt(d)}</span></div>
+      ${byDay[d].sort((a, b) => (a.slot || 1) - (b.slot || 1) || (a.wish ? -1 : 0)).map(p => p.wish ? wishCard(p) : planCard(p, d)).join('')}</div>`).join('')}
     <div class="list"><div class="section-title">${icon('lightbulb', 16)}${t('planRequest')}</div></div>
-    <div class="request-box"><input class="input" id="reqIn" placeholder="${esc(t('planRequestPh'))}"><button class="btn primary" id="reqAdd">${icon('plus', 18)}</button></div>
-    ${(S.state.requests || []).length ? `<div class="list" style="margin-top:12px">${S.state.requests.map(r => { const planned = (S.plan.items || []).find(p => p.requestAt === r.at); return `<div class="row-card" style="align-items:center"><div class="body"><b>${esc(r.text)}</b><span class="line">${timeFmt(r.at)}${planned ? ` · <span class="status ok">${icon('check', 13)}${dayLabel(planned.date)} ${esc(planned.time || '')}</span>` : ''}</span></div><button class="icon-btn" data-rmreq="${esc(r.at)}">${icon('trash-2', 17)}</button></div>`; }).join('')}</div>` : ''}
-    ${(S.plan.ideas || []).length ? `<div class="list"><div class="section-title">${icon('sparkles', 16)}${t('planIdeas')}</div></div><div class="ideas">${S.plan.ideas.map(i => `<span class="chip">${esc(i)}</span>`).join('')}</div>` : ''}`;
+    <div class="request-box"><input class="input" id="reqIn" placeholder="${esc(t('planRequestPh'))}"><button class="btn primary" id="reqAdd" title="${t('planRequestAdd')}" aria-label="${t('planRequestAdd')}">${icon('plus', 18)}</button></div>
+    ${(S.state.requests || []).length ? `<div class="list" style="margin-top:12px">${S.state.requests.map(wishRow).join('')}</div>` : ''}
+    ${ideas.length ? `<div class="list"><div class="section-title">${icon('sparkles', 16)}${t('planIdeas')}</div></div>
+      <p class="muted ideas-hint">${t('ideasHint')}</p><div class="ideas">${ideas.map(i => `<button class="chip idea" data-idea="${esc(i)}">${icon('plus', 13)}${esc(i)}</button>`).join('')}</div>` : ''}`;
   const add = () => { const v = $('#reqIn').value.trim(); if (!v) return; commit({ type: 'request', id: '_req', text: v }, 'Themen-Wunsch'); };
   $('#planEdit').onclick = () => openSettings('production');
   $('#reqAdd').onclick = add; $('#reqIn').onkeydown = e => { if (e.key === 'Enter') add(); };
@@ -703,7 +753,63 @@ function renderPlan(view) {
   $$('[data-create]').forEach(b => b.onclick = async () => { b.disabled = true; await commit({ type: 'createNow', id: '_create', planId: b.dataset.create }, `Jetzt erstellen: ${b.dataset.create}`); toast(t('createToast')); });
   $$('[data-uncreate]').forEach(b => b.onclick = () => commit({ type: 'cancelCreate', id: '_create', planId: b.dataset.uncreate }, `Erstellen abgebrochen: ${b.dataset.uncreate}`));
   $$('[data-postat]').forEach(b => b.onclick = () => openPostTime(b.dataset.postat));
+  const reqByAt = at => (S.state.requests || []).find(r => r.at === at);
+  $$('[data-wishplace]').forEach(b => b.onclick = () => openPlace({ req: reqByAt(b.dataset.wishplace) }));
+  $$('[data-wishcreate]').forEach(b => b.onclick = async () => { b.disabled = true; await commit({ type: 'createRequest', id: '_req', reqAt: b.dataset.wishcreate }, 'Wunsch sofort als Video'); toast(t('wishCreateToast')); });
+  $$('[data-idea]').forEach(b => b.onclick = () => openIdea(b.dataset.idea));
 }
+
+/** sheet: put a wish / idea on a day + time slot of the plan */
+function openPlace({ req, text }) {
+  const label = req?.text || text; const today = isoDay(new Date());
+  const days = Array.from({ length: 10 }, (_, i) => isoDay(new Date(Date.now() + i * 864e5)));
+  const times = settings().production.times;
+  const slotPast = (d, s) => d === today && new Date().getHours() * 60 + new Date().getMinutes() >= (([h, m]) => h * 60 + m)((times[s - 1] || '23:59').split(':').map(Number));
+  const at = (d, s) => (S.plan.items || []).find(p => p.date === d && p.slot === s);
+  let sel = req?.place ? { ...req.place } : null;
+  if (!sel) for (const d of days) { for (const sl of [1, 2]) if (!slotPast(d, sl) && !videoById(at(d, sl)?.id)) { sel = { date: d, slot: sl }; break; } if (sel) break; }
+  sel ||= { date: days[1], slot: 1 };
+  const sheet = openSheet(`<div class="sheet-head"><h2>${t('placeTitle')}</h2><button class="icon-btn" data-close>${icon('x', 20)}</button></div>
+    <p class="place-topic">${icon('lightbulb', 16)}<span>${esc(label)}</span></p>
+    <div class="group"><div class="set-row col"><span class="lbl">${t('placeDay')}</span><div class="day-pick" id="plDay">${days.map(d => `<button data-d="${d}"><b>${esc(dayLabel(d))}</b><small>${esc(dateFmt(d))}</small></button>`).join('')}</div></div>
+      <div class="set-row"><span class="lbl">${t('placeSlot')}</span><div class="seg" id="plSlot">${[1, 2].map(sl => `<button data-s="${sl}">${esc(times[sl - 1] || '')} · ${sl === 2 ? t('slot2') : t('slot1')}</button>`).join('')}</div></div></div>
+    <p class="muted pt-hint" id="plInfo"></p>
+    <div class="pt-actions">${req?.place ? `<button class="btn" id="plRemove">${icon('x', 16)}${t('wishUnplace')}</button>` : ''}
+      <button class="btn primary" id="plSave">${icon('calendar-days', 17)}${t('placeSave')}</button></div>`);
+  const sync = () => {
+    $$('#plDay button', sheet).forEach(b => b.classList.toggle('on', b.dataset.d === sel.date));
+    $$('#plSlot button', sheet).forEach(b => { b.classList.toggle('on', +b.dataset.s === sel.slot); b.disabled = slotPast(sel.date, +b.dataset.s); });
+    if (slotPast(sel.date, sel.slot) && !slotPast(sel.date, 2)) sel.slot = 2;
+    const cur = at(sel.date, sel.slot);
+    $('#plInfo', sheet).textContent = !cur || cur.requestAt === req?.at ? t('placeFree') : videoById(cur.id) ? t('placeAfter') : t('placeReplace').replace('{topic}', pickL(cur.topic));
+    $('#plSave', sheet).disabled = slotPast(sel.date, sel.slot);
+  };
+  $$('#plDay button', sheet).forEach(b => b.onclick = () => { sel.date = b.dataset.d; sync(); });
+  $$('#plSlot button', sheet).forEach(b => b.onclick = () => { sel.slot = +b.dataset.s; sync(); });
+  sync();
+  $('#plDay button.on', sheet)?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  $('#plSave', sheet).onclick = async () => {
+    closeSheet();
+    if (req) await commit({ type: 'placeRequest', id: '_req', reqAt: req.at, place: { ...sel } }, 'Wunsch eingeplant');
+    else await commit({ type: 'request', id: '_req', text: label, place: { ...sel } }, 'Idee eingeplant');
+    toast(t('placeToast').replace('{when}', `${dayLabel(sel.date)} · ${slotLabel(sel.slot)}`));
+  };
+  $('#plRemove', sheet)?.addEventListener('click', async () => { closeSheet(); await commit({ type: 'placeRequest', id: '_req', reqAt: req.at, place: null }, 'Wunsch aus dem Plan genommen'); });
+}
+
+/** sheet: an idea from the pool -> into the plan or straight into a video */
+function openIdea(text) {
+  const sheet = openSheet(`<div class="sheet-head"><h2>${t('ideaTitle')}</h2><button class="icon-btn" data-close>${icon('x', 20)}</button></div>
+    <p class="place-topic">${icon('lightbulb', 16)}<span>${esc(text)}</span></p>
+    <div class="idea-actions">
+      <button class="btn block" id="idPlace">${icon('calendar-days', 17)}${t('wishPlace')}</button>
+      <button class="btn primary block" id="idCreate">${icon('sparkles', 17)}${t('wishCreate')}</button>
+      <button class="btn block" id="idWish">${icon('plus', 17)}${t('ideaWish')}</button></div>`);
+  $('#idPlace', sheet).onclick = () => openPlace({ text });
+  $('#idCreate', sheet).onclick = async () => { closeSheet(); await commit({ type: 'request', id: '_req', text, create: true }, 'Idee sofort als Video'); toast(t('wishCreateToast')); };
+  $('#idWish', sheet).onclick = async () => { closeSheet(); await commit({ type: 'request', id: '_req', text }, 'Idee als Wunsch'); };
+}
+
 /** plan card: when this video goes out (own time / Autopilot / after swipe) + button for an own time */
 function planPostLine(p, upcoming, plan) {
   const v = videoById(p.id); const s = v ? statusOf(p.id) : 'pending';
