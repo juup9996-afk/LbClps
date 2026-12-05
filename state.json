@@ -122,7 +122,7 @@
     "brand": {
       "handle": "@didyouknowfactdrop"
     },
-    "musicLevel": -7,
+    "musicLevel": -13,
     "voices": {
       "en": {
         "provider": "kokoro",
@@ -147,7 +147,7 @@
       }
     }
   ],
-  "updatedAt": "2026-12-05T12:55:47.223Z",
+  "updatedAt": "2026-12-05T12:55:48.965Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
