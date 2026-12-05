@@ -6,12 +6,13 @@ du bewertest sie auf dieser Webseite wie bei Tinder:
 | Geste | Was passiert |
 |---|---|
 | **→ rechts / ♥** | Posting-Fenster im TikTok-Stil (Text, Hashtags, Cover, Sichtbarkeit …) → **Posten** → wird automatisch auf TikTok hochgeladen – sofort (**Post = Swipe**) oder zur nächsten festen Uhrzeit (**Post = Zeit**) |
+| **Autopilot** (Post = Zeit) | Zu jeder Posting-Zeit geht automatisch das älteste noch nicht bewertete Video raus – **ganz ohne Swipe**. Nach links swipen = wird nicht gepostet. Die Swipe-Karte zeigt, wann das Video drankommt. |
 | **← links / ✕** | Landet unter **„Verbessern“**. Mit Feedback baut Claude eine neue Version und merkt sich, was dir nicht gefällt; ohne Feedback wird es nur abgelegt |
 
 Dazu: **Plan** (was in den nächsten 7 Tagen kommt + Themen-Wünsche), **Gepostet** (Upload-Status),
 und oben rechts ⚙️ **Design** (Hell/Dunkel, Akzentfarbe, Rundung), **Anordnung** (Kartenstapel/Raster, Navigation oben/unten),
 **Sprache**, **Produktion** (Uhrzeiten für Claude, Video-Sprachen, Name im Video, Musik), **Veröffentlichen**
-(Post = Swipe / Post = Zeit, Posting-Zeiten), **Stimme** (11 englische Stimmen mit Hörprobe), **Verbindung**.
+(Post = Swipe / Post = Zeit mit Autopilot, Posting-Zeiten, Sichtbarkeit und Upload-Art – gelten auch für den Autopilot), **Stimme** (11 englische Stimmen mit Hörprobe), **Verbindung**.
 Alles unter *Produktion* und *Veröffentlichen* wird über GitHub synchronisiert – Claude liest es bei jedem Lauf.
 
 ```

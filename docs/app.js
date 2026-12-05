@@ -41,6 +41,9 @@ const DEFAULT_SETTINGS = {
   posting: { mode: 'swipe', times: ['12:00', '19:00'] },
   music: 'calm',
 };
+/** visibility + upload type: shared setting (the Autopilot posts without this device), per-device pref as fallback */
+const postPrivacy = () => settings().posting.privacy || prefs.defaultPrivacy;
+const postUpload = () => settings().posting.upload || prefs.defaultMode;
 const DEFAULT_VOICE = { en: 'af_bella', de: 'de-kerstin-low' };  // owner's choice: voice 2 (Bella)
 function settings() {
   const st = S.state.settings || {}; const d = DEFAULT_SETTINGS;
@@ -119,6 +122,7 @@ function applyOp(st, op) {
       Object.assign(it, { status: op.status, decidedAt: op.at, updatedAt: op.at });
       if (op.post) { it.post = op.post; it.queuedAt = op.at; }
       if (op.feedback) it.feedback = op.feedback;
+      if (op.retry) it.retryAt = op.at;
       break;
     case 'feedback': it.feedback = op.feedback; it.updatedAt = op.at; if (!it.status) it.status = 'rejected'; break;
     case 'status': it.status = op.status; it.updatedAt = op.at; if (op.retry) it.retryAt = op.at; break;
@@ -237,6 +241,7 @@ function renderSwipe(view, banner) {
 
 function buildCard(v, back) {
   const lang = langOf(v); const L = v.langs[lang];
+  const autoAt = back ? null : autoPlan()[v.id];
   const card = html(`<div class="card ${back ? 'back' : ''}" data-id="${v.id}">
       ${back ? `<img class="cover" src="${mediaUrl(L.cover)}" alt="">` : `<video playsinline loop ${S.muted ? 'muted' : ''} preload="auto" poster="${mediaUrl(L.cover)}" src="${mediaUrl(L.video)}"></video>`}
       <div class="stamp yes">${t('stampMatch')}</div><div class="stamp no">${t('stampNope')}</div>
@@ -254,6 +259,7 @@ function buildCard(v, back) {
         <span class="chip">${esc(pickL(v.category))}</span>
         <h3>${esc(pickL(v.topic))}</h3>
         <div class="sub"><span>${dayLabel(v.date)} · ${v.slot === 2 ? t('slot2') : t('slot1')}</span><span>${secs(L.duration || 0)}</span>${v.version > 1 ? `<span>${t('version')} ${v.version}</span>` : ''}</div>
+        ${autoAt ? `<div class="auto-note">${icon('timer', 14)}<span>${t('autoAt').replace('{time}', autoWhen(autoAt))}</span></div>` : ''}
       </div>
       <div class="seek"><div class="progress"><i></i></div></div>
     </div>`);
@@ -428,15 +434,39 @@ function closeSheet() { $('#sheetBd')?.remove(); }
 function defaultPost(v, lang = langOf(v)) {
   const L = v.langs[lang];
   const opts = S.account?.privacyOptions;
-  let privacy = prefs.defaultPrivacy;
+  let privacy = postPrivacy();
   if (opts?.length && !opts.includes(privacy)) privacy = opts.includes('SELF_ONLY') ? 'SELF_ONLY' : opts[0];
   return {
     lang, description: L.caption || L.title || '', hashtags: [...(L.hashtags || [])], privacy,
     allowComments: !S.account?.commentDisabled, allowDuet: !S.account?.duetDisabled, allowStitch: !S.account?.stitchDisabled,
-    aigc: true, disclose: false, yourBrand: false, branded: false, coverMs: v.coverMs || 1000, mode: prefs.defaultMode,
+    aigc: true, disclose: false, yourBrand: false, branded: false, coverMs: v.coverMs || 1000, mode: postUpload(),
     scheduleAt: settings().posting.mode === 'time' ? nextPostSlot(v.id) : null,
   };
 }
+const slotKey = d => `${isoDay(d)} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+/** Post = Zeit (Autopilot): which posting time each not-yet-rated video will go out at, if nobody swipes */
+function autoPlan() {
+  const cfg = settings(); if (cfg.posting.mode !== 'time') return {};
+  const times = [...new Set(cfg.posting.times || [])].filter(x => /^\d\d:\d\d$/.test(x)).sort();
+  const pend = queue().map(v => v.id); const out = {};
+  if (!times.length || !pend.length) return out;
+  const used = S.log.slots || {};
+  const taken = Object.values(S.state.items || {}).filter(it => it.status === 'queued' && it.post?.scheduleAt).map(it => new Date(it.post.scheduleAt).getTime());
+  const from = Date.now() - 90 * 60e3;  // a missed time is still filled for 90 min (GitHub's timer is often late)
+  for (let d = -1; d < 60 && Object.keys(out).length < pend.length; d++) for (const tm of times) {
+    const [h, m] = tm.split(':').map(Number); const at = new Date(); at.setDate(at.getDate() + d); at.setHours(h, m, 0, 0);
+    if (at.getTime() < from || used[slotKey(at)] || taken.some(x => Math.abs(x - at.getTime()) < 600e3)) continue;
+    const id = pend[Object.keys(out).length]; if (!id) break;
+    out[id] = at;
+  }
+  return out;
+}
+function autoWhen(at) {
+  if (at <= new Date()) return t('autoSoon');
+  const dl = dayLabel(isoDay(at)); const day = [t('today'), t('tomorrow')].includes(dl) ? dl.toLowerCase() : dl;
+  return `${day} ${t('atWord')} ${String(at.getHours()).padStart(2, '0')}:${String(at.getMinutes()).padStart(2, '0')}`;
+}
+
 /** next posting time (Settings -> Post = Zeit) that no other queued video occupies yet */
 function nextPostSlot(exceptId) {
   const times = [...new Set(settings().posting.times || [])].filter(x => /^\d\d:\d\d$/.test(x)).sort();
@@ -564,7 +594,7 @@ function openPost(v, { onCancel, existing } = {}) {
 async function queuePost(v, post) {
   if (!post.disclose) { post.yourBrand = false; post.branded = false; }
   S.lastDecision = { id: v.id };
-  await commit({ type: 'decide', id: v.id, status: 'queued', post: { ...post, text: fullText(post) } }, `Posten: ${v.id}`);
+  await commit({ type: 'decide', id: v.id, status: 'queued', post: { ...post, text: fullText(post) }, retry: !!S.log.items?.[v.id] }, `Posten: ${v.id}`);
   if (S.store.mode === 'device') { toast(t('queuedLocalToast')); return; }
   toast(post.scheduleAt ? t('scheduledToast').replace('{time}', timeFmt(post.scheduleAt)) : t('queuedToast'), { label: t('undo'), fn: undo });
   try { if (!post.scheduleAt) await S.store.triggerPublish(v.id); } catch (e) { console.warn('dispatch failed, hourly fallback will pick it up', e); }
@@ -641,10 +671,11 @@ function renderImprove(view) {
 /* ================================================================ published view */
 function renderPublished(view) {
   const ids = new Set([...Object.keys(S.log.items || {}), ...Object.entries(S.state.items || {}).filter(([, it]) => it.status === 'queued').map(([id]) => id)]);
-  const items = [...ids].map(videoById).filter(Boolean).sort((a, b) => (S.state.items[b.id]?.queuedAt || '').localeCompare(S.state.items[a.id]?.queuedAt || ''));
+  const when = id => S.state.items[id]?.queuedAt || S.log.items?.[id]?.at || '';
+  const items = [...ids].map(videoById).filter(Boolean).sort((a, b) => when(b.id).localeCompare(when(a.id)));
   if (!items.length) { view.innerHTML = `<div class="empty"><div class="big-ic">${icon('send', 28)}</div><p class="muted">${t('publishedEmpty')}</p></div>`; return; }
   view.innerHTML = `<div class="list"><div class="section-title">${icon('send', 16)}${t('tabPublished')}</div>${items.map(v => {
-    const s = statusOf(v.id); const it = S.state.items[v.id] || {}; const lg = S.log.items?.[v.id] || {}; const post = it.post || {};
+    const s = statusOf(v.id); const it = S.state.items[v.id] || {}; const lg = S.log.items?.[v.id] || {}; const post = it.post || lg.post || {};
     const L = v.langs[post.lang || langOf(v)] || v.langs[langOf(v)];
     const scheduled = s === 'queued' && post.scheduleAt && new Date(post.scheduleAt) > new Date();
     const chip = {
@@ -657,20 +688,25 @@ function renderPublished(view) {
     return `<div class="row-card" data-id="${v.id}"><div class="thumb"><img src="${mediaUrl(L.cover)}" alt=""></div><div class="body">
       ${chip}<h3>${esc(pickL(v.topic))}</h3>
       <div class="line">${esc((post.text || '').slice(0, 120))}${(post.text || '').length > 120 ? '…' : ''}</div>
-      <div class="line">${(post.lang || '').toUpperCase()} · ${esc(t('privacy.' + (post.privacy || 'PUBLIC_TO_EVERYONE')))}${lg.at ? ' · ' + timeFmt(lg.at) : ''}</div>
+      <div class="line">${(post.lang || '').toUpperCase()} · ${esc(t('privacy.' + (post.privacy || 'PUBLIC_TO_EVERYONE')))}${post.mode === 'inbox' ? ' · ' + t('postDrafts') : ''}${lg.at ? ' · ' + timeFmt(lg.at) : ''}${lg.auto && !it.post ? ` · ${icon('timer', 13)} ${t('autoPosted')}` : ''}</div>
       ${s === 'failed' && lg.error ? `<div class="line" style="color:var(--nope)">${esc(lg.error)}</div>` : ''}
       <div class="btns">
         ${s === 'published' && lg.url ? `<a class="btn sm" href="${esc(lg.url)}" target="_blank" rel="noopener">${icon('external-link', 15)}${t('openTikTok')}</a>` : ''}
         ${s === 'failed' ? `<button class="btn sm primary" data-act="retry">${icon('refresh-cw', 15)}${t('retry')}</button>` : ''}
-        ${s === 'queued' || s === 'failed' ? `<button class="btn sm" data-act="edit">${icon('pencil', 15)}${t('editFeedback').split(' ')[0] === 'Feedback' ? 'Bearbeiten' : 'Edit'}</button><button class="btn sm danger" data-act="withdraw">${icon('undo-2', 15)}${t('undoQueue')}</button>` : ''}
+        ${s === 'queued' || s === 'failed' ? `<button class="btn sm" data-act="edit">${icon('pencil', 15)}${t('editFeedback').split(' ')[0] === 'Feedback' ? 'Bearbeiten' : 'Edit'}</button>${it.status ? `<button class="btn sm danger" data-act="withdraw">${icon('undo-2', 15)}${t('undoQueue')}</button>` : ''}` : ''}
       </div></div></div>`; }).join('')}</div>`;
   $$('.row-card[data-id]').forEach(row => {
     const v = videoById(row.dataset.id);
     row.querySelectorAll('[data-act]').forEach(b => b.onclick = async () => {
       const a = b.dataset.act;
-      if (a === 'retry') { await commit({ type: 'status', id: v.id, status: 'queued', retry: true }, `Erneut posten: ${v.id}`); try { await S.store.triggerPublish(v.id); } catch (e) { console.warn(e); } schedulePoll(); }
+      const lg = S.log.items?.[v.id] || {};
+      if (a === 'retry') {
+        if (S.state.items[v.id]?.post) await commit({ type: 'status', id: v.id, status: 'queued', retry: true }, `Erneut posten: ${v.id}`);
+        else await commit({ type: 'decide', id: v.id, status: 'queued', post: { ...defaultPost(v, lg.post?.lang), ...(lg.post || {}), scheduleAt: null }, retry: true }, `Erneut posten: ${v.id}`);
+        try { await S.store.triggerPublish(v.id); } catch (e) { console.warn(e); } schedulePoll();
+      }
       if (a === 'withdraw') commit({ type: 'clear', id: v.id }, `Zurückgezogen: ${v.id}`);
-      if (a === 'edit') openPost(v, { existing: S.state.items[v.id]?.post });
+      if (a === 'edit') openPost(v, { existing: S.state.items[v.id]?.post || (lg.post && { ...lg.post, scheduleAt: null }) });
     });
   });
 }
@@ -731,8 +767,8 @@ function openSettings(focus) {
       ${posting.mode === 'time' ? `<div class="set-row col"><span class="lbl">${t('sPostTimes')}<small>${t('sPostTimesHint')}</small></span>
         <div class="times">${timeInputs('post', posting.times)}${posting.times.length < 4 ? `<button class="btn sm" id="sAddPostTime">${icon('plus', 15)}${t('addTime')}</button>` : ''}</div></div>` : ''}
       <div class="set-row"><span class="lbl">${t('sShowOverlay')}</span>${sw('sOverlay', prefs.showOverlay)}</div>
-      <div class="set-row"><span class="lbl">${t('sDefaultPrivacy')}</span><select class="select" id="sPriv" style="width:auto;min-height:38px;padding:6px 12px">${['PUBLIC_TO_EVERYONE', 'FOLLOWER_OF_CREATOR', 'MUTUAL_FOLLOW_FRIENDS', 'SELF_ONLY'].map(o => `<option value="${o}" ${prefs.defaultPrivacy === o ? 'selected' : ''}>${t('privacy.' + o)}</option>`).join('')}</select></div>
-      <div class="set-row"><span class="lbl">${t('sDefaultMode')}</span>${seg('sMode', prefs.defaultMode, [['direct', t('postModeDirect').split(' ')[0]], ['inbox', t('postDrafts')]])}</div>
+      <div class="set-row"><span class="lbl">${t('sDefaultPrivacy')}</span><select class="select" id="sPriv" style="width:auto;min-height:38px;padding:6px 12px">${['PUBLIC_TO_EVERYONE', 'FOLLOWER_OF_CREATOR', 'MUTUAL_FOLLOW_FRIENDS', 'SELF_ONLY'].map(o => `<option value="${o}" ${postPrivacy() === o ? 'selected' : ''}>${t('privacy.' + o)}</option>`).join('')}</select></div>
+      <div class="set-row"><span class="lbl">${t('sDefaultMode')}</span>${seg('sMode', postUpload(), [['direct', t('postModeDirect').split(' ')[0]], ['inbox', t('postDrafts')]])}</div>
     </div>
 
     <div class="group-title" id="sec-voice">${icon('mic', 15)}${t('sVoice')}</div>
@@ -765,13 +801,13 @@ function openSettings(focus) {
   segBind('sNav', v => { savePrefs({ nav: v }); renderShell(); render(); });
   segBind('sUi', v => { savePrefs({ uiLang: v }); renderShell(); render(); openSettings(); });
   segBind('sVid', v => { savePrefs({ videoLang: v }); render(); });
-  segBind('sMode', v => savePrefs({ defaultMode: v }));
+  segBind('sMode', v => { savePrefs({ defaultMode: v }); saveSettings({ posting: { upload: v } }, `Standard-Upload: ${v}`); });
   $$('.swatch[data-c]', sheet).forEach(b => b.onclick = () => { savePrefs({ accent: b.dataset.c }); $$('.swatch', sheet).forEach(x => x.classList.toggle('on', x === b)); });
   $('#sColor', sheet).oninput = e => savePrefs({ accent: e.target.value });
   $('#sRadius', sheet).oninput = e => savePrefs({ radius: +e.target.value });
   $('#sDensity', sheet).onchange = e => savePrefs({ density: e.target.checked ? 'compact' : 'normal' });
   $('#sOverlay', sheet).onchange = e => savePrefs({ showOverlay: e.target.checked });
-  $('#sPriv', sheet).onchange = e => savePrefs({ defaultPrivacy: e.target.value });
+  $('#sPriv', sheet).onchange = e => { savePrefs({ defaultPrivacy: e.target.value }); saveSettings({ posting: { privacy: e.target.value } }, `Standard-Sichtbarkeit: ${e.target.value}`); };
 
   // production (read by Claude on every run)
   $$('[data-prod]', sheet).forEach(inp => inp.onchange = () => {

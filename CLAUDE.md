@@ -17,7 +17,7 @@ Die Webseite speichert sie im Branch `app-state` in `state.json` → `settings`:
 | `brand.name`, `brand.handle` | wird klein im Video gezeigt (Handle hat Vorrang) | `Fact Drop` |
 | `music` | Hintergrundmusik `none`/`calm`/`keys`/`pulse` | `calm` (Ruhig) |
 | `voices.en`, `voices.de` | gewählte Stimme | Bella (`af_bella`) / Kerstin |
-| `posting.mode`, `posting.times` | Post = Swipe / Post = Zeit (erledigt die Webseite + Action, nichts zu tun) | `swipe` |
+| `posting.mode`, `posting.times`, `posting.privacy`, `posting.upload` | Post = Swipe / Post = Zeit (Autopilot: postet zu jeder Zeit das älteste unbewertete Video – erledigt `publish.yml`, nichts zu tun) | `swipe` |
 
 `make_video.py --state /tmp/state.json` übernimmt Sprachen, Name, Musik und Stimme automatisch.
 

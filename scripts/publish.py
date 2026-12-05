@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Post every video that was swiped right (status "queued") to TikTok.
 
+Autopilot ("Post = Zeit" on the website): at every posting time the oldest video the owner has
+not decided on yet is posted automatically – no swipe needed. Swiping left before that keeps it back.
+
     python3 scripts/publish.py --state-dir state --docs docs [--only <video-id>] [--dry-run]
 
 state-dir holds the app-state branch files: state.json (decisions from the website),
@@ -11,15 +14,18 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import re
 import sys
 import time
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import tiktok  # noqa: E402
 
 FINAL = {"published", "inbox"}
 RUNNING = {"uploading", "processing"}
+AUTO_WINDOW_MIN = 90  # a posting time counts as due for this long (GitHub's 15-min cron is often late)
 
 
 def now_iso() -> str:
@@ -57,6 +63,68 @@ def due_items(state: dict, log: dict, only: str | None) -> list[str]:
     return out
 
 
+def parse_ts(x: str) -> dt.datetime:
+    return dt.datetime.fromisoformat(x.replace("Z", "+00:00"))
+
+
+def due_slots(settings: dict, now: dt.datetime) -> list[tuple[str, dt.datetime]]:
+    """Posting times (settings.posting.times, local tz) that passed within the last AUTO_WINDOW_MIN minutes."""
+    posting = settings.get("posting") or {}
+    if posting.get("mode") != "time":
+        return []
+    tz = ZoneInfo((settings.get("production") or {}).get("tz") or "Europe/Berlin")
+    times = sorted({t for t in posting.get("times") or [] if re.fullmatch(r"\d\d:\d\d", str(t))})
+    today = now.astimezone(tz).date()
+    out = []
+    for d in (today - dt.timedelta(days=1), today):
+        for t in times:
+            h, m = map(int, t.split(":"))
+            at = dt.datetime(d.year, d.month, d.day, h, m, tzinfo=tz)
+            if dt.timedelta(0) <= now - at <= dt.timedelta(minutes=AUTO_WINDOW_MIN):
+                out.append((f"{d.isoformat()} {t}", at))
+    return out
+
+
+def auto_posts(state: dict, log: dict, videos: dict, docs: Path, now: dt.datetime) -> list[tuple[str, dict]]:
+    """Autopilot: fill each due, still free posting time with the oldest undecided video."""
+    settings = state.get("settings") or {}
+    slots = due_slots(settings, now)
+    if not slots:
+        return []
+    items = state.get("items") or {}
+    # times already covered by a video the owner scheduled himself (swipe right in "Post = Zeit")
+    taken = [parse_ts(it["post"]["scheduleAt"]) for it in items.values()
+             if it.get("status") == "queued" and (it.get("post") or {}).get("scheduleAt")]
+    langs = settings.get("languages") or ["en"]
+    posting = settings.get("posting") or {}
+    cands = [v for v in sorted(videos.values(), key=lambda v: (v.get("date") or "", str(v.get("slot") or ""), v["id"]))
+             if not v.get("archived") and v["id"] not in items and v["id"] not in log["items"]]
+    out = []
+    for key, at in slots:
+        if key in log.get("slots", {}) or any(abs((x - at).total_seconds()) < 600 for x in taken):
+            continue
+        pick = None
+        while cands and not pick:
+            v = cands.pop(0)
+            lang = next((l for l in langs if l in v.get("langs", {})), next(iter(v.get("langs") or {}), None))
+            if lang and (docs / v["langs"][lang]["video"]).exists():
+                pick = (v, lang)
+        if not pick:
+            break
+        v, lang = pick
+        L = v["langs"][lang]
+        desc = L.get("caption") or L.get("title") or ""
+        tags = list(L.get("hashtags") or [])
+        out.append((v["id"], {
+            "lang": lang, "description": desc, "hashtags": tags,
+            "text": desc + ("\n\n" + " ".join(tags) if tags else ""),
+            "privacy": posting.get("privacy") or "SELF_ONLY", "mode": posting.get("upload") or "direct",
+            "allowComments": True, "allowDuet": True, "allowStitch": True, "aigc": True,
+            "coverMs": v.get("coverMs", 1000), "auto": True, "slot": key,
+        }))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--state-dir", default="state")
@@ -73,9 +141,13 @@ def main():
     log.setdefault("items", {})
     videos = {v["id"]: v for v in load(docs / "data" / "videos.json", {"videos": []})["videos"]}
 
-    todo = due_items(state, log, a.only)
-    pending = [vid for vid, lg in log["items"].items() if lg.get("status") == "processing" and lg.get("publishId") and vid not in todo]
-    print(f"{len(todo)} Video(s) zu posten: {todo}" + (f" · {len(pending)} in Verarbeitung" if pending else ""))
+    todo = [(vid, state["items"][vid]["post"]) for vid in due_items(state, log, a.only)]
+    if not a.only:
+        todo += auto_posts(state, log, videos, docs, dt.datetime.now(dt.timezone.utc))
+    ids = [vid for vid, _ in todo]
+    pending = [vid for vid, lg in log["items"].items() if lg.get("status") == "processing" and lg.get("publishId") and vid not in ids]
+    names = [vid + (" (automatisch " + p["slot"] + ")" if p.get("auto") else "") for vid, p in todo]
+    print(f"{len(todo)} Video(s) zu posten: {names}" + (f" · {len(pending)} in Verarbeitung" if pending else ""))
     if not todo and not pending:
         return 0
 
@@ -98,7 +170,7 @@ def main():
             print("Dry-run ohne TikTok-Verbindung:", e)
             info, token = {"privacyOptions": [], "username": "dry_run"}, ""
         else:
-            for vid in todo:
+            for vid, _ in todo:
                 write(vid, status="failed", error=str(e))
             print("FEHLER:", e)
             return 1
@@ -121,10 +193,13 @@ def main():
             print("Statusabfrage fehlgeschlagen:", vid, e)
 
     failures = 0
-    for vid in todo:
-        it = state["items"][vid]
-        post = it["post"]
+    for vid, post in todo:
         v = videos.get(vid)
+        extra = {}
+        if post.get("auto"):
+            # take the posting time right away: a failing video must not pull the next one into the same slot
+            log.setdefault("slots", {})[post["slot"]] = vid
+            extra = dict(auto=True, slot=post["slot"], post={k: post[k] for k in ("lang", "text", "privacy", "mode", "coverMs")})
         try:
             if not v:
                 raise tiktok.TikTokError("Video nicht im Katalog (docs/data/videos.json)")
@@ -154,7 +229,7 @@ def main():
             if a.dry_run:
                 print(json.dumps(post_info, ensure_ascii=False, indent=2))
                 continue
-            write(vid, status="uploading", lang=lang, mode="inbox" if inbox else "direct", error=None)
+            write(vid, status="uploading", lang=lang, mode="inbox" if inbox else "direct", error=None, **extra)
             pid = tiktok.upload(token, file, post_info, inbox=inbox)
             write(vid, status="processing", publishId=pid)
             final = None
@@ -182,7 +257,7 @@ def main():
             msg = str(e)
             if "unaudited_client" in msg:
                 msg += " – Deine TikTok-App ist noch nicht geprüft: Konto muss privat sein und Sichtbarkeit „Nur ich“ (siehe README)."
-            write(vid, status="failed", error=msg)
+            write(vid, status="failed", error=msg, **extra)
             print("  ✗", msg)
     return 1 if failures else 0
 
