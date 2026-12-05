@@ -79,12 +79,13 @@
       "times": [
         "01:00",
         "09:00"
-      ]
+      ],
+      "privacy": "PUBLIC_TO_EVERYONE"
     },
     "brand": {
       "handle": "@didyouknowfactdrop"
     }
   },
   "requests": [],
-  "updatedAt": "2026-12-05T10:09:51.775Z"
+  "updatedAt": "2026-12-05T10:09:53.538Z"
 }
