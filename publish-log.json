@@ -9,7 +9,17 @@
       "publishId": "v_pub_file~v2-1.7715751437875038230",
       "postId": null,
       "url": null
+    },
+    "2026-12-05-2": {
+      "status": "published",
+      "lang": "en",
+      "mode": "direct",
+      "error": null,
+      "at": "2026-12-05T10:07:17+00:00",
+      "publishId": "v_pub_file~v2-1.7715759332759095318",
+      "postId": null,
+      "url": null
     }
   },
-  "updatedAt": "2026-12-05T09:37:23+00:00"
+  "updatedAt": "2026-12-05T10:07:17+00:00"
 }
