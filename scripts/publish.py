@@ -87,14 +87,14 @@ def due_slots(settings: dict, now: dt.datetime) -> list[tuple[str, dt.datetime]]
     return out
 
 
-def auto_posts(state: dict, log: dict, videos: dict, docs: Path, now: dt.datetime) -> list[tuple[str, dict]]:
+def auto_posts(state: dict, log: dict, videos: dict, docs: Path, now: dt.datetime, plan: list | None = None) -> list[tuple[str, dict]]:
     """Autopilot: fill each due, still free posting time with the oldest undecided video."""
     settings = state.get("settings") or {}
     slots = due_slots(settings, now)
     if not slots:
         return []
     items = state.get("items") or {}
-    custom = own_times(state, now)
+    custom = own_times(state, now, plan)
     # times already covered by a video the owner scheduled himself (swipe right in "Post = Zeit" or own time in the plan)
     taken = [parse_ts(it["post"]["scheduleAt"]) for it in items.values()
              if it.get("status") == "queued" and (it.get("post") or {}).get("scheduleAt")] + list(custom.values())
@@ -115,24 +115,31 @@ def auto_posts(state: dict, log: dict, videos: dict, docs: Path, now: dt.datetim
     return out
 
 
-def own_times(state: dict, now: dt.datetime) -> dict[str, dt.datetime]:
-    """Own posting time per video from the Plan tab (state.postAt) that is still upcoming or at most CUSTOM_WINDOW_H old."""
+def own_times(state: dict, now: dt.datetime, plan: list | None = None) -> dict[str, dt.datetime]:
+    """Own posting time per video that is still upcoming or at most CUSTOM_WINDOW_H old: set in the Plan tab
+    (state.postAt) or on a topic wish (requests[].postAt -> the plan entry Claude built from it, via requestAt)."""
+    times = {}
+    by_req = {x.get("requestAt"): x["id"] for x in plan or [] if x.get("requestAt")}
+    for r in state.get("requests") or []:
+        if r.get("postAt") and r.get("at") in by_req:
+            times[by_req[r["at"]]] = r["postAt"]
+    times.update(state.get("postAt") or {})  # a time set on the plan entry itself wins
     out = {}
-    for vid, at in (state.get("postAt") or {}).items():
+    for vid, at in times.items():
         try:
             t = parse_ts(at)
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, AttributeError):
             continue
         if now - t <= dt.timedelta(hours=CUSTOM_WINDOW_H):
             out[vid] = t
     return out
 
 
-def custom_posts(state: dict, log: dict, videos: dict, docs: Path, now: dt.datetime) -> list[tuple[str, dict]]:
+def custom_posts(state: dict, log: dict, videos: dict, docs: Path, now: dt.datetime, plan: list | None = None) -> list[tuple[str, dict]]:
     """Videos whose own time (Plan tab) has come – posted like the Autopilot, in both posting modes."""
     items = state.get("items") or {}
     out = []
-    for vid, at in sorted(own_times(state, now).items(), key=lambda x: x[1]):
+    for vid, at in sorted(own_times(state, now, plan).items(), key=lambda x: x[1]):
         v = videos.get(vid)
         if at > now or not v or v.get("archived") or vid in items or vid in log["items"]:
             continue
@@ -181,7 +188,8 @@ def main():
     todo = [(vid, state["items"][vid]["post"]) for vid in due_items(state, log, a.only)]
     if not a.only:
         now = dt.datetime.now(dt.timezone.utc)
-        todo += custom_posts(state, log, videos, docs, now) + auto_posts(state, log, videos, docs, now)
+        plan = load(docs / "data" / "plan.json", {"items": []}).get("items") or []
+        todo += custom_posts(state, log, videos, docs, now, plan) + auto_posts(state, log, videos, docs, now, plan)
     ids = [vid for vid, _ in todo]
     pending = [vid for vid, lg in log["items"].items() if lg.get("status") == "processing" and lg.get("publishId") and vid not in ids]
     names = [vid + (f" (eigene Zeit {p['ownTime']})" if p.get("ownTime") else f" (automatisch {p['slot']})" if p.get("auto") else "")

@@ -19,7 +19,7 @@ Die Webseite speichert sie im Branch `app-state` in `state.json` → `settings`:
 | `voices.en`, `voices.de` | gewählte Stimme | Bella (`af_bella`) / Kerstin |
 | `speed`, `musicLevel` | Sprechtempo (1.0 = normal) und Musik-Lautstärke in dB unter der Stimme – `make_video.py` übernimmt beides | `1.0`, `-13` |
 | `posting.mode`, `posting.times`, `posting.privacy`, `posting.upload` | Post = Swipe / Post = Zeit (Autopilot: postet zu jeder Zeit das älteste unbewertete Video – erledigt `publish.yml`, nichts zu tun) | `swipe` |
-| `postAt` (oberste Ebene, nicht in `settings`) | Eigene Posting-Zeit pro Video `{id: ISO-Zeit}` aus dem Plan – `publish.py` postet das Video dann (bis 12 Std. danach), nichts zu tun | – |
+| `postAt` (oberste Ebene, nicht in `settings`) | Eigene Posting-Zeit pro Video `{id: ISO-Zeit}` aus dem Plan – `publish.py` postet das Video dann (bis 12 Std. danach), nichts zu tun. Gleiches gilt für `requests[].postAt` (Zeit an einem Wunsch) – darum beim Einplanen immer `requestAt` setzen | – |
 
 `make_video.py --state /tmp/state.json` übernimmt Sprachen, Name, Musik, Musik-Lautstärke, Stimme und Sprechtempo automatisch.
 Vorschau-Clips für den Reiter „Test-Video“: `python3 generator/make_previews.py` (nur nötig, wenn neue Stimmen dazukommen).

@@ -129,13 +129,18 @@ function applyOp(st, op) {
     case 'status': it.status = op.status; it.updatedAt = op.at; if (op.retry) it.retryAt = op.at; break;
     case 'clear': delete st.items[op.id]; break;
     case 'request':
-      st.requests.push({ text: op.text, at: op.at, ...(op.place ? { place: op.place } : {}) });
+      st.requests.push({ text: op.text, at: op.at, ...(op.place ? { place: op.place } : {}), ...(op.postAt ? { postAt: op.postAt } : {}) });
       if (op.create) st.createRequests.push({ id: wishId(op.at), at: op.at, requestAt: op.at, text: op.text });
       delete st.items[op.id]; break;
     case 'removeRequest':
       st.requests = st.requests.filter(r => r.at !== op.at); st.createRequests = st.createRequests.filter(c => c.requestAt !== op.at);
       delete st.items[op.id]; break;
-    case 'placeRequest': { const r = st.requests.find(x => x.at === op.reqAt); if (r) { if (op.place) r.place = op.place; else delete r.place; } delete st.items[op.id]; break; }
+    case 'placeRequest': {
+      const r = st.requests.find(x => x.at === op.reqAt);
+      if (r) { if (op.place) r.place = op.place; else delete r.place; if (op.postAt !== undefined) { if (op.postAt) r.postAt = op.postAt; else delete r.postAt; } }
+      delete st.items[op.id]; break;
+    }
+    case 'wishPostAt': { const r = st.requests.find(x => x.at === op.reqAt); if (r) { if (op.when) r.postAt = op.when; else delete r.postAt; } delete st.items[op.id]; break; }
     case 'createRequest': {
       const r = st.requests.find(x => x.at === op.reqAt);
       if (r) { st.createRequests = st.createRequests.filter(c => c.requestAt !== r.at); st.createRequests.push({ id: wishId(r.at), at: op.at, requestAt: r.at, text: r.text }); }
@@ -464,13 +469,13 @@ const slotKey = d => `${isoDay(d)} ${String(d.getHours()).padStart(2, '0')}:${St
 /** own posting time per video from the Plan tab (state.postAt) – only for videos nobody has decided on yet (mirrors publish.py) */
 function ownTimes() {
   const out = {}; const min = Date.now() - 12 * 3600e3;
-  for (const [id, at] of Object.entries(S.state.postAt || {})) {
-    const d = new Date(at);
-    if (isNaN(d) || d.getTime() < min || S.state.items?.[id] || S.log.items?.[id]) continue;
-    out[id] = d;
-  }
+  const add = (id, at) => { const d = new Date(at); if (!isNaN(d) && d.getTime() >= min && !S.state.items?.[id] && !S.log.items?.[id]) out[id] = d; };
+  for (const r of S.state.requests || []) { const pl = r.postAt && wishPlanned(r); if (pl && !S.state.postAt?.[pl.id]) add(pl.id, r.postAt); }
+  for (const [id, at] of Object.entries(S.state.postAt || {})) add(id, at);
   return out;
 }
+/** wish whose own posting time applies to this plan entry (set before Claude built the entry) */
+const wishTimeFor = id => !S.state.postAt?.[id] && (S.state.requests || []).find(r => r.postAt && wishPlanned(r)?.id === id);
 /** when each not-yet-rated video will go out if nobody swipes: own time (Plan tab), else Post = Zeit (Autopilot) */
 function autoPlan() {
   const own = ownTimes(); const pendAll = queue().map(v => v.id); const out = {};
@@ -492,27 +497,34 @@ function autoPlan() {
   return out;
 }
 /** sheet: own posting time for one plan item / video */
-function openPostTime(id) {
-  const p = (S.plan.items || []).find(x => x.id === id); const v = videoById(id);
-  const cur = S.state.postAt?.[id] ? new Date(S.state.postAt[id]) : autoPlan()[id];
+function openPostTime(id, wish = id ? wishTimeFor(id) : null) {
+  const p = id && (S.plan.items || []).find(x => x.id === id); const v = id && videoById(id);
+  const own = wish ? wish.postAt : S.state.postAt?.[id];
+  const cur = own ? new Date(own) : id ? autoPlan()[id] : null;
   const local = d => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
   const def = cur && cur > new Date() ? cur : (() => { const d = new Date(Date.now() + 3600e3); d.setMinutes(0, 0, 0); return d; })();
   const sheet = openSheet(`<div class="sheet-head"><h2>${t('postAtTitle')}</h2><button class="icon-btn" data-close>${icon('x', 20)}</button></div>
-    <p class="muted" style="margin:-6px 0 14px">${esc(pickL((p || v)?.topic) || id)}</p>
+    <p class="muted" style="margin:-6px 0 14px">${esc(pickL((p || v)?.topic) || wish?.text || id)}</p>
     <div class="group"><div class="set-row col"><input class="input" type="datetime-local" id="ptAt" value="${local(def)}">
       <div class="seg" id="ptQuick">${[5, 15, 60].map(m => `<button data-m="${m}">${t('postAtIn').replace('{n}', m < 60 ? m + ' Min' : '1 h')}</button>`).join('')}</div></div></div>
     <p class="muted pt-hint">${v ? t('postAtHint') : t('postAtHintNoVideo')} ${t('postAtMode').replace('{mode}', postUpload() === 'inbox' ? t('postAtModeInbox') : t('postAtModeDirect'))}</p>
     <div class="pt-actions">
-      ${S.state.postAt?.[id] ? `<button class="btn" id="ptReset">${icon('rotate-ccw', 16)}${t('postAtReset')}</button>` : ''}
+      ${own ? `<button class="btn" id="ptReset">${icon('rotate-ccw', 16)}${t('postAtReset')}</button>` : ''}
       <button class="btn primary" id="ptSave">${icon('check', 17)}${t('postAtSave')}</button></div>`);
   const inp = $('#ptAt', sheet);
   $$('#ptQuick button', sheet).forEach(b => b.onclick = () => { inp.value = local(new Date(Date.now() + b.dataset.m * 60e3)); });
   $('#ptSave', sheet).onclick = async () => {
     const d = new Date(inp.value); if (isNaN(d)) return;
-    closeSheet(); await commit({ type: 'postAt', id: '_postAt', planId: id, when: d.toISOString() }, `Eigene Posting-Zeit: ${id}`);
+    closeSheet();
+    if (wish) await commit({ type: 'wishPostAt', id: '_req', reqAt: wish.at, when: d.toISOString() }, 'Eigene Posting-Zeit (Wunsch)');
+    else await commit({ type: 'postAt', id: '_postAt', planId: id, when: d.toISOString() }, `Eigene Posting-Zeit: ${id}`);
     toast(t('postAtToast').replace('{time}', autoWhen(d))); kickDue();
   };
-  $('#ptReset', sheet)?.addEventListener('click', async () => { closeSheet(); await commit({ type: 'postAt', id: '_postAt', planId: id, when: null }, `Posting-Zeit zurückgesetzt: ${id}`); });
+  $('#ptReset', sheet)?.addEventListener('click', async () => {
+    closeSheet();
+    if (wish) await commit({ type: 'wishPostAt', id: '_req', reqAt: wish.at, when: null }, 'Posting-Zeit zurückgesetzt (Wunsch)');
+    else await commit({ type: 'postAt', id: '_postAt', planId: id, when: null }, `Posting-Zeit zurückgesetzt: ${id}`);
+  });
 }
 /** while the site is open it acts as a timer, too: a due own time / posting time starts the upload right away */
 function kickDue() {
@@ -710,6 +722,8 @@ function renderPlan(view) {
               <button class="icon-btn sm create-btn" data-uncreate="${esc(order.id)}" title="${t('createCancel')}" aria-label="${t('createCancel')}">${icon('x', 15)}</button>`
             : `<span class="status warn">${t('wishPlacing')}</span><button class="btn sm create-btn" data-wishcreate="${esc(r.at)}">${icon('sparkles', 15)}${t('createNow')}</button>`}</div>
           <h3>${esc(r.text)}</h3>
+          <div class="post-when ${r.postAt ? 'own' : ''}">${icon(r.postAt ? 'calendar-clock' : 'send', 14)}<span>${r.postAt ? t('postWhenOwn').replace('{time}', autoWhen(new Date(r.postAt))) : t(cfg.posting.mode === 'time' ? 'postWhenNext' : 'postWhenSwipe')}</span>
+            <button class="btn sm" data-wishtime="${esc(r.at)}">${icon('clock', 14)}${r.postAt ? t('postAtChange') : t('postAtSet')}</button></div>
           <div class="post-when">${icon('bot', 14)}<span>${t(order ? 'wishOrderNote' : 'wishNote')}</span>
             ${r.place && !order ? `<button class="btn sm" data-wishplace="${esc(r.at)}">${icon('calendar-days', 14)}${t('wishMove')}</button>` : ''}</div>
         </div></div>`; };
@@ -729,9 +743,12 @@ function renderPlan(view) {
     const state = planned ? `<span class="status ok">${icon('check', 13)}${dayLabel(planned.date)} · ${esc(slotLabel(planned.slot))}</span>`
       : order ? `<span class="status warn">${icon('loader-circle', 13, 'spin')}${t('creating')}</span>`
       : r.place ? `<span class="status acc">${icon('calendar-days', 13)}${dayLabel(r.place.date)} · ${esc(slotLabel(r.place.slot))}</span>` : '';
-    return `<div class="row-card wish-row"><div class="body"><b>${esc(r.text)}</b><span class="line">${timeFmt(r.at)}${state ? ' · ' + state : ''}</span>
-      ${planned || order ? '' : `<div class="btns"><button class="btn sm" data-wishplace="${esc(r.at)}">${icon('calendar-days', 15)}${r.place ? t('wishMove') : t('wishPlace')}</button>
-        <button class="btn sm" data-wishcreate="${esc(r.at)}">${icon('sparkles', 15)}${t('wishCreate')}</button></div>`}</div>
+    const posted = planned && videoById(planned.id) && !['pending', 'queued'].includes(statusOf(planned.id));
+    const ownLine = r.postAt && !posted ? `<span class="line own-time">${icon('calendar-clock', 13)} ${t('postWhenOwn').replace('{time}', autoWhen(new Date(r.postAt)))}</span>` : '';
+    return `<div class="row-card wish-row"><div class="body"><b>${esc(r.text)}</b><span class="line">${timeFmt(r.at)}${state ? ' · ' + state : ''}</span>${ownLine}
+      ${posted ? '' : `<div class="btns">${planned || order ? '' : `<button class="btn sm" data-wishplace="${esc(r.at)}">${icon('calendar-days', 15)}${r.place ? t('wishMove') : t('wishPlace')}</button>
+        <button class="btn sm" data-wishcreate="${esc(r.at)}">${icon('sparkles', 15)}${t('wishCreate')}</button>`}
+        <button class="btn sm" data-wishtime="${esc(r.at)}">${icon('clock', 15)}${r.postAt || (planned && ownTimes()[planned.id]) ? t('postAtChange') : t('postAtSet')}</button></div>`}</div>
       <button class="icon-btn" data-rmreq="${esc(r.at)}" title="${t('delete')}" aria-label="${t('delete')}">${icon('trash-2', 17)}</button></div>`;
   };
   const wanted = new Set((S.state.requests || []).map(r => r.text.trim().toLowerCase()));
@@ -757,12 +774,19 @@ function renderPlan(view) {
   $$('[data-wishplace]').forEach(b => b.onclick = () => openPlace({ req: reqByAt(b.dataset.wishplace) }));
   $$('[data-wishcreate]').forEach(b => b.onclick = async () => { b.disabled = true; await commit({ type: 'createRequest', id: '_req', reqAt: b.dataset.wishcreate }, 'Wunsch sofort als Video'); toast(t('wishCreateToast')); });
   $$('[data-idea]').forEach(b => b.onclick = () => openIdea(b.dataset.idea));
+  $$('[data-wishtime]').forEach(b => b.onclick = () => {
+    const r = reqByAt(b.dataset.wishtime); const pl = r && wishPlanned(r);
+    // once Claude built the plan entry, a time set there wins – otherwise the time lives on the wish
+    if (pl && S.state.postAt?.[pl.id]) openPostTime(pl.id); else openPostTime(pl?.id || null, r);
+  });
 }
 
 /** sheet: put a wish / idea on a day + time slot of the plan */
 function openPlace({ req, text }) {
   const label = req?.text || text; const today = isoDay(new Date());
-  const days = Array.from({ length: 10 }, (_, i) => isoDay(new Date(Date.now() + i * 864e5)));
+  const days = Array.from({ length: 14 }, (_, i) => isoDay(new Date(Date.now() + i * 864e5)));
+  const local = d => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
+  let own = req?.postAt ? new Date(req.postAt) : null;
   const times = settings().production.times;
   const slotPast = (d, s) => d === today && new Date().getHours() * 60 + new Date().getMinutes() >= (([h, m]) => h * 60 + m)((times[s - 1] || '23:59').split(':').map(Number));
   const at = (d, s) => (S.plan.items || []).find(p => p.date === d && p.slot === s);
@@ -772,7 +796,9 @@ function openPlace({ req, text }) {
   const sheet = openSheet(`<div class="sheet-head"><h2>${t('placeTitle')}</h2><button class="icon-btn" data-close>${icon('x', 20)}</button></div>
     <p class="place-topic">${icon('lightbulb', 16)}<span>${esc(label)}</span></p>
     <div class="group"><div class="set-row col"><span class="lbl">${t('placeDay')}</span><div class="day-pick" id="plDay">${days.map(d => `<button data-d="${d}"><b>${esc(dayLabel(d))}</b><small>${esc(dateFmt(d))}</small></button>`).join('')}</div></div>
-      <div class="set-row"><span class="lbl">${t('placeSlot')}</span><div class="seg" id="plSlot">${[1, 2].map(sl => `<button data-s="${sl}">${esc(times[sl - 1] || '')} · ${sl === 2 ? t('slot2') : t('slot1')}</button>`).join('')}</div></div></div>
+      <div class="set-row"><span class="lbl">${t('placeSlot')}<small>${t('placeSlotHint')}</small></span><div class="seg" id="plSlot">${[1, 2].map(sl => `<button data-s="${sl}">${esc(times[sl - 1] || '')} · ${sl === 2 ? t('slot2') : t('slot1')}</button>`).join('')}</div></div>
+      <div class="set-row col"><span class="lbl">${t('placePost')}</span><div class="seg" id="plPost"><button data-v="auto">${t('placePostAuto')}</button><button data-v="own">${t('placePostOwn')}</button></div>
+        <input class="input" type="datetime-local" id="plAt" hidden></div></div>
     <p class="muted pt-hint" id="plInfo"></p>
     <div class="pt-actions">${req?.place ? `<button class="btn" id="plRemove">${icon('x', 16)}${t('wishUnplace')}</button>` : ''}
       <button class="btn primary" id="plSave">${icon('calendar-days', 17)}${t('placeSave')}</button></div>`);
@@ -783,16 +809,25 @@ function openPlace({ req, text }) {
     const cur = at(sel.date, sel.slot);
     $('#plInfo', sheet).textContent = !cur || cur.requestAt === req?.at ? t('placeFree') : videoById(cur.id) ? t('placeAfter') : t('placeReplace').replace('{topic}', pickL(cur.topic));
     $('#plSave', sheet).disabled = slotPast(sel.date, sel.slot);
+    $$('#plPost button', sheet).forEach(b => b.classList.toggle('on', (b.dataset.v === 'own') === !!own));
+    const atIn = $('#plAt', sheet); atIn.hidden = !own; if (own && !atIn.value) atIn.value = local(own);
   };
+  $$('#plPost button', sheet).forEach(b => b.onclick = () => {
+    if (b.dataset.v === 'auto') own = null;
+    else if (!own) { const [h, m] = (times[sel.slot - 1] || '12:00').split(':').map(Number); own = new Date(sel.date + 'T00:00:00'); own.setHours(h + 1, m, 0, 0); if (own < new Date()) own = new Date(Date.now() + 3600e3); }
+    $('#plAt', sheet).value = own ? local(own) : ''; sync();
+  });
+  $('#plAt', sheet).onchange = e => { const d = new Date(e.target.value); if (!isNaN(d)) own = d; };
   $$('#plDay button', sheet).forEach(b => b.onclick = () => { sel.date = b.dataset.d; sync(); });
   $$('#plSlot button', sheet).forEach(b => b.onclick = () => { sel.slot = +b.dataset.s; sync(); });
   sync();
   $('#plDay button.on', sheet)?.scrollIntoView({ block: 'nearest', inline: 'center' });
   $('#plSave', sheet).onclick = async () => {
     closeSheet();
-    if (req) await commit({ type: 'placeRequest', id: '_req', reqAt: req.at, place: { ...sel } }, 'Wunsch eingeplant');
-    else await commit({ type: 'request', id: '_req', text: label, place: { ...sel } }, 'Idee eingeplant');
-    toast(t('placeToast').replace('{when}', `${dayLabel(sel.date)} · ${slotLabel(sel.slot)}`));
+    const postAt = own ? own.toISOString() : null;
+    if (req) await commit({ type: 'placeRequest', id: '_req', reqAt: req.at, place: { ...sel }, postAt }, 'Wunsch eingeplant');
+    else await commit({ type: 'request', id: '_req', text: label, place: { ...sel }, postAt }, 'Idee eingeplant');
+    toast(t('placeToast').replace('{when}', `${dayLabel(sel.date)} · ${slotLabel(sel.slot)}`) + (own ? ` · ${t('postAtToast').replace('{time}', autoWhen(own))}` : ''));
   };
   $('#plRemove', sheet)?.addEventListener('click', async () => { closeSheet(); await commit({ type: 'placeRequest', id: '_req', reqAt: req.at, place: null }, 'Wunsch aus dem Plan genommen'); });
 }
@@ -815,7 +850,7 @@ function planPostLine(p, upcoming, plan) {
   const v = videoById(p.id); const s = v ? statusOf(p.id) : 'pending';
   if (s === 'queued') { const at = S.state.items[p.id]?.post?.scheduleAt; return at ? `<div class="post-when">${icon('send', 14)}<span>${t('postWhenQueued').replace('{time}', autoWhen(new Date(at)))}</span></div>` : ''; }
   if (s !== 'pending' || (!v && !upcoming)) return '';
-  const own = S.state.postAt?.[p.id] && ownTimes()[p.id]; const auto = plan[p.id];
+  const own = ownTimes()[p.id]; const auto = plan[p.id];
   const text = own ? t('postWhenOwn').replace('{time}', autoWhen(own))
     : auto ? t('postWhenAuto').replace('{time}', autoWhen(auto))
     : settings().posting.mode === 'time' ? t('postWhenNext') : t('postWhenSwipe');
