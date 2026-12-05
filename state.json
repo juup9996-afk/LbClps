@@ -77,8 +77,8 @@
     "posting": {
       "mode": "time",
       "times": [
-        "01:00",
-        "09:00"
+        "09:00",
+        "18:00"
       ],
       "privacy": "PUBLIC_TO_EVERYONE"
     },
@@ -87,7 +87,7 @@
     }
   },
   "requests": [],
-  "updatedAt": "2026-12-05T10:11:41.853Z",
+  "updatedAt": "2026-12-05T10:12:23.234Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
