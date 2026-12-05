@@ -79,8 +79,12 @@
       },
       "facts": "Botanische Beere: aus einem Fruchtknoten, Samen im Fruchtfleisch; Erdbeere = Sammelnussfrucht",
       "visualIdea": "Split: Banane ✓ vs Erdbeere ✕, Liste weiterer 'Beeren' (Gurke, Tomate)",
-      "sources": [],
-      "status": "planned"
+      "sources": [
+        "https://www.livescience.com/57477-why-are-bananas-considered-berries.html",
+        "https://www.mcgill.ca/oss/node/6843",
+        "https://sciencenotes.org/is-a-strawberry-a-berry-why-the-answer-is-surprisingly-no/"
+      ],
+      "status": "produced"
     },
     {
       "id": "2026-12-07-1",

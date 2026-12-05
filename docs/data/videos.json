@@ -153,7 +153,61 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-06-2",
+      "date": "2026-12-06",
+      "slot": 2,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-05T11:14:54+00:00",
+      "topic": {
+        "de": "Bananen sind Beeren – Erdbeeren nicht",
+        "en": "Bananas are berries – strawberries aren't"
+      },
+      "category": {
+        "de": "Natur",
+        "en": "Nature"
+      },
+      "summary": {
+        "de": "Botanische Beere: eine Blüte, ein Fruchtknoten, Samen im Fruchtfleisch – Banane ✓. Erdbeere: viele Fruchtknoten, Samen außen (Sammelnussfrucht) ✕. Auch Trauben, Tomaten, Auberginen sind Beeren, Himbeeren nicht.",
+        "en": "Botanical berry: one flower, one ovary, seeds inside the flesh – banana ✓. Strawberry: many ovaries, seeds on the outside (aggregate fruit) ✕. Grapes, tomatoes, eggplants are berries too; raspberries aren't."
+      },
+      "sources": [
+        {
+          "title": "Live Science – Why are bananas berries but strawberries aren't?",
+          "url": "https://www.livescience.com/57477-why-are-bananas-considered-berries.html"
+        },
+        {
+          "title": "McGill Office for Science and Society – Bananas are berries",
+          "url": "https://www.mcgill.ca/oss/node/6843"
+        },
+        {
+          "title": "Science Notes – Is a Strawberry a Berry?",
+          "url": "https://sciencenotes.org/is-a-strawberry-a-berry-why-the-answer-is-surprisingly-no/"
+        }
+      ],
+      "coverMs": 1600,
+      "script": "content/2026-12-06-2/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-06-2/en.mp4",
+          "cover": "media/2026-12-06-2/cover-en.jpg",
+          "duration": 31.113,
+          "sizeBytes": 2816626,
+          "title": "Bananas are berries – strawberries aren't 🍌",
+          "caption": "To a botanist, a banana is a berry – but a strawberry isn't 🍌🍓 Did you know?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#nature",
+            "#botany",
+            "#fruit",
+            "#learnontiktok"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-05T10:14:54+00:00"
+  "updatedAt": "2026-12-05T11:14:54+00:00"
 }
