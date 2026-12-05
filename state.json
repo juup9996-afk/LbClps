@@ -1,7 +1,9 @@
 {
   "version": 1,
   "items": {},
-  "settings": {},
+  "settings": {
+    "music": "keys"
+  },
   "requests": [],
-  "updatedAt": null
+  "updatedAt": "2026-12-05T09:03:38.545Z"
 }
