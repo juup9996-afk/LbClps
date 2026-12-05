@@ -47,11 +47,10 @@
     "posting": {
       "mode": "time",
       "times": [
-        "01:00",
         "10:45"
       ]
     }
   },
   "requests": [],
-  "updatedAt": "2026-12-05T09:44:59.439Z"
+  "updatedAt": "2026-12-05T09:45:01.610Z"
 }
