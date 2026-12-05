@@ -89,7 +89,7 @@
     "voices": {
       "en": {
         "provider": "kokoro",
-        "voice": "af_sky",
+        "voice": "af_heart",
         "speed": 0.9
       },
       "de": {
@@ -105,7 +105,7 @@
       "at": "2026-12-05T10:12:52.380Z"
     }
   ],
-  "updatedAt": "2026-12-05T10:25:36.706Z",
+  "updatedAt": "2026-12-05T10:25:40.112Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
