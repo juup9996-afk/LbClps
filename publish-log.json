@@ -23,8 +23,8 @@
     "2026-12-06-1": {
       "status": "failed",
       "error": "Sichtbarkeit FOLLOWER_OF_CREATOR gibt es für dein Konto gerade nicht (erlaubt: PUBLIC_TO_EVERYONE, MUTUAL_FOLLOW_FRIENDS, SELF_ONLY) – wurde das Konto zwischen privat/öffentlich umgestellt? Unter „Bearbeiten“ neu wählen.",
-      "at": "2026-12-05T10:31:25+00:00"
+      "at": "2026-12-05T10:32:46+00:00"
     }
   },
-  "updatedAt": "2026-12-05T10:31:25+00:00"
+  "updatedAt": "2026-12-05T10:32:46+00:00"
 }
