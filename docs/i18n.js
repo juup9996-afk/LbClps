@@ -67,6 +67,7 @@ export const STRINGS = {
     scheduledToast: 'Geplant für {time} – wird dann automatisch gepostet.',
     voiceQ: { a: 'sehr natürlich', b: 'natürlich', c: 'okay' },
     addTime: 'Zeit', removeTime: 'Entfernen',
+    play: 'Abspielen', pause: 'Pause', mute: 'Ton an/aus', volume: 'Lautstärke',
   },
   en: {
     appName: 'Fact Drop',
@@ -128,5 +129,6 @@ export const STRINGS = {
     scheduledToast: 'Scheduled for {time} – it will be posted automatically.',
     voiceQ: { a: 'very natural', b: 'natural', c: 'okay' },
     addTime: 'Time', removeTime: 'Remove',
+    play: 'Play', pause: 'Pause', mute: 'Sound on/off', volume: 'Volume',
   },
 };

@@ -7,8 +7,10 @@ const PREFS_KEY = 'fs.prefs';
 const DEFAULT_PREFS = {
   theme: 'dark', accent: '#3b82f6', radius: 22, layout: 'stack', nav: 'bottom', density: 'normal',
   uiLang: 'de', videoLang: 'en',
-  showOverlay: true, defaultPrivacy: 'PUBLIC_TO_EVERYONE', defaultMode: 'direct',
+  showOverlay: true, defaultPrivacy: 'PUBLIC_TO_EVERYONE', defaultMode: 'direct', volume: 1,
 };
+// iOS ignores video.volume (only the hardware buttons work) -> hide the slider there
+const VOLUME_OK = (() => { try { const a = document.createElement('audio'); a.volume = 0.5; return Math.abs(a.volume - 0.5) < 0.01; } catch { return false; } })();
 let prefs = { ...DEFAULT_PREFS, ...JSON.parse(LS.get(PREFS_KEY) || '{}') };
 const savePrefs = patch => { prefs = { ...prefs, ...patch }; LS.set(PREFS_KEY, JSON.stringify(prefs)); applyPrefs(); };
 const ACCENTS = ['#3b82f6', '#06b6d4', '#8b5cf6', '#ec4899', '#fe2c55', '#f97316', '#22c55e', '#64748b'];
@@ -239,23 +241,42 @@ function buildCard(v, back) {
       <div class="stamp yes">${t('stampMatch')}</div><div class="stamp no">${t('stampNope')}</div>
       <div class="top-ctrls">
         <button class="glass wide lang-btn">${icon('languages', 15)}${lang.toUpperCase()}</button>
-        <button class="glass mute-btn" aria-label="mute">${icon(S.muted ? 'volume-x' : 'volume-2', 18)}</button>
+        ${back ? '' : `<div class="media-ctrls ${VOLUME_OK ? '' : 'no-vol'}">
+          <button class="pp-btn" aria-label="${t('pause')}" title="${t('pause')} (Leertaste)">${icon('pause', 18)}</button>
+          <button class="mute-btn" aria-label="mute" title="${t('mute')} (M)">${icon(volIcon(), 18)}</button>
+          <input class="vol" type="range" min="0" max="1" step="0.05" value="${S.muted ? 0 : prefs.volume}" aria-label="${t('volume')}" title="${t('volume')} (↑ ↓)">
+        </div>`}
       </div>
+      <div class="pp-flash">${icon('play', 38)}</div>
       <div class="shade"></div>
       <div class="meta">
         <span class="chip">${esc(pickL(v.category))}</span>
         <h3>${esc(pickL(v.topic))}</h3>
         <div class="sub"><span>${dayLabel(v.date)} · ${v.slot === 2 ? t('slot2') : t('slot1')}</span><span>${secs(L.duration || 0)}</span>${v.version > 1 ? `<span>${t('version')} ${v.version}</span>` : ''}</div>
       </div>
-      <div class="progress"><i></i></div>
+      <div class="seek"><div class="progress"><i></i></div></div>
     </div>`);
   if (back) return card;
   const video = card.querySelector('video');
   video.addEventListener('error', () => { if (!video.dataset.fallback) { video.dataset.fallback = 1; video.src = rawUrl(L.video); } }, { once: false });
   video.addEventListener('timeupdate', () => { card.classList.toggle('playing', video.currentTime > 3 && video.currentTime < (video.duration || 99) - 0.5);
     card.querySelector('.progress i').style.width = (video.currentTime / (video.duration || 1) * 100) + '%'; });
+  video.volume = prefs.volume;
+  video.addEventListener('play', () => syncPlay(card));
+  video.addEventListener('pause', () => syncPlay(card));
   video.play().catch(() => {});
   card.querySelector('.mute-btn').onclick = e => { e.stopPropagation(); toggleMute(card); };
+  card.querySelector('.pp-btn').onclick = e => { e.stopPropagation(); togglePlay(card); };
+  const vol = card.querySelector('.vol');
+  vol.style.setProperty('--v', (vol.value * 100) + '%');
+  vol.oninput = () => setVolume(card, +vol.value);
+  vol.onchange = () => savePrefs({ volume: +vol.value || prefs.volume });
+  // seek: tap or drag on the progress bar
+  const seek = card.querySelector('.seek'); let seeking = false;
+  const seekTo = e => { const r = seek.getBoundingClientRect(); const f = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); if (video.duration) video.currentTime = f * video.duration; card.querySelector('.progress i').style.width = (f * 100) + '%'; };
+  seek.addEventListener('pointerdown', e => { e.stopPropagation(); seeking = true; seek.setPointerCapture(e.pointerId); seekTo(e); });
+  seek.addEventListener('pointermove', e => { if (seeking) seekTo(e); });
+  seek.addEventListener('pointerup', () => { seeking = false; });
   card.querySelector('.lang-btn').onclick = e => {
     e.stopPropagation();
     const other = Object.keys(v.langs).find(l => l !== lang); if (!other) return;
@@ -264,10 +285,33 @@ function buildCard(v, back) {
   attachDrag(card);
   return card;
 }
+function volIcon() { return S.muted || !prefs.volume ? 'volume-x' : prefs.volume < 0.5 ? 'volume-1' : 'volume-2'; }
+function syncVolumeUi(card) {
+  const b = card.querySelector('.mute-btn'); if (b) b.innerHTML = icon(volIcon(), 18);
+  const s = card.querySelector('.vol'); if (s) { s.value = S.muted ? 0 : prefs.volume; s.style.setProperty('--v', (s.value * 100) + '%'); }
+}
 function toggleMute(card) {
-  S.muted = !S.muted; const v = card.querySelector('video'); if (!v) return;
-  v.muted = S.muted; if (!S.muted) v.play().catch(() => {});
-  card.querySelector('.mute-btn').innerHTML = icon(S.muted ? 'volume-x' : 'volume-2', 18);
+  const v = card.querySelector('video'); if (!v) return;
+  S.muted = !S.muted;
+  if (!S.muted && prefs.volume < 0.05) savePrefs({ volume: 0.6 });
+  v.volume = prefs.volume; v.muted = S.muted; if (!S.muted && v.paused && !card.classList.contains('paused')) v.play().catch(() => {});
+  syncVolumeUi(card);
+}
+function setVolume(card, x) {
+  const v = card.querySelector('video'); if (!v) return;
+  prefs.volume = x; v.volume = x;
+  S.muted = x === 0; v.muted = S.muted;
+  syncVolumeUi(card);
+}
+function togglePlay(card) {
+  const v = card.querySelector('video'); if (!v) return;
+  if (v.paused) v.play().catch(() => {}); else v.pause();
+}
+function syncPlay(card) {
+  const v = card.querySelector('video'); const paused = v.paused;
+  card.classList.toggle('paused', paused);
+  if (paused) card.classList.remove('playing');
+  const b = card.querySelector('.pp-btn'); if (b) { b.innerHTML = icon(paused ? 'play' : 'pause', 18); b.setAttribute('aria-label', paused ? t('play') : t('pause')); }
 }
 function toggleInfo(card) {
   const ex = card.querySelector('.info-panel'); if (ex) { ex.remove(); return; }
@@ -283,7 +327,7 @@ function attachDrag(card) {
   let x0 = 0, y0 = 0, dx = 0, t0 = 0, dragging = false, pid = null;
   const yes = card.querySelector('.stamp.yes'), no = card.querySelector('.stamp.no');
   card.addEventListener('pointerdown', e => {
-    if (e.target.closest('button, a, .info-panel')) return;
+    if (e.target.closest('button, a, input, .info-panel, .media-ctrls, .seek')) return;
     x0 = e.clientX; y0 = e.clientY; dx = 0; t0 = performance.now(); dragging = true; pid = e.pointerId;
     card.style.transition = 'none';
   });
@@ -300,7 +344,7 @@ function attachDrag(card) {
     if (Math.abs(dx) > 110 || (vel > 0.6 && Math.abs(dx) > 40)) flyOut(card, Math.sign(dx));
     else {
       card.style.transition = 'transform .35s cubic-bezier(.2,.9,.3,1.2)'; card.style.transform = ''; yes.style.opacity = 0; no.style.opacity = 0;
-      if (Math.abs(dx) < 6 && dt < 350 && e.type === 'pointerup') toggleMute(card);
+      if (Math.abs(dx) < 6 && dt < 350 && e.type === 'pointerup') togglePlay(card);  // tap = pause / play (like TikTok)
     }
   };
   card.addEventListener('pointerup', end); card.addEventListener('pointercancel', end);
@@ -845,7 +889,11 @@ async function boot() {
     if (e.key === 'ArrowRight') flyOut(top, 1);
     if (e.key === 'ArrowLeft') flyOut(top, -1);
     if (e.key === 'm' && top) toggleMute(top);
-    if (e.key === ' ' && top) { e.preventDefault(); const v = top.querySelector('video'); v.paused ? v.play() : v.pause(); }
+    if (e.key === ' ' && top) { e.preventDefault(); togglePlay(top); }
+    if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && top) {
+      e.preventDefault(); const x = Math.round(Math.min(1, Math.max(0, (S.muted ? 0 : prefs.volume) + (e.key === 'ArrowUp' ? 0.1 : -0.1))) * 100) / 100;
+      setVolume(top, x); savePrefs({ volume: x || prefs.volume });
+    }
   });
 }
 boot();
