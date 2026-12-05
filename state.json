@@ -126,8 +126,8 @@
     "voices": {
       "en": {
         "provider": "kokoro",
-        "voice": "bf_emma",
-        "speed": 0.92
+        "voice": "af_bella",
+        "speed": 0.9
       },
       "de": {
         "provider": "piper",
@@ -147,7 +147,7 @@
       }
     }
   ],
-  "updatedAt": "2026-12-05T12:54:44.490Z",
+  "updatedAt": "2026-12-05T12:54:47.895Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
