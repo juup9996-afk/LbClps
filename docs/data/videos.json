@@ -263,6 +263,59 @@
       }
     },
     {
+      "id": "2026-12-07-2",
+      "date": "2026-12-07",
+      "slot": 2,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-06T05:51:02+00:00",
+      "topic": {
+        "de": "Kühe haben beste Freundinnen",
+        "en": "Cows have best friends"
+      },
+      "category": {
+        "de": "Tiere",
+        "en": "Animals"
+      },
+      "summary": {
+        "de": "Viele Kühe haben in der Herde eine Lieblingspartnerin. In einer Studie der University of Northampton wurden junge Kühe 30 Minuten von der Herde getrennt – mit ihrer Lieblingspartnerin war ihr Herzschlag niedriger und sie waren ruhiger als mit einer anderen Kuh.",
+        "en": "Many cows have a favourite companion in the herd. In a University of Northampton study, young cows were separated from the herd for 30 minutes – with their preferred partner their heart rate was lower and they were calmer than with another cow."
+      },
+      "sources": [
+        {
+          "title": "K. McLennan (2013), Social bonds in dairy cattle – PhD thesis, University of Northampton",
+          "url": "https://core.ac.uk/download/19509063.pdf"
+        },
+        {
+          "title": "University of Cambridge talks – The effects of having a preferred partner present on the heart rate of heifers during short-term social isolation",
+          "url": "https://www.talks.cam.ac.uk/talk/index/30976/"
+        },
+        {
+          "title": "Interesting Engineering – Cows need a best friend too",
+          "url": "https://interestingengineering.com/culture/cows-need-a-best-friend-too"
+        }
+      ],
+      "coverMs": 1600,
+      "script": "content/2026-12-07-2/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-07-2/en.mp4",
+          "cover": "media/2026-12-07-2/cover-en.jpg",
+          "duration": 28.772,
+          "sizeBytes": 2754857,
+          "title": "Cows have best friends 🐄",
+          "caption": "Cows have best friends – and being with them calms them down 🐄💙 Who's your calm-down person?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#cows",
+            "#animals",
+            "#learnontiktok"
+          ]
+        }
+      }
+    },
+    {
       "id": "2026-12-10-1",
       "date": "2026-12-10",
       "slot": 1,
@@ -320,5 +373,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-05T14:05:52+00:00"
+  "updatedAt": "2026-12-06T05:51:02+00:00"
 }

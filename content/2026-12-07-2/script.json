@@ -1,0 +1,161 @@
+{
+  "id": "2026-12-07-2",
+  "date": "2026-12-07",
+  "slot": 2,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Kühe haben beste Freundinnen",
+    "en": "Cows have best friends"
+  },
+  "category": {
+    "de": "Tiere",
+    "en": "Animals"
+  },
+  "summary": {
+    "de": "Viele Kühe haben in der Herde eine Lieblingspartnerin. In einer Studie der University of Northampton wurden junge Kühe 30 Minuten von der Herde getrennt – mit ihrer Lieblingspartnerin war ihr Herzschlag niedriger und sie waren ruhiger als mit einer anderen Kuh.",
+    "en": "Many cows have a favourite companion in the herd. In a University of Northampton study, young cows were separated from the herd for 30 minutes – with their preferred partner their heart rate was lower and they were calmer than with another cow."
+  },
+  "sources": [
+    {
+      "title": "K. McLennan (2013), Social bonds in dairy cattle – PhD thesis, University of Northampton",
+      "url": "https://core.ac.uk/download/19509063.pdf"
+    },
+    {
+      "title": "University of Cambridge talks – The effects of having a preferred partner present on the heart rate of heifers during short-term social isolation",
+      "url": "https://www.talks.cam.ac.uk/talk/index/30976/"
+    },
+    {
+      "title": "Interesting Engineering – Cows need a best friend too",
+      "url": "https://interestingengineering.com/culture/cows-need-a-best-friend-too"
+    }
+  ],
+  "coverAt": 1.6,
+  "post": {
+    "de": {
+      "title": "Kühe haben beste Freundinnen 🐄",
+      "caption": "Kühe haben beste Freundinnen – und die beruhigen sie sogar 🐄💙 Wer ist deine Ruhe-Person?",
+      "hashtags": [
+        "#wusstestdu",
+        "#fakten",
+        "#kühe",
+        "#tiere",
+        "#lernenmittiktok"
+      ]
+    },
+    "en": {
+      "title": "Cows have best friends 🐄",
+      "caption": "Cows have best friends – and being with them calms them down 🐄💙 Who's your calm-down person?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#cows",
+        "#animals",
+        "#learnontiktok"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "visual": "emoji:🐄",
+      "title": {
+        "de": "Kühe haben *beste Freundinnen*",
+        "en": "Cows have *best friends*"
+      },
+      "say": {
+        "de": "Kühe haben beste Freundinnen. Und die beruhigen sie sogar.",
+        "en": "Cows have best friends. And being with them calms them down."
+      }
+    },
+    {
+      "type": "icons",
+      "visual": "emoji:🐄",
+      "count": 9,
+      "steps": [
+        {
+          "highlight": [
+            2,
+            6
+          ],
+          "label": {
+            "de": "Ein *Lieblingspaar* in der Herde",
+            "en": "A *favourite pair* in the herd"
+          }
+        }
+      ],
+      "say": {
+        "de": "In einer Herde verbringen viele Kühe besonders viel Zeit mit einer bestimmten Partnerin.",
+        "en": "In a herd, many cows spend lots of time with one favourite companion."
+      }
+    },
+    {
+      "type": "text",
+      "visual": "timer",
+      "size": "md",
+      "text": {
+        "de": "*30 Minuten* getrennt von der Herde",
+        "en": "*30 minutes* away from the herd"
+      },
+      "sub": {
+        "de": "mit der besten Freundin – oder mit einer anderen Kuh",
+        "en": "with their best friend – or with another cow"
+      },
+      "say": {
+        "de": "Eine Forscherin in England trennte junge Kühe eine halbe Stunde von der Herde. Mal mit ihrer Lieblingspartnerin, mal mit einer anderen Kuh.",
+        "en": "A researcher in England separated young cows from the herd for half an hour. Some were with their best friend, others with a different cow."
+      }
+    },
+    {
+      "type": "split",
+      "verdict": "right",
+      "verdictSentence": 0,
+      "left": {
+        "visual": "heart-pulse",
+        "title": {
+          "de": "Andere Kuh",
+          "en": "Other cow"
+        },
+        "sub": {
+          "de": "höherer Puls, unruhiger",
+          "en": "higher heart rate, restless"
+        }
+      },
+      "right": {
+        "visual": "heart-handshake",
+        "title": {
+          "de": "Beste Freundin",
+          "en": "Best friend"
+        },
+        "sub": {
+          "de": "niedrigerer Puls, ruhiger",
+          "en": "lower heart rate, calmer"
+        }
+      },
+      "say": {
+        "de": "Mit der besten Freundin schlug ihr Herz langsamer, und sie waren deutlich ruhiger.",
+        "en": "With their best friend, their heart rate was lower, and they were much calmer."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "heart",
+      "title": {
+        "de": "Wer beruhigt *dich*?",
+        "en": "Who calms *you* down?"
+      },
+      "sub": {
+        "de": "Jeden Tag zwei neue Fakten",
+        "en": "Two new facts every day"
+      },
+      "cta": {
+        "de": "Folgen",
+        "en": "Follow"
+      },
+      "say": {
+        "de": "Wer beruhigt dich so? Folge für jeden Tag zwei neue Fakten.",
+        "en": "Who calms you down like that? Follow for two new facts every day."
+      }
+    }
+  ]
+}

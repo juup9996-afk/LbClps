@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T14:07:09Z",
+  "updatedAt": "2026-12-06T05:51:09Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -113,7 +113,7 @@
       "id": "2026-12-07-2",
       "date": "2026-12-07",
       "slot": 2,
-      "time": "17:00",
+      "time": "15:30",
       "category": {
         "de": "Tiere",
         "en": "Animals"
@@ -124,8 +124,11 @@
       },
       "facts": "Studie Univ. Northampton (K. McLennan): Jungkühe mit ihrer bevorzugten Partnerin zeigten in Isolation niedrigere Herzfrequenz/Stresszeichen als mit einer fremden Kuh – vorsichtig formulieren („studies suggest“)",
       "visualIdea": "zwei Kuh-Emojis, Herzfrequenz-Kurve ruhig vs. hoch",
-      "sources": [],
-      "status": "planned",
+      "sources": [
+        "https://core.ac.uk/download/19509063.pdf",
+        "https://www.talks.cam.ac.uk/talk/index/30976/"
+      ],
+      "status": "produced",
       "requestAt": "2026-12-05T14:04:07.571Z"
     },
     {
