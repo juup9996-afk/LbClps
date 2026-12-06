@@ -209,6 +209,80 @@
       }
     },
     {
+      "id": "2026-12-06-2b",
+      "date": "2026-12-06",
+      "slot": 2,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-06T19:44:32+00:00",
+      "topic": {
+        "en": "James Bond was named after a real bird expert",
+        "de": "James Bond ist nach einem echten Vogelkundler benannt"
+      },
+      "category": {
+        "en": "History",
+        "de": "Geschichte"
+      },
+      "summary": {
+        "en": "Ian Fleming, a keen bird watcher, wrote his first spy novel in Jamaica in 1952 and took the hero's name from the American ornithologist James Bond, author of 'Birds of the West Indies' (1936) – he wanted 'the dullest name I ever heard'. In 1961 Bond's wife Mary wrote to Fleming; he apologised and offered his own name 'for some particularly horrible species of bird'. In 1964 the two met at Goldeneye, where Fleming inscribed a book 'To the real James Bond from the thief of his identity'. The real Bond also gave his name to 'Bond's Line', the boundary between Caribbean birds with northern roots and South American ones. In 'Die Another Day' (2002) 007 handles the real Bond's bird book.",
+        "de": "Ian Fleming, ein begeisterter Vogelbeobachter, schrieb 1952 auf Jamaika seinen ersten Spionageroman und nahm den Namen des Helden vom amerikanischen Ornithologen James Bond, Autor von „Birds of the West Indies“ (1936) – er wollte „den langweiligsten Namen, den ich je gehört habe“. 1961 schrieb Bonds Frau Mary an Fleming; er entschuldigte sich und bot seinen eigenen Namen an – „für eine besonders scheußliche Vogelart“. 1964 trafen sich die beiden in Goldeneye, Fleming signierte ein Buch: „Für den echten James Bond vom Dieb seiner Identität“. Nach dem echten Bond ist außerdem die „Bond-Linie“ benannt – die Grenze zwischen Karibik-Vögeln nördlicher Herkunft und südamerikanischen. In „Stirb an einem anderen Tag“ (2002) hält 007 das Vogelbuch des echten Bond in der Hand."
+      },
+      "sources": [
+        {
+          "title": "Smithsonian Magazine – Who Was the Real James Bond?",
+          "url": "https://www.smithsonianmag.com/arts-culture/who-was-the-real-james-bond-180978746/"
+        },
+        {
+          "title": "Wikipedia – James Bond (ornithologist)",
+          "url": "https://en.wikipedia.org/wiki/James_Bond_(ornithologist)"
+        },
+        {
+          "title": "Smithsonian Libraries – Bond, James Bond: Birds, Books, and Bond",
+          "url": "https://blog.library.si.edu/2016/06/bond-james-bond-birds-books-bond"
+        },
+        {
+          "title": "Te Papa – How James Bond got his name: ornithologist to superspy",
+          "url": "https://blog.tepapa.govt.nz/2019/08/22/how-james-bond-got-his-name-ornithologist-to-superspy/"
+        },
+        {
+          "title": "Wikipedia – Inspirations for James Bond (Fleming, The New Yorker 1962: 'the dullest name I ever heard')",
+          "url": "https://en.wikipedia.org/wiki/Inspirations_for_James_Bond"
+        },
+        {
+          "title": "Ian Fleming Publications – An Apology to Mrs. James Bond",
+          "url": "https://www.ianfleming.com/?p=5346"
+        },
+        {
+          "title": "Big Think – Licence to map: the other James Bond (Bond's Line)",
+          "url": "https://bigthink.com/strange-maps/672-licence-to-map-the-other-james-bond/"
+        },
+        {
+          "title": "Linda Hall Library – Scientist of the Day: James Bond",
+          "url": "https://www.lindahall.org/about/news/scientist-of-the-day/james-bond/"
+        }
+      ],
+      "coverMs": 2200,
+      "script": "content/2026-12-06-2b/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-06-2b/en.mp4",
+          "cover": "media/2026-12-06-2b/cover-en.jpg",
+          "duration": 71.204,
+          "sizeBytes": 7200661,
+          "title": "James Bond was named after a bird expert",
+          "caption": "The world's most famous spy got his name from a bird book 🐦🕵️ Did you know this one?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#learnontiktok",
+            "#jamesbond",
+            "#history",
+            "#birds"
+          ]
+        }
+      }
+    },
+    {
       "id": "2026-12-08-1",
       "date": "2026-12-06",
       "slot": 2,
@@ -603,5 +677,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-06T15:17:19+00:00"
+  "updatedAt": "2026-12-06T19:44:32+00:00"
 }

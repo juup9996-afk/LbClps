@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T19:29:34+00:00",
+  "updatedAt": "2026-12-06T19:44:34Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -170,6 +170,30 @@
       "sources": [],
       "status": "produced",
       "trend": "GTA VI"
+    },
+    {
+      "id": "2026-12-06-2b",
+      "date": "2026-12-06",
+      "slot": 2,
+      "category": {
+        "de": "Geschichte",
+        "en": "History"
+      },
+      "topic": {
+        "de": "James Bond ist nach einem echten Vogelkundler benannt",
+        "en": "James Bond was named after a real bird expert"
+      },
+      "facts": "Ian Fleming (begeisterter Vogelbeobachter) nahm 1952 auf Jamaika den Namen vom US-Ornithologen James Bond (Birds of the West Indies, 1936) – „der langweiligste Name, den ich je gehört habe“; 1961 Brief von Mary Bond, Flemings Entschuldigung + Angebot seines Namens für eine „besonders scheußliche Vogelart“; 1964 Treffen in Goldeneye, Widmung „To the real James Bond from the thief of his identity“; Bond-Linie (Karibik-Vögel aus dem Norden); Die Another Day (2002)",
+      "visualIdea": "Neue Vogel-Figur (bird): Vögel fliegen zur Person, Vogelbuch mit Vögeln, Brief fliegt zwischen zwei Personen, Treffen 1964 mit Widmung, gestrichelte Bond-Linie mit leuchtendem Puls",
+      "sources": [
+        "https://www.smithsonianmag.com/arts-culture/who-was-the-real-james-bond-180978746/",
+        "https://en.wikipedia.org/wiki/James_Bond_(ornithologist)",
+        "https://bigthink.com/strange-maps/672-licence-to-map-the-other-james-bond/"
+      ],
+      "requestAt": "2026-12-06T19:35:41.723Z",
+      "trend": "Robert Pattinson als neuer Bond",
+      "status": "produced",
+      "time": "20:44"
     },
     {
       "id": "2026-12-08-2",
@@ -478,16 +502,6 @@
     }
   ],
   "ideas": [
-    {
-      "de": "James Bond ist nach einem echten Vogelkundler benannt",
-      "en": "James Bond was named after a real bird expert",
-      "why": {
-        "de": "Trend: Robert Pattinson als neuer Bond (167 Mio. Aufrufe) – überraschender Fakt mit Twist",
-        "en": "Trend: Robert Pattinson as the new Bond (167M views) – a surprising fact with a twist"
-      },
-      "src": "trend",
-      "at": "2026-12-06T19:29:34+00:00"
-    },
     "Warum ist der Himmel blau? (Rayleigh-Streuung)",
     "Warum Flamingos rosa sind",
     "Wie viele Bakterien in deinem Körper leben",
