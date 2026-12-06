@@ -61,7 +61,28 @@
       "error": null,
       "at": "2026-12-06T12:22:47+00:00",
       "publishId": "v_inbox_file~v2.7716158706114725910"
+    },
+    "2026-12-08-1-r2": {
+      "status": "inbox",
+      "lang": "en",
+      "mode": "inbox",
+      "error": null,
+      "auto": true,
+      "slot": "2026-12-06 16:30",
+      "ownTime": null,
+      "post": {
+        "lang": "en",
+        "text": "GTA V came out in 2013 – and it's still one of the best-selling games ever 🎮🤯 Can GTA VI beat it?\n\n#didyouknow #facts #gta6 #gtavi #gaming #learnontiktok",
+        "privacy": "PUBLIC_TO_EVERYONE",
+        "mode": "inbox",
+        "coverMs": 3000
+      },
+      "at": "2026-12-06T15:31:04+00:00",
+      "publishId": "v_inbox_file~v2.7716213712088516630"
     }
   },
-  "updatedAt": "2026-12-06T12:22:47+00:00"
+  "updatedAt": "2026-12-06T15:31:04+00:00",
+  "slots": {
+    "2026-12-06 16:30": "2026-12-08-1-r2"
+  }
 }
