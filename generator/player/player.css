@@ -162,6 +162,21 @@ body { font-family: "InterDisplay", "Noto Color Emoji", sans-serif; color: var(-
 .stage-label { position: absolute; width: 640px; margin-left: -320px; text-align: center; opacity: 0; transform-origin: 50% 50%; }
 .heart-fx { position: absolute; left: 0; top: 0; width: 64px; height: 64px; margin: -32px 0 0 -32px; opacity: 0; }
 .heart-fx svg { width: 100%; height: 100%; fill: #ff7aa8; filter: drop-shadow(0 0 12px rgba(255, 110, 160, 0.85)); }
+.stage-fx { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+.stage-under { position: absolute; inset: 0; pointer-events: none; }
+.ring-fx { position: absolute; left: 0; top: 0; opacity: 0; }
+.ring-fx svg { display: block; overflow: visible; }
+.ring-fx ellipse { fill: none; stroke: rgba(124, 196, 255, 0.35); stroke-width: 4; stroke-dasharray: 3 16; stroke-linecap: round; }
+.ring-fx.sun ellipse { stroke: rgba(255, 200, 90, 0.35); }
+.particle-fx { position: absolute; left: 0; top: 0; opacity: 0; filter: drop-shadow(0 0 10px rgba(120, 200, 255, 0.7)); }
+.vis-actor .vis { filter: drop-shadow(0 0 18px rgba(90, 180, 255, 0.45)); }
+.beam { position: absolute; left: 0; top: 0; opacity: 0; }
+.beam svg { display: block; overflow: visible; }
+.beam .track { stroke: rgba(124, 196, 255, 0.22); stroke-width: 4; stroke-dasharray: 2 14; stroke-linecap: round; }
+.beam .trail { stroke: #7cc4ff; stroke-width: 8; stroke-linecap: round; filter: drop-shadow(0 0 10px #7cc4ff); }
+.beam .dot { fill: #e6f4ff; filter: drop-shadow(0 0 14px #7cc4ff); }
+.beam.sun .track { stroke: rgba(255, 200, 90, 0.25); } .beam.sun .trail { stroke: #ffcf4d; filter: drop-shadow(0 0 12px #ffb547); } .beam.sun .dot { fill: #fff6cf; filter: drop-shadow(0 0 16px #ffb547); }
+.beam.hot .track { stroke: rgba(255, 140, 100, 0.25); } .beam.hot .trail { stroke: #ff9a6b; filter: drop-shadow(0 0 10px #ff9a6b); } .beam.hot .dot { filter: drop-shadow(0 0 14px #ff9a6b); }
 .ecg { position: absolute; opacity: 0; padding: 0; }
 .ecg svg { display: block; overflow: visible; }
 .ecg path { fill: none; stroke-linejoin: round; stroke-linecap: round; }

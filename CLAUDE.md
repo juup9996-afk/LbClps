@@ -177,6 +177,12 @@ Arbeite die Schritte der Reihe nach ab. Sprache in Commits/Notizen: Deutsch.
 - Name/Handle (`settings.brand`) setzt der Renderer automatisch klein ins Bild – nicht ins Skript schreiben.
 - Deutsch (falls aktiv) ist **keine** Wort-für-Wort-Übersetzung, sondern natürlich formuliert.
 - Visualisierung schlicht, dunkelblau, „Erklär-Grafik“: Zahlen, Vergleiche, Zeitstrahlen, Icons.
+- **2D-Animation in jedem Video** (Wunsch des Besitzers, 06.12.: „bombe – immer anwenden“): mindestens **eine**
+  Bühnen-Szene (`stage`, siehe unten), bei langen Videos 2–3. Die Figuren **zeigen den Fakt** (Kühe kuscheln → Puls
+  wird ruhig, Merkur kreist und dreht sich, ein Signal flitzt durch die Nerven) – keine reine Deko. Am besten im Hook
+  oder beim Kern-Fakt. Reihenfolge: passende Figur aus `actors.js` → fehlt sie und das Thema hat einen „Körper“
+  (Tier, Mensch, Gerät, Bauwerk), **neue Figur bauen** → sonst Icon/Emoji als Figur mit Bewegung + Effekten.
+  Keine Marken-/Spielfiguren, Logos oder echten Personen.
 - **Echte Fotos** (Szene `photo`) bei Themen mit echten Dingen – Autos, Maschinen, Bauwerke, Geräte, Orte: das Ding zeigen
   und mit `focus` markieren, wo das Teil sitzt (Wunsch des Besitzers). Regeln:
   - Nur frei lizenzierte Bilder von **Wikimedia Commons** (CC0, Public Domain, CC BY, CC BY-SA; CC BY bevorzugt).
@@ -209,6 +215,37 @@ Text-Felder sind `{ "en": "...", "de": "..." }` – `de` nur nötig, wenn Deutsc
 }
 ```
 
+### Bühne (`stage`) – 2D-Figuren
+
+Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Szenenbeginn **oder** `{"sentence": k, "plus": 0.3}`
+(Satz k der Szene). Beispiele: `content/probe-kuh-2d/script.json` (Kühe, Herzchen, Puls),
+`content/probe-2d-set/script.json` (Sonne + kreisender Merkur, Personen winken/zeigen, Signal, Schnee, Icon-Figuren).
+
+- **Figuren** (`generator/player/actors.js`): `cow` (`holstein`, `brown`), `person` (`a`–`e`, verschiedene Haut-/Haarfarben),
+  `planet` (`mercury`, `moon`, `earth`, `mars`, `venus`, `jupiter`, `neptune`), `sun`.
+  Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
+- **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),
+  `scale`, `face: "left"`, `from: "left"|"right"` + `enter` + `walk` (Sekunden) = läuft herein,
+  `moves: [{at, x?, y?, scale?, dur?, face?}]` = später woandershin laufen/fliegen/wachsen,
+  `orbit: {cx, cy, r, ry?, period, start?, dir?}` = kreisen (Grad, `dir` −1 = gegen den Uhrzeigersinn),
+  `motion: "float"|"hop"|"pulse"|"shake"|"sway"` (auch als Liste), `spin` (Grad/s, ganze Figur),
+  `rotate` (Sekunden pro Umdrehung der Planeten-Oberfläche) + `marker: true` (Fähnchen macht die Drehung sichtbar),
+  `wave: {at, dur?}` / `point: {at, side: "left"|"right", dur?}` (Person), `nuzzle: {at, dx, tilt}` + `restless` (Tiere),
+  `highlight: <Zeit>` (Leuchtring), `exit: <Zeit>` (ausblenden), `z` (Ebene), `phase` (Versatz der Leerlauf-Bewegung).
+- **Effekte (`fx`):** `particles` `{visual?, x, y, at, until?, every, life, spread, size, rise, fall: true}` (ohne `visual`
+  = Herzchen; Schnee, Funken, Blasen …), `beam` `{x1, y1, x2, y2, at, dur, repeat (Pause), tone: "sun"|"hot"}`
+  (Licht, Nervensignal, Schall …), `ring` `{cx, cy, r, ry?, at, tone?}` (gestrichelte Umlaufbahn/Umriss, liegt hinten),
+  `ecg` `{x, y, w, h, bpm, tone: "hot", at, speed}` (Puls-Kurve).
+- **Prüfen:** Schnellcheck mit `--snap … --keep`, dann Bewegung an mehreren Zeitpunkten ansehen:
+  `node generator/frames.mjs .work/<id>/timeline-en.json /tmp/f 1 2.5 4` → `/tmp/f-1.jpg` … (Read-Tool). Figuren dürfen
+  sich nicht mit Titel/Labels überdecken; Labels mit `until` wieder ausblenden, wenn es eng wird.
+- **Neue Figur bauen** (wenn ein Thema einen Körper braucht, den es noch nicht gibt – z. B. Hai, Biene, Flugsaurier):
+  in `actors.js` eine Funktion nach dem Muster der vorhandenen: flache SVG-Formen, Umriss `#0a1838` (4–6 px), freundlich,
+  Kanal-Farben (Blau/Türkis + 1 Akzent), viewBox ≈ 200–450 px. Bewegliche Teile als `<g data-part="…">` mit Drehpunkt in
+  `pivots` (SVG-Koordinaten) – Teilnamen stehen oben in `actors.js` (z. B. `legL/legR`, `wingL/wingR`, `tail`, `head`,
+  `lid`). In `return { … }` aufnehmen, hier in der Figurenliste ergänzen, mit Probe-Skript prüfen. Einmal gebaut, für
+  künftige Videos wiederverwenden.
+
 `say` = gesprochener Text der Szene (wird auch Untertitel). Aussprache abweichend vom Untertitel:
 `{Anzeige|Aussprache}`, z. B. `{10^80|ten to the power of eighty}`.
 
@@ -227,6 +264,7 @@ oder Emoji als `"emoji:🐙"` (wird automatisch blau eingefärbt).
 | `split` | `left/right:{visual, title, sub}`, `verdict?` (`left`/`right`), `verdictSentence?`, `vs?` | Gegenüberstellung |
 | `list` | `title?`, `items:[{visual?, text}]`, `sync?` | Aufzählung |
 | `photo` | `image` (Pfad relativ zum Skript, z. B. `img/auto.jpg`), `credit`, `title?`, `sub?`, `height?` (Bildhöhe px, Standard 620, max. ≈ 680 mit Titel), `pos?` (CSS `object-position`), `zoom?` (Standard 0.08), `focus?: {x, y, r, label?, sentence?, labelAbove?}` (x/y = Anteil 0–1 im Bild, r = Radius px) | Echtes Foto mit Markierung + Bildnachweis |
+| `stage` | `title?`, `titleSize?`, `height?` (px, Standard 760), `ground?` (0–1, Bodenlinie, Standard 0.9), `groundLine?`, `actors:[…]`, `labels?:[{x, y, text, at?, until?}]`, `fx?:[…]` | 2D-Bühne mit animierten Figuren – Details unten |
 | `outro` | `title`, `sub?`, `cta`, `visual?` | Abschluss mit Folgen-Button |
 
 `sync: true` / `sentence: n` = Element erscheint genau, wenn Satz n der Szene gesprochen wird.

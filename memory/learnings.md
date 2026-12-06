@@ -28,3 +28,5 @@ Neue Regeln unten anhängen: `- (Datum) Regel – Anlass`.
   (z. B. „500-PS-Motor ↔ Sand aus dem 3D-Drucker“), nicht nur die Info. – Anlass: Feedback BMW-Video („eher langweilig“).
 - (06.12.2026) Outro ohne Mengenangabe: „Follow for new facts every day“ statt „two new facts every day“ –
   zwei Videos pro Tag klappen nicht immer. Nur für neue Videos – fertige nicht neu rendern. – Anlass: Wunsch des Besitzers.
+- (06.12.2026) 2D-Figuren-Animationen (Szene `stage`, Probe mit den Kühen) findet der Besitzer „bombe“ →
+  **in jedes Video** mindestens eine Bühnen-Szene einbauen, die den Fakt zeigt. Fehlende Figuren selbst bauen.

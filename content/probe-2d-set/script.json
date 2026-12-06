@@ -1,0 +1,193 @@
+{
+  "id": "probe-2d-set",
+  "date": "2026-12-06",
+  "slot": 1,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Probe Figuren",
+    "en": "Figure probe"
+  },
+  "category": {
+    "de": "Weltall",
+    "en": "Space"
+  },
+  "summary": {
+    "de": "Probe/Beispiel für die Bühnen-Figuren: Sonne + kreisender Merkur mit Fähnchen, zwei Personen mit Winken/Zeigen, Signal-Strahl, Schnee, Icon-Figuren mit Bewegung.",
+    "en": "Example of the stage figures."
+  },
+  "sources": [],
+  "coverAt": 1.0,
+  "post": {
+    "en": {
+      "title": "t",
+      "caption": "t",
+      "hashtags": []
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "One day on *Mercury*"
+      },
+      "height": 820,
+      "actors": [
+        {
+          "actor": "sun",
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 0.75
+        },
+        {
+          "actor": "planet",
+          "variant": "mercury",
+          "scale": 0.42,
+          "marker": true,
+          "rotate": 6,
+          "orbit": {
+            "cx": 0.5,
+            "cy": 0.5,
+            "r": 360,
+            "ry": 300,
+            "period": 4,
+            "start": 0
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.93,
+          "text": {
+            "en": "2 years = 1 day"
+          },
+          "at": {
+            "sentence": 1
+          }
+        }
+      ],
+      "say": {
+        "en": "Mercury races around the Sun in just eighty-eight days. But it spins so slowly that one day there lasts two of its years."
+      },
+      "fx": [
+        {
+          "type": "ring",
+          "cx": 0.5,
+          "cy": 0.5,
+          "r": 360,
+          "ry": 300,
+          "tone": "sun"
+        }
+      ]
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Signals in your *nerves*"
+      },
+      "actors": [
+        {
+          "actor": "person",
+          "variant": "b",
+          "x": 0.3,
+          "from": "left",
+          "walk": 1.6,
+          "wave": {
+            "at": {
+              "sentence": 1
+            }
+          }
+        },
+        {
+          "actor": "person",
+          "variant": "c",
+          "x": 0.72,
+          "face": "left",
+          "point": {
+            "at": {
+              "sentence": 1,
+              "plus": 0.3
+            },
+            "side": "left"
+          }
+        }
+      ],
+      "fx": [
+        {
+          "type": "beam",
+          "x1": 0.36,
+          "y1": 0.42,
+          "x2": 0.66,
+          "y2": 0.42,
+          "at": {
+            "sentence": 1
+          },
+          "dur": 0.9,
+          "repeat": 0.5
+        },
+        {
+          "type": "particles",
+          "visual": "emoji:❄️",
+          "x": 0.5,
+          "y": 0.05,
+          "fall": true,
+          "rise": 420,
+          "every": 0.3,
+          "spread": 700,
+          "size": 0.7,
+          "life": 2.6
+        }
+      ],
+      "say": {
+        "en": "Two friends meet in the snow. One waves, and a signal flies across in an instant."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Sharks are older than *trees*"
+      },
+      "actors": [
+        {
+          "visual": "emoji:🦈",
+          "size": 230,
+          "x": 0.3,
+          "y": 0.45,
+          "motion": "float",
+          "moves": [
+            {
+              "at": {
+                "sentence": 1
+              },
+              "x": 0.45,
+              "dur": 1.5
+            }
+          ]
+        },
+        {
+          "visual": "trees",
+          "size": 220,
+          "x": 0.75,
+          "y": 0.55,
+          "motion": "sway",
+          "highlight": {
+            "sentence": 1
+          }
+        },
+        {
+          "actor": "planet",
+          "variant": "earth",
+          "x": 0.2,
+          "y": 0.18,
+          "scale": 0.35,
+          "rotate": 5,
+          "motion": "pulse"
+        }
+      ],
+      "say": {
+        "en": "Sharks have been around for over four hundred million years. That's longer than trees have existed."
+      }
+    }
+  ]
+}

@@ -327,39 +327,87 @@
       const W = 1000, H = p.height || 760, G = p.ground ?? 0.9;
       const st = h('div', 'stage'); st.style.width = W + 'px'; st.style.height = H + 'px';
       const T = v => v == null ? null : typeof v === 'object' ? at(p, v.sentence || 0, d, 0) + (v.plus || 0) : v;
-      if (p.groundLine !== false) { const g = h('div', 'stage-ground'); g.style.top = G * H + 'px'; st.appendChild(g); }
-      const rot = (el, deg, [cx, cy]) => el && el.setAttribute('transform', `rotate(${deg.toFixed(2)} ${cx} ${cy})`);
+      if (p.groundLine ?? (p.actors || []).some(a => !a.orbit && (a.anchor || (a.actor && window.ACTORS?.[a.actor]?.().anchor) || (a.visual ? 'center' : 'bottom')) === 'bottom')) {
+        const g = h('div', 'stage-ground'); g.style.top = G * H + 'px'; st.appendChild(g);
+      }
+      const under = h('div', 'stage-under'); st.appendChild(under);
+      const fxLayer = h('div', 'stage-fx'); st.appendChild(fxLayer);
+      const rot = (el, deg, pv) => el && pv && el.setAttribute('transform', `rotate(${deg.toFixed(2)} ${pv[0]} ${pv[1]})`);
+      const list = v => v == null ? [] : Array.isArray(v) ? v : [v];
       const acts = (p.actors || []).map((a, i) => {
-        const def = window.ACTORS && window.ACTORS[a.actor] ? window.ACTORS[a.actor](a.variant) : null;
+        let def = null;
+        if (a.actor && window.ACTORS && window.ACTORS[a.actor]) def = window.ACTORS[a.actor](a.variant);
+        else if (a.visual) { const sz = a.size || 200; def = { w: sz, h: sz, anchor: 'center', pivots: {}, node: visual(a.visual, sz) }; }
         if (!def) return null;
-        const s = a.scale || 1, gy = (a.y ?? G) * H, x1 = a.x * W;
-        const shadow = h('div', 'actor-shadow'); shadow.style.width = def.w * 0.62 * s + 'px';
+        const anchor = a.anchor || def.anchor || 'bottom';
+        const s = a.scale || 1, gy = (a.y ?? (anchor === 'center' ? 0.5 : G)) * H, x1 = (a.x ?? 0.5) * W;
+        const floating = anchor === 'center' || !!a.orbit;
+        const shadow = (a.shadow ?? !floating) ? h('div', 'actor-shadow') : null; if (shadow) shadow.style.width = def.w * 0.62 * s + 'px';
         const ring = a.highlight != null ? h('div', 'actor-ring') : null;
-        const el = h('div', 'actor', def.svg); el.style.width = def.w + 'px'; el.style.height = def.h + 'px';
-        st.append(shadow); if (ring) st.append(ring); st.append(el);
+        const el = h('div', 'actor' + (def.node ? ' vis-actor' : ''), def.svg || ''); el.style.width = def.w + 'px'; el.style.height = def.h + 'px';
+        el.style.transformOrigin = anchor === 'center' ? '50% 50%' : '50% 100%';
+        if (def.node) el.appendChild(def.node);
+        if (shadow) st.append(shadow); if (ring) st.append(ring); st.append(el);
+        if (a.z != null) el.style.zIndex = a.z;
         const parts = {}; el.querySelectorAll('[data-part]').forEach(g => { parts[g.dataset.part] = g; });
+        if (a.marker) ['marker', 'marker2'].forEach(k => parts[k] && (parts[k].style.display = ''));
         const x0 = a.from === 'left' ? -def.w * s * 0.6 : a.from === 'right' ? W + def.w * s * 0.6 : x1;
-        return { a, def, el, parts, shadow, ring, s, gy, x0, x1, flip: a.face === 'left' ? -1 : 1, ph: i * 1.37 + (a.phase || 0) };
+        const moves = list(a.moves).map(m => ({ ...m, t0: T(m.at) ?? 0 })).sort((u, v) => u.t0 - v.t0);
+        return { a, def, el, parts, shadow, ring, s, gy, x0, x1, anchor, moves, motion: new Set(list(a.motion)),
+          flip: a.face === 'left' ? -1 : 1, ph: i * 1.37 + (a.phase || 0), waves: list(a.wave).map(w => ({ t0: T(w.at ?? w) ?? 0, dur: w.dur || 1.8 })),
+          points: list(a.point).map(w => ({ t0: T(w.at) ?? 0, dur: w.dur || 99, side: w.side || 'left' })) };
       }).filter(Boolean);
       const labels = (p.labels || []).map(l => { const e = h('div', 'stage-label', `<span>${fmt(l.text)}</span>`); e.style.left = l.x * W + 'px'; e.style.top = l.y * H + 'px'; st.appendChild(e); return { l, e }; });
+      const heartSvg = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.7 1.2 5.2 3 1.5-1.8 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>';
       const fx = (p.fx || []).map(f => {
-        if (f.type === 'hearts') {
-          const t0 = T(f.at) ?? 0, every = f.every || 0.42, n = Math.min(28, Math.max(1, Math.ceil((d - t0) / every)));
-          const hs = Array.from({ length: n }, (_, i) => { const e = h('div', 'heart-fx', '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.7 1.2 5.2 3 1.5-1.8 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>'); st.appendChild(e); return e; });
+        if (f.type === 'hearts' || f.type === 'particles') {
+          const t0 = T(f.at) ?? 0, t1 = T(f.until) ?? d, every = f.every || 0.42, n = Math.min(40, Math.max(1, Math.ceil((t1 - t0) / every)));
+          const sz = Math.round(64 * (f.size || 1));
+          const hs = Array.from({ length: n }, () => {
+            const e = f.visual ? h('div', 'particle-fx') : h('div', 'heart-fx', heartSvg);
+            if (f.visual) { e.appendChild(visual(f.visual, sz)); e.style.margin = `${-sz / 2}px 0 0 ${-sz / 2}px`; }
+            fxLayer.appendChild(e); return e;
+          });
+          const fall = f.fall || (f.rise ?? 230) < 0;
           return t => hs.forEach((e, i) => {
             const k = (t - t0 - i * every) / (f.life || 2.2);
             if (k < 0 || k > 1) { e.style.opacity = 0; return; }
             const r = Math.sin(i * 12.9898) * 43758.5453 % 1;  // deterministic jitter
-            const x = f.x * W + r * (f.spread ?? 90) + Math.sin(k * 6 + i) * 18, y = f.y * H - k * (f.rise || 230);
-            const sc = (f.size || 1) * (0.7 + 0.35 * Math.abs(r)) * ease.back(clamp(k * 4));
-            e.style.opacity = clamp(k * 5) * clamp((1 - k) * 2.5);
-            e.style.transform = `translate(${x}px, ${y}px) scale(${sc}) rotate(${r * 18}deg)`;
+            const x = f.x * W + r * (f.spread ?? 90) + Math.sin(k * 6 + i) * (f.wiggle ?? 18), y = f.y * H - k * Math.abs(f.rise || 230) * (fall ? -1 : 1);
+            const sc = (f.visual ? 1 : (f.size || 1)) * (0.7 + 0.35 * Math.abs(r)) * ease.back(clamp(k * 4));
+            e.style.opacity = clamp(k * 5) * clamp((1 - k) * 2.5) * (f.opacity ?? 1);
+            e.style.transform = `translate(${x}px, ${y}px) scale(${sc}) rotate(${r * (f.turn ?? 18) + (f.spin ? k * f.spin : 0)}deg)`;
           });
+        }
+        if (f.type === 'ring') {
+          // dashed orbit / outline ellipse behind the actors
+          const t0 = T(f.at) ?? 0, rx = f.r || 300, ry = f.ry ?? rx;
+          const box = h('div', 'ring-fx' + (f.tone ? ' ' + f.tone : ''), `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><ellipse cx="${(f.cx ?? 0.5) * W}" cy="${(f.cy ?? 0.5) * H}" rx="${rx}" ry="${ry}"/></svg>`);
+          under.appendChild(box);
+          return t => { box.style.opacity = ease.out(prog(t, t0, 0.6)); };
+        }
+        if (f.type === 'beam') {
+          // a glowing pulse travelling from (x1,y1) to (x2,y2): light, signals, sound …
+          const t0 = T(f.at) ?? 0, dur = f.dur || 1.2, gap = f.repeat ?? 0;
+          const X1 = f.x1 * W, Y1 = f.y1 * H, X2 = f.x2 * W, Y2 = f.y2 * H;
+          const box = h('div', 'beam' + (f.tone ? ' ' + f.tone : ''), `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><line class="track" x1="${X1}" y1="${Y1}" x2="${X2}" y2="${Y2}"/><line class="trail" x1="${X1}" y1="${Y1}" x2="${X1}" y2="${Y1}"/><circle class="dot" r="${f.r || 11}" cx="${X1}" cy="${Y1}"/></svg>`);
+          fxLayer.appendChild(box);
+          const trail = box.querySelector('.trail'), dot = box.querySelector('.dot');
+          return t => {
+            box.style.opacity = ease.out(prog(t, t0, 0.35));
+            if (t < t0) { dot.style.opacity = 0; return; }
+            const cyc = gap > 0 ? (t - t0) % (dur + gap) : Math.min(t - t0, dur);
+            const k = ease.inOut(clamp(cyc / dur)); const x = lerp(X1, X2, k), y = lerp(Y1, Y2, k);
+            const k0 = ease.inOut(clamp((cyc - dur * 0.35) / dur));
+            dot.style.opacity = cyc <= dur ? 1 : 0; dot.setAttribute('cx', x); dot.setAttribute('cy', y);
+            trail.setAttribute('x1', lerp(X1, X2, k0)); trail.setAttribute('y1', lerp(Y1, Y2, k0)); trail.setAttribute('x2', x); trail.setAttribute('y2', y);
+            trail.style.opacity = cyc <= dur + 0.3 ? 1 : 0;
+          };
         }
         if (f.type === 'ecg') {
           const w = f.w || 400, ht = f.h || 130, mid = ht * 0.62, t0 = T(f.at) ?? 0, per = 60 / (f.bpm || 70), sp = f.speed || 240;
           const box = h('div', 'ecg' + (f.tone ? ' ' + f.tone : ''), `<svg width="${w}" height="${ht}" viewBox="0 0 ${w} ${ht}"><path class="glow"/><path class="line"/><circle class="dot" r="7"/></svg>`);
-          box.style.left = f.x * W - w / 2 + 'px'; box.style.top = f.y * H - ht / 2 + 'px'; st.appendChild(box);
+          box.style.left = f.x * W - w / 2 + 'px'; box.style.top = f.y * H - ht / 2 + 'px'; fxLayer.appendChild(box);
           const [glow, line] = box.querySelectorAll('path'), dot = box.querySelector('circle');
           const beat = s => s < 0.05 ? 0 : s < 0.13 ? 6 * Math.sin(Math.PI * (s - 0.05) / 0.08) : s < 0.16 ? 0 : s < 0.18 ? -9 * (s - 0.16) / 0.02
             : s < 0.2 ? -9 + 59 * (s - 0.18) / 0.02 : s < 0.22 ? 50 - 66 * (s - 0.2) / 0.02 : s < 0.25 ? -16 + 16 * (s - 0.22) / 0.03
@@ -380,37 +428,74 @@
       return { root, update(t) {
         if (title) rise(title, prog(t, 0, 0.5));
         for (const A of acts) {
-          const a = A.a, P = A.def.pivots, t0 = T(a.enter) ?? 0, dur = a.walk ?? 1.5;
+          const a = A.a, P = A.def.pivots, t0 = T(a.enter) ?? 0, dur = a.walk ?? 1.5, M = A.motion;
           const walks = A.x0 !== A.x1;
-          let x = lerp(A.x0, A.x1, ease.inOut(prog(t, t0, dur)));
-          const amp = walks ? clamp(Math.min((t - t0) / 0.2, (t0 + dur + 0.25 - t) / 0.35)) : 0;
+          let x = lerp(A.x0, A.x1, ease.inOut(prog(t, t0, dur))), y = A.gy, sc = A.s, deg = 0;
+          let moving = walks ? clamp(Math.min((t - t0) / 0.2, (t0 + dur + 0.25 - t) / 0.35)) : 0;
+          for (const m of A.moves) {
+            const k = ease.inOut(prog(t, m.t0, m.dur ?? 1.2));
+            if (m.x != null) x = lerp(x, m.x * W, k); if (m.y != null) y = lerp(y, m.y * H, k); if (m.scale != null) sc = lerp(sc, m.scale * (A.s), k);
+            if (m.walk !== false && m.x != null && t > m.t0 && t < m.t0 + (m.dur ?? 1.2) + 0.25) moving = Math.max(moving, clamp(Math.min((t - m.t0) / 0.2, (m.t0 + (m.dur ?? 1.2) + 0.25 - t) / 0.35)));
+            if (m.face) A.flip = t >= m.t0 ? (m.face === 'left' ? -1 : 1) : A.flip;
+          }
+          if (a.orbit) {
+            const o = a.orbit, ang = ((o.start ?? 0) + (o.dir ?? -1) * 360 * Math.max(0, t - (T(o.at) ?? t0)) / (o.period || 6)) * Math.PI / 180;
+            x = (o.cx ?? 0.5) * W + (o.r || 300) * Math.cos(ang); y = (o.cy ?? 0.5) * H + (o.ry ?? o.r ?? 300) * Math.sin(ang);
+          }
           const nz = a.nuzzle ? ease.inOut(prog(t, T(a.nuzzle.at), 0.7)) : 0;
           x += nz * (a.nuzzle?.dx || 0) * A.flip;
           if (a.restless && t > t0 + dur) x += Math.sin((t + A.ph) * 3.3) * 7;
-          const ph = (t - t0) * 8, sw = 22 * amp, bob = Math.abs(Math.sin(ph)) * 7 * amp;
+          if (M.has('float')) { y += Math.sin(t * 1.6 + A.ph) * 10; deg += Math.sin(t * 1.1 + A.ph) * 3; }
+          if (M.has('hop')) { const k = Math.abs(Math.sin(t * 3.6 + A.ph)); y -= k * 28; sc *= 1 + (k < 0.15 ? -0.06 : 0.02); }
+          if (M.has('pulse')) sc *= 1 + 0.05 * Math.sin(t * 3 + A.ph);
+          if (M.has('shake')) { x += Math.sin(t * 40 + A.ph) * 4; deg += Math.sin(t * 33 + A.ph) * 3; }
+          if (M.has('sway')) deg += Math.sin(t * 1.5 + A.ph) * 6;
+          if (a.spin) deg += a.spin * Math.max(0, t - t0);
+          const ph = (t - t0) * 8, sw = 22 * moving, bob = Math.abs(Math.sin(ph)) * 7 * moving;
           rot(A.parts.legNF, Math.sin(ph) * sw, P.legNF); rot(A.parts.legFB, Math.sin(ph) * sw, P.legFB);
           rot(A.parts.legFF, -Math.sin(ph) * sw, P.legFF); rot(A.parts.legNB, -Math.sin(ph) * sw, P.legNB);
-          const br = 1 + Math.sin(t * 2.1 + A.ph) * 0.014, [bx, by] = P.body;
-          A.parts.body?.setAttribute('transform', `translate(0 ${(-bob).toFixed(2)}) translate(${bx} ${by}) scale(1 ${br.toFixed(4)}) translate(${-bx} ${-by})`);
-          A.parts.tail?.setAttribute('transform', `translate(0 ${(-bob).toFixed(2)}) rotate(${(13 * Math.sin(t * 2.4 + A.ph) - 3).toFixed(2)} ${P.tail[0]} ${P.tail[1]})`);
-          const nod = Math.sin(t * 1.4 + A.ph) * 3 + (a.restless ? Math.sin(t * 6.5 + A.ph) * 5 : 0) + nz * (a.nuzzle?.tilt ?? 12) + Math.sin(ph * 2) * 2 * amp;
-          A.parts.head?.setAttribute('transform', `translate(0 ${(-bob * 0.8).toFixed(2)}) rotate(${nod.toFixed(2)} ${P.head[0]} ${P.head[1]})`);
+          rot(A.parts.legL, Math.sin(ph) * sw, P.legL); rot(A.parts.legR, -Math.sin(ph) * sw, P.legR);
+          // arms: swing while walking, wave or point when asked
+          const armIdle = s2 => Math.sin(t * 1.3 + A.ph + s2) * 3;
+          let aL = -Math.sin(ph) * sw * 0.8 + armIdle(0), aR = Math.sin(ph) * sw * 0.8 - armIdle(1);
+          for (const w of A.waves) { const k = clamp(Math.min(prog(t, w.t0, 0.35), 1 - prog(t, w.t0 + w.dur - 0.35, 0.35))); aL = lerp(aL, 145 + 18 * Math.sin((t - w.t0) * 9), k); }
+          for (const w of A.points) { const k = clamp(Math.min(prog(t, w.t0, 0.4), 1 - prog(t, w.t0 + w.dur - 0.4, 0.4))); if (w.side === 'left') aL = lerp(aL, 95, k); else aR = lerp(aR, -95, k); }
+          rot(A.parts.armL, aL, P.armL); rot(A.parts.armR, aR, P.armR);
+          if (A.parts.wingL || A.parts.wingR) { const fl = (a.flap ?? 1) * 26 * Math.sin(t * (a.flapSpeed || 7) + A.ph); rot(A.parts.wingL, fl, P.wingL); rot(A.parts.wingR, -fl, P.wingR); }
+          if (A.parts.rays) rot(A.parts.rays, t * (a.raySpeed ?? 10), P.rays);
+          if (A.parts.halo) A.parts.halo.style.opacity = 0.75 + 0.25 * Math.sin(t * 2.4);
+          if (A.parts.surface && A.def.surfaceW && a.rotate) {
+            const turn = Math.max(0, t - (T(a.rotateAt) ?? t0)) / a.rotate;  // a.rotate = seconds per full turn
+            const off = ((turn * A.def.surfaceW) % A.def.surfaceW) * (a.rotateDir === 'right' ? 1 : -1);
+            A.parts.surface.setAttribute('transform', `translate(${(off > 0 ? off - A.def.surfaceW : off).toFixed(2)} 0)`);
+          }
+          if (P.body && A.parts.body) {
+            const br = 1 + Math.sin(t * 2.1 + A.ph) * 0.014, [bx, by] = P.body;
+            A.parts.body.setAttribute('transform', `translate(0 ${(-bob).toFixed(2)}) translate(${bx} ${by}) scale(1 ${br.toFixed(4)}) translate(${-bx} ${-by})`);
+          }
+          if (P.tail) A.parts.tail?.setAttribute('transform', `translate(0 ${(-bob).toFixed(2)}) rotate(${(13 * Math.sin(t * 2.4 + A.ph) - 3).toFixed(2)} ${P.tail[0]} ${P.tail[1]})`);
+          const nod = Math.sin(t * 1.4 + A.ph) * 3 + (a.restless ? Math.sin(t * 6.5 + A.ph) * 5 : 0) + nz * (a.nuzzle?.tilt ?? 12) + Math.sin(ph * 2) * 2 * moving;
+          if (P.head) A.parts.head?.setAttribute('transform', `translate(0 ${(-bob * 0.8).toFixed(2)}) rotate(${nod.toFixed(2)} ${P.head[0]} ${P.head[1]})`);
           const e = (t + A.ph * 2.1) % 2.9; rot(A.parts.ear, e < 0.35 ? -24 * Math.sin(Math.PI * e / 0.35) : 0, P.ear);
           const b = (t + A.ph * 1.7) % 3.3; if (A.parts.lid) A.parts.lid.style.display = b < 0.15 ? '' : 'none';
           const pk = walks ? clamp((t - t0) / 0.15) : ease.back(prog(t, t0, 0.5));
-          A.el.style.opacity = walks ? pk : clamp(prog(t, t0, 0.5) * 2.2);
-          const sc = A.s * (walks ? 1 : lerp(0.6, 1, pk));
-          A.el.style.transform = `translate(${x - A.def.w / 2}px, ${A.gy - A.def.h}px) scale(${A.flip * sc}, ${sc})`;
-          A.shadow.style.opacity = A.el.style.opacity; A.shadow.style.transform = `translate(${x - A.def.w * 0.31 * A.s}px, ${A.gy - 14}px)`;
+          let op = walks ? pk : clamp(prog(t, t0, 0.5) * 2.2);
+          if (a.exit != null) op *= 1 - prog(t, T(a.exit), 0.45);
+          A.el.style.opacity = op;
+          sc *= walks ? 1 : lerp(0.6, 1, pk);
+          const ty = A.anchor === 'center' ? y - A.def.h / 2 : y - A.def.h;
+          A.el.style.transform = `translate(${x - A.def.w / 2}px, ${ty}px) rotate(${deg.toFixed(2)}deg) scale(${A.flip * sc}, ${sc})`;
+          if (A.shadow) { A.shadow.style.opacity = op; A.shadow.style.transform = `translate(${x - A.def.w * 0.31 * A.s}px, ${A.gy - 14}px)`; }
           if (A.ring) {
             const rk = ease.out(prog(t, T(a.highlight), 0.5)); const rw = A.def.w * 0.8 * A.s;
-            A.ring.style.opacity = rk; A.ring.style.width = rw + 'px'; A.ring.style.height = rw * 0.22 + 'px';
-            A.ring.style.transform = `translate(${x - rw / 2}px, ${A.gy - rw * 0.11}px) scale(${lerp(0.7, 1, rk)})`;
+            const ry = A.anchor === 'center' ? y + A.def.h * 0.5 * A.s : A.gy;
+            A.ring.style.opacity = rk * op; A.ring.style.width = rw + 'px'; A.ring.style.height = rw * 0.22 + 'px';
+            A.ring.style.transform = `translate(${x - rw / 2}px, ${ry - rw * 0.11}px) scale(${lerp(0.7, 1, rk)})`;
             A.ring.style.boxShadow = `0 0 ${30 + 18 * Math.sin(t * 4)}px rgba(90,180,255,0.9), inset 0 0 24px rgba(90,180,255,0.5)`;
             A.el.style.filter = rk > 0 ? `drop-shadow(0 0 ${14 + 20 * rk}px rgba(120,200,255,${0.35 + 0.5 * rk}))` : '';
           }
         }
-        for (const L of labels) rise(L.e, prog(t, T(L.l.at) ?? 0.4, 0.5), 20);
+        for (const L of labels) { const k = prog(t, T(L.l.at) ?? 0.4, 0.5) * (L.l.until != null ? 1 - prog(t, T(L.l.until), 0.4) : 1); rise(L.e, k, 20); }
         for (const f of fx) f(t);
       } };
     },

@@ -1,7 +1,11 @@
 /* 2D actors for the `stage` scene: flat SVG figures in the channel style. Every figure has named parts
    (data-part) that player.js moves frame by frame – legs (walk cycle), body (breathing), head (nod / nuzzle),
    tail, ear (flick) and lid (blink). Pivots are the rotation points of those parts in SVG coordinates.
-   A new figure = a new function here with the same part names (parts it lacks are simply not animated). */
+   A new figure = a new function here with the same part names (parts it lacks are simply not animated).
+   Part names player.js knows: legNB/legNF/legFB/legFF (4-leg walk), legL/legR + armL/armR (2-leg walk, wave/point),
+   wingL/wingR (flap), body (breathe), head (nod), tail (swish), ear (flick), lid (blink), surface (slides sideways =
+   planet rotation, needs `surfaceW`), marker/marker2 (shown with `marker: true`), rays (turn), core/halo (pulse).
+   `anchor: 'center'` = x/y of the actor is its centre (planets, sun); default is the bottom (stands on the ground). */
 window.ACTORS = (() => {
   const O = '#0a1838';  // outline
   let n = 0;
@@ -64,5 +68,96 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow };
+  /* ---------- planet: rotating surface inside a clipped disc. Parts: surface (slides = rotation), marker ---------- */
+  const PLANET = {
+    mercury: { base: '#a3abbd', dark: '#727c92', light: '#c9cfdb', kind: 'craters' },
+    moon: { base: '#c9cfdb', dark: '#97a0b2', light: '#e6eaf2', kind: 'craters' },
+    earth: { base: '#2f7fe0', dark: '#3fbf86', light: '#e9f4ff', kind: 'land' },
+    mars: { base: '#d9653b', dark: '#a8452a', light: '#f0a37c', kind: 'craters' },
+    venus: { base: '#e8c47a', dark: '#c9a35a', light: '#f6e2b0', kind: 'bands' },
+    jupiter: { base: '#e2b98a', dark: '#b9825a', light: '#f6dcbc', kind: 'bands' },
+    neptune: { base: '#3d6ff0', dark: '#2a4fc0', light: '#8fb0ff', kind: 'bands' },
+  };
+  function planet(variant) {
+    const c = PLANET[variant] || PLANET.mercury; const id = 'pl' + (++n); const R = 120, D = 2 * R, P = 20;
+    // surface pattern is drawn twice side by side (width 2D) so sliding it by D loops seamlessly
+    const feat = ox => c.kind === 'land' ? `
+        <path d="M${ox + 30} 70 c 30 -20 70 -10 80 20 c 10 30 -20 40 -10 70 c 6 24 -30 40 -50 20 c -22 -20 -50 -30 -40 -70 c 4 -20 10 -34 20 -40z" fill="${c.dark}"/>
+        <path d="M${ox + 150} 40 c 30 -6 60 10 56 36 c -4 22 -34 18 -44 40 c -8 18 -30 10 -30 -14 c 0 -26 -4 -56 18 -62z" fill="${c.dark}"/>
+        <path d="M${ox + 120} 170 c 26 -6 50 6 46 26 c -4 16 -40 20 -54 8 c -10 -10 -6 -30 8 -34z" fill="${c.dark}"/>
+        <path d="M${ox + 10} 130 q 40 -12 80 0" stroke="${c.light}" stroke-width="9" stroke-linecap="round" fill="none" opacity=".7"/>
+        <path d="M${ox + 140} 120 q 40 -12 70 4" stroke="${c.light}" stroke-width="8" stroke-linecap="round" fill="none" opacity=".6"/>`
+      : c.kind === 'bands' ? [30, 75, 120, 165, 205].map((y, i) => `<path d="M${ox} ${y} q ${D / 4} ${i % 2 ? 10 : -10} ${D / 2} 0 t ${D / 2} 0" stroke="${i % 2 ? c.dark : c.light}" stroke-width="${16 + (i % 3) * 6}" fill="none" opacity=".75"/>`).join('')
+      : [[40, 60, 22], [110, 140, 30], [170, 50, 16], [60, 180, 18], [190, 160, 24], [140, 95, 11], [20, 120, 13]]
+          .map(([x, y, r]) => `<circle cx="${ox + x}" cy="${y}" r="${r}" fill="${c.dark}"/><circle cx="${ox + x - r * 0.25}" cy="${y - r * 0.25}" r="${r * 0.55}" fill="${c.base}" opacity=".55"/>`).join('');
+    return {
+      w: D + 2 * P, h: D + 2 * P, anchor: 'center', surfaceW: D,
+      pivots: { surface: [P + R, P + R] },
+      svg: `<svg viewBox="0 0 ${D + 2 * P} ${D + 2 * P}" width="${D + 2 * P}" height="${D + 2 * P}" overflow="visible">
+        <defs>
+          <clipPath id="${id}c"><circle cx="${P + R}" cy="${P + R}" r="${R}"/></clipPath>
+          <radialGradient id="${id}g" cx="35%" cy="32%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
+        </defs>
+        <circle cx="${P + R}" cy="${P + R}" r="${R}" fill="${c.base}"/>
+        <g clip-path="url(#${id}c)"><g transform="translate(${P} ${P})"><g data-part="surface">${feat(0)}${feat(D)}
+          <g data-part="marker" style="display:none"><path d="M${D * 0.5} ${R * 0.62} v -54" stroke="#0a1838" stroke-width="8" stroke-linecap="round"/><path d="M${D * 0.5} ${R * 0.62 - 54} l 46 14 l -46 14 z" fill="#ff7aa8" stroke="#0a1838" stroke-width="4" stroke-linejoin="round"/></g>
+          <g data-part="marker2" style="display:none"><path d="M${D * 1.5} ${R * 0.62} v -54" stroke="#0a1838" stroke-width="8" stroke-linecap="round"/><path d="M${D * 1.5} ${R * 0.62 - 54} l 46 14 l -46 14 z" fill="#ff7aa8" stroke="#0a1838" stroke-width="4" stroke-linejoin="round"/></g>
+        </g></g></g>
+        <circle cx="${P + R}" cy="${P + R}" r="${R}" fill="url(#${id}g)"/>
+        <circle cx="${P + R}" cy="${P + R}" r="${R}" fill="none" stroke="${O}" stroke-width="6"/>
+      </svg>`,
+    };
+  }
+
+  /* ---------- sun: glowing disc, rotating rays ---------- */
+  function sun() {
+    const id = 'sun' + (++n); const R = 110, S = 380, C = S / 2;
+    const rays = Array.from({ length: 12 }, (_, i) => { const a = i * 30; return `<path d="M${C} ${C - R - 26} l 16 -46 l 16 46 z" transform="rotate(${a} ${C} ${C}) translate(-16 0)" fill="#ffb547"/>`; }).join('');
+    return {
+      w: S, h: S, anchor: 'center', pivots: { rays: [C, C], core: [C, C] },
+      svg: `<svg viewBox="0 0 ${S} ${S}" width="${S}" height="${S}" overflow="visible">
+        <defs><radialGradient id="${id}g" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#fff3b0"/><stop offset=".55" stop-color="#ffd257"/><stop offset="1" stop-color="#ff9a3c"/></radialGradient>
+        <radialGradient id="${id}h" r="50%"><stop offset=".55" stop-color="#ffb547" stop-opacity=".45"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></radialGradient></defs>
+        <circle data-part="halo" cx="${C}" cy="${C}" r="${C}" fill="url(#${id}h)"/>
+        <g data-part="rays">${rays}</g>
+        <g data-part="core"><circle cx="${C}" cy="${C}" r="${R}" fill="url(#${id}g)" stroke="#e07a1f" stroke-width="5"/></g>
+      </svg>`,
+    };
+  }
+
+  /* ---------- person: friendly flat figure. Parts: legL/legR, armL/armR (swing, wave), head (nod), lid (blink), body ---------- */
+  const PERSON = {
+    a: { skin: '#f2c7a5', hair: '#3b2a20', shirt: '#3b82f6', pants: '#1e3a8a', shoe: '#0d1a36' },
+    b: { skin: '#c68a5e', hair: '#1a1210', shirt: '#22c3a6', pants: '#273a6b', shoe: '#0d1a36', long: true },
+    c: { skin: '#8d5a3b', hair: '#0f0a08', shirt: '#f59e0b', pants: '#1f2f57', shoe: '#0d1a36' },
+    d: { skin: '#f7d9c0', hair: '#d9a441', shirt: '#ec4899', pants: '#2b3f73', shoe: '#0d1a36', long: true },
+    e: { skin: '#e0ac85', hair: '#6b4a32', shirt: '#8b5cf6', pants: '#1e3a8a', shoe: '#0d1a36' },
+  };
+  function person(variant) {
+    const c = PERSON[variant] || PERSON.a;
+    const leg = (part, x) => `<g data-part="${part}"><rect x="${x}" y="250" width="30" height="92" rx="14" fill="${c.pants}" stroke="${O}" stroke-width="5"/><path d="M${x - 4} 330 h 40 a 8 8 0 0 1 8 8 v 4 a 6 6 0 0 1 -6 6 h -42 a 6 6 0 0 1 -6 -6 v -6 a 6 6 0 0 1 6 -6z" fill="${c.shoe}" stroke="${O}" stroke-width="4"/></g>`;
+    const arm = (part, x) => `<g data-part="${part}"><rect x="${x}" y="158" width="26" height="100" rx="13" fill="${c.shirt}" stroke="${O}" stroke-width="5"/><circle cx="${x + 13}" cy="262" r="15" fill="${c.skin}" stroke="${O}" stroke-width="5"/></g>`;
+    return {
+      w: 200, h: 352,
+      pivots: { legL: [81, 254], legR: [119, 254], armL: [52, 166], armR: [150, 166], head: [101, 140], body: [101, 250], lid: [0, 0] },
+      svg: `<svg viewBox="0 0 200 352" width="200" height="352" overflow="visible">
+        ${arm('armR', 137)}${leg('legR', 104)}${leg('legL', 66)}
+        <g data-part="body"><path d="M56 170 q 0 -22 22 -24 h 46 q 22 2 22 24 v 74 q 0 16 -16 16 h -58 q -16 0 -16 -16z" fill="${c.shirt}" stroke="${O}" stroke-width="5"/>
+          <path d="M84 148 q 17 16 34 0" fill="none" stroke="${O}" stroke-width="4" stroke-linecap="round"/></g>
+        ${arm('armL', 39)}
+        <g data-part="head">
+          ${c.long ? `<path d="M48 92 q -4 64 12 70 h 82 q 16 -6 12 -70z" fill="${c.hair}" stroke="${O}" stroke-width="5"/>` : ''}
+          <circle cx="101" cy="88" r="52" fill="${c.skin}" stroke="${O}" stroke-width="5"/>
+          <path d="M49 84 q 2 -50 52 -50 q 50 0 52 50 q -20 -26 -52 -24 q -34 -2 -52 24z" fill="${c.hair}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+          <circle cx="83" cy="92" r="6.5" fill="${O}"/><circle cx="119" cy="92" r="6.5" fill="${O}"/>
+          <circle cx="85" cy="90" r="2" fill="#fff"/><circle cx="121" cy="90" r="2" fill="#fff"/>
+          <g data-part="lid"><rect x="74" y="84" width="18" height="12" rx="6" fill="${c.skin}"/><rect x="110" y="84" width="18" height="12" rx="6" fill="${c.skin}"/><path d="M76 92 h 14 M112 92 h 14" stroke="${O}" stroke-width="4" stroke-linecap="round"/></g>
+          <path d="M88 112 q 13 11 26 0" fill="none" stroke="${O}" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="72" cy="108" r="7" fill="#ff8fab" opacity=".45"/><circle cx="130" cy="108" r="7" fill="#ff8fab" opacity=".45"/>
+        </g>
+      </svg>`,
+    };
+  }
+
+  return { cow, planet, sun, person };
 })();
