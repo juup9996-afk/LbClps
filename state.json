@@ -238,7 +238,8 @@
   "settings": {
     "music": "calm",
     "tiktok": {
-      "clientKey": "sbawe1uxou2ha3we2e"
+      "clientKey": "sbawe1uxou2ha3we2e",
+      "stats": true
     },
     "production": {
       "times": [
@@ -309,7 +310,7 @@
       "at": "2026-12-06T09:41:37.232Z"
     }
   ],
-  "updatedAt": "2026-12-06T15:31:12.016Z",
+  "updatedAt": "2026-12-06T15:50:09.194Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
