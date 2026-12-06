@@ -30,3 +30,5 @@ Neue Regeln unten anhängen: `- (Datum) Regel – Anlass`.
   zwei Videos pro Tag klappen nicht immer. Nur für neue Videos – fertige nicht neu rendern. – Anlass: Wunsch des Besitzers.
 - (06.12.2026) 2D-Figuren-Animationen (Szene `stage`, Probe mit den Kühen) findet der Besitzer „bombe“ →
   **in jedes Video** mindestens eine Bühnen-Szene einbauen, die den Fakt zeigt. Fehlende Figuren selbst bauen.
+- (06.12.2026) Gesprochener Einstieg **meistens** mit „Did you know that …?“ (≈ 3 von 4 Videos) – „das catcht einen“.
+  Nicht stur immer: ab und zu ein anderer starker Hook. Sobald Statistik da ist, vergleichen, was besser läuft.
