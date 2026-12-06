@@ -165,12 +165,12 @@ Arbeite die Schritte der Reihe nach ab. Sprache in Commits/Notizen: Deutsch.
 - Zielgruppe: Neugierige 14–40. Ton: ruhig, freundlich, staunend – keine Clickbait-Übertreibung.
 - **Länge 25–35 s** – kurze Lern-Videos haben um 21–34 s die beste Durchschau-Rate (außer `production.length` = `long`/`mix`, siehe unten).
 - Aufbau: **Hook in den ersten 1–2 Sekunden** (die überraschende Aussage selbst, nicht „Heute erkläre ich…“)
+  → 2–4 Erklär-Szenen (je **eine** Idee) → Outro mit Frage an die Zuschauer + kurzer Follow-Aufforderung.
 - **„Did you know …?“ als Einstieg – meistens, nicht immer** (Wunsch des Besitzers, 06.12.: „das catcht einen“):
   in etwa **3 von 4 Videos** beginnt der gesprochene Hook mit „Did you know that …?“ (DE: „Wusstest du, dass …?“) und
   enthält direkt die überraschende Aussage („Did you know that cows have best friends?“) – kurz, in 1–2 s.
   Beim restlichen Viertel ein anderer starker Einstieg (Aussage, Zahl, Frage wie „What if …?“), v. a. wenn die
   Aussage allein stärker wirkt oder die letzten 3 Videos schon alle mit „Did you know“ anfingen.
-  → 2–4 Erklär-Szenen (je **eine** Idee) → Outro mit Frage an die Zuschauer + kurzer Follow-Aufforderung.
 - **Outro-Formel (fest):** gesprochen endet es mit „Follow for new facts every day.“ (DE: „Folge für neue Fakten – jeden Tag.“),
   `sub` = „New facts every day“ / „Jeden Tag neue Fakten“. **Nie eine Anzahl pro Tag versprechen** („two facts“ o. Ä.).
 - Kurz: 4–6 Szenen, ≈ 70–90 gesprochene Wörter, max. ~2 Sätze pro Szene. Kurze Sätze (gut für TTS und Untertitel).
