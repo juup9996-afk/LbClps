@@ -379,3 +379,7 @@ main { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 4px var
 .move-row:not(:disabled):not(.on):hover { border-color: var(--accent-line); }
 .move-row > svg, .move-row > span:last-child:not(.what) { color: var(--accent); }
 .row-card .stuck-hint { color: var(--warn, #e0a53a); }
+.row-card .stats-line { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.row-card .stats-line small { color: var(--ok, #3ccf8e); font-weight: 600; }
+.stats-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 10px 14px; margin: 0 0 10px; border-radius: var(--r, 14px); background: var(--card, rgba(255,255,255,.04)); font-size: 14px; line-height: 1.4; }
+.stats-head small { margin-left: auto; color: var(--muted, #8a94a8); font-size: 12px; }

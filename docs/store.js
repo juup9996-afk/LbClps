@@ -11,10 +11,10 @@ export const LS = { get: k => { try { return localStorage.getItem(k); } catch { 
 
 const LS_CONN = 'fs.conn';
 const LS_DEVICE_STATE = 'fs.deviceState';
-export const STATE_FILES = ['state.json', 'publish-log.json', 'tiktok-account.json'];
+export const STATE_FILES = ['state.json', 'publish-log.json', 'tiktok-account.json', 'stats.json'];
 
 const emptyState = () => ({ version: 1, items: {}, settings: {}, requests: [], updatedAt: null });
-const EMPTY = { 'state.json': emptyState, 'publish-log.json': () => ({ items: {} }), 'tiktok-account.json': () => null };
+const EMPTY = { 'state.json': emptyState, 'publish-log.json': () => ({ items: {} }), 'tiktok-account.json': () => null, 'stats.json': () => null };
 
 const b64encode = str => { const bytes = new TextEncoder().encode(str); let bin = ''; bytes.forEach(b => (bin += String.fromCharCode(b))); return btoa(bin); };
 const b64decode = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, '')), c => c.charCodeAt(0)));

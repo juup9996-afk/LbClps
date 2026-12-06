@@ -38,6 +38,10 @@ Arbeite die Schritte der Reihe nach ab. Sprache in Commits/Notizen: Deutsch.
      Cron: `CRON_TZ=<tz> <min> <std> * * *` (z. B. 08:00 → `CRON_TZ=Europe/Berlin 48 7 * * *`).
    - Weicht `cron_expression` ab → `update_trigger` mit dem neuen Cron. Sonst nichts ändern.
      Im Commit/Abschluss kurz erwähnen, wenn du eine Zeit angepasst hast.
+   - Posten-Zeitgeber **„Fact Drop – Posten morgens“** / **„… abends“** (stoßen `publish.yml` an, weil GitHubs eigener
+     Zeitplan unzuverlässig ist): Soll = `settings.posting.times[0]` bzw. `[1]` **plus 1 Minute**
+     (08:00 → `CRON_TZ=Europe/Berlin 1 8 * * *`). Abweichung → `update_trigger`. Ist `posting.mode` = `swipe`,
+     beide mit `enabled: false` pausieren (bei `time` wieder einschalten).
 
 1. **Vorbereiten**
    - `bash generator/setup.sh` (installiert Stimmen/Abhängigkeiten, idempotent)
@@ -56,6 +60,22 @@ Arbeite die Schritte der Reihe nach ab. Sprache in Commits/Notizen: Deutsch.
      `memory/learnings.md` eintragen (mit Datum). Einmal-Wünsche nicht verallgemeinern.
    - `status: "discarded"` = nicht überarbeiten.
    - Höchstens 2 Revisionen pro Lauf; danach weiter mit Schritt 3.
+
+2b. **Statistik auswerten** (Wunsch des Besitzers: „immer die Views studieren“)
+   - `git show origin/app-state:stats.json > /tmp/stats.json` – holt der Workflow „TikTok posten“ stündlich
+     (`scripts/stats.py`). Fehlt die Datei oder steht `"error": "scope"` → überspringen und im Abschluss kurz erwähnen,
+     dass die Statistik-Berechtigung (TikTok `video.list`/`user.info.stats`) noch fehlt.
+   - `videos[]`: `id` (unsere Video-ID, `null` = nicht zugeordnet), `views`, `likes`, `comments`, `shares`, `postedAt`,
+     `history` (ein Wert pro Tag); `account.followers`. Mit `docs/data/videos.json` + Skript verknüpfen: Kategorie,
+     Thema, Länge (kurz/lang), Hook-Titel, Szenen-Typen (Bühne ja/nein), Trend ja/nein, Posting-Uhrzeit.
+   - Fair vergleichen: nur Videos, die **≥ 48 h** online sind; Kennzahlen Aufrufe nach 2 bzw. 7 Tagen (aus `history`),
+     Like-Rate (likes/views), Kommentar- und Share-Rate.
+   - Ergebnis in `memory/stats.md` pflegen (Top/Flop-Tabelle, Beobachtungen mit Datum; nur wenn sich `stats.at` seit dem
+     letzten Eintrag geändert hat). Ein Muster erst ab **≥ 6 vergleichbaren Videos** und deutlichem Unterschied
+     (≈ 2× über mehrere Videos) als Regel in `memory/learnings.md` übernehmen („Statistik: …“).
+   - Anwenden: Hook und Visualisierung des neuen Videos nach dem Muster der stärksten Videos bauen; beim Planen neue
+     Einträge/Ideen in Richtung der starken Themen schieben (Abwechslung bleibt, Reihenfolge des Besitzers nicht umwerfen).
+   - Im Abschluss 1–2 Sätze: bestes Video der letzten Tage + was daraus folgt.
 
 3. **Neues Video** (genau eins pro Lauf) – den nächsten Eintrag der Warteschlange nehmen:
    `python3 generator/replan.py --state /tmp/state.json --next` gibt seine ID aus (berücksichtigt Reihenfolge,

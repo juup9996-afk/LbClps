@@ -1086,7 +1086,7 @@ function renderPublished(view) {
   const when = id => S.state.items[id]?.queuedAt || S.log.items?.[id]?.at || '';
   const items = [...ids].map(videoById).filter(Boolean).sort((a, b) => when(b.id).localeCompare(when(a.id)));
   if (!items.length) { view.innerHTML = `<div class="empty"><div class="big-ic">${icon('send', 28)}</div><p class="muted">${t('publishedEmpty')}</p></div>`; return; }
-  view.innerHTML = `<div class="list"><div class="section-title">${icon('send', 16)}${t('tabPublished')}</div>${items.map(v => {
+  view.innerHTML = `<div class="list"><div class="section-title">${icon('send', 16)}${t('tabPublished')}</div>${statsHead()}${items.map(v => {
     const s = statusOf(v.id); const it = S.state.items[v.id] || {}; const lg = S.log.items?.[v.id] || {}; const post = it.post || lg.post || {};
     const L = v.langs[post.lang || langOf(v)] || v.langs[langOf(v)];
     const scheduled = s === 'queued' && post.scheduleAt && new Date(post.scheduleAt) > new Date();
@@ -1102,6 +1102,7 @@ function renderPublished(view) {
       ${chip}<h3>${esc(pickL(v.topic))}</h3>
       <div class="line">${esc((post.text || '').slice(0, 120))}${(post.text || '').length > 120 ? '…' : ''}</div>
       <div class="line">${(post.lang || '').toUpperCase()} · ${esc(t('privacy.' + (post.privacy || 'PUBLIC_TO_EVERYONE')))}${post.mode === 'inbox' ? ' · ' + t('postDrafts') : ''}${lg.at ? ' · ' + timeFmt(lg.at) : ''}${lg.auto && !it.post ? ` · ${icon('timer', 13)} ${t('autoPosted')}` : ''}</div>
+      ${statsLine(statsOf(v.id))}
       ${s === 'failed' && lg.error ? `<div class="line" style="color:var(--nope)">${esc(lg.error)}</div>` : ''}
       ${stuck ? `<div class="line stuck-hint">${icon('circle-alert', 13)} ${t('stuckHint')}</div>` : ''}
       ${s === 'inbox' ? `<div class="line inbox-steps">${icon('inbox', 13)} ${t('inboxSteps')}</div>` : ''}
@@ -1284,6 +1285,7 @@ function openSettings(focus) {
   const seg = (id, val, opts) => `<div class="seg" id="${id}">${opts.map(([v, l, ic]) => `<button data-v="${v}" class="${val === v ? 'on' : ''}">${ic ? icon(ic, 15) : ''}${l}</button>`).join('')}</div>`;
   const sw = (id, on) => `<label class="switch"><input type="checkbox" id="${id}" ${on ? 'checked' : ''}><span></span></label>`;
   const tikKey = tiktokClientKey();
+  const hasStatsScope = (S.account?.scope || '').includes('video.list'); const needStatsScope = !!cfg.tiktok.stats && !!S.account && !hasStatsScope;
   const voiceNote = o => o.note || `${o.region} · ${t('voiceQ.' + o.q)}`;
   const voiceList = lang => VOICES[lang].map((o, i) => `<div class="voice-opt"><label><input type="radio" name="voice-${lang}" value="${o.key}" ${(voiceKey(voices[lang]) || DEFAULT_VOICE[lang]) === o.key ? 'checked' : ''}><span><b>${lang === 'en' ? `${i + 1} · ` : ''}${esc(o.name)}</b> <span class="muted" style="font-size:13px">${esc(voiceNote(o))}</span></span></label><button class="icon-btn" data-play="voices/${o.key}" aria-label="play">${icon('play', 16)}</button></div>`).join('');
   const timeInputs = (kind, times, labels) => times.map((tm, i) => `<label class="time-field">${labels ? `<span>${labels[i]}</span>` : ''}<input type="time" class="input" data-${kind}="${i}" value="${esc(tm)}">${!labels && times.length > 1 ? `<button class="icon-btn sm" data-rm${kind}="${i}" aria-label="${t('removeTime')}">${icon('x', 15)}</button>` : ''}</label>`).join('');
@@ -1354,7 +1356,8 @@ function openSettings(focus) {
       <div class="set-row col"><span class="lbl">${t('sTikTokKey')}<small>${t('sTikTokKeyHint')}</small></span>
         <input class="input" id="sTikKey" autocomplete="off" spellcheck="false" placeholder="aw…" value="${esc(tikKey)}" ${S.config.tiktok?.clientKey ? 'disabled' : ''}></div>
       <div class="set-row"><span class="lbl">${t('sTikTok')}<small>${S.accountError ? `<span style="color:var(--nope)">${esc(S.accountError)}</span>` : S.account ? `${t('sTikTokConnected')} ${esc(S.account.nickname || S.account.username || '')}` : tikKey ? t('sTikTokReady') : t('sTikTokMissingKey')}</small></span>
-        <button class="btn sm ${S.account ? '' : 'primary'}" id="sTik" ${tikKey && st.mode !== 'device' ? '' : 'disabled'}>${icon(S.account ? 'refresh-cw' : 'link', 15)}${t('sTikTokConnect')}</button></div>
+        <button class="btn sm ${S.account && !needStatsScope ? '' : 'primary'}" id="sTik" ${tikKey && st.mode !== 'device' ? '' : 'disabled'}>${icon(S.account ? 'refresh-cw' : 'link', 15)}${t('sTikTokConnect')}</button></div>
+      <div class="set-row"><span class="lbl">${t('sTikStats')}<small>${needStatsScope ? `<span style="color:var(--warn, #e0a53a)">${t('sTikStatsReconnect')}</span>` : hasStatsScope ? t('sTikStatsOn') : t('sTikStatsHint')}</small></span>${sw('sTikStats', !!cfg.tiktok.stats)}</div>
     </div>
 
     <div class="group-title">${icon('info', 15)}${t('sAbout')}</div>
@@ -1445,17 +1448,43 @@ function openSettings(focus) {
   };
   $('#sTikKey', sheet).onchange = e => { saveSettings({ tiktok: { clientKey: e.target.value.trim() } }, 'TikTok Client Key'); reopen(); };
   $('#sTik', sheet).onclick = startTikTokAuth;
+  $('#sTikStats', sheet).onchange = e => { saveSettings({ tiktok: { stats: e.target.checked } }, `TikTok-Statistik ${e.target.checked ? 'an' : 'aus'}`); reopen(); };
   $('#sSync', sheet).onclick = () => refresh(true);
 }
 
 function tiktokClientKey() { return (S.config.tiktok?.clientKey || settings().tiktok.clientKey || '').trim(); }
+function tiktokScopes(cfg) {
+  const base = (cfg.scopes || 'user.info.basic,video.publish,video.upload').split(',');
+  if (settings().tiktok.stats) base.push('user.info.stats', 'video.list');
+  return [...new Set(base.map(s => s.trim()).filter(Boolean))].join(',');
+}
+function statsOf(id) { return (S.stats?.videos || []).find(x => x.id === id) || null; }
+function numFmt(n) {
+  const de = prefs.uiLang === 'de'; n = n || 0;
+  if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, '').replace('.', de ? ',' : '.') + (de ? ' Mio.' : 'M');
+  if (n >= 1e4) return Math.round(n / 1e3) + (de ? ' Tsd.' : 'K');
+  return n.toLocaleString(de ? 'de-DE' : 'en-US');
+}
+function statsLine(r) {
+  if (!r) return '';
+  const h = r.history || []; const prev = h.length > 1 ? h[h.length - 2] : null; const plus = prev ? r.views - prev.views : 0;
+  return `<div class="line stats-line">${icon('eye', 13)} ${numFmt(r.views)}${plus > 0 ? ` <small>+${numFmt(plus)}</small>` : ''} · ${icon('heart', 13)} ${numFmt(r.likes)} · ${icon('message-circle', 13)} ${numFmt(r.comments)} · ${icon('share-2', 13)} ${numFmt(r.shares)}</div>`;
+}
+function statsHead() {
+  const st = S.stats;
+  if (!st) return S.account ? `<div class="stats-head muted">${icon('chart-column', 15)} ${t('statsNone')}</div>` : '';
+  if (st.error === 'scope') return `<div class="stats-head muted">${icon('chart-column', 15)} ${t('statsScope')}</div>`;
+  if (st.error) return `<div class="stats-head" style="color:var(--nope)">${icon('circle-alert', 15)} ${esc(st.error)}</div>`;
+  const vids = st.videos || []; const views = vids.reduce((a, r) => a + (r.views || 0), 0);
+  return `<div class="stats-head">${icon('chart-column', 15)} <b>${numFmt(views)}</b> ${t('statsViews')}${st.account?.followers != null ? ` · <b>${numFmt(st.account.followers)}</b> ${t('statsFollowers')}` : ''} · ${vids.length} ${t('statsVideos')}<small>${t('statsAt')} ${timeFmt(st.at)}</small></div>`;
+}
 function startTikTokAuth() {
   const cfg = { ...(S.config.tiktok || {}), clientKey: tiktokClientKey() };
   const stateTok = Math.random().toString(36).slice(2) + Date.now().toString(36);
   const redirect = cfg.redirectUri || new URL('callback.html', location.href).href.split('#')[0].split('?')[0];
   LS.set('fs.oauth', JSON.stringify({ state: stateTok, redirect }));
   const u = new URL('https://www.tiktok.com/v2/auth/authorize/');
-  u.search = new URLSearchParams({ client_key: cfg.clientKey, response_type: 'code', scope: cfg.scopes || 'user.info.basic,video.publish,video.upload', redirect_uri: redirect, state: stateTok }).toString();
+  u.search = new URLSearchParams({ client_key: cfg.clientKey, response_type: 'code', scope: tiktokScopes(cfg), redirect_uri: redirect, state: stateTok }).toString();
   location.href = u.toString();
 }
 
@@ -1466,7 +1495,7 @@ async function refresh(manual = false) {
   try {
     const [cat, files] = await Promise.all([S.store.loadCatalog(), S.store.loadStateFiles()]);
     S.videos = cat.videos; S.plan = cat.plan;
-    S.state = files['state.json']; S.log = files['publish-log.json'] || { items: {} }; const acc = files['tiktok-account.json']; S.account = acc && !acc.error ? acc : null; S.accountError = acc?.error || null;
+    S.state = files['state.json']; S.log = files['publish-log.json'] || { items: {} }; const acc = files['tiktok-account.json']; S.account = acc && !acc.error ? acc : null; S.accountError = acc?.error || null; S.stats = files['stats.json'] || null;
     S.store.setStatus('ok');
     // keep the card that is currently playing: only re-render when the visible queue changed
     const topId = $('.card:not(.back)')?.dataset.id;

@@ -151,6 +151,19 @@ def _post(path: str, token: str, body: dict | None = None) -> dict:
     return j.get("data", {})
 
 
+def _get(path: str, token: str, params: dict | None = None) -> dict:
+    r = requests.get(f"{API}{path}", timeout=TIMEOUT, params=params or {}, headers={"Authorization": f"Bearer {token}"})
+    try:
+        j = r.json()
+    except ValueError:
+        raise TikTokError(f"HTTP {r.status_code}: {r.text[:200]}")
+    err = j.get("error", {})
+    if err.get("code") not in (None, "ok"):
+        hint = HINTS.get(err.get("code"))
+        raise TikTokError(f"{hint + ' – ' if hint else ''}{err.get('code')}: {err.get('message')} (log_id {err.get('log_id')})")
+    return j.get("data", {})
+
+
 def creator_info(token: str) -> dict:
     d = _post("/v2/post/publish/creator_info/query/", token)
     return {

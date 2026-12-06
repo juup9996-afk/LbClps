@@ -91,6 +91,15 @@ nur **privat („Nur ich“)** veröffentlicht, und dein Konto muss beim Posten 
 die App bei TikTok zur Prüfung einreichen (*Submit for review*, mit kurzem Bildschirmvideo vom Posting-Fenster).
 Bis dahin ist **„Entwürfe“** praktisch: Das Video landet in deiner TikTok-App im Posteingang und du tippst dort nur noch auf *Posten*.
 
+**Statistik (Aufrufe, Likes, Kommentare, Shares, Follower):**
+1. developers.tiktok.com → deine App → **Add Scopes** (bzw. *Add products* → Display API): `user.info.stats` und `video.list`
+   hinzufügen. Begründung fürs Formular: *„Shows the creator the view, like, comment and share counts of their own videos
+   in a private dashboard, so they can see which educational topics work best. Data is only shown to the account owner.“*
+   → **Submit for review** und abwarten, bis TikTok die Änderung freigibt.
+2. Erst danach: Webseite → ⚙️ → **Statistik abrufen** einschalten → **TikTok verbinden** (einmal neu erlauben).
+3. Der Workflow „TikTok posten“ holt die Zahlen höchstens 1× pro Stunde nach `app-state:stats.json`. Sie stehen unter
+   **Gepostet**, und Claude wertet sie bei jedem Lauf aus (`memory/stats.md`).
+
 ## 4. Stimmen
 
 Standard (kostenlos, läuft lokal): **Kokoro** für Englisch (11 Frauenstimmen, Standard *Nr. 2 Bella*), **Piper** für Deutsch (Kerstin/Ramona/Eva).
