@@ -145,6 +145,8 @@ Arbeite die Schritte der Reihe nach ab. Sprache in Commits/Notizen: Deutsch.
 - **Länge 25–35 s** – kurze Lern-Videos haben um 21–34 s die beste Durchschau-Rate (außer `production.length` = `long`/`mix`, siehe unten).
 - Aufbau: **Hook in den ersten 1–2 Sekunden** (die überraschende Aussage selbst, nicht „Heute erkläre ich…“)
   → 2–4 Erklär-Szenen (je **eine** Idee) → Outro mit Frage an die Zuschauer + kurzer Follow-Aufforderung.
+- **Outro-Formel (fest):** gesprochen endet es mit „Follow for new facts every day.“ (DE: „Folge für neue Fakten – jeden Tag.“),
+  `sub` = „New facts every day“ / „Jeden Tag neue Fakten“. **Nie eine Anzahl pro Tag versprechen** („two facts“ o. Ä.).
 - Kurz: 4–6 Szenen, ≈ 70–90 gesprochene Wörter, max. ~2 Sätze pro Szene. Kurze Sätze (gut für TTS und Untertitel).
 - **Lange Videos** (`production.length` = `long`, bzw. `mix` im Abend-Slot): **62–80 s**, 8–11 Szenen, ≈ 150–185 Wörter.
   Die Länge kommt aus **mehr Inhalt**, nie aus langsamerem Sprechen, Pausen oder Füllsätzen. Aufbau:
