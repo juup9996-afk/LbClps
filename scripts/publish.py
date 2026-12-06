@@ -228,6 +228,7 @@ def main():
     for vid in pending:
         try:
             s = tiktok.status(token, log["items"][vid]["publishId"])
+            print(f"Status {vid}: {s.get('status')} (fail_reason={s.get('fail_reason')}, uploaded_bytes={s.get('uploaded_bytes')}, downloaded_bytes={s.get('downloaded_bytes')})")
             if s.get("status") == "PUBLISH_COMPLETE":
                 ids = s.get("publicaly_available_post_id") or []
                 write(vid, status="published", postId=str(ids[0]) if ids else None,
