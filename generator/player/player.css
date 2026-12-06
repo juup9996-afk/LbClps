@@ -135,3 +135,17 @@ body { font-family: "InterDisplay", "Noto Color Emoji", sans-serif; color: var(-
 
 #brand { position: absolute; left: 0; right: 0; top: 300px; text-align: center; font: 600 27px "InterDisplay"; color: rgba(170, 200, 245, 0.66); letter-spacing: 2px; }
 #brand:empty { display: none; }
+
+/* photo (real image with credit) */
+.photo { position: relative; width: 940px; flex-shrink: 0; border-radius: 44px; overflow: hidden; background: #0a1630;
+  border: 3px solid rgba(125, 195, 255, 0.45); box-shadow: 0 0 70px rgba(59, 130, 246, 0.35); }
+.photo-inner { position: absolute; inset: 0; }
+.photo-inner img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.photo::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(2, 6, 15, 0) 62%, rgba(2, 6, 15, 0.5)); }
+.photo-mark { position: absolute; border-radius: 50%; border: 7px solid #7cc4ff; opacity: 0; }
+.photo-label { position: absolute; width: 700px; margin-left: -350px; text-align: center; opacity: 0; }
+.photo-label > span { display: inline-block; padding: 12px 28px; border-radius: 999px; background: rgba(6, 20, 48, 0.88);
+  border: 2px solid rgba(125, 195, 255, 0.75); font: 700 40px/1.15 "InterDisplay"; color: var(--text); box-shadow: 0 0 30px rgba(59, 130, 246, 0.45); }
+.photo-credit { position: absolute; right: 18px; bottom: 16px; z-index: 2; padding: 6px 14px; border-radius: 999px;
+  background: rgba(0, 0, 0, 0.5); font: 500 22px "InterText"; color: rgba(255, 255, 255, 0.88); }

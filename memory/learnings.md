@@ -22,3 +22,7 @@ Neue Regeln unten anhängen: `- (Datum) Regel – Anlass`.
 
 ## Aus Feedback gelernt
 - (05.12.2026) Besitzer will monetarisieren (TikTok Creator Rewards: nur Videos über 1 Minute) → Länge ist auf der Webseite einstellbar (`production.length`). Bei „Lang“ immer über 60 s, ohne die Videos künstlich zu strecken.
+- (06.12.2026) Bei Themen mit echten Dingen (Autos, Maschinen, Bauwerke, Geräte …) **echte Fotos** zeigen: das Ding selbst
+  und **wo** das Teil sitzt (Szene `photo` mit Markierung). Nur Icons wirken da langweilig. – Anlass: Feedback BMW-Video.
+- (06.12.2026) Ein korrekter Fakt reicht nicht: der Einstieg muss den spannendsten Kontrast zeigen
+  (z. B. „500-PS-Motor ↔ Sand aus dem 3D-Drucker“), nicht nur die Info. – Anlass: Feedback BMW-Video („eher langweilig“).

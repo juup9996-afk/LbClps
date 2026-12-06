@@ -9,6 +9,7 @@ Result: docs/media/<id>/<lang>.mp4, cover-{de,en}.jpg and an updated docs/data/v
 from __future__ import annotations
 
 import argparse
+import base64
 import datetime as dt
 import json
 import re
@@ -86,6 +87,15 @@ def brand_text(cfg: dict) -> str:
     if handle and not handle.startswith("@"):
         handle = "@" + handle
     return handle or (b.get("name") or "").strip()
+
+
+def inline_images(script: dict, base: Path) -> None:
+    """Photo scenes: embed the image file (path relative to the script folder) as a data URI for the player."""
+    for sc in script.get("scenes", []):
+        if sc.get("image"):
+            f = base / sc["image"]
+            mime = "image/png" if f.suffix.lower() == ".png" else "image/jpeg"
+            sc["src"] = f"data:{mime};base64," + base64.b64encode(f.read_bytes()).decode()
 
 
 def pick(v, lang):
@@ -289,6 +299,7 @@ def main():
 
     script_path = Path(args.script).resolve()
     script = json.loads(script_path.read_text())
+    inline_images(script, script_path.parent)
     cfg = load_config(args.state)
     if args.fps:
         cfg["fps"] = args.fps

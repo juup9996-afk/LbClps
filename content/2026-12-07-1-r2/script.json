@@ -1,0 +1,177 @@
+{
+  "id": "2026-12-07-1-r2",
+  "date": "2026-12-07",
+  "slot": 1,
+  "version": 2,
+  "revisionOf": "2026-12-07-1",
+  "topic": {
+    "de": "Im Motor des BMW M4 Competition steckt ein 3D-Druck-Teil",
+    "en": "The BMW M4 Competition's engine is built with a 3D-printed part"
+  },
+  "category": {
+    "de": "Technik",
+    "en": "Tech"
+  },
+  "summary": {
+    "de": "Überarbeitet nach Feedback: echte Fotos (Auto + Motorraum mit Markierung) und ein stärkerer Einstieg. Der Zylinderkopf des 510-PS-Motors S58 wird um einen 3D-gedruckten Sandkern gegossen – so entstehen Kühlkanäle, die normaler Guss nicht schafft.",
+    "en": "Revised after feedback: real photos (car + engine bay with a marker) and a stronger hook. The cylinder head of the 510 PS S58 engine is cast around a 3D-printed sand core, creating coolant channels ordinary casting can't make."
+  },
+  "sources": [
+    {
+      "title": "BMW Group PressClub – 3D printing of the sand core for the water jacket of the new M six-cylinder engine",
+      "url": "https://www.press.bmwgroup.com/usa/photo/detail/P90335309/production-in-3d-printing-process-of-the-sand-core-for-the-water-jacket-of-the-all-new-high"
+    },
+    {
+      "title": "VoxelMatters – BMW S58 engine cylinder head made with a 3D printed core",
+      "url": "https://www.voxelmatters.com/bmw-s58-engine-3d-printed-cylinder/"
+    },
+    {
+      "title": "Foto Auto: Alexander Migl, CC BY-SA 4.0 (Kennzeichen unkenntlich, zugeschnitten)",
+      "url": "https://commons.wikimedia.org/wiki/File:BMW_M4_(G82)_Competition_1X7A0305.jpg"
+    },
+    {
+      "title": "Foto Motorraum: Steste8, CC BY 4.0 (zugeschnitten)",
+      "url": "https://commons.wikimedia.org/wiki/File:S58_Engine.jpg"
+    }
+  ],
+  "coverAt": 1.6,
+  "post": {
+    "de": {
+      "title": "Dieser 510-PS-Motor beginnt mit Sand aus dem 3D-Drucker 🏎️",
+      "caption": "Der Zylinderkopf im BMW M4 Competition wird um gedruckten Sand gegossen 🏎️🖨️ Hättest du's gewusst?",
+      "hashtags": [
+        "#wusstestdu",
+        "#fakten",
+        "#bmw",
+        "#m4competition",
+        "#autos",
+        "#lernenmittiktok"
+      ]
+    },
+    "en": {
+      "title": "This 500-hp engine starts with 3D-printed sand 🏎️",
+      "caption": "The BMW M4 Competition's cylinder head is cast around 3D-printed sand 🏎️🖨️ Did you know?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#bmw",
+        "#m4competition",
+        "#cars",
+        "#learnontiktok"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "photo",
+      "image": "img/car.jpg",
+      "height": 640,
+      "credit": "Photo: Alexander Migl · CC BY-SA 4.0",
+      "title": {
+        "de": "Dieser 510-PS-Motor beginnt mit *Sand*",
+        "en": "This 500-hp engine starts with *sand*"
+      },
+      "say": {
+        "de": "Der BMW M4 Competition hat über 500 PS. Und sein Motor beginnt mit Sand aus einem 3D-Drucker.",
+        "en": "The BMW M4 Competition has over 500 horsepower. And part of its engine starts as 3D-printed sand."
+      }
+    },
+    {
+      "type": "photo",
+      "image": "img/engine.jpg",
+      "height": 660,
+      "credit": "Photo: Steste8 · CC BY 4.0",
+      "title": {
+        "de": "Unter der Haube: *3,0 l*, zwei Turbos",
+        "en": "Under the hood: *3.0 L*, two turbos"
+      },
+      "focus": {
+        "x": 0.44,
+        "y": 0.5,
+        "r": 160,
+        "sentence": 0,
+        "label": {
+          "de": "*Zylinderkopf* unter der Abdeckung",
+          "en": "*Cylinder head* under this cover"
+        },
+        "labelAbove": true
+      },
+      "say": {
+        "de": "Unter der Haube: ein Dreiliter-Sechszylinder mit zwei Turbos. Genau hier sitzt der Zylinderkopf.",
+        "en": "Under the hood: a three-litre six with two turbos. Right here is the cylinder head."
+      }
+    },
+    {
+      "type": "text",
+      "visual": "printer",
+      "size": "md",
+      "text": {
+        "de": "Der Drucker druckt *Sand* – kein Metall",
+        "en": "The printer prints *sand* – not metal"
+      },
+      "sub": {
+        "de": "einen Kern in Form der Kühlkanäle",
+        "en": "a core shaped like the coolant channels"
+      },
+      "say": {
+        "de": "Ein 3D-Drucker baut dafür einen Kern aus Sand, geformt wie die Kühlkanäle.",
+        "en": "A 3D printer builds a sand core for it, shaped like the coolant channels."
+      }
+    },
+    {
+      "type": "list",
+      "sync": true,
+      "title": {
+        "de": "So entsteht der *Zylinderkopf*",
+        "en": "How the *cylinder head* is made"
+      },
+      "items": [
+        {
+          "visual": "flame",
+          "text": {
+            "de": "Flüssiges Aluminium *umfließt* den Kern",
+            "en": "Molten aluminium flows *around* the core"
+          }
+        },
+        {
+          "visual": "wind",
+          "text": {
+            "de": "Der Sand wird *herausgeschüttelt*",
+            "en": "The sand is *shaken out*"
+          }
+        },
+        {
+          "visual": "droplets",
+          "text": {
+            "de": "*Kühlkanäle*, die normaler Guss nicht schafft",
+            "en": "*Coolant channels* normal casting can't make"
+          }
+        }
+      ],
+      "say": {
+        "de": "Flüssiges Aluminium wird darum gegossen. Dann wird der Sand herausgeschüttelt. Übrig bleiben Kanäle, die normaler Guss nicht schafft.",
+        "en": "Molten aluminium is poured around it. Then the sand is shaken out. Channels remain that normal casting can't make."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "car",
+      "title": {
+        "de": "Kühler und *leichter* – hättest du's gewusst?",
+        "en": "Cooler and *lighter* – did you know?"
+      },
+      "sub": {
+        "de": "Jeden Tag zwei neue Fakten",
+        "en": "Two new facts every day"
+      },
+      "cta": {
+        "de": "Folgen",
+        "en": "Follow"
+      },
+      "say": {
+        "de": "Kühlerer Motor, leichterer Kopf. Folge für jeden Tag zwei neue Fakten.",
+        "en": "A cooler engine and a lighter head. Follow for two new facts every day."
+      }
+    }
+  ]
+}

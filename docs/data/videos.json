@@ -263,6 +263,64 @@
       }
     },
     {
+      "id": "2026-12-07-1-r2",
+      "date": "2026-12-07",
+      "slot": 1,
+      "version": 2,
+      "revisionOf": "2026-12-07-1",
+      "createdAt": "2026-12-06T10:29:40+00:00",
+      "topic": {
+        "de": "Im Motor des BMW M4 Competition steckt ein 3D-Druck-Teil",
+        "en": "The BMW M4 Competition's engine is built with a 3D-printed part"
+      },
+      "category": {
+        "de": "Technik",
+        "en": "Tech"
+      },
+      "summary": {
+        "de": "Überarbeitet nach Feedback: echte Fotos (Auto + Motorraum mit Markierung) und ein stärkerer Einstieg. Der Zylinderkopf des 510-PS-Motors S58 wird um einen 3D-gedruckten Sandkern gegossen – so entstehen Kühlkanäle, die normaler Guss nicht schafft.",
+        "en": "Revised after feedback: real photos (car + engine bay with a marker) and a stronger hook. The cylinder head of the 510 PS S58 engine is cast around a 3D-printed sand core, creating coolant channels ordinary casting can't make."
+      },
+      "sources": [
+        {
+          "title": "BMW Group PressClub – 3D printing of the sand core for the water jacket of the new M six-cylinder engine",
+          "url": "https://www.press.bmwgroup.com/usa/photo/detail/P90335309/production-in-3d-printing-process-of-the-sand-core-for-the-water-jacket-of-the-all-new-high"
+        },
+        {
+          "title": "VoxelMatters – BMW S58 engine cylinder head made with a 3D printed core",
+          "url": "https://www.voxelmatters.com/bmw-s58-engine-3d-printed-cylinder/"
+        },
+        {
+          "title": "Foto Auto: Alexander Migl, CC BY-SA 4.0 (Kennzeichen unkenntlich, zugeschnitten)",
+          "url": "https://commons.wikimedia.org/wiki/File:BMW_M4_(G82)_Competition_1X7A0305.jpg"
+        },
+        {
+          "title": "Foto Motorraum: Steste8, CC BY 4.0 (zugeschnitten)",
+          "url": "https://commons.wikimedia.org/wiki/File:S58_Engine.jpg"
+        }
+      ],
+      "coverMs": 1600,
+      "script": "content/2026-12-07-1-r2/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-07-1-r2/en.mp4",
+          "cover": "media/2026-12-07-1-r2/cover-en.jpg",
+          "duration": 33.999,
+          "sizeBytes": 6293773,
+          "title": "This 500-hp engine starts with 3D-printed sand 🏎️",
+          "caption": "The BMW M4 Competition's cylinder head is cast around 3D-printed sand 🏎️🖨️ Did you know?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#bmw",
+            "#m4competition",
+            "#cars",
+            "#learnontiktok"
+          ]
+        }
+      }
+    },
+    {
       "id": "2026-12-07-2",
       "date": "2026-12-07",
       "slot": 2,
@@ -373,5 +431,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-06T05:51:02+00:00"
+  "updatedAt": "2026-12-06T10:29:40+00:00"
 }

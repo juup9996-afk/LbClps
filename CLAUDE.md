@@ -143,10 +143,21 @@ Arbeite die Schritte der Reihe nach ab. Sprache in Commits/Notizen: Deutsch.
   Für den zweiten Fakt gelten dieselben Recherche-Regeln (2 seriöse Quellen).
 - Name/Handle (`settings.brand`) setzt der Renderer automatisch klein ins Bild – nicht ins Skript schreiben.
 - Deutsch (falls aktiv) ist **keine** Wort-für-Wort-Übersetzung, sondern natürlich formuliert.
-- Visualisierung schlicht, dunkelblau, „Erklär-Grafik“: Zahlen, Vergleiche, Zeitstrahlen, Icons. Keine Fotos.
+- Visualisierung schlicht, dunkelblau, „Erklär-Grafik“: Zahlen, Vergleiche, Zeitstrahlen, Icons.
+- **Echte Fotos** (Szene `photo`) bei Themen mit echten Dingen – Autos, Maschinen, Bauwerke, Geräte, Orte: das Ding zeigen
+  und mit `focus` markieren, wo das Teil sitzt (Wunsch des Besitzers). Regeln:
+  - Nur frei lizenzierte Bilder von **Wikimedia Commons** (CC0, Public Domain, CC BY, CC BY-SA; CC BY bevorzugt).
+    Suche: `https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=<Begriff>&srnamespace=6&format=json`,
+    Lizenz/Autor: `prop=imageinfo&iiprop=url|extmetadata`. Download als Vorschaubild
+    `https://upload.wikimedia.org/wikipedia/commons/thumb/<a>/<ab>/<Datei>/1280px-<Datei>` (nur Standardbreiten wie 1280),
+    neutraler User-Agent, **wenige Anfragen mit Pausen** (sonst sperrt Wikimedia mit 429).
+  - Keine erkennbaren Privatpersonen, Kennzeichen/Namen/Handles unkenntlich machen (PIL-Weichzeichner), zuschneiden.
+    Keine Logos/Screenshots aus Spielen, Filmen, Apps (Urheberrecht) – dann Icons.
+  - In `content/<id>/img/` speichern, `credit` im Bild („Photo: <Autor> · <Lizenz>“), Datei-Seite zusätzlich in `sources`.
+  - Gilt nicht für Tiere/Natur/Weltall, solange Icons das gut erklären – dort nur, wenn ein Foto den Fakt wirklich zeigt.
 - Hervorhebung im Bild mit `*Wort*` (blau). Pro Titel höchstens 1–2 Hervorhebungen.
 - Caption: 1 Satz + 1–2 Emojis + Frage. 4–6 Hashtags (EN: `#didyouknow #facts #learnontiktok …`, DE: `#wusstestdu #fakten …`).
-- Kein medizinischer Rat, keine Politik, nichts Verletzendes, keine Marken.
+- Kein medizinischer Rat, keine Politik, nichts Verletzendes, keine Marken (außer bei Wünschen/Trends des Besitzers – dann sachlich).
 
 ## Skript-Format (`content/<id>/script.json`)
 
@@ -182,6 +193,7 @@ oder Emoji als `"emoji:🐙"` (wird automatisch blau eingefärbt).
 | `timeline` | `title?`, `items:[{label, sub?, value?}]`, `spans:[{from, to, label, sentence?}]`, `sync?` | Zeitstrahl (mit `value` proportional) |
 | `split` | `left/right:{visual, title, sub}`, `verdict?` (`left`/`right`), `verdictSentence?`, `vs?` | Gegenüberstellung |
 | `list` | `title?`, `items:[{visual?, text}]`, `sync?` | Aufzählung |
+| `photo` | `image` (Pfad relativ zum Skript, z. B. `img/auto.jpg`), `credit`, `title?`, `sub?`, `height?` (Bildhöhe px, Standard 620, max. ≈ 680 mit Titel), `pos?` (CSS `object-position`), `zoom?` (Standard 0.08), `focus?: {x, y, r, label?, sentence?, labelAbove?}` (x/y = Anteil 0–1 im Bild, r = Radius px) | Echtes Foto mit Markierung + Bildnachweis |
 | `outro` | `title`, `sub?`, `cta`, `visual?` | Abschluss mit Folgen-Button |
 
 `sync: true` / `sentence: n` = Element erscheint genau, wenn Satz n der Szene gesprochen wird.

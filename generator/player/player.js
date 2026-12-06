@@ -277,6 +277,48 @@
       } };
     },
 
+    /* real photo (free licence, e.g. Wikimedia Commons) with slow zoom, optional highlight ring + label and the credit */
+    photo(p, d) {
+      const root = h('div', 'scene');
+      const title = p.title ? h('div', 'title ' + (p.titleSize || 'sm'), fmt(p.title)) : null;
+      const card = h('div', 'photo'); card.style.height = (p.height || 620) + 'px';
+      const inner = h('div', 'photo-inner');
+      const img = h('img'); img.src = p.src; if (p.pos) img.style.objectPosition = p.pos;
+      inner.appendChild(img);
+      const f = p.focus; let mark = null, label = null;
+      if (f) {
+        const r = f.r || 90;
+        mark = h('div', 'photo-mark');
+        Object.assign(mark.style, { left: f.x * 100 + '%', top: f.y * 100 + '%', width: 2 * r + 'px', height: 2 * r + 'px', marginLeft: -r + 'px', marginTop: -r + 'px' });
+        inner.appendChild(mark);
+        if (f.label) {
+          label = h('div', 'photo-label', `<span>${fmt(f.label)}</span>`);
+          Object.assign(label.style, f.labelAbove ? { left: f.x * 100 + '%', bottom: `calc(${(1 - f.y) * 100}% + ${r + 18}px)` }
+            : { left: f.x * 100 + '%', top: `calc(${f.y * 100}% + ${r + 18}px)` });
+          inner.appendChild(label);
+        }
+        inner.style.transformOrigin = `${f.x * 100}% ${f.y * 100}%`;
+      }
+      card.appendChild(inner);
+      if (p.credit) card.appendChild(h('div', 'photo-credit', esc(p.credit)));
+      const sub = p.sub ? h('div', 'sub', fmt(p.sub)) : null;
+      if (title) root.append(title); root.append(card); if (sub) root.append(sub);
+      return { root, update(t) {
+        if (title) rise(title, prog(t, 0, 0.5));
+        const k = ease.out(prog(t, 0.1, 0.7));
+        card.style.opacity = k; card.style.transform = `translateY(${(1 - k) * 50}px) scale(${lerp(0.96, 1, k)})`;
+        inner.style.transform = `scale(${1 + (p.zoom ?? 0.08) * clamp(t / Math.max(d, 1))})`;
+        if (mark) {
+          const st = f.sentence != null ? at(p, f.sentence, d, 0.4) : d * 0.35;
+          pop(mark, prog(t, st, 0.5));
+          const g = 0.5 + 0.5 * Math.sin(t * 4);
+          mark.style.boxShadow = `0 0 ${30 + 30 * g}px rgba(90, 180, 255, 0.95), inset 0 0 ${20 + 20 * g}px rgba(90, 180, 255, 0.55)`;
+          if (label) rise(label, prog(t, st + 0.2, 0.5), 20);
+        }
+        if (sub) rise(sub, prog(t, 0.6, 0.6));
+      } };
+    },
+
     outro(p, d) {
       const root = h('div', 'scene');
       const v = visual(p.visual || 'sparkles', 170);

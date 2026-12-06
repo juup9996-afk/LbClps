@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T05:51:09Z",
+  "updatedAt": "2026-12-06T10:30:30Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -137,19 +137,18 @@
       "slot": 1,
       "time": "08:00",
       "category": {
-        "de": "Physik",
-        "en": "Physics"
+        "de": "Technik",
+        "en": "Tech"
       },
       "topic": {
-        "de": "Ein Blitz ist heißer als die Sonnenoberfläche",
-        "en": "Lightning is hotter than the Sun's surface"
+        "de": "GTA V ist eines der meistverkauften Spiele aller Zeiten",
+        "en": "GTA V is one of the best-selling games of all time"
       },
-      "facts": "Blitzkanal ~30.000 °C vs. Sonnenoberfläche ~5.500 °C (≈5×)",
-      "visualIdea": "Balkenvergleich Temperaturen, Zähler",
-      "sources": [
-        "https://www.weather.gov/safety/lightning-science-overview"
-      ],
-      "status": "planned"
+      "facts": "Verkaufszahlen laut Take-Two (über 200 Mio. Exemplare, aktuelle Zahl prüfen); 1 Mrd. $ Umsatz in 3 Tagen (Guinness-Rekord 2013). Keine Spiel-Screenshots/Logos (Urheberrecht) – Icons/Zähler. Trend-Hashtags: #gta6 #gtavi",
+      "visualIdea": "Zähler hochzählend, Vergleich mit anderen Bestsellern (Balken), Zeitstrahl 2013 → GTA VI",
+      "sources": [],
+      "status": "planned",
+      "trend": "GTA VI"
     },
     {
       "id": "2026-12-08-2",
@@ -180,15 +179,14 @@
         "en": "History"
       },
       "topic": {
-        "de": "Die Uni Oxford ist älter als das Aztekenreich",
-        "en": "Oxford University is older than the Aztec Empire"
+        "de": "Die Tribute von Panem haben ein 2.500 Jahre altes Vorbild",
+        "en": "The Hunger Games are based on a 2,500-year-old myth"
       },
-      "facts": "Lehre in Oxford ab 1096, Gründung Tenochtitlans 1325",
-      "visualIdea": "Zeitstrahl 1096 → 1325",
-      "sources": [
-        "https://www.ox.ac.uk/about/organisation/history"
-      ],
-      "status": "planned"
+      "facts": "Suzanne Collins nennt den griechischen Mythos von Theseus (Athen schickt 7 junge Männer + 7 junge Frauen nach Kreta zum Minotaurus) und römische Gladiatorenkämpfe als Vorbild (Interviews, Scholastic). Trend-Hashtag: #hungergames",
+      "visualIdea": "Zeitstrahl Mythos → Rom → Panem, Icon-Raster 7 + 7, Split Mythos vs. Buch",
+      "sources": [],
+      "status": "planned",
+      "trend": "Hunger Games"
     },
     {
       "id": "2026-12-09-2",
@@ -240,13 +238,14 @@
         "en": "Animals"
       },
       "topic": {
-        "de": "Faultiere können 40 Minuten die Luft anhalten",
-        "en": "Sloths can hold their breath for 40 minutes"
+        "de": "Der „Pterodactylus“ war kein Dinosaurier – und manche Flugsaurier waren so groß wie ein Flugzeug",
+        "en": "Pterodactyls weren't dinosaurs – and some were as big as a small plane"
       },
-      "facts": "Herzschlag-Verlangsamung beim Tauchen (wird bei Produktion verifiziert)",
-      "visualIdea": "Zähler 40 Min. vs Mensch ~1 Min.",
+      "facts": "Flugsaurier (Pterosaurier) sind keine Dinosaurier; Pterodactylus selbst nur ~1 m Spannweite; Quetzalcoatlus ~10–11 m Spannweite, stehend so hoch wie eine Giraffe (NHM, Smithsonian prüfen). Das virale Video nicht als echt darstellen. Trend-Hashtag: #pterodactyl",
+      "visualIdea": "Größenvergleich Kreise/Balken: Mensch, Pterodactylus, Quetzalcoatlus, Kleinflugzeug",
       "sources": [],
-      "status": "planned"
+      "status": "planned",
+      "trend": "Pterodactyl-Video (Ciudad Juárez)"
     },
     {
       "id": "2026-12-11-1",
@@ -380,6 +379,64 @@
       "visualIdea": "Würfel-Icon, Zähler, Vergleich mit Mount Everest?",
       "sources": [],
       "status": "planned"
+    },
+    {
+      "id": "2026-12-14-2",
+      "date": "2026-12-14",
+      "slot": 2,
+      "time": "15:30",
+      "category": {
+        "de": "Physik",
+        "en": "Physics"
+      },
+      "topic": {
+        "de": "Ein Blitz ist heißer als die Sonnenoberfläche",
+        "en": "Lightning is hotter than the Sun's surface"
+      },
+      "facts": "Blitzkanal ~30.000 °C vs. Sonnenoberfläche ~5.500 °C (≈5×)",
+      "visualIdea": "Balkenvergleich Temperaturen, Zähler",
+      "sources": [
+        "https://www.weather.gov/safety/lightning-science-overview"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "2026-12-15-1",
+      "date": "2026-12-15",
+      "slot": 1,
+      "time": "07:00",
+      "category": {
+        "de": "Geschichte",
+        "en": "History"
+      },
+      "topic": {
+        "de": "Die Uni Oxford ist älter als das Aztekenreich",
+        "en": "Oxford University is older than the Aztec Empire"
+      },
+      "facts": "Lehre in Oxford ab 1096, Gründung Tenochtitlans 1325",
+      "visualIdea": "Zeitstrahl 1096 → 1325",
+      "sources": [
+        "https://www.ox.ac.uk/about/organisation/history"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "2026-12-15-2",
+      "date": "2026-12-15",
+      "slot": 2,
+      "time": "15:30",
+      "category": {
+        "de": "Tiere",
+        "en": "Animals"
+      },
+      "topic": {
+        "de": "Faultiere können 40 Minuten die Luft anhalten",
+        "en": "Sloths can hold their breath for 40 minutes"
+      },
+      "facts": "Herzschlag-Verlangsamung beim Tauchen (wird bei Produktion verifiziert)",
+      "visualIdea": "Zähler 40 Min. vs Mensch ~1 Min.",
+      "sources": [],
+      "status": "planned"
     }
   ],
   "ideas": [
@@ -392,7 +449,8 @@
     "Ein Teelöffel Erde enthält mehr Lebewesen als es Menschen gibt",
     "Adeliepinguine schenken ihrer Partnerin Steine",
     "Der Mount Everest wächst noch – ein paar Millimeter pro Jahr",
-    "Warum Zwiebeln uns zum Weinen bringen"
+    "Warum Zwiebeln uns zum Weinen bringen",
+    "Starship ist die größte Rakete, die je geflogen ist – höher als die Freiheitsstatue"
   ],
-  "trendsAt": "2026-12-05T14:03:25.872Z"
+  "trendsAt": "2026-12-06T09:42:52.050Z"
 }
