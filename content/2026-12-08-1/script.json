@@ -1,0 +1,390 @@
+{
+  "id": "2026-12-08-1",
+  "date": "2026-12-06",
+  "slot": 2,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "en": "GTA V is one of the best-selling games of all time",
+    "de": "GTA V ist eines der meistverkauften Spiele aller Zeiten"
+  },
+  "category": {
+    "en": "Tech",
+    "de": "Technik"
+  },
+  "summary": {
+    "en": "GTA V (2013) has sold more than 230 million copies according to Take-Two – more than Brazil has people; on most lists only Minecraft (350 million+) is ahead. It came out on three console generations (2013, 2014, 2022). At launch it made about $800 million on day one and $1 billion in three days (Guinness record). Its sequel GTA VI made about $3.8 billion on launch day in November 2026, according to Take-Two – almost five times as much.",
+    "de": "GTA V (2013) hat laut Take-Two über 230 Millionen Mal verkauft – mehr als Brasilien Einwohner hat; auf den meisten Listen liegt nur Minecraft (über 350 Mio.) davor. Es erschien auf drei Konsolen-Generationen (2013, 2014, 2022). Zum Start: rund 800 Mio. $ am ersten Tag, 1 Mrd. $ in drei Tagen (Guinness-Rekord). Der Nachfolger GTA VI machte laut Take-Two im November 2026 am ersten Tag rund 3,8 Mrd. $ – fast fünfmal so viel."
+  },
+  "trend": "GTA VI",
+  "sources": [
+    {
+      "title": "VGChartz – GTA series sales near 480M, GTA V nears 235M (Take-Two earnings, Nov 2026)",
+      "url": "https://www.vgchartz.com/article/469605/gta-series-sales-near-480m-rdr-series-tops-118m-gta5-nears-235m/"
+    },
+    {
+      "title": "Outlook Respawn – GTA V crosses 230M sales as GTA VI nears release",
+      "url": "https://respawn.outlookindia.com/gaming/gaming-news/gta-v-crosses-230m-sales-as-gta-vi-nears-release"
+    },
+    {
+      "title": "Guinness World Records – Best-selling videogame (Minecraft)",
+      "url": "https://www.guinnessworldrecords.com/world-records/best-selling-video-game"
+    },
+    {
+      "title": "Gamereactor – Minecraft sells 350 million copies",
+      "url": "https://www.gamereactor.eu/minecraft-sells-350-million-copies-1627043/"
+    },
+    {
+      "title": "Agência Gov / IBGE – Brazil's estimated population reaches 213.4 million (2025)",
+      "url": "https://agenciagov.ebc.com.br/noticias/202508/populacao-estimada-do-pais-chega-a-213-4-milhoes-de-habitantes-em-2025"
+    },
+    {
+      "title": "Take-Two – Grand Theft Auto V now available for PlayStation 5 and Xbox Series X|S (2022)",
+      "url": "https://take2games.com/ir/news/grand-theft-auto-v-and-gta-online-now-available-playstation-5"
+    },
+    {
+      "title": "Gaming Nexus – GTA V spans three console generations",
+      "url": "https://www.gamingnexus.com/News/48809/Grand-Theft-Auto-V-spans-three-console-generations-as-its-available-now-for-PS5-and-Xbox-Series-X7cS-"
+    },
+    {
+      "title": "Guinness World Records – Fastest entertainment property to gross $1 billion",
+      "url": "https://www.guinnessworldrecords.com/world-records/105330-fastest-entertainment-property-to-gross-1-billion"
+    },
+    {
+      "title": "Bloomberg (2013) – Grand Theft Auto smashes records with $1 billion in 3 days",
+      "url": "https://www.bloomberg.com/news/articles/2013-09-20/take-two-says-grand-theft-auto-sales-top-1-billion-in-3-days"
+    },
+    {
+      "title": "The Next Web – GTA VI made $3.79B on launch day, Take-Two says",
+      "url": "https://thenextweb.com/news/gta-vi-3-79b-day-one-sales-biggest-launch"
+    },
+    {
+      "title": "Game Developer – Grand Theft Auto VI is officially the biggest video game launch ever",
+      "url": "https://www.gamedeveloper.com/business/grand-theft-auto-vi-is-officially-the-biggest-video-game-launch-ever"
+    }
+  ],
+  "coverAt": 1.6,
+  "post": {
+    "en": {
+      "title": "GTA V is still selling 🎮",
+      "caption": "GTA V came out in 2013 – and it's still one of the best-selling games ever 🎮🤯 Can GTA VI beat it?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#gta6",
+        "#gtavi",
+        "#gaming",
+        "#learnontiktok"
+      ]
+    },
+    "de": {
+      "title": "GTA V verkauft sich immer noch 🎮",
+      "caption": "GTA V ist von 2013 – und eines der meistverkauften Spiele aller Zeiten 🎮🤯 Schafft GTA VI das auch?",
+      "hashtags": [
+        "#wusstestdu",
+        "#fakten",
+        "#gta6",
+        "#gtavi",
+        "#gaming",
+        "#lernenmittiktok"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "visual": "gamepad-2",
+      "title": {
+        "en": "*GTA V* is from 2013",
+        "de": "*GTA V* ist von 2013"
+      },
+      "subtitle": {
+        "en": "…and it's still selling",
+        "de": "…und verkauft sich immer noch"
+      },
+      "say": {
+        "en": "{GTA V|GTA Five} came out in 2013. And it's still one of the best-selling games of all time.",
+        "de": "{GTA V|GTA Five} kam 2013 raus. Und es ist immer noch eines der meistverkauften Spiele aller Zeiten."
+      }
+    },
+    {
+      "type": "counter",
+      "value": 230,
+      "suffix": " M+",
+      "visual": "disc-3",
+      "label": {
+        "en": "copies sold",
+        "de": "verkaufte Exemplare"
+      },
+      "sub": {
+        "en": "Publisher Take-Two, Nov 2026",
+        "de": "Laut Publisher Take-Two, Nov. 2026"
+      },
+      "say": {
+        "en": "Its publisher says it has sold more than 230 million copies.",
+        "de": "Laut Publisher wurde es über 230 Millionen Mal verkauft."
+      }
+    },
+    {
+      "type": "compare",
+      "title": {
+        "en": "More copies than *people in Brazil*",
+        "de": "Mehr Spiele als *Menschen in Brasilien*"
+      },
+      "items": [
+        {
+          "label": {
+            "en": "GTA V copies",
+            "de": "GTA-V-Exemplare"
+          },
+          "value": 230,
+          "visual": "gamepad-2",
+          "unit": "M",
+          "display": "230 M+"
+        },
+        {
+          "label": {
+            "en": "People in Brazil",
+            "de": "Menschen in Brasilien"
+          },
+          "value": 213,
+          "visual": "users",
+          "unit": "M",
+          "dim": true
+        }
+      ],
+      "say": {
+        "en": "That's more copies than there are people in Brazil.",
+        "de": "Das sind mehr Exemplare, als Brasilien Einwohner hat."
+      }
+    },
+    {
+      "type": "compare",
+      "sync": true,
+      "title": {
+        "en": "Best-selling games *ever*",
+        "de": "Meistverkaufte Spiele *aller Zeiten*"
+      },
+      "items": [
+        {
+          "label": "GTA V",
+          "value": 230,
+          "visual": "gamepad-2",
+          "unit": "M",
+          "display": "230 M+"
+        },
+        {
+          "label": "Minecraft",
+          "value": 350,
+          "visual": "pickaxe",
+          "unit": "M",
+          "display": "350 M+",
+          "dim": true
+        }
+      ],
+      "say": {
+        "en": "On most lists, only one game has sold more. Minecraft, with over 350 million.",
+        "de": "Auf den meisten Listen hat nur ein Spiel mehr verkauft. Minecraft, mit über 350 Millionen."
+      }
+    },
+    {
+      "type": "timeline",
+      "sync": true,
+      "title": {
+        "en": "Same game, *three* console generations",
+        "de": "Ein Spiel, *drei* Konsolen-Generationen"
+      },
+      "items": [
+        {
+          "label": "2013",
+          "sub": "PS3 · Xbox 360"
+        },
+        {
+          "label": "2014",
+          "sub": "PS4 · Xbox One"
+        },
+        {
+          "label": "2022",
+          "sub": "PS5 · Xbox Series X|S"
+        }
+      ],
+      "spans": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": {
+            "en": "+1 year",
+            "de": "+1 Jahr"
+          },
+          "sentence": 1
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": {
+            "en": "+8 years",
+            "de": "+8 Jahre"
+          },
+          "sentence": 2
+        }
+      ],
+      "say": {
+        "en": "It first came out in 2013. Then it came back for new consoles in 2014. And again in 2022. That's three console generations.",
+        "de": "Erst kam es 2013 raus. Dann 2014 noch mal für neue Konsolen. Und 2022 schon wieder. Drei Konsolen-Generationen."
+      }
+    },
+    {
+      "type": "counter",
+      "value": 800,
+      "prefix": "$",
+      "suffix": " M",
+      "visual": "banknote",
+      "label": {
+        "en": "on its first day (2013)",
+        "de": "am ersten Tag (2013)"
+      },
+      "say": {
+        "en": "But here's the twist: its launch was even crazier. On day one, it made about 800 million dollars.",
+        "de": "Aber jetzt kommt's: Der Start war noch verrückter. Am ersten Tag machte es rund 800 Millionen Dollar Umsatz."
+      }
+    },
+    {
+      "type": "compare",
+      "sync": true,
+      "title": {
+        "en": "Days to *$1 billion*",
+        "de": "Tage bis *1 Milliarde $*"
+      },
+      "items": [
+        {
+          "label": {
+            "en": "GTA V (2013)",
+            "de": "GTA V (2013)"
+          },
+          "value": 3,
+          "visual": "rocket",
+          "unit": {
+            "en": "days",
+            "de": "Tage"
+          }
+        },
+        {
+          "label": {
+            "en": "Previous game record",
+            "de": "Bisheriger Spiele-Rekord"
+          },
+          "value": 15,
+          "visual": "hourglass",
+          "unit": {
+            "en": "days",
+            "de": "Tage"
+          },
+          "dim": true
+        }
+      ],
+      "say": {
+        "en": "Three days later, it passed one billion dollars. No movie or game had ever done that so fast.",
+        "de": "Nach drei Tagen war die Milliarde geknackt. So schnell hatte das vorher kein Film und kein Spiel geschafft."
+      }
+    },
+    {
+      "type": "counter",
+      "value": 3.8,
+      "decimals": 1,
+      "prefix": "$",
+      "suffix": " B",
+      "visual": "trophy",
+      "label": {
+        "en": "GTA VI on its first day (Nov 2026)",
+        "de": "GTA VI am ersten Tag (Nov. 2026)"
+      },
+      "sub": {
+        "en": "Estimate by publisher Take-Two",
+        "de": "Schätzung des Publishers Take-Two"
+      },
+      "say": {
+        "en": "And now its own sequel has blown past it. Take-Two says {GTA VI|GTA Six} made about {3.8 billion|three point eight billion} dollars on its first day.",
+        "de": "Und jetzt hat der eigene Nachfolger das übertroffen. Laut Take-Two machte {GTA VI|GTA Six} am ersten Tag rund 3,8 Milliarden Dollar."
+      }
+    },
+    {
+      "type": "compare",
+      "title": {
+        "en": "First-day sales",
+        "de": "Umsatz am ersten Tag"
+      },
+      "items": [
+        {
+          "label": "GTA V (2013)",
+          "value": 0.8,
+          "decimals": 1,
+          "visual": "gamepad-2",
+          "unit": {
+            "en": "billion $",
+            "de": "Mrd. $"
+          },
+          "display": {
+            "en": "$0.8 billion",
+            "de": "0,8 Mrd. $"
+          },
+          "dim": true
+        },
+        {
+          "label": "GTA VI (2026)",
+          "value": 3.79,
+          "decimals": 1,
+          "visual": "rocket",
+          "unit": {
+            "en": "billion $",
+            "de": "Mrd. $"
+          },
+          "display": {
+            "en": "$3.8 billion",
+            "de": "3,8 Mrd. $"
+          }
+        }
+      ],
+      "say": {
+        "en": "That's almost five times {GTA V|GTA Five}'s first day.",
+        "de": "Das ist fast fünfmal so viel wie bei {GTA V|GTA Five}."
+      }
+    },
+    {
+      "type": "text",
+      "visual": "repeat",
+      "size": "md",
+      "text": {
+        "en": "13 years later – *still selling*",
+        "de": "13 Jahre später – *verkauft sich weiter*"
+      },
+      "sub": {
+        "en": "and its sequel started even bigger",
+        "de": "und der Nachfolger startet noch größer"
+      },
+      "say": {
+        "en": "So a game from 2013 is still selling – and its sequel just started even bigger.",
+        "de": "Ein Spiel von 2013 verkauft sich also immer noch – und der Nachfolger startet noch größer."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "trophy",
+      "title": {
+        "en": "Can *GTA VI* top 230 million?",
+        "de": "Schafft *GTA VI* 230 Millionen?"
+      },
+      "sub": {
+        "en": "New facts every day",
+        "de": "Jeden Tag neue Fakten"
+      },
+      "cta": {
+        "en": "Follow",
+        "de": "Folgen"
+      },
+      "say": {
+        "en": "Do you think {GTA VI|GTA Six} can beat 230 million copies? Follow for new facts every day.",
+        "de": "Glaubst du, {GTA VI|GTA Six} knackt die 230 Millionen? Folge für neue Fakten – jeden Tag."
+      }
+    }
+  ]
+}

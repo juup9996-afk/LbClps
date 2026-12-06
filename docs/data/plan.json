@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T11:41:48Z",
+  "updatedAt": "2026-12-06T14:27:48Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -156,7 +156,7 @@
       "id": "2026-12-08-1",
       "date": "2026-12-06",
       "slot": 2,
-      "time": "15:30",
+      "time": "15:27",
       "category": {
         "de": "Technik",
         "en": "Tech"
@@ -168,7 +168,7 @@
       "facts": "Verkaufszahlen laut Take-Two (über 200 Mio. Exemplare, aktuelle Zahl prüfen); 1 Mrd. $ Umsatz in 3 Tagen (Guinness-Rekord 2013). Keine Spiel-Screenshots/Logos (Urheberrecht) – Icons/Zähler. Trend-Hashtags: #gta6 #gtavi",
       "visualIdea": "Zähler hochzählend, Vergleich mit anderen Bestsellern (Balken), Zeitstrahl 2013 → GTA VI",
       "sources": [],
-      "status": "planned",
+      "status": "produced",
       "trend": "GTA VI"
     },
     {
