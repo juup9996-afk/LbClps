@@ -342,6 +342,12 @@ main { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 4px var
 .chip.idea { cursor: pointer; height: auto; min-height: 32px; padding: 6px 12px; text-align: left; }
 .chip.idea:hover { border-color: var(--accent); }
 .idea-actions { display: flex; flex-direction: column; gap: 10px; }
+.section-title .idea-mix { margin-left: auto; height: 32px; padding: 0 12px; gap: 6px; text-transform: none; letter-spacing: 0; color: var(--text); font-size: 13px; }
+.idea-mix.turn svg { animation: mixTurn 0.45s ease; }
+@keyframes mixTurn { 50% { transform: scale(0.8) rotate(-12deg); } }
+.ideas.mixed .chip.idea { animation: ideaIn 0.35s ease both; animation-delay: calc(var(--i, 0) * 28ms); }
+@keyframes ideaIn { from { opacity: 0; transform: translateY(6px) scale(0.97); } }
+@media (prefers-reduced-motion: reduce) { .idea-mix.turn svg, .ideas.mixed .chip.idea { animation: none; } }
 
 .row-card .inbox-steps { font-size: 12.5px; }
 .row-card .inbox-steps svg { vertical-align: -2px; }

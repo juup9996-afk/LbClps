@@ -110,7 +110,8 @@ Arbeite die Schritte der Reihe nach ab. Sprache in Commits/Notizen: Deutsch.
        `date`/`slot` einfügen. `replan.py` hält ihn dort fest, solange der Slot noch kommt; der Rest rückt einen Platz nach hinten.
      - Ohne `place`: selbst sinnvoll einplanen (bald, Kategorien-Abwechslung beachten) – Eintrag mit dem gewünschten
        `date`/`slot` **vor** dem Eintrag einfügen, der dort gerade steht.
-     - Kam der Wunsch aus dem Ideen-Pool (gleicher Text), die Idee aus `ideas` entfernen.
+     - Kam der Wunsch aus dem Ideen-Pool (gleicher Text), die Idee aus `ideas` bzw. aus `docs/data/idea-bank.json`
+       entfernen (dort zählt `de` **oder** `en` – auf Englisch tippt der Besitzer die englische Fassung an).
      - Neue Einträge **ohne `id`** einfügen – `replan.py` vergibt sie (`<datum>-<slot>`, bei Bedarf `b`, `c`, …).
        Danach `python3 generator/replan.py --state /tmp/state.json` laufen lassen und die Übersicht prüfen.
      - Wünsche mit Marken/Produkten (z. B. ein Automodell) sind erlaubt, weil der Besitzer sie ausdrücklich will –
@@ -152,8 +153,13 @@ Arbeite die Schritte der Reihe nach ab. Sprache in Commits/Notizen: Deutsch.
      (Tiere, Weltall, Körper, Geschichte, Physik, Natur, Technik, Essen, Mathe, Psychologie, Erde/Geografie).
      Nicht zwei gleiche Kategorien direkt hintereinander. `topic`/`category` immer mit `de` + `en`
      (die Webseite zeigt dem Besitzer Deutsch).
-   - `ideas` als Ideen-Pool ergänzen (8–15 Einträge).
-   - `updatedAt` setzen.
+   - `ideas` als Ideen-Pool ergänzen (8–15 Einträge) – das sind deine Vorschläge, die die Webseite zuerst zeigt.
+   - **Ideen-Vorrat** `docs/data/idea-bank.json` (Knopf „Mischen“ im Ideen-Pool zieht daraus je 9 zufällige, höchstens
+     2 pro Kategorie): `ideas: [{de, en, cat}]`, `cat` = Kategorie-Name auf Deutsch (Tiere, Weltall, Körper, …).
+     Benutzte Ideen (eingeplant/als Video) entfernen; sinkt der Vorrat unter **80**, mit neuen Themen auffüllen (~130–150).
+     Nur Fakten, die sich mit 2 seriösen Quellen belegen lassen (Mythen nur als „… ist ein Mythos“), kurz (≤ 70 Zeichen),
+     nichts doppelt zum Plan oder zu fertigen Videos. Beim Planen auch aus dem Vorrat nehmen; dort `updatedAt` setzen.
+   - In `plan.json` `updatedAt` setzen.
 
 6. **Aufräumen** – Für Videos, die laut `origin/app-state:publish-log.json` seit > 14 Tagen veröffentlicht sind
    oder seit > 14 Tagen `discarded`/durch eine Revision ersetzt wurden: `docs/media/<id>/*.mp4` löschen

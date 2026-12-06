@@ -860,7 +860,12 @@ function renderPlan(view) {
   const wanted = new Set((S.state.requests || []).map(r => r.text.trim().toLowerCase()));
   // topics the owner took out of the plan are back in the pool right away
   const outTopics = (S.plan.items || []).filter(p => removed.has(p.id) && !videoById(p.id)).map(p => p.topic?.de).filter(Boolean);
-  const ideas = [...new Set([...outTopics, ...(S.plan.ideas || [])])].filter(i => !wanted.has(i.trim().toLowerCase()));
+  const taken = new Set([...wanted, ...outTopics.map(s => s.trim().toLowerCase()),
+    ...(S.plan.items || []).flatMap(p => [p.topic?.de, p.topic?.en]).filter(Boolean).map(s => s.trim().toLowerCase())]);
+  const pool = ideaPool(taken);
+  let batch = ideaBatch(pool);
+  const chips = list => list.map((i, n) => `<button class="chip idea" style="--i:${n}" data-idea="${esc(pickL(i))}">${icon('plus', 13)}${esc(pickL(i))}</button>`).join('');
+  const outIdeas = outTopics.filter(s => !wanted.has(s.trim().toLowerCase())).map(s => ({ de: s, en: s }));
   view.innerHTML = `
     <div class="list"><div class="section-title">${icon('calendar-days', 16)}${t('planTitle')}</div>
       <div class="plan-note">${icon('clapperboard', 17)}<span>${t('planSchedule').replace('{a}', ta).replace('{b}', tb)} ${postLine} ${t('planQueueNote')}</span><button class="btn sm" id="planEdit">${icon('settings', 15)}</button></div></div>
@@ -872,8 +877,10 @@ function renderPlan(view) {
     <div class="list"><div class="section-title">${icon('lightbulb', 16)}${t('planRequest')}</div></div>
     <div class="request-box"><input class="input" id="reqIn" placeholder="${esc(t('planRequestPh'))}"><button class="btn primary" id="reqAdd" title="${t('planRequestAdd')}" aria-label="${t('planRequestAdd')}">${icon('plus', 18)}</button></div>
     ${(S.state.requests || []).length ? `<div class="list" style="margin-top:12px">${S.state.requests.map(wishRow).join('')}</div>` : ''}
-    ${ideas.length ? `<div class="list"><div class="section-title">${icon('sparkles', 16)}${t('planIdeas')}</div></div>
-      <p class="muted ideas-hint">${t('ideasHint')}</p><div class="ideas">${ideas.map(i => `<button class="chip idea" data-idea="${esc(i)}">${icon('plus', 13)}${esc(i)}</button>`).join('')}</div>` : ''}`;
+    ${outIdeas.length || pool.length ? `<div class="list"><div class="section-title">${icon('sparkles', 16)}${t('planIdeas')}
+        ${pool.length > batch.length ? `<button class="btn sm idea-mix" id="ideaMix" title="${esc(t('ideasShuffleTitle'))}">${icon('shuffle', 15)}${t('ideasShuffle')}</button>` : ''}</div></div>
+      <p class="muted ideas-hint">${t('ideasHint')}${pool.length > batch.length ? ' ' + t('ideasStock').replace('{n}', pool.length) : ''}</p>
+      <div class="ideas" id="ideaList">${chips([...outIdeas, ...batch])}</div>` : ''}`;
   const add = () => { const v = $('#reqIn').value.trim(); if (!v) return; commit({ type: 'request', id: '_req', text: v }, 'Themen-Wunsch'); };
   $('#planEdit').onclick = () => openSettings('production');
   $$('[data-fold]').forEach(b => b.onclick = () => { setDayOpen(b.dataset.fold, !dayOpen(b.dataset.fold, today)); const y = window.scrollY; renderPlan(view); window.scrollTo(0, y); });
@@ -886,13 +893,57 @@ function renderPlan(view) {
   const reqByAt = at => (S.state.requests || []).find(r => r.at === at);
   $$('[data-wishplace]').forEach(b => b.onclick = () => openPlace({ req: reqByAt(b.dataset.wishplace) }));
   $$('[data-wishcreate]').forEach(b => b.onclick = async () => { b.disabled = true; await commit({ type: 'createRequest', id: '_req', reqAt: b.dataset.wishcreate }, 'Wunsch sofort als Video'); toast(t('wishCreateToast')); });
-  $$('[data-idea]').forEach(b => b.onclick = () => openIdea(b.dataset.idea));
+  const bindIdeas = () => $$('[data-idea]', view).forEach(b => b.onclick = () => openIdea(b.dataset.idea));
+  bindIdeas();
+  const mix = $('#ideaMix', view);
+  if (mix) mix.onclick = () => {
+    const wrapped = shuffleIdeas(pool, batch); batch = ideaBatch(pool);
+    const box = $('#ideaList', view); box.classList.remove('mixed'); void box.offsetWidth;
+    box.innerHTML = chips([...outIdeas, ...batch]); box.classList.add('mixed'); bindIdeas();
+    mix.classList.remove('turn'); void mix.offsetWidth; mix.classList.add('turn');
+    if (wrapped) toast(t('ideasAllSeen'));
+  };
   bindTrends(view);
   $$('[data-wishtime]').forEach(b => b.onclick = () => {
     const r = reqByAt(b.dataset.wishtime); const pl = r && wishPlanned(r);
     // once Claude built the plan entry, a time set there wins – otherwise the time lives on the wish
     if (pl && S.state.postAt?.[pl.id]) openPostTime(pl.id); else openPostTime(pl?.id || null, r);
   });
+}
+
+/** idea pool = Claude's picks (plan.ideas) + the reserve (data/idea-bank.json), minus topics already wished or planned */
+const IDEA_N = 9;
+function ideaPool(taken) {
+  const all = [...(S.plan.ideas || []).map(s => ({ de: s, en: s, cat: '', pick: true })), ...(S.bank || [])];
+  const seen = new Set(); const out = [];
+  for (const i of all) {
+    const k = (i.de || '').trim().toLowerCase(); if (!k || seen.has(k) || taken.has(k) || taken.has((i.en || '').trim().toLowerCase())) continue;
+    seen.add(k); out.push(i);
+  }
+  return out;
+}
+const ideaMix = () => { try { return JSON.parse(localStorage.getItem('fs.ideaMix')); } catch { return null; } };
+/** ideas shown right now: Claude's picks until the owner shuffles, then the shuffled batch (kept across reloads) */
+function ideaBatch(pool) {
+  const by = new Map(pool.map(i => [i.de, i]));
+  const stored = () => (ideaMix()?.shown || []).map(k => by.get(k)).filter(Boolean);
+  const cur = stored(); if (cur.length >= 3 || (cur.length && cur.length === pool.length)) return cur;
+  const picks = pool.filter(i => i.pick);
+  if (picks.length >= 3 || !pool.length) return picks.slice(0, IDEA_N);
+  shuffleIdeas(pool, picks); return stored();   // few or no picks left → fill up from the reserve
+}
+/** shuffle button: new random ideas – unseen first (Claude's new picks before the reserve), at most 2 per category; true = all seen, starts over */
+function shuffleIdeas(pool, current) {
+  const seen = new Set(ideaMix()?.seen || []); current.forEach(i => seen.add(i.de));
+  const now = new Set(current.map(i => i.de));
+  let fresh = pool.filter(i => !seen.has(i.de)); let wrapped = false;
+  if (fresh.length < Math.min(IDEA_N, pool.length - now.size)) { wrapped = true; seen.clear(); fresh = pool.filter(i => !now.has(i.de)); }
+  const order = fresh.map(i => ({ i, r: Math.random() - (i.pick ? 1 : 0) })).sort((a, b) => a.r - b.r).map(x => x.i);
+  const per = {}; const pick = [];
+  for (const i of order) { if (pick.length >= IDEA_N) break; if (i.cat && (per[i.cat] || 0) >= 2) continue; per[i.cat] = (per[i.cat] || 0) + 1; pick.push(i); }
+  for (const i of order) { if (pick.length >= IDEA_N) break; if (!pick.includes(i)) pick.push(i); }
+  localStorage.setItem('fs.ideaMix', JSON.stringify({ shown: pick.map(i => i.de), seen: [...seen].filter(k => pool.some(i => i.de === k)) }));
+  return wrapped;
 }
 
 /** sheet: put a wish / idea on a day + time slot of the plan */
@@ -1575,7 +1626,7 @@ async function refresh(manual = false) {
   S.store.setStatus('busy');
   try {
     const [cat, files] = await Promise.all([S.store.loadCatalog(), S.store.loadStateFiles()]);
-    S.videos = cat.videos; S.plan = cat.plan; S.analysis = cat.analysis;
+    S.videos = cat.videos; S.plan = cat.plan; S.analysis = cat.analysis; S.bank = cat.bank || [];
     S.state = files['state.json']; S.log = files['publish-log.json'] || { items: {} }; const acc = files['tiktok-account.json']; S.account = acc && !acc.error ? acc : null; S.accountError = acc?.error || null; S.stats = files['stats.json'] || null;
     S.store.setStatus('ok');
     // keep the card that is currently playing: only re-render when the visible queue changed
