@@ -93,7 +93,8 @@ Bis dahin ist **„Entwürfe“** praktisch: Das Video landet in deiner TikTok-A
 
 **Statistik (Aufrufe, Likes, Kommentare, Shares, Follower):**
 1. developers.tiktok.com → deine App → **Add Scopes** (bzw. *Add products* → Display API): `user.info.stats` und `video.list`
-   hinzufügen. Begründung fürs Formular: *„Shows the creator the view, like, comment and share counts of their own videos
+   hinzufügen. **Sandbox-App** (Client Key beginnt mit `sb`): dort in der Sandbox eintragen und speichern – fürs eigene
+   Konto (Target User) braucht es meist keine Prüfung. Sonst: Begründung fürs Formular: *„Shows the creator the view, like, comment and share counts of their own videos
    in a private dashboard, so they can see which educational topics work best. Data is only shown to the account owner.“*
    → **Submit for review** und abwarten, bis TikTok die Änderung freigibt.
 2. Erst danach: Webseite → ⚙️ → **Statistik abrufen** einschalten → **TikTok verbinden** (einmal neu erlauben).

@@ -41,7 +41,7 @@ export const STRINGS = {
     statsNone: 'Noch keine Statistik – sie wird beim nächsten Posten-Lauf geholt (höchstens 1× pro Stunde).',
     statsScope: 'Aufrufe & Likes: In TikTok for Developers die Berechtigungen user.info.stats und video.list freischalten lassen, dann Einstellungen → „Statistik abrufen“ an → „TikTok verbinden“.',
     sTikStats: 'Statistik abrufen (Aufrufe, Likes)', sTikStatsHint: 'Erst einschalten, wenn deine TikTok-App user.info.stats + video.list freigegeben hat – sonst klappt das Verbinden nicht.',
-    sTikStatsReconnect: 'Jetzt einmal „TikTok verbinden“ tippen, damit die neue Berechtigung gilt.', sTikStatsOn: 'Aktiv – Zahlen kommen stündlich unter „Gepostet“.',
+    sTikStatsReconnect: 'Erst wenn user.info.stats + video.list in deiner TikTok-App eingetragen sind: einmal „TikTok verbinden“ tippen. Vorher zeigt TikTok den Fehler „scope“ – dann Schalter wieder aus.', sTikStatsOn: 'Aktiv – Zahlen kommen stündlich unter „Gepostet“.',
     stuckHint: 'TikTok hängt bei der Verarbeitung. Nach 30 Min. wird es automatisch neu hochgeladen – oder tippe auf „Erneut versuchen“.',
     // plan
     planTitle: 'Was ich vorhabe', planIdeas: 'Ideen-Pool', planRequest: 'Themen-Wunsch', planRequestPh: 'Worüber soll ich ein Video machen?', planRequestAdd: 'Hinzufügen',
@@ -168,7 +168,7 @@ export const STRINGS = {
     statsNone: 'No stats yet – they are fetched with the next posting run (at most once an hour).',
     statsScope: 'Views & likes: have user.info.stats and video.list approved in TikTok for Developers, then Settings → “Fetch stats” on → “Connect TikTok”.',
     sTikStats: 'Fetch stats (views, likes)', sTikStatsHint: 'Only turn on once your TikTok app has user.info.stats + video.list approved – otherwise connecting fails.',
-    sTikStatsReconnect: 'Now tap “Connect TikTok” once so the new permission applies.', sTikStatsOn: 'Active – numbers arrive hourly under “Posted”.',
+    sTikStatsReconnect: 'Only once user.info.stats + video.list are added to your TikTok app: tap “Connect TikTok” once. Before that TikTok shows the error “scope” – then switch this off again.', sTikStatsOn: 'Active – numbers arrive hourly under “Posted”.',
     stuckHint: 'TikTok is stuck processing it. After 30 min it is uploaded again automatically – or tap “Retry”.',
     planTitle: 'What I’m planning', planIdeas: 'Idea pool', planRequest: 'Topic request', planRequestPh: 'What should I make a video about?', planRequestAdd: 'Add',
     planStatus: { planned: 'Planned', researching: 'Researching', produced: 'Ready', published: 'Posted', rejected: 'Rejected', queued: 'Waiting to post', review: 'New version – swipe' },
