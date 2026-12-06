@@ -95,7 +95,12 @@
     "2026-12-07-1": {
       "status": "rejected",
       "decidedAt": "2026-12-05T12:01:05.539Z",
-      "updatedAt": "2026-12-05T12:01:05.539Z"
+      "updatedAt": "2026-12-06T09:43:56.544Z",
+      "feedback": {
+        "tags": [],
+        "text": "also der fakt ist inordnung aber eher langweilig, dazu finde ich bei so welchen themen wie autos wollen die zuschauer richtige grafiken, also die wollen das auto sehen oder wo das eingebaut ist",
+        "at": "2026-12-06T09:43:56.544Z"
+      }
     },
     "2026-12-10-1": {
       "status": "queued",
@@ -229,7 +234,7 @@
       "at": "2026-12-06T09:41:37.232Z"
     }
   ],
-  "updatedAt": "2026-12-06T09:42:55.627Z",
+  "updatedAt": "2026-12-06T09:43:56.964Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
