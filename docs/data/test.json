@@ -1,9 +1,9 @@
 {
-  "createdAt": "2026-12-06T14:11:58+00:00",
-  "source": "probe-kuh-2d",
+  "createdAt": "2026-12-06T19:08:20+00:00",
+  "source": "2026-12-08-1-r2",
   "topic": {
-    "de": "Probe 2D-Animation: Kühe haben beste Freundinnen",
-    "en": "Test 2D animation: cows have best friends"
+    "en": "GTA V is one of the best-selling games of all time",
+    "de": "GTA V ist eines der meistverkauften Spiele aller Zeiten"
   },
   "settings": {
     "voices": {
@@ -13,7 +13,7 @@
         "speed": 0.9
       }
     },
-    "speed": 1.0,
+    "speed": 1.1,
     "music": "calm",
     "musicLevel": -13.0,
     "brand": "@didyouknowfactdrop"
@@ -22,15 +22,16 @@
     "en": {
       "video": "media/test/en.mp4",
       "cover": "media/test/cover-en.jpg",
-      "duration": 28.594,
-      "sizeBytes": 3167557,
-      "title": "Cows have best friends 🐄",
-      "caption": "Cows have best friends – and being with them calms them down 🐄💙 Who's your calm-down person?",
+      "duration": 69.258,
+      "sizeBytes": 6863077,
+      "title": "GTA V is still selling 🎮",
+      "caption": "GTA V came out in 2013 – and it's still one of the best-selling games ever 🎮🤯 Can GTA VI beat it?",
       "hashtags": [
         "#didyouknow",
         "#facts",
-        "#cows",
-        "#animals",
+        "#gta6",
+        "#gtavi",
+        "#gaming",
         "#learnontiktok"
       ]
     }
