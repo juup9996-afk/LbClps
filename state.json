@@ -133,8 +133,8 @@
     },
     "2026-12-07-2": {
       "status": "queued",
-      "decidedAt": "2026-12-06T09:35:58.317Z",
-      "updatedAt": "2026-12-06T09:35:58.317Z",
+      "decidedAt": "2026-12-06T11:57:30.258Z",
+      "updatedAt": "2026-12-06T11:57:30.258Z",
       "post": {
         "lang": "en",
         "description": "Cows have best friends – and being with them calms them down 🐄💙 Who's your calm-down person?",
@@ -153,12 +153,12 @@
         "disclose": false,
         "yourBrand": false,
         "branded": false,
-        "coverMs": 1600,
+        "coverMs": 0,
         "mode": "inbox",
-        "scheduleAt": "2026-12-06T15:30:00.000Z",
+        "scheduleAt": null,
         "text": "Cows have best friends – and being with them calms them down 🐄💙 Who's your calm-down person?\n\n#didyouknow #facts #cows #animals #learnontiktok"
       },
-      "queuedAt": "2026-12-06T09:35:58.317Z"
+      "queuedAt": "2026-12-06T11:57:30.258Z"
     },
     "2026-12-07-1-r2": {
       "status": "queued",
@@ -264,7 +264,7 @@
       "at": "2026-12-06T09:41:37.232Z"
     }
   ],
-  "updatedAt": "2026-12-06T11:10:47.787Z",
+  "updatedAt": "2026-12-06T11:57:30.796Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
