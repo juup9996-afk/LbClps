@@ -145,7 +145,27 @@ body { font-family: "InterDisplay", "Noto Color Emoji", sans-serif; color: var(-
   background: linear-gradient(180deg, rgba(2, 6, 15, 0) 62%, rgba(2, 6, 15, 0.5)); }
 .photo-mark { position: absolute; border-radius: 50%; border: 7px solid #7cc4ff; opacity: 0; }
 .photo-label { position: absolute; width: 700px; margin-left: -350px; text-align: center; opacity: 0; }
-.photo-label > span { display: inline-block; padding: 12px 28px; border-radius: 999px; background: rgba(6, 20, 48, 0.88);
+.photo-label > span, .stage-label > span { display: inline-block; padding: 12px 28px; border-radius: 999px; background: rgba(6, 20, 48, 0.88);
   border: 2px solid rgba(125, 195, 255, 0.75); font: 700 40px/1.15 "InterDisplay"; color: var(--text); box-shadow: 0 0 30px rgba(59, 130, 246, 0.45); }
 .photo-credit { position: absolute; right: 18px; bottom: 16px; z-index: 2; padding: 6px 14px; border-radius: 999px;
   background: rgba(0, 0, 0, 0.5); font: 500 22px "InterText"; color: rgba(255, 255, 255, 0.88); }
+
+/* stage (2D actors from actors.js) */
+.stage { position: relative; flex-shrink: 0; }
+.stage-ground { position: absolute; left: 30px; right: 30px; height: 4px; border-radius: 4px;
+  background: linear-gradient(90deg, rgba(90, 180, 255, 0), rgba(90, 180, 255, 0.5), rgba(90, 180, 255, 0)); box-shadow: 0 0 18px rgba(90, 180, 255, 0.35); }
+.actor { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; opacity: 0; filter: drop-shadow(0 0 16px rgba(90, 180, 255, 0.3)); }
+.actor svg { display: block; overflow: visible; }
+.actor-shadow { position: absolute; left: 0; top: 0; height: 28px; border-radius: 50%; opacity: 0;
+  background: radial-gradient(closest-side, rgba(0, 6, 20, 0.7), rgba(0, 6, 20, 0)); }
+.actor-ring { position: absolute; left: 0; top: 0; border-radius: 50%; border: 5px solid #7cc4ff; opacity: 0; }
+.stage-label { position: absolute; width: 640px; margin-left: -320px; text-align: center; opacity: 0; transform-origin: 50% 50%; }
+.heart-fx { position: absolute; left: 0; top: 0; width: 64px; height: 64px; margin: -32px 0 0 -32px; opacity: 0; }
+.heart-fx svg { width: 100%; height: 100%; fill: #ff7aa8; filter: drop-shadow(0 0 12px rgba(255, 110, 160, 0.85)); }
+.ecg { position: absolute; opacity: 0; padding: 0; }
+.ecg svg { display: block; overflow: visible; }
+.ecg path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.ecg .line { stroke: #7cc4ff; stroke-width: 6; }
+.ecg .glow { stroke: rgba(90, 180, 255, 0.35); stroke-width: 18; }
+.ecg .dot { fill: #e6f4ff; filter: drop-shadow(0 0 10px #7cc4ff); }
+.ecg.hot .line { stroke: #ff9a6b; } .ecg.hot .glow { stroke: rgba(255, 120, 80, 0.35); } .ecg.hot .dot { filter: drop-shadow(0 0 10px #ff9a6b); }

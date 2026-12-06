@@ -319,6 +319,102 @@
       } };
     },
 
+    /* 2D stage with animated figures (actors.js): walk in, breathe, blink, nuzzle, plus effects (hearts, ECG line)
+       and pill labels. Times: seconds (scene-local) or {sentence: k, plus: s}. x/y = share of the stage (0–1). */
+    stage(p, d) {
+      const root = h('div', 'scene');
+      const title = p.title ? h('div', 'title ' + (p.titleSize || 'sm'), fmt(p.title)) : null;
+      const W = 1000, H = p.height || 760, G = p.ground ?? 0.9;
+      const st = h('div', 'stage'); st.style.width = W + 'px'; st.style.height = H + 'px';
+      const T = v => v == null ? null : typeof v === 'object' ? at(p, v.sentence || 0, d, 0) + (v.plus || 0) : v;
+      if (p.groundLine !== false) { const g = h('div', 'stage-ground'); g.style.top = G * H + 'px'; st.appendChild(g); }
+      const rot = (el, deg, [cx, cy]) => el && el.setAttribute('transform', `rotate(${deg.toFixed(2)} ${cx} ${cy})`);
+      const acts = (p.actors || []).map((a, i) => {
+        const def = window.ACTORS && window.ACTORS[a.actor] ? window.ACTORS[a.actor](a.variant) : null;
+        if (!def) return null;
+        const s = a.scale || 1, gy = (a.y ?? G) * H, x1 = a.x * W;
+        const shadow = h('div', 'actor-shadow'); shadow.style.width = def.w * 0.62 * s + 'px';
+        const ring = a.highlight != null ? h('div', 'actor-ring') : null;
+        const el = h('div', 'actor', def.svg); el.style.width = def.w + 'px'; el.style.height = def.h + 'px';
+        st.append(shadow); if (ring) st.append(ring); st.append(el);
+        const parts = {}; el.querySelectorAll('[data-part]').forEach(g => { parts[g.dataset.part] = g; });
+        const x0 = a.from === 'left' ? -def.w * s * 0.6 : a.from === 'right' ? W + def.w * s * 0.6 : x1;
+        return { a, def, el, parts, shadow, ring, s, gy, x0, x1, flip: a.face === 'left' ? -1 : 1, ph: i * 1.37 + (a.phase || 0) };
+      }).filter(Boolean);
+      const labels = (p.labels || []).map(l => { const e = h('div', 'stage-label', `<span>${fmt(l.text)}</span>`); e.style.left = l.x * W + 'px'; e.style.top = l.y * H + 'px'; st.appendChild(e); return { l, e }; });
+      const fx = (p.fx || []).map(f => {
+        if (f.type === 'hearts') {
+          const t0 = T(f.at) ?? 0, every = f.every || 0.42, n = Math.min(28, Math.max(1, Math.ceil((d - t0) / every)));
+          const hs = Array.from({ length: n }, (_, i) => { const e = h('div', 'heart-fx', '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.7 1.2 5.2 3 1.5-1.8 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>'); st.appendChild(e); return e; });
+          return t => hs.forEach((e, i) => {
+            const k = (t - t0 - i * every) / (f.life || 2.2);
+            if (k < 0 || k > 1) { e.style.opacity = 0; return; }
+            const r = Math.sin(i * 12.9898) * 43758.5453 % 1;  // deterministic jitter
+            const x = f.x * W + r * (f.spread ?? 90) + Math.sin(k * 6 + i) * 18, y = f.y * H - k * (f.rise || 230);
+            const sc = (f.size || 1) * (0.7 + 0.35 * Math.abs(r)) * ease.back(clamp(k * 4));
+            e.style.opacity = clamp(k * 5) * clamp((1 - k) * 2.5);
+            e.style.transform = `translate(${x}px, ${y}px) scale(${sc}) rotate(${r * 18}deg)`;
+          });
+        }
+        if (f.type === 'ecg') {
+          const w = f.w || 400, ht = f.h || 130, mid = ht * 0.62, t0 = T(f.at) ?? 0, per = 60 / (f.bpm || 70), sp = f.speed || 240;
+          const box = h('div', 'ecg' + (f.tone ? ' ' + f.tone : ''), `<svg width="${w}" height="${ht}" viewBox="0 0 ${w} ${ht}"><path class="glow"/><path class="line"/><circle class="dot" r="7"/></svg>`);
+          box.style.left = f.x * W - w / 2 + 'px'; box.style.top = f.y * H - ht / 2 + 'px'; st.appendChild(box);
+          const [glow, line] = box.querySelectorAll('path'), dot = box.querySelector('circle');
+          const beat = s => s < 0.05 ? 0 : s < 0.13 ? 6 * Math.sin(Math.PI * (s - 0.05) / 0.08) : s < 0.16 ? 0 : s < 0.18 ? -9 * (s - 0.16) / 0.02
+            : s < 0.2 ? -9 + 59 * (s - 0.18) / 0.02 : s < 0.22 ? 50 - 66 * (s - 0.2) / 0.02 : s < 0.25 ? -16 + 16 * (s - 0.22) / 0.03
+            : s < 0.32 ? 0 : s < 0.46 ? 10 * Math.sin(Math.PI * (s - 0.32) / 0.14) : 0;
+          return t => {
+            const vis = ease.out(prog(t, t0, 0.4)); box.style.opacity = vis;
+            let dd = ''; let last = mid;
+            for (let x = 0; x <= w; x += 3) {
+              const tt = t - (w - x) / sp; const y = tt < t0 ? mid : mid - beat(((tt - t0) % per + per) % per) * (ht / 130);
+              dd += (x ? 'L' : 'M') + x + ' ' + y.toFixed(1); last = y;
+            }
+            glow.setAttribute('d', dd); line.setAttribute('d', dd); dot.setAttribute('cx', w); dot.setAttribute('cy', last);
+          };
+        }
+        return () => {};
+      });
+      if (title) root.append(title); root.append(st);
+      return { root, update(t) {
+        if (title) rise(title, prog(t, 0, 0.5));
+        for (const A of acts) {
+          const a = A.a, P = A.def.pivots, t0 = T(a.enter) ?? 0, dur = a.walk ?? 1.5;
+          const walks = A.x0 !== A.x1;
+          let x = lerp(A.x0, A.x1, ease.inOut(prog(t, t0, dur)));
+          const amp = walks ? clamp(Math.min((t - t0) / 0.2, (t0 + dur + 0.25 - t) / 0.35)) : 0;
+          const nz = a.nuzzle ? ease.inOut(prog(t, T(a.nuzzle.at), 0.7)) : 0;
+          x += nz * (a.nuzzle?.dx || 0) * A.flip;
+          if (a.restless && t > t0 + dur) x += Math.sin((t + A.ph) * 3.3) * 7;
+          const ph = (t - t0) * 8, sw = 22 * amp, bob = Math.abs(Math.sin(ph)) * 7 * amp;
+          rot(A.parts.legNF, Math.sin(ph) * sw, P.legNF); rot(A.parts.legFB, Math.sin(ph) * sw, P.legFB);
+          rot(A.parts.legFF, -Math.sin(ph) * sw, P.legFF); rot(A.parts.legNB, -Math.sin(ph) * sw, P.legNB);
+          const br = 1 + Math.sin(t * 2.1 + A.ph) * 0.014, [bx, by] = P.body;
+          A.parts.body?.setAttribute('transform', `translate(0 ${(-bob).toFixed(2)}) translate(${bx} ${by}) scale(1 ${br.toFixed(4)}) translate(${-bx} ${-by})`);
+          A.parts.tail?.setAttribute('transform', `translate(0 ${(-bob).toFixed(2)}) rotate(${(13 * Math.sin(t * 2.4 + A.ph) - 3).toFixed(2)} ${P.tail[0]} ${P.tail[1]})`);
+          const nod = Math.sin(t * 1.4 + A.ph) * 3 + (a.restless ? Math.sin(t * 6.5 + A.ph) * 5 : 0) + nz * (a.nuzzle?.tilt ?? 12) + Math.sin(ph * 2) * 2 * amp;
+          A.parts.head?.setAttribute('transform', `translate(0 ${(-bob * 0.8).toFixed(2)}) rotate(${nod.toFixed(2)} ${P.head[0]} ${P.head[1]})`);
+          const e = (t + A.ph * 2.1) % 2.9; rot(A.parts.ear, e < 0.35 ? -24 * Math.sin(Math.PI * e / 0.35) : 0, P.ear);
+          const b = (t + A.ph * 1.7) % 3.3; if (A.parts.lid) A.parts.lid.style.display = b < 0.15 ? '' : 'none';
+          const pk = walks ? clamp((t - t0) / 0.15) : ease.back(prog(t, t0, 0.5));
+          A.el.style.opacity = walks ? pk : clamp(prog(t, t0, 0.5) * 2.2);
+          const sc = A.s * (walks ? 1 : lerp(0.6, 1, pk));
+          A.el.style.transform = `translate(${x - A.def.w / 2}px, ${A.gy - A.def.h}px) scale(${A.flip * sc}, ${sc})`;
+          A.shadow.style.opacity = A.el.style.opacity; A.shadow.style.transform = `translate(${x - A.def.w * 0.31 * A.s}px, ${A.gy - 14}px)`;
+          if (A.ring) {
+            const rk = ease.out(prog(t, T(a.highlight), 0.5)); const rw = A.def.w * 0.8 * A.s;
+            A.ring.style.opacity = rk; A.ring.style.width = rw + 'px'; A.ring.style.height = rw * 0.22 + 'px';
+            A.ring.style.transform = `translate(${x - rw / 2}px, ${A.gy - rw * 0.11}px) scale(${lerp(0.7, 1, rk)})`;
+            A.ring.style.boxShadow = `0 0 ${30 + 18 * Math.sin(t * 4)}px rgba(90,180,255,0.9), inset 0 0 24px rgba(90,180,255,0.5)`;
+            A.el.style.filter = rk > 0 ? `drop-shadow(0 0 ${14 + 20 * rk}px rgba(120,200,255,${0.35 + 0.5 * rk}))` : '';
+          }
+        }
+        for (const L of labels) rise(L.e, prog(t, T(L.l.at) ?? 0.4, 0.5), 20);
+        for (const f of fx) f(t);
+      } };
+    },
+
     outro(p, d) {
       const root = h('div', 'scene');
       const v = visual(p.visual || 'sparkles', 170);

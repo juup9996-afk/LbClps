@@ -1,0 +1,38 @@
+{
+  "createdAt": "2026-12-06T14:11:58+00:00",
+  "source": "probe-kuh-2d",
+  "topic": {
+    "de": "Probe 2D-Animation: Kühe haben beste Freundinnen",
+    "en": "Test 2D animation: cows have best friends"
+  },
+  "settings": {
+    "voices": {
+      "en": {
+        "provider": "kokoro",
+        "voice": "af_bella",
+        "speed": 0.9
+      }
+    },
+    "speed": 1.0,
+    "music": "calm",
+    "musicLevel": -13.0,
+    "brand": "@didyouknowfactdrop"
+  },
+  "langs": {
+    "en": {
+      "video": "media/test/en.mp4",
+      "cover": "media/test/cover-en.jpg",
+      "duration": 28.594,
+      "sizeBytes": 3167557,
+      "title": "Cows have best friends 🐄",
+      "caption": "Cows have best friends – and being with them calms them down 🐄💙 Who's your calm-down person?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#cows",
+        "#animals",
+        "#learnontiktok"
+      ]
+    }
+  }
+}

@@ -1,0 +1,383 @@
+{
+  "id": "probe-kuh-2d",
+  "date": "2026-12-06",
+  "slot": 0,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Probe 2D-Animation: Kühe haben beste Freundinnen",
+    "en": "Test 2D animation: cows have best friends"
+  },
+  "category": {
+    "de": "Tiere",
+    "en": "Animals"
+  },
+  "summary": {
+    "de": "Probe: Kuh-Video mit animierten 2D-Figuren (laufen, kuscheln, Herzchen, Puls-Kurve).",
+    "en": "Test: cow video with animated 2D figures."
+  },
+  "sources": [
+    {
+      "title": "K. McLennan (2013), Social bonds in dairy cattle – PhD thesis, University of Northampton",
+      "url": "https://core.ac.uk/download/19509063.pdf"
+    },
+    {
+      "title": "University of Cambridge talks – The effects of having a preferred partner present on the heart rate of heifers during short-term social isolation",
+      "url": "https://www.talks.cam.ac.uk/talk/index/30976/"
+    },
+    {
+      "title": "Interesting Engineering – Cows need a best friend too",
+      "url": "https://interestingengineering.com/culture/cows-need-a-best-friend-too"
+    }
+  ],
+  "coverAt": 2.6,
+  "post": {
+    "de": {
+      "title": "Kühe haben beste Freundinnen 🐄",
+      "caption": "Kühe haben beste Freundinnen – und die beruhigen sie sogar 🐄💙 Wer ist deine Ruhe-Person?",
+      "hashtags": [
+        "#wusstestdu",
+        "#fakten",
+        "#kühe",
+        "#tiere",
+        "#lernenmittiktok"
+      ]
+    },
+    "en": {
+      "title": "Cows have best friends 🐄",
+      "caption": "Cows have best friends – and being with them calms them down 🐄💙 Who's your calm-down person?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#cows",
+        "#animals",
+        "#learnontiktok"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "height": 600,
+      "title": {
+        "de": "Kühe haben *beste Freundinnen*",
+        "en": "Cows have *best friends*"
+      },
+      "actors": [
+        {
+          "actor": "cow",
+          "variant": "holstein",
+          "x": 0.255,
+          "scale": 1.1,
+          "from": "left",
+          "enter": 0.05,
+          "walk": 1.7,
+          "nuzzle": {
+            "at": {
+              "sentence": 1,
+              "plus": 0
+            },
+            "dx": 12,
+            "tilt": 10
+          }
+        },
+        {
+          "actor": "cow",
+          "variant": "brown",
+          "x": 0.745,
+          "scale": 1.1,
+          "from": "right",
+          "face": "left",
+          "enter": 0.15,
+          "walk": 1.7,
+          "nuzzle": {
+            "at": {
+              "sentence": 1,
+              "plus": 0
+            },
+            "dx": 12,
+            "tilt": 10
+          }
+        }
+      ],
+      "fx": [
+        {
+          "type": "hearts",
+          "x": 0.5,
+          "y": 0.3,
+          "at": {
+            "sentence": 1,
+            "plus": 0.2
+          },
+          "spread": 70
+        }
+      ],
+      "say": {
+        "de": "Kühe haben beste Freundinnen. Und die beruhigen sie sogar.",
+        "en": "Cows have best friends. And being with them calms them down."
+      }
+    },
+    {
+      "type": "stage",
+      "height": 760,
+      "title": {
+        "de": "Ein *Lieblingspaar* in der Herde",
+        "en": "A *favourite pair* in the herd"
+      },
+      "actors": [
+        {
+          "actor": "cow",
+          "variant": "brown",
+          "x": 0.2,
+          "y": 0.5,
+          "scale": 0.42,
+          "enter": 0.1
+        },
+        {
+          "actor": "cow",
+          "variant": "holstein",
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 0.42,
+          "face": "left",
+          "enter": 0.2
+        },
+        {
+          "actor": "cow",
+          "variant": "brown",
+          "x": 0.8,
+          "y": 0.5,
+          "scale": 0.42,
+          "enter": 0.3
+        },
+        {
+          "actor": "cow",
+          "variant": "holstein",
+          "x": 0.17,
+          "y": 0.9,
+          "scale": 0.52,
+          "face": "left",
+          "enter": 0.35
+        },
+        {
+          "actor": "cow",
+          "variant": "holstein",
+          "x": 0.52,
+          "y": 0.9,
+          "scale": 0.52,
+          "enter": 0.45,
+          "highlight": {
+            "sentence": 0,
+            "plus": 1.2
+          },
+          "nuzzle": {
+            "at": {
+              "sentence": 0,
+              "plus": 1.4
+            },
+            "dx": 12,
+            "tilt": 10
+          }
+        },
+        {
+          "actor": "cow",
+          "variant": "brown",
+          "x": 0.8,
+          "y": 0.9,
+          "scale": 0.52,
+          "face": "left",
+          "enter": 0.55,
+          "highlight": {
+            "sentence": 0,
+            "plus": 1.2
+          },
+          "nuzzle": {
+            "at": {
+              "sentence": 0,
+              "plus": 1.4
+            },
+            "dx": 12,
+            "tilt": 10
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.66,
+          "y": 0.5,
+          "at": {
+            "sentence": 0,
+            "plus": 1.5
+          },
+          "text": {
+            "de": "*Beste Freundinnen*",
+            "en": "*Best friends*"
+          }
+        }
+      ],
+      "fx": [
+        {
+          "type": "hearts",
+          "x": 0.66,
+          "y": 0.74,
+          "at": {
+            "sentence": 0,
+            "plus": 1.8
+          },
+          "spread": 50,
+          "size": 0.6,
+          "rise": 110,
+          "every": 0.6
+        }
+      ],
+      "say": {
+        "de": "In einer Herde verbringen viele Kühe besonders viel Zeit mit einer bestimmten Partnerin.",
+        "en": "In a herd, many cows spend lots of time with one favourite companion."
+      }
+    },
+    {
+      "type": "text",
+      "visual": "timer",
+      "size": "md",
+      "text": {
+        "de": "*30 Minuten* getrennt von der Herde",
+        "en": "*30 minutes* away from the herd"
+      },
+      "sub": {
+        "de": "mit der besten Freundin – oder mit einer anderen Kuh",
+        "en": "with their best friend – or with another cow"
+      },
+      "say": {
+        "de": "Eine Forscherin in England trennte junge Kühe eine halbe Stunde von der Herde. Mal mit ihrer Lieblingspartnerin, mal mit einer anderen Kuh.",
+        "en": "A researcher in England separated young cows from the herd for half an hour. Some were with their best friend, others with a different cow."
+      }
+    },
+    {
+      "type": "stage",
+      "height": 780,
+      "title": {
+        "de": "Der *Puls* verrät es",
+        "en": "Their *heart rate* shows it"
+      },
+      "actors": [
+        {
+          "actor": "cow",
+          "variant": "holstein",
+          "x": 0.14,
+          "scale": 0.47,
+          "face": "left",
+          "enter": 0.1,
+          "restless": true
+        },
+        {
+          "actor": "cow",
+          "variant": "brown",
+          "x": 0.37,
+          "scale": 0.47,
+          "enter": 0.2
+        },
+        {
+          "actor": "cow",
+          "variant": "holstein",
+          "x": 0.64,
+          "scale": 0.47,
+          "enter": 0.3,
+          "nuzzle": {
+            "at": 0.6,
+            "dx": 10,
+            "tilt": 10
+          }
+        },
+        {
+          "actor": "cow",
+          "variant": "brown",
+          "x": 0.87,
+          "scale": 0.47,
+          "face": "left",
+          "enter": 0.4,
+          "nuzzle": {
+            "at": 0.6,
+            "dx": 10,
+            "tilt": 10
+          }
+        }
+      ],
+      "fx": [
+        {
+          "type": "ecg",
+          "x": 0.25,
+          "y": 0.42,
+          "w": 400,
+          "bpm": 112,
+          "tone": "hot",
+          "at": 0.5
+        },
+        {
+          "type": "ecg",
+          "x": 0.75,
+          "y": 0.42,
+          "w": 400,
+          "bpm": 58,
+          "at": 0.7
+        },
+        {
+          "type": "hearts",
+          "x": 0.755,
+          "y": 0.66,
+          "at": {
+            "sentence": 0,
+            "plus": 0.6
+          },
+          "spread": 40,
+          "size": 0.6,
+          "rise": 120,
+          "every": 0.7
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.25,
+          "y": 0.13,
+          "at": 0.4,
+          "text": {
+            "de": "Andere Kuh: *schneller*",
+            "en": "Other cow: *faster*"
+          }
+        },
+        {
+          "x": 0.75,
+          "y": 0.13,
+          "at": 0.6,
+          "text": {
+            "de": "Beste Freundin: *ruhiger*",
+            "en": "Best friend: *calmer*"
+          }
+        }
+      ],
+      "say": {
+        "de": "Mit der besten Freundin schlug ihr Herz langsamer, und sie waren deutlich ruhiger.",
+        "en": "With their best friend, their heart rate was lower, and they were much calmer."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "heart",
+      "title": {
+        "de": "Wer beruhigt *dich*?",
+        "en": "Who calms *you* down?"
+      },
+      "sub": {
+        "de": "Jeden Tag neue Fakten",
+        "en": "New facts every day"
+      },
+      "cta": {
+        "de": "Folgen",
+        "en": "Follow"
+      },
+      "say": {
+        "de": "Wer beruhigt dich so? Folge für neue Fakten – jeden Tag.",
+        "en": "Who calms you down like that? Follow for new facts every day."
+      }
+    }
+  ]
+}
