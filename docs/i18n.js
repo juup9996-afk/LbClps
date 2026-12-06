@@ -30,7 +30,8 @@ export const STRINGS = {
     // published view
     publishedEmpty: 'Noch nichts gepostet. Swipe ein Video nach rechts!',
     stQueued: 'In Warteschlange', stPublishing: 'Wird hochgeladen…', stPublished: 'Veröffentlicht', stInbox: 'In TikTok-Entwürfen', stFailed: 'Fehlgeschlagen', stScheduled: 'Geplant für',
-    retry: 'Erneut versuchen', openTikTok: 'Auf TikTok ansehen', undoQueue: 'Zurückziehen',
+    retry: 'Erneut versuchen', openTikTok: 'Auf TikTok ansehen', undoQueue: 'Zurückziehen', sinceMin: 'seit {n} Min.',
+    stuckHint: 'TikTok hängt bei der Verarbeitung. Nach 30 Min. wird es automatisch neu hochgeladen – oder tippe auf „Erneut versuchen“.',
     // plan
     planTitle: 'Was ich vorhabe', planIdeas: 'Ideen-Pool', planRequest: 'Themen-Wunsch', planRequestPh: 'Worüber soll ich ein Video machen?', planRequestAdd: 'Hinzufügen',
     planStatus: { planned: 'Geplant', researching: 'In Recherche', produced: 'Fertig', published: 'Gepostet', rejected: 'Abgelehnt', queued: 'Wartet auf Post' },
@@ -145,7 +146,8 @@ export const STRINGS = {
     editFeedback: 'Edit feedback', postAnyway: 'Post anyway', discard: 'Discard', restore: 'Restore',
     publishedEmpty: 'Nothing posted yet. Swipe a video right!',
     stQueued: 'Queued', stPublishing: 'Uploading…', stPublished: 'Published', stInbox: 'In TikTok drafts', stFailed: 'Failed', stScheduled: 'Scheduled for',
-    retry: 'Retry', openTikTok: 'View on TikTok', undoQueue: 'Withdraw',
+    retry: 'Retry', openTikTok: 'View on TikTok', undoQueue: 'Withdraw', sinceMin: 'for {n} min',
+    stuckHint: 'TikTok is stuck processing it. After 30 min it is uploaded again automatically – or tap “Retry”.',
     planTitle: 'What I’m planning', planIdeas: 'Idea pool', planRequest: 'Topic request', planRequestPh: 'What should I make a video about?', planRequestAdd: 'Add',
     planStatus: { planned: 'Planned', researching: 'Researching', produced: 'Ready', published: 'Posted', rejected: 'Rejected', queued: 'Waiting to post' },
     planVisual: 'Visual', planFacts: 'Key facts', yourRequests: 'Your requests',

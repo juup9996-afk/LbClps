@@ -283,8 +283,8 @@ def main():
             write(vid, status="uploading", lang=lang, mode="inbox" if inbox else "direct", error=None, **extra)
             pid = tiktok.upload(token, file, post_info, inbox=inbox)
             write(vid, status="processing", publishId=pid)
-            final = None
-            for _ in range(36):  # up to ~3 minutes
+            final, st = None, None
+            for _ in range(96):  # up to ~8 minutes (TikTok sometimes needs a while)
                 time.sleep(5)
                 s = tiktok.status(token, pid)
                 st = s.get("status")
@@ -302,7 +302,7 @@ def main():
                 write(vid, **final)
                 print(f"  ✓ {final['status']}")
             else:
-                print("  … TikTok verarbeitet noch – Status wird beim nächsten Lauf geprüft")
+                print(f"  … TikTok verarbeitet noch ({st}) – Status wird beim nächsten Lauf geprüft, nach 30 Min. neu hochgeladen")
         except Exception as e:  # noqa: BLE001
             failures += 1
             msg = str(e)

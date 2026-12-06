@@ -1078,9 +1078,10 @@ function renderPublished(view) {
     const s = statusOf(v.id); const it = S.state.items[v.id] || {}; const lg = S.log.items?.[v.id] || {}; const post = it.post || lg.post || {};
     const L = v.langs[post.lang || langOf(v)] || v.langs[langOf(v)];
     const scheduled = s === 'queued' && post.scheduleAt && new Date(post.scheduleAt) > new Date();
+    const since = s === 'publishing' && lg.at ? Math.round((Date.now() - new Date(lg.at)) / 60e3) : 0; const stuck = since >= 15;
     const chip = {
       queued: scheduled ? `<span class="status acc">${icon('clock', 14)}${t('stScheduled')} ${timeFmt(post.scheduleAt)}</span>` : `<span class="status warn">${icon('clock', 14)}${t('stQueued')}</span>`,
-      publishing: `<span class="status warn">${icon('loader-circle', 14, 'spin')}${t('stPublishing')}</span>`,
+      publishing: `<span class="status warn">${icon('loader-circle', 14, 'spin')}${t('stPublishing')}${since >= 2 ? ' · ' + t('sinceMin').replace('{n}', since) : ''}</span>`,
       published: `<span class="status ok">${icon('circle-check', 14)}${t('stPublished')}</span>`,
       inbox: `<span class="status ok">${icon('inbox', 14)}${t('stInbox')}</span>`,
       failed: `<span class="status bad">${icon('circle-alert', 14)}${t('stFailed')}</span>`,
@@ -1090,13 +1091,14 @@ function renderPublished(view) {
       <div class="line">${esc((post.text || '').slice(0, 120))}${(post.text || '').length > 120 ? '…' : ''}</div>
       <div class="line">${(post.lang || '').toUpperCase()} · ${esc(t('privacy.' + (post.privacy || 'PUBLIC_TO_EVERYONE')))}${post.mode === 'inbox' ? ' · ' + t('postDrafts') : ''}${lg.at ? ' · ' + timeFmt(lg.at) : ''}${lg.auto && !it.post ? ` · ${icon('timer', 13)} ${t('autoPosted')}` : ''}</div>
       ${s === 'failed' && lg.error ? `<div class="line" style="color:var(--nope)">${esc(lg.error)}</div>` : ''}
+      ${stuck ? `<div class="line stuck-hint">${icon('circle-alert', 13)} ${t('stuckHint')}</div>` : ''}
       ${s === 'inbox' ? `<div class="line inbox-steps">${icon('inbox', 13)} ${t('inboxSteps')}</div>` : ''}
       ${s === 'inbox' && L.sound ? `<div class="line inbox-steps sound-step">${icon('music', 13)} ${t('soundStep').replace('{sound}', esc(soundName(L.sound))).replace('{vol}', L.sound.volume === 'leise' ? t('soundQuiet') : '0 %')}</div>` : ''}
       <div class="btns">
         ${s === 'inbox' ? `<button class="btn sm primary" data-act="copy">${icon('copy', 15)}${t('copyCaption')}</button>` : ''}
         <button class="btn sm" data-act="download" ${videoFile(v, post.lang || langOf(v)) ? '' : 'disabled'}>${icon('download', 15)}${t('download')}</button>
         ${s === 'published' && lg.url ? `<a class="btn sm" href="${esc(lg.url)}" target="_blank" rel="noopener">${icon('external-link', 15)}${t('openTikTok')}</a>` : ''}
-        ${s === 'failed' ? `<button class="btn sm primary" data-act="retry">${icon('refresh-cw', 15)}${t('retry')}</button>` : ''}
+        ${s === 'failed' || stuck ? `<button class="btn sm primary" data-act="retry">${icon('refresh-cw', 15)}${t('retry')}</button>` : ''}
         ${s === 'queued' || s === 'failed' ? `<button class="btn sm" data-act="edit">${icon('pencil', 15)}${t('editFeedback').split(' ')[0] === 'Feedback' ? 'Bearbeiten' : 'Edit'}</button>${it.status ? `<button class="btn sm danger" data-act="withdraw">${icon('undo-2', 15)}${t('undoQueue')}</button>` : ''}` : ''}
       </div></div></div>`; }).join('')}</div>`;
   $$('.row-card[data-id]').forEach(row => {
@@ -1467,7 +1469,17 @@ let pollTimer = null;
 function schedulePoll() {
   clearTimeout(pollTimer);
   const busy = Object.keys(S.state.items || {}).some(id => ['queued', 'publishing'].includes(statusOf(id)) && !(S.state.items[id]?.post?.scheduleAt && new Date(S.state.items[id].post.scheduleAt) > new Date()));
-  pollTimer = setTimeout(async () => { if (document.visibilityState === 'visible') await refresh(); schedulePoll(); }, busy ? 15000 : 90000);
+  pollTimer = setTimeout(async () => { if (document.visibilityState === 'visible') { await refresh(); kickStuck(); } schedulePoll(); }, busy ? 15000 : 90000);
+}
+/** TikTok still processing an upload: while the site is open, ask GitHub for a status check every 5 min
+    (GitHub's own 15-min timer often skips runs). After 30 min the check uploads the video again. */
+function kickStuck() {
+  if (!S.store.canWrite) return;
+  const stuck = Object.entries(S.log.items || {}).some(([id, lg]) => statusOf(id) === 'publishing' && lg.at && Date.now() - new Date(lg.at) > 4 * 60e3);
+  let last = 0; try { last = +(sessionStorage.getItem('fs.kickStuck') || 0); } catch { /* ignore */ }
+  if (!stuck || Date.now() - last < 5 * 60e3) return;
+  try { sessionStorage.setItem('fs.kickStuck', String(Date.now())); } catch { /* ignore */ }
+  S.store.triggerPublish('').catch(e => console.warn('status check dispatch failed', e));
 }
 
 /** device link "…#connect=<base64 {owner, repo, token}>" -> connection (also pasted as text, e.g. in the home-screen app) */
