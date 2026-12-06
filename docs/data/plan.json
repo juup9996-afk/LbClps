@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T14:27:48Z",
+  "updatedAt": "2026-12-06T19:29:34+00:00",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -478,6 +478,16 @@
     }
   ],
   "ideas": [
+    {
+      "de": "James Bond ist nach einem echten Vogelkundler benannt",
+      "en": "James Bond was named after a real bird expert",
+      "why": {
+        "de": "Trend: Robert Pattinson als neuer Bond (167 Mio. Aufrufe) – überraschender Fakt mit Twist",
+        "en": "Trend: Robert Pattinson as the new Bond (167M views) – a surprising fact with a twist"
+      },
+      "src": "trend",
+      "at": "2026-12-06T19:29:34+00:00"
+    },
     "Warum ist der Himmel blau? (Rayleigh-Streuung)",
     "Warum Flamingos rosa sind",
     "Wie viele Bakterien in deinem Körper leben",
@@ -488,5 +498,6 @@
     "Warum Zwiebeln uns zum Weinen bringen",
     "Starship ist die größte Rakete, die je geflogen ist – höher als die Freiheitsstatue"
   ],
-  "trendsAt": "2026-12-06T09:42:52.050Z"
+  "trendsAt": "2026-12-06T09:42:52.050Z",
+  "ideasDoneAt": "2026-12-06T19:28:40.825Z"
 }
