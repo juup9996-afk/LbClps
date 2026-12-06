@@ -104,14 +104,28 @@ Arbeite die Schritte der Reihe nach ab. Sprache in Commits/Notizen: Deutsch.
      `docs/data/test.json` → `createdAt` neuer ist als `at`. Sonst zuerst (geht schnell, zählt nicht als neues Video):
      `python3 generator/make_video.py <Skript des neuesten Videos aus docs/data/videos.json> --state /tmp/state.json --test`
      → schreibt `docs/media/test/` + `docs/data/test.json` (Katalog bleibt unverändert), committen.
+   - **„Neue Idee“-Auftrag** (`ideaRequests` in `/tmp/state.json`: `[{at}]`, Knopf im Ideen-Pool der Webseite; offen = `at`
+     größer als `ideasDoneAt` in `docs/data/plan.json`). Geht schnell, zählt nicht als Video – **pro offenem Auftrag genau
+     eine** neue Idee:
+     - Suchen, was **gerade** gut ankommen könnte: Trend-Screenshots/-Text (`trends`, wenn jünger als 10 Tage – Bilder
+       ansehen), aktuelle Weltthemen per WebSearch (anstehende Ereignisse, Jahreszeit/Feiertage, Himmelsereignisse,
+       große Releases/Filme/Spiele, Wissenschafts-News), `memory/stats.md` (was bei uns gut lief).
+     - Daraus einen **zeitlosen, belegbaren Lern-Fakt** machen (kurz mit 1–2 seriösen Quellen prüfen; die gründliche
+       Recherche kommt erst beim Video). Keine Promi-Gerüchte, Politik, Privatpersonen, Unglücke als Aufhänger.
+       Nichts doppelt zu Plan, fertigen Videos oder vorhandenen Ideen; Kategorien abwechseln.
+     - **Ganz oben** in `plan.json` → `ideas` einfügen:
+       `{"de": "…", "en": "…", "why": {"de": "…", "en": "…"}, "src": "trend"|"world"|"season"|"stats", "at": "<jetzt ISO>"}` –
+       Titel ≤ 70 Zeichen, `why` = ein kurzer Satz, warum es gerade passt („Geminiden am 13./14.12. – alle schauen hoch“).
+     - `ideasDoneAt` = größtes erledigtes `at` aus `ideaRequests` (exakt den String übernehmen), committen
+       („Neue Idee: …“) und pushen. Aufträge nicht aus `app-state` löschen.
    - Themenwünsche des Besitzers (`requests` in `/tmp/state.json`) haben Vorrang: in den Plan einbauen
      (Plan-Eintrag bekommt `"requestAt": "<at des Wunsches>"`). Erledigt ist ein Wunsch, sobald ein Plan-Eintrag dieses `requestAt` hat.
      - Hat der Wunsch `place: {date, slot}`, hat der Besitzer ihn selbst eingeplant → Eintrag mit genau diesem
        `date`/`slot` einfügen. `replan.py` hält ihn dort fest, solange der Slot noch kommt; der Rest rückt einen Platz nach hinten.
      - Ohne `place`: selbst sinnvoll einplanen (bald, Kategorien-Abwechslung beachten) – Eintrag mit dem gewünschten
        `date`/`slot` **vor** dem Eintrag einfügen, der dort gerade steht.
-     - Kam der Wunsch aus dem Ideen-Pool (gleicher Text), die Idee aus `ideas` bzw. aus `docs/data/idea-bank.json`
-       entfernen (dort zählt `de` **oder** `en` – auf Englisch tippt der Besitzer die englische Fassung an).
+     - Kam der Wunsch aus dem Ideen-Pool (gleicher Text – bei Ideen-Objekten zählt `de` **oder** `en`), die Idee aus
+       `ideas` entfernen.
      - Neue Einträge **ohne `id`** einfügen – `replan.py` vergibt sie (`<datum>-<slot>`, bei Bedarf `b`, `c`, …).
        Danach `python3 generator/replan.py --state /tmp/state.json` laufen lassen und die Übersicht prüfen.
      - Wünsche mit Marken/Produkten (z. B. ein Automodell) sind erlaubt, weil der Besitzer sie ausdrücklich will –
@@ -153,13 +167,9 @@ Arbeite die Schritte der Reihe nach ab. Sprache in Commits/Notizen: Deutsch.
      (Tiere, Weltall, Körper, Geschichte, Physik, Natur, Technik, Essen, Mathe, Psychologie, Erde/Geografie).
      Nicht zwei gleiche Kategorien direkt hintereinander. `topic`/`category` immer mit `de` + `en`
      (die Webseite zeigt dem Besitzer Deutsch).
-   - `ideas` als Ideen-Pool ergänzen (8–15 Einträge) – das sind deine Vorschläge, die die Webseite zuerst zeigt.
-   - **Ideen-Vorrat** `docs/data/idea-bank.json` (Knopf „Mischen“ im Ideen-Pool zieht daraus je 9 zufällige, höchstens
-     2 pro Kategorie): `ideas: [{de, en, cat}]`, `cat` = Kategorie-Name auf Deutsch (Tiere, Weltall, Körper, …).
-     Benutzte Ideen (eingeplant/als Video) entfernen; sinkt der Vorrat unter **80**, mit neuen Themen auffüllen (~130–150).
-     Nur Fakten, die sich mit 2 seriösen Quellen belegen lassen (Mythen nur als „… ist ein Mythos“), kurz (≤ 70 Zeichen),
-     nichts doppelt zum Plan oder zu fertigen Videos. Beim Planen auch aus dem Vorrat nehmen; dort `updatedAt` setzen.
-   - In `plan.json` `updatedAt` setzen.
+   - `ideas` als Ideen-Pool ergänzen (8–15 Einträge). Einträge sind Text (DE) oder Objekte wie bei „Neue Idee“ (oben);
+     **vom Besitzer angefragte Ideen (Objekte mit `at`) nicht wegkürzen** – nur ältere Text-Einträge zählen zur Obergrenze.
+   - `updatedAt` setzen.
 
 6. **Aufräumen** – Für Videos, die laut `origin/app-state:publish-log.json` seit > 14 Tagen veröffentlicht sind
    oder seit > 14 Tagen `discarded`/durch eine Revision ersetzt wurden: `docs/media/<id>/*.mp4` löschen

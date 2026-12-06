@@ -69,7 +69,8 @@ def main():
     for p in plan["items"]:
         if p.get("id") in removed and p["id"] not in vids:
             topic = p["topic"]["de"]
-            if topic not in ideas:
+            texts = {i if isinstance(i, str) else (i.get("de") or "") for i in ideas}  # Text oder Objekt {de, en, why, …}
+            if topic not in texts:
                 ideas.append(topic)
             print(f"entfernt (vom Besitzer): {p['id']} – {topic} → Ideen-Pool", file=sys.stderr)
             continue

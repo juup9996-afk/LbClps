@@ -131,8 +131,8 @@ export class Store {
       const r = await fetch(`data/${name}?t=${Date.now()}`, { cache: 'no-store' });
       return r.ok ? r.json() : null;
     };
-    const [videos, plan, analysis, bank] = await Promise.all([read('videos.json'), read('plan.json'), read('analysis.json').catch(() => null), read('idea-bank.json').catch(() => null)]);
-    return { videos: videos?.videos || [], plan: plan || { items: [], ideas: [] }, analysis: analysis || null, bank: bank?.ideas || [] };
+    const [videos, plan, analysis] = await Promise.all([read('videos.json'), read('plan.json'), read('analysis.json').catch(() => null)]);
+    return { videos: videos?.videos || [], plan: plan || { items: [], ideas: [] }, analysis: analysis || null };
   }
 
   async loadStateFiles() {
