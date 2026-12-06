@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-06T10:30:30Z",
+  "updatedAt": "2026-12-06T11:41:48Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
       "id": "2026-12-05-1",
       "date": "2026-12-05",
       "slot": 1,
-      "time": "08:00",
+      "time": "09:42",
       "category": {
         "de": "Tiere",
         "en": "Animals"
@@ -25,8 +25,8 @@
     {
       "id": "2026-12-05-2",
       "date": "2026-12-05",
-      "slot": 2,
-      "time": "17:00",
+      "slot": 1,
+      "time": "09:43",
       "category": {
         "de": "Weltall",
         "en": "Space"
@@ -44,9 +44,9 @@
     },
     {
       "id": "2026-12-06-1",
-      "date": "2026-12-06",
+      "date": "2026-12-05",
       "slot": 1,
-      "time": "08:00",
+      "time": "11:14",
       "category": {
         "de": "Geschichte",
         "en": "History"
@@ -66,9 +66,9 @@
     },
     {
       "id": "2026-12-06-2",
-      "date": "2026-12-06",
+      "date": "2026-12-05",
       "slot": 2,
-      "time": "17:00",
+      "time": "12:14",
       "category": {
         "de": "Natur",
         "en": "Nature"
@@ -88,9 +88,9 @@
     },
     {
       "id": "2026-12-07-1",
-      "date": "2026-12-07",
-      "slot": 1,
-      "time": "07:00",
+      "date": "2026-12-05",
+      "slot": 2,
+      "time": "12:55",
       "category": {
         "de": "Technik",
         "en": "Tech"
@@ -110,10 +110,31 @@
       "requestAt": "2026-12-05T10:12:52.380Z"
     },
     {
-      "id": "2026-12-07-2",
-      "date": "2026-12-07",
+      "id": "2026-12-10-1",
+      "date": "2026-12-05",
       "slot": 2,
-      "time": "15:30",
+      "time": "15:05",
+      "category": {
+        "de": "Mathe",
+        "en": "Maths"
+      },
+      "topic": {
+        "de": "Mehr Schachpartien als Atome im Universum",
+        "en": "More chess games than atoms in the universe"
+      },
+      "facts": "Shannon-Zahl ~10^120 vs. ~10^80 Atome",
+      "visualIdea": "Kreis-Größenvergleich / Zehnerpotenzen",
+      "sources": [
+        "https://mathworld.wolfram.com/ShannonNumber.html",
+        "https://norvig.com/atoms.html"
+      ],
+      "status": "produced"
+    },
+    {
+      "id": "2026-12-07-2",
+      "date": "2026-12-06",
+      "slot": 1,
+      "time": "06:51",
       "category": {
         "de": "Tiere",
         "en": "Animals"
@@ -133,9 +154,9 @@
     },
     {
       "id": "2026-12-08-1",
-      "date": "2026-12-08",
-      "slot": 1,
-      "time": "08:00",
+      "date": "2026-12-06",
+      "slot": 2,
+      "time": "15:30",
       "category": {
         "de": "Technik",
         "en": "Tech"
@@ -152,9 +173,9 @@
     },
     {
       "id": "2026-12-08-2",
-      "date": "2026-12-08",
-      "slot": 2,
-      "time": "17:00",
+      "date": "2026-12-07",
+      "slot": 1,
+      "time": "07:00",
       "category": {
         "de": "Weltall",
         "en": "Space"
@@ -171,9 +192,9 @@
     },
     {
       "id": "2026-12-09-1",
-      "date": "2026-12-09",
-      "slot": 1,
-      "time": "08:00",
+      "date": "2026-12-07",
+      "slot": 2,
+      "time": "15:30",
       "category": {
         "de": "Geschichte",
         "en": "History"
@@ -190,9 +211,9 @@
     },
     {
       "id": "2026-12-09-2",
-      "date": "2026-12-09",
-      "slot": 2,
-      "time": "17:00",
+      "date": "2026-12-08",
+      "slot": 1,
+      "time": "07:00",
       "category": {
         "de": "Physik",
         "en": "Physics"
@@ -208,31 +229,10 @@
       "requestAt": "2026-12-05T14:03:56.403Z"
     },
     {
-      "id": "2026-12-10-1",
-      "date": "2026-12-10",
-      "slot": 1,
-      "time": "07:00",
-      "category": {
-        "de": "Mathe",
-        "en": "Maths"
-      },
-      "topic": {
-        "de": "Mehr Schachpartien als Atome im Universum",
-        "en": "More chess games than atoms in the universe"
-      },
-      "facts": "Shannon-Zahl ~10^120 vs. ~10^80 Atome",
-      "visualIdea": "Kreis-Größenvergleich / Zehnerpotenzen",
-      "sources": [
-        "https://mathworld.wolfram.com/ShannonNumber.html",
-        "https://norvig.com/atoms.html"
-      ],
-      "status": "produced"
-    },
-    {
       "id": "2026-12-10-2",
-      "date": "2026-12-10",
+      "date": "2026-12-08",
       "slot": 2,
-      "time": "17:00",
+      "time": "15:30",
       "category": {
         "de": "Tiere",
         "en": "Animals"
@@ -249,9 +249,9 @@
     },
     {
       "id": "2026-12-11-1",
-      "date": "2026-12-11",
+      "date": "2026-12-09",
       "slot": 1,
-      "time": "08:00",
+      "time": "07:00",
       "category": {
         "de": "Weltall",
         "en": "Space"
@@ -267,10 +267,29 @@
       "requestAt": "2026-12-05T14:04:14.008Z"
     },
     {
-      "id": "2026-12-11-2",
-      "date": "2026-12-11",
+      "id": "2026-12-09-2b",
+      "date": "2026-12-09",
       "slot": 2,
-      "time": "17:00",
+      "category": {
+        "de": "Natur",
+        "en": "Nature"
+      },
+      "topic": {
+        "de": "Ein Teelöffel Erde enthält mehr Lebewesen als es Menschen gibt",
+        "en": "A teaspoon of soil holds more living things than there are people on Earth"
+      },
+      "facts": "Ein Teelöffel (≈ 5 g) gesunder Boden: Milliarden Bakterien, dazu Pilzfäden, Einzeller, Fadenwürmer – mehr Lebewesen als ~8,1 Mrd. Menschen (Zahlen je Boden sehr unterschiedlich, vorsichtig formulieren; FAO „State of knowledge of soil biodiversity“, USDA NRCS prüfen).",
+      "visualIdea": "Teelöffel-Icon, Zoom hinein (Bakterien, Pilzfäden, Fadenwurm), Zähler Lebewesen vs. Weltbevölkerung",
+      "sources": [],
+      "status": "planned",
+      "requestAt": "2026-12-06T09:41:23.957Z",
+      "time": "15:30"
+    },
+    {
+      "id": "2026-12-11-2",
+      "date": "2026-12-10",
+      "slot": 1,
+      "time": "07:00",
       "category": {
         "de": "Körper",
         "en": "Body"
@@ -285,8 +304,27 @@
       "status": "planned"
     },
     {
+      "id": "2026-12-10-2b",
+      "date": "2026-12-10",
+      "slot": 2,
+      "category": {
+        "de": "Erde",
+        "en": "Earth"
+      },
+      "topic": {
+        "de": "Der Mount Everest wächst noch – ein paar Millimeter pro Jahr",
+        "en": "Mount Everest is still growing – a few millimetres every year"
+      },
+      "facts": "Indien schiebt sich unter Asien, der Himalaya hebt sich; GPS: Everest-Gipfel steigt ein paar mm pro Jahr (Zahl prüfen, ~4 mm). Offizielle Höhe seit 2020 (China + Nepal): 8.848,86 m. Studie 2024 (Nature Geoscience): Flusserosion lässt ihn zusätzlich wachsen.",
+      "visualIdea": "Platten-Animation Indien → Asien, Höhenzähler 8.848,86 m, Lineal mm pro Jahr, Zeitstrahl",
+      "sources": [],
+      "status": "planned",
+      "requestAt": "2026-12-06T09:41:37.232Z",
+      "time": "15:30"
+    },
+    {
       "id": "2026-12-12-1",
-      "date": "2026-12-12",
+      "date": "2026-12-11",
       "slot": 1,
       "time": "07:00",
       "category": {
@@ -306,7 +344,7 @@
     },
     {
       "id": "2026-12-12-2",
-      "date": "2026-12-12",
+      "date": "2026-12-11",
       "slot": 2,
       "time": "15:30",
       "category": {
@@ -326,7 +364,7 @@
     },
     {
       "id": "2026-12-13-1",
-      "date": "2026-12-13",
+      "date": "2026-12-12",
       "slot": 1,
       "time": "07:00",
       "category": {
@@ -346,7 +384,7 @@
     },
     {
       "id": "2026-12-13-2",
-      "date": "2026-12-13",
+      "date": "2026-12-12",
       "slot": 2,
       "time": "15:30",
       "category": {
@@ -364,7 +402,7 @@
     },
     {
       "id": "2026-12-14-1",
-      "date": "2026-12-14",
+      "date": "2026-12-13",
       "slot": 1,
       "time": "07:00",
       "category": {
@@ -382,7 +420,7 @@
     },
     {
       "id": "2026-12-14-2",
-      "date": "2026-12-14",
+      "date": "2026-12-13",
       "slot": 2,
       "time": "15:30",
       "category": {
@@ -402,7 +440,7 @@
     },
     {
       "id": "2026-12-15-1",
-      "date": "2026-12-15",
+      "date": "2026-12-14",
       "slot": 1,
       "time": "07:00",
       "category": {
@@ -422,7 +460,7 @@
     },
     {
       "id": "2026-12-15-2",
-      "date": "2026-12-15",
+      "date": "2026-12-14",
       "slot": 2,
       "time": "15:30",
       "category": {
@@ -446,9 +484,7 @@
     "Die kürzeste Kriegsdauer der Geschichte (Anglo-Sansibar-Krieg, ~38 Min.)",
     "Warum wir Gänsehaut bekommen",
     "Ameisen gesamt vs. Menschen gesamt (Biomasse)",
-    "Ein Teelöffel Erde enthält mehr Lebewesen als es Menschen gibt",
     "Adeliepinguine schenken ihrer Partnerin Steine",
-    "Der Mount Everest wächst noch – ein paar Millimeter pro Jahr",
     "Warum Zwiebeln uns zum Weinen bringen",
     "Starship ist die größte Rakete, die je geflogen ist – höher als die Freiheitsstatue"
   ],

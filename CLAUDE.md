@@ -20,6 +20,7 @@ Die Webseite speichert sie im Branch `app-state` in `state.json` → `settings`:
 | `voices.en`, `voices.de` | gewählte Stimme | Bella (`af_bella`) / Kerstin |
 | `speed`, `musicLevel` | Sprechtempo (1.0 = normal) und Musik-Lautstärke in dB unter der Stimme – `make_video.py` übernimmt beides | `1.0`, `-13` |
 | `posting.mode`, `posting.times`, `posting.privacy`, `posting.upload` | Post = Swipe / Post = Zeit (Autopilot: postet zu jeder Zeit das älteste unbewertete Video – erledigt `publish.yml`, nichts zu tun) | `swipe` |
+| `planOrder`, `planRemoved` (oberste Ebene) | Plan → ↕ „Verschieben“: neue Reihenfolge `{ids, at}` bzw. aus dem Plan genommene Einträge `[{id, at}]` – übernimmt `generator/replan.py` automatisch (Reihenfolge, Thema zurück in den Ideen-Pool). Die Reihenfolge des Besitzers nicht wieder umwerfen | – |
 | `postAt` (oberste Ebene, nicht in `settings`) | Eigene Posting-Zeit pro Video `{id: ISO-Zeit}` aus dem Plan – `publish.py` postet das Video dann (bis 12 Std. danach), nichts zu tun. Gleiches gilt für `requests[].postAt` (Zeit an einem Wunsch) – darum beim Einplanen immer `requestAt` setzen | – |
 
 `make_video.py --state /tmp/state.json` übernimmt Sprachen, Name, Musik, Musik-Lautstärke, Stimme und Sprechtempo automatisch
@@ -56,15 +57,20 @@ Arbeite die Schritte der Reihe nach ab. Sprache in Commits/Notizen: Deutsch.
    - `status: "discarded"` = nicht überarbeiten.
    - Höchstens 2 Revisionen pro Lauf; danach weiter mit Schritt 3.
 
-3. **Neues Video** (genau eins pro Lauf) – im `docs/data/plan.json` den nächsten Eintrag ab heute nehmen,
-   für den es noch kein Video gibt.
+3. **Neues Video** (genau eins pro Lauf) – den nächsten Eintrag der Warteschlange nehmen:
+   `python3 generator/replan.py --state /tmp/state.json --next` gibt seine ID aus (berücksichtigt Reihenfolge,
+   Entfernungen und fest eingeplante Wünsche von der Webseite). **Der Plan ist eine Warteschlange:** die Tage der offenen
+   Einträge ergeben sich aus ihrer Reihenfolge (nächster Produktions-Slot ab jetzt usw.). Wird etwas früher gebaut
+   (Test, „Jetzt erstellen“), rückt der Rest nach – die Webseite rechnet genauso. Die ID bleibt immer gleich, auch wenn
+   sich das Datum verschiebt (sie ist nur ein Name).
    - **Sofort-Aufträge zuerst:** `createRequests` in `/tmp/state.json` (Button „Jetzt erstellen“ im Plan der Webseite),
      Einträge `{id, at}` = Plan-ID. Alle, für die es noch kein Video gibt, haben Vorrang vor dem nächsten Plan-Eintrag.
      Höchstens **2 neue Videos pro Lauf** (Aufträge + regulär zusammen). Erledigte Aufträge nicht aus `app-state` löschen –
      die Webseite erkennt sie am fertigen Video.
    - **Wunsch sofort als Video** (`createRequests`-Eintrag mit `requestAt` + `text`, ID `req-…`; Knopf „Jetzt als Video“
      bei Themen-Wunsch oder Ideen-Pool): Thema recherchieren, Plan-Eintrag für **heute** anlegen (Slot = nächster
-     Produktions-Slot ab jetzt, sonst Abend) mit `"requestAt": "<requestAt>"`, Video sofort erstellen. Erledigt, wenn ein
+     Produktions-Slot ab jetzt, sonst Abend) mit `"requestAt": "<requestAt>"` und ID `<heute>-<slot>` (belegt → `b`, `c`, …),
+     Video sofort erstellen. Erledigt, wenn ein
      Plan-Eintrag mit diesem `requestAt` ein fertiges Video hat.
    - **Test-Video-Auftrag** (`createRequests`-Eintrag mit `id: "test"`, Reiter „Test-Video“): erledigt, wenn
      `docs/data/test.json` → `createdAt` neuer ist als `at`. Sonst zuerst (geht schnell, zählt nicht als neues Video):
@@ -72,12 +78,13 @@ Arbeite die Schritte der Reihe nach ab. Sprache in Commits/Notizen: Deutsch.
      → schreibt `docs/media/test/` + `docs/data/test.json` (Katalog bleibt unverändert), committen.
    - Themenwünsche des Besitzers (`requests` in `/tmp/state.json`) haben Vorrang: in den Plan einbauen
      (Plan-Eintrag bekommt `"requestAt": "<at des Wunsches>"`). Erledigt ist ein Wunsch, sobald ein Plan-Eintrag dieses `requestAt` hat.
-     - Hat der Wunsch `place: {date, slot}`, hat der Besitzer ihn selbst eingeplant → **genau dort** einbauen. Liegt dort
-       ein Eintrag ohne Video, rückt der ans Ende des Plans (neues Datum/Slot/ID). Liegt dort schon ein fertiges Video,
-       den nächsten freien Platz danach nehmen.
-     - Ohne `place`: selbst sinnvoll einplanen (bald, Kategorien-Abwechslung beachten).
+     - Hat der Wunsch `place: {date, slot}`, hat der Besitzer ihn selbst eingeplant → Eintrag mit genau diesem
+       `date`/`slot` einfügen. `replan.py` hält ihn dort fest, solange der Slot noch kommt; der Rest rückt einen Platz nach hinten.
+     - Ohne `place`: selbst sinnvoll einplanen (bald, Kategorien-Abwechslung beachten) – Eintrag mit dem gewünschten
+       `date`/`slot` **vor** dem Eintrag einfügen, der dort gerade steht.
      - Kam der Wunsch aus dem Ideen-Pool (gleicher Text), die Idee aus `ideas` entfernen.
-     - ID = `<datum>-<slot>`; ist sie schon von einem fertigen Video belegt, `b`, `c`, … anhängen (z. B. `2026-12-05-2b`).
+     - Neue Einträge **ohne `id`** einfügen – `replan.py` vergibt sie (`<datum>-<slot>`, bei Bedarf `b`, `c`, …).
+       Danach `python3 generator/replan.py --state /tmp/state.json` laufen lassen und die Übersicht prüfen.
      - Wünsche mit Marken/Produkten (z. B. ein Automodell) sind erlaubt, weil der Besitzer sie ausdrücklich will –
        sachlich bleiben, keine Werbesprache.
    - **Trends** (`trends` in `/tmp/state.json`: `text` + `images` = Screenshots aus TikTok Studio → Inspiration bzw. der
@@ -108,8 +115,12 @@ Arbeite die Schritte der Reihe nach ab. Sprache in Commits/Notizen: Deutsch.
      sonst zählt es nicht fürs Creator-Rewards-Programm). Steht beim Schnellcheck `!! AUSSERHALB`, Skript anpassen. Datei < 10 MB.
 
 5. **Plan pflegen** – `docs/data/plan.json`:
-   - Status des produzierten Eintrags auf `"produced"` setzen; `time` = Produktionszeit des Slots.
-   - Immer mindestens **7 Tage (14 Slots)** im Voraus geplant halten; Abwechslung bei Kategorien
+   - `python3 generator/replan.py --state /tmp/state.json` – setzt fertige Einträge auf `produced` mit echtem Tag/Uhrzeit,
+     verteilt die offenen Einträge der Reihe nach auf die nächsten Slots, übernimmt Reihenfolge/Entfernungen von der
+     Webseite und gibt eine Übersicht aus (`!! gleiche Kategorie` = zwei gleiche hintereinander → umstellen, außer der
+     Besitzer hat es selbst so sortiert). Daten/Slots nie von Hand „nachziehen“ – immer das Skript.
+   - Immer mindestens **7 Tage (14 Slots)** im Voraus geplant halten (neue Einträge ans Ende, ohne `id`, danach erneut
+     `replan.py`); Abwechslung bei Kategorien
      (Tiere, Weltall, Körper, Geschichte, Physik, Natur, Technik, Essen, Mathe, Psychologie, Erde/Geografie).
      Nicht zwei gleiche Kategorien direkt hintereinander. `topic`/`category` immer mit `de` + `en`
      (die Webseite zeigt dem Besitzer Deutsch).

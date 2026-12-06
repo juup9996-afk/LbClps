@@ -9,6 +9,7 @@ du bewertest sie auf dieser Webseite wie bei Tinder:
 | **Reiter „Test-Video“** | Live-Vorschau: Stimme, Sprechtempo, Musik, Musik-Lautstärke und Name einstellen und sofort hören/sehen – gilt für alle neuen Videos. „Echtes Test-Video erstellen“ lässt Claude das neueste Video mit diesen Einstellungen komplett neu rendern. |
 | **Plan → „Jetzt erstellen“** | Auftrag an Claude, dieses Thema sofort zu produzieren (läuft eine Claude-Sitzung, sonst beim nächsten geplanten Lauf). |
 | **Plan → „Zeit festlegen“** | Eigene Posting-Zeit für genau dieses Video (z. B. „in 5 Min“ zum Testen) – geht dann ohne Swipe raus, in beiden Modi. Ist die Webseite zu der Zeit offen, startet sie den Upload selbst; sonst braucht es den Zeitgeber. |
+| **Plan → ↕ Verschieben** | Der Plan ist eine Reihenfolge: Die Tage rechnen sich aus den Produktionszeiten. Wird ein Video früher fertig (Test, „Jetzt erstellen“), rückt der Rest nach. Mit ↕ setzt du ein Thema auf einen anderen Platz oder nimmst es aus dem Plan (es landet im Ideen-Pool). |
 | **Plan → Themen-Wunsch / Ideen-Pool** | Wunsch eintippen oder Idee antippen → **„In den Plan“** (Tag + Morgens/Abends wählen, erscheint sofort als gestrichelter Block) oder **„Jetzt als Video“** (Claude recherchiert und erstellt es sofort bzw. beim nächsten Lauf). |
 | **Herunterladen** | Reiter „Gepostet“ (jede Zeile) und ⓘ auf der Swipe-Karte. Am Handy öffnet sich das Teilen-Menü → „Video sichern“ legt es in die Fotos. Ältere gepostete Videos liegen im GitHub-Release „archiv“. |
 | **⚙️ → Produktion → Video-Länge** | Kurz (~30 s), Lang (über 1 Minute – nur solche Videos zählen für TikToks Creator-Rewards-Programm) oder Gemischt (morgens kurz, abends lang). Gilt für alle neuen Videos; der Plan zeigt pro Eintrag die Länge. |
@@ -110,7 +111,7 @@ Für deutlich natürlichere, ruhige Frauenstimmen (Anbieter in `generator/config
 
 Zwei geplante Claude-Sitzungen pro Tag („Fact Drop – Video morgens/abends“) folgen der Routine in [`CLAUDE.md`](CLAUDE.md):
 Zeitplan mit deinen Einstellungen abgleichen → Feedback umsetzen → Thema aus dem Plan recherchieren (mind. 2 Quellen) →
-Skript → Video rendern und prüfen → Plan auf 7 Tage auffüllen → committen.
+Skript → Video rendern und prüfen → Plan auf 7 Tage auffüllen (`generator/replan.py` rechnet die Tage) → committen.
 Sie starten ein paar Minuten vor der eingestellten Zeit, damit das Video pünktlich fertig ist. Änderst du die Zeiten auf der Webseite,
 übernimmt Claude sie beim nächsten Lauf. Deine Vorlieben sammeln sich in [`memory/learnings.md`](memory/learnings.md).
 

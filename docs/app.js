@@ -152,6 +152,11 @@ function applyOp(st, op) {
     case 'createNow': st.createRequests = st.createRequests.filter(r => r.id !== op.planId); st.createRequests.push({ id: op.planId, at: op.at }); delete st.items[op.id]; break;
     case 'cancelCreate': st.createRequests = st.createRequests.filter(r => r.id !== op.planId); delete st.items[op.id]; break;
     case 'postAt': st.postAt ||= {}; if (op.when) st.postAt[op.planId] = op.when; else delete st.postAt[op.planId]; delete st.items[op.id]; break;
+    case 'planOrder': st.planOrder = { ids: op.ids, at: op.at }; delete st.items[op.id]; break;
+    case 'planRemove':
+      st.planRemoved = [...(st.planRemoved || []).filter(r => r.id !== op.planId), { id: op.planId, at: op.at }];
+      st.createRequests = st.createRequests.filter(r => r.id !== op.planId); if (st.postAt) delete st.postAt[op.planId];
+      delete st.items[op.id]; break;
     case 'voices': st.settings.voices = { ...(st.settings.voices || {}), ...op.voices }; delete st.items[op.id]; break;
     case 'settings':
       for (const [k, v] of Object.entries(op.patch)) st.settings[k] = (v && typeof v === 'object' && !Array.isArray(v)) ? { ...(st.settings[k] || {}), ...v } : v;
@@ -238,10 +243,10 @@ function queue() {
 function renderSwipe(view, banner) {
   const q = queue();
   if (!q.length) {
-    const next = (S.plan.items || []).find(p => p.date >= isoDay(new Date()) && !videoById(p.id));
+    const next = planSchedule().find(x => !x.p.wish);
     view.innerHTML = `${banner}<div class="empty"><div class="big-ic">${icon('party-popper', 30)}</div><h2>${t('emptyTitle')}</h2>
       <p class="muted">${next ? t('emptyText') : t('emptyNoPlan')}</p>
-      ${next ? `<p><b>${esc(pickL(next.topic))}</b><br><span class="muted">${dayLabel(next.date)}, ${esc(next.time || '')}</span></p><button class="btn" id="toPlan">${icon('calendar-days', 18)}${t('tabPlan')}</button>` : ''}</div>`;
+      ${next ? `<p><b>${esc(pickL(next.p.topic))}</b><br><span class="muted">${dayLabel(next.date)}, ${esc(settings().production.times[next.slot - 1] || '')}</span></p><button class="btn" id="toPlan">${icon('calendar-days', 18)}${t('tabPlan')}</button>` : ''}</div>`;
     $('#toPlan')?.addEventListener('click', () => { S.view = 'plan'; renderShell(); render(); });
     return;
   }
@@ -716,19 +721,70 @@ const wishPlanned = r => (S.plan.items || []).find(p => p.requestAt === r.at);
 const wishOrder = r => (S.state.createRequests || []).find(c => c.requestAt === r.at);
 const slotLabel = slot => `${settings().production.times[(slot || 1) - 1] || ''} · ${slot === 2 ? t('slot2') : t('slot1')}`;
 
-function renderPlan(view) {
-  const today = isoDay(new Date());
-  const items = (S.plan.items || []).filter(p => p.date >= isoDay(new Date(Date.now() - 864e5)));
-  const byDay = {};
-  items.forEach(p => (byDay[p.date] ||= []).push(p));
-  // wishes the owner put into the plan or ordered as a video, as long as Claude has not built the plan entry yet
+/* The plan is a queue: open entries get the next production slots in their order. A video built early (test,
+   "create now") never leaves a stale "today" behind – the rest just moves up. The owner changes the order with ↕
+   (state.planOrder) or takes entries out (state.planRemoved); Claude keeps plan.json in step (generator/replan.py). */
+const slotKeyOf = (d, s) => `${d}-${s}`;
+const hhmm = d => `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+/** production slots from now on; a slot whose run already delivered a video (or is long over) is skipped */
+function prodSlots(days = 60) {
+  const times = settings().production.times; const now = Date.now(); const out = [];
+  const made = S.videos.filter(v => !v.revisionOf && v.createdAt).map(v => new Date(v.createdAt).getTime());
+  for (let d = 0; d < days; d++) times.forEach((tm, i) => {
+    const [h, m] = tm.split(':').map(Number); const at = new Date(); at.setDate(at.getDate() + d); at.setHours(h, m, 0, 0);
+    const t0 = at.getTime();
+    if (now > t0 + 20 * 60e3 || made.some(x => Math.abs(x - t0) < 20 * 60e3)) return;
+    out.push({ date: isoDay(at), slot: i + 1, at });
+  });
+  return out;
+}
+/** positions of the entries the owner sorted are refilled in the owner's order; all others stay where they are */
+function mergeOrder(base, order) {
+  const have = new Set(base); const known = [...new Set(order.filter(id => have.has(id)))]; const ks = new Set(known); let i = 0;
+  return base.map(id => ks.has(id) ? known[i++] : id);
+}
+const removedIds = () => new Set((S.state.planRemoved || []).map(r => r.id));
+const reqOf = p => p.requestAt && (S.state.requests || []).find(r => r.at === p.requestAt);
+/** every open plan entry (and wish not built yet) on its production slot: [{date, slot, at, p, pinned}] */
+function planSchedule() {
+  const removed = removedIds();
+  let open = (S.plan.items || []).map((p, i) => [p, i]).filter(([p]) => !videoById(p.id) && !removed.has(p.id))
+    .sort((a, b) => (a[0].date || '').localeCompare(b[0].date || '') || (a[0].slot || 1) - (b[0].slot || 1) || a[1] - b[1]).map(([p]) => p);
+  const po = S.state.planOrder;
+  if (po?.at && (S.plan.orderAt || '') < po.at) { const by = Object.fromEntries(open.map(p => [p.id, p])); open = mergeOrder(open.map(p => p.id), po.ids || []).map(id => by[id]); }
+  const slots = prodSlots(); const free = new Set(slots.map(s => slotKeyOf(s.date, s.slot)));
+  const pinKey = r => r?.place && free.has(slotKeyOf(r.place.date, r.place.slot)) ? slotKeyOf(r.place.date, r.place.slot) : null;
+  const pins = {}; const queue = []; const cards = [];
+  // a wish the owner put on a slot keeps it; one ordered as a video (or whose slot is past) goes right to the front
   for (const r of S.state.requests || []) {
     if (wishPlanned(r)) continue;
-    const order = wishOrder(r);
-    if (!r.place && !order) continue;
-    const date = r.place?.date && r.place.date >= today ? r.place.date : today;
-    (byDay[date] ||= []).push({ wish: r, id: order?.id || wishId(r.at), date, slot: r.place?.slot || (new Date().getHours() < 12 ? 1 : 2) });
+    const order = wishOrder(r); if (!r.place && !order) continue;
+    const card = { wish: r, id: order?.id || wishId(r.at) }; const k = pinKey(r);
+    if (k && !pins[k]) pins[k] = card; else cards.push(card);
   }
+  for (const p of open) { const k = pinKey(reqOf(p)); if (k && !pins[k]) pins[k] = p; else queue.push(p); }
+  queue.unshift(...cards);
+  const out = []; let qi = 0; let left = queue.length + Object.keys(pins).length;
+  for (const s of slots) {
+    if (!left) break;
+    const pin = pins[slotKeyOf(s.date, s.slot)]; const p = pin || queue[qi++];
+    if (!p) continue;
+    out.push({ ...s, p, pinned: !!pin }); left--;
+  }
+  return out;
+}
+
+function renderPlan(view) {
+  const today = isoDay(new Date()); const yesterday = isoDay(new Date(Date.now() - 864e5));
+  const sched = planSchedule(); const removed = removedIds();
+  const byDay = {};
+  // built videos sit on the day they were really made, open entries on their coming production slot
+  for (const p of S.plan.items || []) {
+    const v = videoById(p.id); if (!v) continue;
+    const made = v.createdAt ? new Date(v.createdAt) : null; const d = made ? isoDay(made) : p.date;
+    if (d >= yesterday) (byDay[d] ||= []).push({ p, made, sort: made ? made.getTime() : 0 });
+  }
+  for (const x of sched) (byDay[x.date] ||= []).push({ p: x.p, x, sort: x.at.getTime() });
   const stChip = p => {
     const v = videoById(p.id); let st = p.status || 'planned';
     if (!v && (S.state.createRequests || []).some(r => r.id === p.id)) return `<span class="status warn">${icon('loader-circle', 13, 'spin')}${t('creating')}</span>`;
@@ -737,15 +793,17 @@ function renderPlan(view) {
     return `<span class="status ${cls}">${esc(t('planStatus.' + st))}</span>`;
   };
   const cfg = settings(); const [ta, tb] = cfg.production.times; const plan = autoPlan();
-  const lenChip = p => {
+  const lenChip = (p, slot = p.slot) => {
     const v = videoById(p.id); const d = v && v.langs[langOf(v)]?.duration;
-    const long = d ? d > 60 : isLongSlot(p.slot || 1);
+    const long = d ? d > 60 : isLongSlot(slot || 1);
     return `<span class="chip len-chip ${long ? 'long' : ''}" title="${esc(t(long ? 'lenLongTitle' : 'lenShortTitle'))}">${icon('timer', 13)}${d ? secs(d) : t(long ? 'lenChipLong' : 'lenChipShort')}</span>`;
   };
   const postLine = cfg.posting.mode === 'time' ? t('planPostTime').replace('{times}', cfg.posting.times.join(' · ')) : t('planPostSwipe');
-  const wishCard = p => { const r = p.wish; const order = wishOrder(r); return `<div class="plan-card wish">
-        <div class="time"><b>${esc(cfg.production.times[(p.slot || 1) - 1] || '')}</b><span>${p.slot === 2 ? t('slot2') : t('slot1')}</span></div>
-        <div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="chip wish-chip">${icon('lightbulb', 13)}${t('wishChip')}</span>${lenChip(p)}
+  const timeCol = e => e.made ? `<div class="time"><b>${hhmm(e.made)}</b><span>${t('madeLabel')}</span></div>`
+    : `<div class="time"><b>${esc(cfg.production.times[e.x.slot - 1] || '')}</b><span>${e.x.slot === 2 ? t('slot2') : t('slot1')}</span>${e.x.pinned ? `<span class="pin" title="${esc(t('pinnedTitle'))}">${icon('pin', 13)}</span>` : ''}</div>`;
+  const wishCard = e => { const p = e.p; const r = p.wish; const order = wishOrder(r); return `<div class="plan-card wish">
+        ${timeCol(e)}
+        <div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="chip wish-chip">${icon('lightbulb', 13)}${t('wishChip')}</span>${lenChip(p, e.x.slot)}
           ${order ? `<span class="status warn">${icon('loader-circle', 13, 'spin')}${t('creating')}</span>
               <button class="icon-btn sm create-btn" data-uncreate="${esc(order.id)}" title="${t('createCancel')}" aria-label="${t('createCancel')}">${icon('x', 15)}</button>`
             : `<span class="status warn">${t('wishPlacing')}</span><button class="btn sm create-btn" data-wishcreate="${esc(r.at)}">${icon('sparkles', 15)}${t('createNow')}</button>`}</div>
@@ -755,21 +813,22 @@ function renderPlan(view) {
           <div class="post-when">${icon('bot', 14)}<span>${t(order ? 'wishOrderNote' : 'wishNote')}</span>
             ${r.place && !order ? `<button class="btn sm" data-wishplace="${esc(r.at)}">${icon('calendar-days', 14)}${t('wishMove')}</button>` : ''}</div>
         </div></div>`; };
-  const planCard = (p, d) => `<div class="plan-card ${d < today ? 'done' : ''}">
-        <div class="time"><b>${esc(cfg.production.times[(p.slot || 1) - 1] || p.time || '')}</b><span>${p.slot === 2 ? t('slot2') : t('slot1')}</span></div>
+  const planCard = (e, d) => { const p = e.p; const open = !!e.x; return `<div class="plan-card ${d < today ? 'done' : ''}">
+        ${timeCol(e)}
         <div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="chip">${esc(pickL(p.category))}</span>${stChip(p)}
           ${p.requestAt ? `<span class="chip wish-chip">${icon('lightbulb', 13)}${t('wishChip')}</span>` : ''}
-          ${p.trend ? `<span class="chip trend-chip" title="${esc(p.trend)}">${icon('flame', 13)}${t('trendChip')}</span>` : ''}${lenChip(p)}
-          ${!videoById(p.id) && d >= today ? ((S.state.createRequests || []).some(r => r.id === p.id)
-            ? `<button class="icon-btn sm create-btn" data-uncreate="${esc(p.id)}" title="${t('createCancel')}" aria-label="${t('createCancel')}">${icon('x', 15)}</button>`
-            : `<button class="btn sm create-btn" data-create="${esc(p.id)}">${icon('sparkles', 15)}${t('createNow')}</button>`) : ''}</div>
-          <h3>${esc(pickL(p.topic))}</h3>${planPostLine(p, d >= today, plan)}
+          ${p.trend ? `<span class="chip trend-chip" title="${esc(p.trend)}">${icon('flame', 13)}${t('trendChip')}</span>` : ''}${lenChip(p, e.x?.slot)}
+          ${open ? `<span class="card-acts">${(S.state.createRequests || []).some(r => r.id === p.id)
+            ? `<button class="icon-btn sm" data-uncreate="${esc(p.id)}" title="${t('createCancel')}" aria-label="${t('createCancel')}">${icon('x', 15)}</button>`
+            : `<button class="btn sm" data-create="${esc(p.id)}">${icon('sparkles', 15)}${t('createNow')}</button>
+               <button class="icon-btn sm" data-move="${esc(p.id)}" title="${t('moveBtn')}" aria-label="${t('moveBtn')}">${icon('arrow-up-down', 16)}</button>`}</span>` : ''}</div>
+          <h3>${esc(pickL(p.topic))}</h3>${planPostLine(p, open, plan)}
           <dl><dt>${t('planFacts')}</dt><dd>${esc(p.facts || '')}</dd><dt>${t('planVisual')}</dt><dd>${esc(p.visualIdea || '')}</dd>
           ${(p.sources || []).length ? `<dt>${t('sources')}</dt><dd>${p.sources.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname.replace('www.', ''))}</a>`).join(', ')}</dd>` : ''}</dl>
-        </div></div>`;
+        </div></div>`; };
   const wishRow = r => {
-    const planned = wishPlanned(r); const order = wishOrder(r);
-    const state = planned ? `<span class="status ok">${icon('check', 13)}${dayLabel(planned.date)} · ${esc(slotLabel(planned.slot))}</span>`
+    const planned = wishPlanned(r); const order = wishOrder(r); const w = planned && sched.find(x => x.p === planned);
+    const state = planned ? `<span class="status ok">${icon('check', 13)}${w ? `${dayLabel(w.date)} · ${esc(slotLabel(w.slot))}` : esc(t('planStatus.produced'))}</span>`
       : order ? `<span class="status warn">${icon('loader-circle', 13, 'spin')}${t('creating')}</span>`
       : r.place ? `<span class="status acc">${icon('calendar-days', 13)}${dayLabel(r.place.date)} · ${esc(slotLabel(r.place.slot))}</span>` : '';
     const posted = planned && videoById(planned.id) && !['pending', 'queued'].includes(statusOf(planned.id));
@@ -781,12 +840,14 @@ function renderPlan(view) {
       <button class="icon-btn" data-rmreq="${esc(r.at)}" title="${t('delete')}" aria-label="${t('delete')}">${icon('trash-2', 17)}</button></div>`;
   };
   const wanted = new Set((S.state.requests || []).map(r => r.text.trim().toLowerCase()));
-  const ideas = (S.plan.ideas || []).filter(i => !wanted.has(i.trim().toLowerCase()));
+  // topics the owner took out of the plan are back in the pool right away
+  const outTopics = (S.plan.items || []).filter(p => removed.has(p.id) && !videoById(p.id)).map(p => p.topic?.de).filter(Boolean);
+  const ideas = [...new Set([...outTopics, ...(S.plan.ideas || [])])].filter(i => !wanted.has(i.trim().toLowerCase()));
   view.innerHTML = `
     <div class="list"><div class="section-title">${icon('calendar-days', 16)}${t('planTitle')}</div>
-      <div class="plan-note">${icon('clapperboard', 17)}<span>${t('planSchedule').replace('{a}', ta).replace('{b}', tb)} ${postLine}</span><button class="btn sm" id="planEdit">${icon('settings', 15)}</button></div></div>
+      <div class="plan-note">${icon('clapperboard', 17)}<span>${t('planSchedule').replace('{a}', ta).replace('{b}', tb)} ${postLine} ${t('planQueueNote')}</span><button class="btn sm" id="planEdit">${icon('settings', 15)}</button></div></div>
     ${Object.keys(byDay).sort().map(d => `<div class="day"><div class="day-head"><b>${dayLabel(d)}</b><span class="muted">${dateFmt(d)}</span></div>
-      ${byDay[d].sort((a, b) => (a.slot || 1) - (b.slot || 1) || (a.wish ? -1 : 0)).map(p => p.wish ? wishCard(p) : planCard(p, d)).join('')}</div>`).join('')}
+      ${byDay[d].sort((a, b) => a.sort - b.sort).map(e => e.p.wish ? wishCard(e) : planCard(e, d)).join('')}</div>`).join('')}
     ${trendsBox()}
     <div class="list"><div class="section-title">${icon('lightbulb', 16)}${t('planRequest')}</div></div>
     <div class="request-box"><input class="input" id="reqIn" placeholder="${esc(t('planRequestPh'))}"><button class="btn primary" id="reqAdd" title="${t('planRequestAdd')}" aria-label="${t('planRequestAdd')}">${icon('plus', 18)}</button></div>
@@ -800,6 +861,7 @@ function renderPlan(view) {
   $$('[data-create]').forEach(b => b.onclick = async () => { b.disabled = true; await commit({ type: 'createNow', id: '_create', planId: b.dataset.create }, `Jetzt erstellen: ${b.dataset.create}`); toast(t('createToast')); });
   $$('[data-uncreate]').forEach(b => b.onclick = () => commit({ type: 'cancelCreate', id: '_create', planId: b.dataset.uncreate }, `Erstellen abgebrochen: ${b.dataset.uncreate}`));
   $$('[data-postat]').forEach(b => b.onclick = () => openPostTime(b.dataset.postat));
+  $$('[data-move]').forEach(b => b.onclick = () => openMove(b.dataset.move));
   const reqByAt = at => (S.state.requests || []).find(r => r.at === at);
   $$('[data-wishplace]').forEach(b => b.onclick = () => openPlace({ req: reqByAt(b.dataset.wishplace) }));
   $$('[data-wishcreate]').forEach(b => b.onclick = async () => { b.disabled = true; await commit({ type: 'createRequest', id: '_req', reqAt: b.dataset.wishcreate }, 'Wunsch sofort als Video'); toast(t('wishCreateToast')); });
@@ -819,10 +881,12 @@ function openPlace({ req, text }) {
   const local = d => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
   let own = req?.postAt ? new Date(req.postAt) : null;
   const times = settings().production.times;
-  const slotPast = (d, s) => d === today && new Date().getHours() * 60 + new Date().getMinutes() >= (([h, m]) => h * 60 + m)((times[s - 1] || '23:59').split(':').map(Number));
-  const at = (d, s) => (S.plan.items || []).find(p => p.date === d && p.slot === s);
-  let sel = req?.place ? { ...req.place } : null;
-  if (!sel) for (const d of days) { for (const sl of [1, 2]) if (!slotPast(d, sl) && !videoById(at(d, sl)?.id)) { sel = { date: d, slot: sl }; break; } if (sel) break; }
+  const sched = planSchedule(); const free = new Set(prodSlots(16).map(s => slotKeyOf(s.date, s.slot)));
+  const slotPast = (d, s) => !free.has(slotKeyOf(d, s));
+  const at = (d, s) => sched.find(x => x.date === d && x.slot === s);
+  const mine = x => !!req && (x.p.wish === req || x.p.requestAt === req.at);
+  let sel = req?.place && !slotPast(req.place.date, req.place.slot) ? { ...req.place } : null;
+  if (!sel) for (const d of days) { for (const sl of [1, 2]) if (!slotPast(d, sl) && !at(d, sl)?.pinned) { sel = { date: d, slot: sl }; break; } if (sel) break; }
   sel ||= { date: days[1], slot: 1 };
   const sheet = openSheet(`<div class="sheet-head"><h2>${t('placeTitle')}</h2><button class="icon-btn" data-close>${icon('x', 20)}</button></div>
     <p class="place-topic">${icon('lightbulb', 16)}<span>${esc(label)}</span></p>
@@ -837,9 +901,9 @@ function openPlace({ req, text }) {
     $$('#plDay button', sheet).forEach(b => b.classList.toggle('on', b.dataset.d === sel.date));
     $$('#plSlot button', sheet).forEach(b => { b.classList.toggle('on', +b.dataset.s === sel.slot); b.disabled = slotPast(sel.date, +b.dataset.s); });
     if (slotPast(sel.date, sel.slot) && !slotPast(sel.date, 2)) sel.slot = 2;
-    const cur = at(sel.date, sel.slot);
-    $('#plInfo', sheet).textContent = !cur || cur.requestAt === req?.at ? t('placeFree') : videoById(cur.id) ? t('placeAfter') : t('placeReplace').replace('{topic}', pickL(cur.topic));
-    $('#plSave', sheet).disabled = slotPast(sel.date, sel.slot);
+    const cur = at(sel.date, sel.slot); const taken = cur && cur.pinned && !mine(cur);
+    $('#plInfo', sheet).textContent = !cur || mine(cur) ? t('placeFree') : taken ? t('placeTaken') : t('placeReplace').replace('{topic}', cur.p.wish ? cur.p.wish.text : pickL(cur.p.topic));
+    $('#plSave', sheet).disabled = slotPast(sel.date, sel.slot) || taken;
     $$('#plPost button', sheet).forEach(b => b.classList.toggle('on', (b.dataset.v === 'own') === !!own));
     const atIn = $('#plAt', sheet); atIn.hidden = !own; if (own && !atIn.value) atIn.value = local(own);
   };
@@ -861,6 +925,40 @@ function openPlace({ req, text }) {
     toast(t('placeToast').replace('{when}', `${dayLabel(sel.date)} · ${slotLabel(sel.slot)}`) + (own ? ` · ${t('postAtToast').replace('{time}', autoWhen(own))}` : ''));
   };
   $('#plRemove', sheet)?.addEventListener('click', async () => { closeSheet(); await commit({ type: 'placeRequest', id: '_req', reqAt: req.at, place: null }, 'Wunsch aus dem Plan genommen'); });
+}
+
+/** sheet: move an open plan entry to another slot (the others move up / back) or take it out of the plan */
+function openMove(id) {
+  const sched = planSchedule(); const me = sched.find(x => !x.p.wish && x.p.id === id); if (!me) return;
+  const times = settings().production.times; const r = reqOf(me.p);
+  const label = x => x.p.wish ? x.p.wish.text : pickL(x.p.topic);
+  const fixed = x => x !== me && (x.pinned || !!x.p.wish);
+  const sheet = openSheet(`<div class="sheet-head"><h2>${t('moveTitle')}</h2><button class="icon-btn" data-close>${icon('x', 20)}</button></div>
+    <p class="place-topic">${icon('arrow-up-down', 16)}<span>${esc(label(me))}</span></p>
+    <p class="muted pt-hint">${t('moveHint')}</p>
+    <div class="move-list">${sched.map((x, i) => `<button class="move-row ${x === me ? 'on' : ''}" data-i="${i}" ${fixed(x) ? 'disabled' : ''}>
+        <span class="when"><b>${esc(dayLabel(x.date))}</b><small>${esc(dateFmt(x.date))} · ${esc(times[x.slot - 1] || '')}</small></span>
+        <span class="what">${esc(label(x))}</span>${x === me ? icon('check', 16) : x.pinned ? `<span title="${esc(t('pinnedTitle'))}">${icon('pin', 14)}</span>` : ''}</button>`).join('')}</div>
+    <div class="pt-actions"><button class="btn danger" id="mvRemove">${icon('trash-2', 16)}${t('moveRemove')}</button></div>`);
+  $('.move-row.on', sheet)?.scrollIntoView({ block: 'center' });
+  $$('.move-row', sheet).forEach(b => b.onclick = async () => {
+    const tgt = sched[+b.dataset.i]; closeSheet(); if (tgt === me) return;
+    if (me.pinned && r) await commit({ type: 'placeRequest', id: '_req', reqAt: r.at, place: { date: tgt.date, slot: tgt.slot } }, `Wunsch verschoben: ${id}`);
+    else {
+      const q = sched.filter(x => !x.pinned && !x.p.wish).map(x => x.p.id);
+      const to = q.indexOf(tgt.p.id); q.splice(q.indexOf(id), 1); q.splice(to, 0, id);
+      await commit({ type: 'planOrder', id: '_plan', ids: q }, `Plan umsortiert: ${id} → ${tgt.date} ${tgt.slot}`);
+    }
+    toast(t('moveToast').replace('{when}', `${dayLabel(tgt.date)} · ${slotLabel(tgt.slot)}`));
+  });
+  const rm = $('#mvRemove', sheet);
+  rm.onclick = async () => {
+    if (!rm.dataset.sure) { rm.dataset.sure = '1'; rm.innerHTML = `${icon('trash-2', 16)}${t('moveRemoveSure')}`; return; }
+    closeSheet();
+    await commit({ type: 'planRemove', id: '_plan', planId: id }, `Aus dem Plan genommen: ${id}`);
+    if (r) await commit({ type: 'removeRequest', id: '_req', at: r.at }, 'Wunsch entfernt');
+    toast(t('moveRemoved'));
+  };
 }
 
 /** sheet: an idea from the pool -> into the plan or straight into a video */
