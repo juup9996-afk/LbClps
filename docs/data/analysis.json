@@ -1,0 +1,15 @@
+{
+  "updatedAt": "2026-12-06T15:45:00Z",
+  "summary": {
+    "de": "Noch keine TikTok-Zahlen – die Statistik-Berechtigung fehlt noch. Bis dahin lerne ich aus deinen Swipes und deinem Feedback.",
+    "en": "No TikTok numbers yet – the stats permission is still missing. Until then I learn from your swipes and feedback."
+  },
+  "insights": [
+    {"at": "2026-12-06", "text": {"de": "Dein Feedback zeigt: Videos aus reinen Zahlen und Balken wirken langweilig (GTA, BMW). Animierte Szenen mit Figuren und ein starker Vergleich am Anfang kommen besser an.", "en": "Your feedback shows: videos made only of numbers and bars feel boring (GTA, BMW). Animated scenes with figures and a strong comparison at the start work better."}},
+    {"at": "2026-12-06", "text": {"de": "Einstieg mit „Did you know …?“ ist jetzt Standard (≈ 3 von 4 Videos). Sobald Zahlen da sind, vergleiche ich ihn mit anderen Einstiegen.", "en": "Opening with “Did you know …?” is now the default (≈ 3 of 4 videos). Once numbers arrive I compare it with other openings."}}
+  ],
+  "next": [
+    {"de": "Jedes neue Video bekommt mindestens eine 2D-Animation, die den Fakt zeigt.", "en": "Every new video gets at least one 2D animation that shows the fact."},
+    {"de": "Wenn TikTok die Statistik freigibt: Top/Flop nach 2 und 7 Tagen, Kategorien und Längen vergleichen und den Plan danach ausrichten.", "en": "Once TikTok approves stats: compare top/flop after 2 and 7 days, categories and lengths, and steer the plan accordingly."}
+  ]
+}

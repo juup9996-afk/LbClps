@@ -77,6 +77,13 @@ Arbeite die Schritte der Reihe nach ab. Sprache in Commits/Notizen: Deutsch.
    - Anwenden: Hook und Visualisierung des neuen Videos nach dem Muster der stärksten Videos bauen; beim Planen neue
      Einträge/Ideen in Richtung der starken Themen schieben (Abwechslung bleibt, Reihenfolge des Besitzers nicht umwerfen).
    - Im Abschluss 1–2 Sätze: bestes Video der letzten Tage + was daraus folgt.
+   - **Für den Besitzer sichtbar machen** – Reiter „Analyse“ der Webseite liest `docs/data/analysis.json`:
+     `{"updatedAt": ISO, "summary": {de, en}, "insights": [{"at": "JJJJ-MM-TT", "text": {de, en}}], "next": [{de, en}]}`.
+     `summary` = 1–2 Sätze zum Stand (bestes Video, Trend); `insights` = Beobachtungen, **neueste zuerst**, höchstens 12
+     (ältere zusammenfassen oder streichen); `next` = 1–3 konkrete Konsequenzen („mehr Tier-Themen am Abend“).
+     Auch ohne TikTok-Zahlen pflegen: Erkenntnisse aus Swipes und Feedback. Nur ändern, wenn es Neues gibt;
+     mit dem Video-Commit zusammen speichern. Zahlen/Grafiken (Top-Liste, Kategorien, Längen, Bewertungen) rechnet die
+     Webseite selbst aus `stats.json` – nicht in analysis.json kopieren.
 
 3. **Neues Video** (genau eins pro Lauf) – den nächsten Eintrag der Warteschlange nehmen:
    `python3 generator/replan.py --state /tmp/state.json --next` gibt seine ID aus (berücksichtigt Reihenfolge,

@@ -98,7 +98,8 @@ Bis dahin ist **„Entwürfe“** praktisch: Das Video landet in deiner TikTok-A
    → **Submit for review** und abwarten, bis TikTok die Änderung freigibt.
 2. Erst danach: Webseite → ⚙️ → **Statistik abrufen** einschalten → **TikTok verbinden** (einmal neu erlauben).
 3. Der Workflow „TikTok posten“ holt die Zahlen höchstens 1× pro Stunde nach `app-state:stats.json`. Sie stehen unter
-   **Gepostet**, und Claude wertet sie bei jedem Lauf aus (`memory/stats.md`).
+   **Gepostet** und im Reiter **Analyse** (Kennzahlen, Videos nach Aufrufen, Ø nach Kategorie/Länge, deine Bewertungen).
+   Claude wertet sie bei jedem Lauf aus und schreibt seine Erkenntnisse in den Reiter Analyse (`docs/data/analysis.json`).
 
 ## 4. Stimmen
 

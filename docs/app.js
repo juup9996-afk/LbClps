@@ -112,6 +112,8 @@ function statusOf(id) {
   return it.status || 'pending';
 }
 const revisionOf = id => S.videos.find(v => v.revisionOf === id);
+/** newest version of a video (follows revisions: r2, r3 …) */
+function latestVersion(id) { let v = videoById(id), r; while (v && (r = revisionOf(v.id))) v = r; return v; }
 const hasFeedback = it => !!(it?.feedback && ((it.feedback.text || '').trim() || (it.feedback.tags || []).length));
 /** Claude only reworks rejected videos the owner wrote feedback for */
 const waitsForRework = v => statusOf(v.id) === 'rejected' && !revisionOf(v.id) && hasFeedback(S.state.items?.[v.id]);
@@ -208,7 +210,7 @@ function navHtml() {
   const pending = S.videos.filter(v => statusOf(v.id) === 'pending').length;
   const improve = S.videos.filter(waitsForRework).length;
   const tab = (view, ic, label, badge) => `<button data-view="${view}" class="${S.view === view ? 'active' : ''}">${icon(ic, 20)}<span>${label}</span>${badge ? `<span class="badge">${badge}</span>` : ''}</button>`;
-  return `<nav class="nav">${tab('swipe', 'layers', t('tabSwipe'), pending)}${tab('plan', 'calendar-days', t('tabPlan'))}${tab('improve', 'wrench', t('tabImprove'), improve)}${tab('published', 'send', t('tabPublished'))}${tab('studio', 'clapperboard', t('tabStudio'))}</nav>`;
+  return `<nav class="nav">${tab('swipe', 'layers', t('tabSwipe'), pending)}${tab('plan', 'calendar-days', t('tabPlan'))}${tab('improve', 'wrench', t('tabImprove'), improve)}${tab('published', 'send', t('tabPublished'))}${tab('analysis', 'chart-column', t('tabAnalysis'))}${tab('studio', 'clapperboard', t('tabStudio'))}</nav>`;
 }
 function syncText() {
   const s = S.store.status;
@@ -231,6 +233,7 @@ function render() {
   else if (S.view === 'plan') renderPlan(view);
   else if (S.view === 'improve') renderImprove(view);
   else if (S.view === 'studio') renderStudio(view);
+  else if (S.view === 'analysis') renderAnalysis(view);
   else renderPublished(view);
   $('#bannerConnect')?.addEventListener('click', () => openSettings('connection'));
 }
@@ -797,9 +800,15 @@ function renderPlan(view) {
   const stChip = p => {
     const v = videoById(p.id); let st = p.status || 'planned';
     if (!v && (S.state.createRequests || []).some(r => r.id === p.id)) return `<span class="status warn">${icon('loader-circle', 13, 'spin')}${t('creating')}</span>`;
-    if (v) { const s = statusOf(p.id); st = s === 'published' || s === 'inbox' ? 'published' : s === 'queued' || s === 'publishing' ? 'queued' : s === 'rejected' ? 'rejected' : 'produced'; }
-    const cls = { produced: 'acc', published: 'ok', queued: 'warn', rejected: 'bad', researching: 'warn' }[st] || '';
-    return `<span class="status ${cls}">${esc(t('planStatus.' + st))}</span>`;
+    let rev = null;
+    if (v) {
+      // a rejected video that was redone shows the state of its newest version (e.g. "Posted · version 2")
+      const lv = latestVersion(p.id); if (lv && lv.id !== p.id) rev = lv;
+      const s = statusOf((rev || v).id);
+      st = s === 'published' || s === 'inbox' ? 'published' : s === 'queued' || s === 'publishing' ? 'queued' : s === 'rejected' || s === 'discarded' ? 'rejected' : rev && s === 'pending' ? 'review' : 'produced';
+    }
+    const cls = { produced: 'acc', published: 'ok', queued: 'warn', rejected: 'bad', researching: 'warn', review: 'warn' }[st] || '';
+    return `<span class="status ${cls}">${esc(t('planStatus.' + st))}</span>${rev ? `<span class="chip rev-chip" title="${esc(t('revChipTitle'))}">${icon('refresh-cw', 12)}${t('revChip').replace('{n}', rev.version || 2)}</span>` : ''}`;
   };
   const cfg = settings(); const [ta, tb] = cfg.production.times; const plan = autoPlan();
   const lenChip = (p, slot = p.slot) => {
@@ -1278,6 +1287,78 @@ async function renderStudio(view) {
 /** header shows the brand name – update it without re-rendering (and stopping) the studio */
 function renderShellKeepView() { const b = $('.topbar .brand span'); if (b) b.textContent = settings().brand.name || S.config.appName || t('appName'); }
 
+/* ================================================================ analysis (TikTok numbers + Claude's notes + own ratings) */
+const vidCount = n => `${n} ${n === 1 ? 'Video' : t('statsVideos')}`;
+function pctFmt(x) { return (x * 100).toFixed(1).replace('.', prefs.uiLang === 'de' ? ',' : '.') + ' %'; }
+function meterList(rows, max) {
+  // ranked horizontal bars: name · bar · one figure (one hue, thin bar, rounded data end)
+  return `<div class="meter-list">${rows.map(r => `<div class="meter-row" title="${esc(r.tip || '')}">
+      <div class="m-name">${r.thumb ? `<img src="${esc(r.thumb)}" alt="">` : ''}<span class="m-txt"><span class="m-t">${r.name}</span>${r.sub ? `<small>${r.sub}</small>` : ''}</span></div>
+      <div class="m-bar"><i style="width:${max ? Math.max(1.5, (r.value / max) * 100).toFixed(1) : 0}%"></i></div>
+      <div class="m-val">${r.label}</div></div>`).join('')}</div>`;
+}
+function renderAnalysis(view) {
+  const st = S.stats; const an = S.analysis || {};
+  const tile = (label, value, sub) => `<div class="kpi"><span class="kpi-label">${label}</span><b class="kpi-value">${value}</b>${sub ? `<span class="kpi-sub">${sub}</span>` : ''}</div>`;
+  const rows = (st && !st.error ? st.videos || [] : []).map(r => ({ r, v: r.id ? videoById(r.id) : null }));
+  let out = `<div class="list"><div class="section-title">${icon('chart-column', 16)}${t('anTitle')}</div>`;
+
+  // 1) TikTok numbers
+  if (rows.length) {
+    const views = rows.reduce((a, x) => a + (x.r.views || 0), 0), likes = rows.reduce((a, x) => a + (x.r.likes || 0), 0);
+    const plus = rows.reduce((a, x) => { const h = x.r.history || []; return a + (h.length > 1 ? Math.max(0, x.r.views - h[h.length - 2].views) : 0); }, 0);
+    out += `<div class="kpi-row">${tile(t('statsFollowers'), st.account?.followers != null ? numFmt(st.account.followers) : '–')}
+      ${tile(t('statsViews'), numFmt(views), plus ? `+${numFmt(plus)} ${t('anSinceYesterday')}` : '')}
+      ${tile(t('anLikes'), numFmt(likes))}${tile(t('anLikeRate'), views ? pctFmt(likes / views) : '–')}</div>
+      <p class="an-asof">${t('statsAt')} ${timeFmt(st.at)} · ${rows.length} ${t('statsVideos')}</p>`;
+  } else {
+    out += `<div class="an-card an-empty">${icon('chart-column', 22)}<div><b>${t('anNoStats')}</b><p class="muted">${st?.error === 'scope' || !st ? t('statsScope') : st.error ? esc(st.error) : t('statsNone')}</p>
+      <button class="btn sm" id="anSettings">${icon('settings', 15)}${t('anOpenSettings')}</button></div></div>`;
+  }
+
+  // 2) Claude's analysis (docs/data/analysis.json, written by the daily run)
+  const ins = an.insights || [];
+  out += `<div class="section-title">${icon('sparkles', 16)}${t('anClaude')}</div><div class="an-card">
+    ${an.summary ? `<p class="an-summary">${esc(pickL(an.summary))}</p>` : ''}
+    ${ins.length ? `<ul class="an-list">${ins.slice(0, 12).map(i => `<li><span class="an-date">${i.at ? dateFmt(i.at.slice(0, 10)) : ''}</span>${esc(pickL(i.text))}</li>`).join('')}</ul>` : `<p class="muted">${t('anNoInsights')}</p>`}
+    ${(an.next || []).length ? `<div class="an-next"><b>${icon('arrow-right', 14)}${t('anNext')}</b><ul>${an.next.map(x => `<li>${esc(pickL(x))}</li>`).join('')}</ul></div>` : ''}
+    ${an.updatedAt ? `<p class="an-asof">${t('statsAt')} ${timeFmt(an.updatedAt)}</p>` : ''}</div>`;
+
+  // 3) ranking + groups (only with numbers)
+  if (rows.length) {
+    const ranked = rows.filter(x => x.v).sort((a, b) => b.r.views - a.r.views);
+    if (ranked.length) {
+      const max = ranked[0].r.views;
+      out += `<div class="section-title">${icon('trophy', 16)}${t('anRanking')}</div><div class="an-card">${meterList(ranked.map(({ r, v }) => {
+        const L = v.langs[langOf(v)] || {}; const long = (L.duration || 0) > 60;
+        return { name: esc(pickL(v.topic)), thumb: mediaUrl(L.cover || ''), value: r.views, label: numFmt(r.views),
+          sub: `${esc(pickL(v.category))} · ${long ? t('lenChipLong') : t('lenChipShort')} · ♥ ${r.views ? pctFmt(r.likes / r.views) : '–'}`,
+          tip: `${numFmt(r.views)} ${t('statsViews')} · ${numFmt(r.likes)} Likes · ${numFmt(r.comments)} ${t('anComments')} · ${numFmt(r.shares)} Shares` };
+      }), max)}</div>`;
+      const group = key => { const m = {}; ranked.forEach(x => { const k = key(x); (m[k] ||= []).push(x.r.views); }); return Object.entries(m).map(([k, a]) => ({ k, n: a.length, avg: a.reduce((s, y) => s + y, 0) / a.length })).sort((a, b) => b.avg - a.avg); };
+      const cats = group(x => pickL(x.v.category));
+      if (cats.length > 1) out += `<div class="section-title">${icon('shapes', 16)}${t('anByCat')}</div><div class="an-card">${meterList(cats.map(c => ({ name: esc(c.k), sub: vidCount(c.n), value: c.avg, label: numFmt(Math.round(c.avg)), tip: `Ø ${numFmt(Math.round(c.avg))} ${t('statsViews')}` })), cats[0].avg)}</div>`;
+      const lens = group(x => ((x.v.langs[langOf(x.v)] || {}).duration || 0) > 60 ? t('lenChipLong') : t('lenChipShort'));
+      if (lens.length > 1) out += `<div class="section-title">${icon('timer', 16)}${t('anByLen')}</div><div class="an-card">${meterList(lens.map(c => ({ name: esc(c.k), sub: vidCount(c.n), value: c.avg, label: numFmt(Math.round(c.avg)) })), lens[0].avg)}</div>`;
+    }
+  }
+
+  // 4) own ratings (swipes + feedback) – available without TikTok numbers
+  const counts = { posted: 0, rejected: 0, pending: 0 }; const tags = {};
+  S.videos.forEach(v => {
+    const s = statusOf(v.id);
+    if (['published', 'inbox', 'queued', 'publishing'].includes(s)) counts.posted++; else if (['rejected', 'discarded'].includes(s)) counts.rejected++; else if (s === 'pending') counts.pending++;
+    (S.state.items?.[v.id]?.feedback?.tags || []).forEach(g => { tags[g] = (tags[g] || 0) + 1; });
+  });
+  const rated = counts.posted + counts.rejected;
+  out += `<div class="section-title">${icon('hand', 16)}${t('anRatings')}</div><div class="kpi-row">${tile(t('anPosted'), counts.posted)}${tile(t('anRejected'), counts.rejected)}${tile(t('anOpen'), counts.pending)}${tile(t('anHitRate'), rated ? pctFmt(counts.posted / rated) : '–')}</div>`;
+  const tl = Object.entries(tags).sort((a, b) => b[1] - a[1]);
+  if (tl.length) out += `<div class="an-card"><p class="an-sub">${t('anFbTags')}</p>${meterList(tl.map(([g, n]) => ({ name: esc(t('fbTags.' + g)), value: n, label: String(n) })), tl[0][1])}</div>`;
+  out += `</div>`;
+  view.innerHTML = out;
+  $('#anSettings')?.addEventListener('click', () => openSettings('connection'));
+}
+
 /* ================================================================ settings */
 function openSettings(focus) {
   if (typeof focus !== 'string') focus = null;
@@ -1494,7 +1575,7 @@ async function refresh(manual = false) {
   S.store.setStatus('busy');
   try {
     const [cat, files] = await Promise.all([S.store.loadCatalog(), S.store.loadStateFiles()]);
-    S.videos = cat.videos; S.plan = cat.plan;
+    S.videos = cat.videos; S.plan = cat.plan; S.analysis = cat.analysis;
     S.state = files['state.json']; S.log = files['publish-log.json'] || { items: {} }; const acc = files['tiktok-account.json']; S.account = acc && !acc.error ? acc : null; S.accountError = acc?.error || null; S.stats = files['stats.json'] || null;
     S.store.setStatus('ok');
     // keep the card that is currently playing: only re-render when the visible queue changed
