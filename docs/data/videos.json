@@ -295,6 +295,92 @@
       }
     },
     {
+      "id": "2026-12-08-1-r2",
+      "date": "2026-12-06",
+      "slot": 2,
+      "version": 2,
+      "revisionOf": "2026-12-08-1",
+      "createdAt": "2026-12-06T15:17:19+00:00",
+      "topic": {
+        "en": "GTA V is one of the best-selling games of all time",
+        "de": "GTA V ist eines der meistverkauften Spiele aller Zeiten"
+      },
+      "category": {
+        "en": "Tech",
+        "de": "Technik"
+      },
+      "summary": {
+        "en": "GTA V (2013) has sold more than 230 million copies according to Take-Two – more than Brazil has people; on most lists only Minecraft (350 million+) is ahead. It came out on three console generations (2013, 2014, 2022). At launch it made about $800 million on day one and $1 billion in three days (Guinness record). Its sequel GTA VI made about $3.8 billion on launch day in November 2026, according to Take-Two – almost five times as much.",
+        "de": "GTA V (2013) hat laut Take-Two über 230 Millionen Mal verkauft – mehr als Brasilien Einwohner hat; auf den meisten Listen liegt nur Minecraft (über 350 Mio.) davor. Es erschien auf drei Konsolen-Generationen (2013, 2014, 2022). Zum Start: rund 800 Mio. $ am ersten Tag, 1 Mrd. $ in drei Tagen (Guinness-Rekord). Der Nachfolger GTA VI machte laut Take-Two im November 2026 am ersten Tag rund 3,8 Mrd. $ – fast fünfmal so viel."
+      },
+      "sources": [
+        {
+          "title": "VGChartz – GTA series sales near 480M, GTA V nears 235M (Take-Two earnings, Nov 2026)",
+          "url": "https://www.vgchartz.com/article/469605/gta-series-sales-near-480m-rdr-series-tops-118m-gta5-nears-235m/"
+        },
+        {
+          "title": "Outlook Respawn – GTA V crosses 230M sales as GTA VI nears release",
+          "url": "https://respawn.outlookindia.com/gaming/gaming-news/gta-v-crosses-230m-sales-as-gta-vi-nears-release"
+        },
+        {
+          "title": "Guinness World Records – Best-selling videogame (Minecraft)",
+          "url": "https://www.guinnessworldrecords.com/world-records/best-selling-video-game"
+        },
+        {
+          "title": "Gamereactor – Minecraft sells 350 million copies",
+          "url": "https://www.gamereactor.eu/minecraft-sells-350-million-copies-1627043/"
+        },
+        {
+          "title": "Agência Gov / IBGE – Brazil's estimated population reaches 213.4 million (2025)",
+          "url": "https://agenciagov.ebc.com.br/noticias/202508/populacao-estimada-do-pais-chega-a-213-4-milhoes-de-habitantes-em-2025"
+        },
+        {
+          "title": "Take-Two – Grand Theft Auto V now available for PlayStation 5 and Xbox Series X|S (2022)",
+          "url": "https://take2games.com/ir/news/grand-theft-auto-v-and-gta-online-now-available-playstation-5"
+        },
+        {
+          "title": "Gaming Nexus – GTA V spans three console generations",
+          "url": "https://www.gamingnexus.com/News/48809/Grand-Theft-Auto-V-spans-three-console-generations-as-its-available-now-for-PS5-and-Xbox-Series-X7cS-"
+        },
+        {
+          "title": "Guinness World Records – Fastest entertainment property to gross $1 billion",
+          "url": "https://www.guinnessworldrecords.com/world-records/105330-fastest-entertainment-property-to-gross-1-billion"
+        },
+        {
+          "title": "Bloomberg (2013) – Grand Theft Auto smashes records with $1 billion in 3 days",
+          "url": "https://www.bloomberg.com/news/articles/2013-09-20/take-two-says-grand-theft-auto-sales-top-1-billion-in-3-days"
+        },
+        {
+          "title": "The Next Web – GTA VI made $3.79B on launch day, Take-Two says",
+          "url": "https://thenextweb.com/news/gta-vi-3-79b-day-one-sales-biggest-launch"
+        },
+        {
+          "title": "Game Developer – Grand Theft Auto VI is officially the biggest video game launch ever",
+          "url": "https://www.gamedeveloper.com/business/grand-theft-auto-vi-is-officially-the-biggest-video-game-launch-ever"
+        }
+      ],
+      "coverMs": 3000,
+      "script": "content/2026-12-08-1-r2/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-08-1-r2/en.mp4",
+          "cover": "media/2026-12-08-1-r2/cover-en.jpg",
+          "duration": 73.315,
+          "sizeBytes": 7105617,
+          "title": "GTA V is still selling 🎮",
+          "caption": "GTA V came out in 2013 – and it's still one of the best-selling games ever 🎮🤯 Can GTA VI beat it?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#gta6",
+            "#gtavi",
+            "#gaming",
+            "#learnontiktok"
+          ]
+        }
+      }
+    },
+    {
       "id": "2026-12-07-1",
       "date": "2026-12-07",
       "slot": 1,
@@ -517,5 +603,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-06T14:27:40+00:00"
+  "updatedAt": "2026-12-06T15:17:19+00:00"
 }
