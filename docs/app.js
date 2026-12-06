@@ -774,6 +774,15 @@ function planSchedule() {
   return out;
 }
 
+/** days in the plan can be folded (tap the day title); past days start folded. Choice is kept per device. */
+const FOLD_KEY = 'fs.planFold';
+const dayOpen = (d, today) => { const f = JSON.parse(LS.get(FOLD_KEY) || '{}'); return d in f ? f[d] : d >= today; };
+function setDayOpen(d, open) {
+  const f = JSON.parse(LS.get(FOLD_KEY) || '{}'); f[d] = open;
+  const cut = isoDay(new Date(Date.now() - 14 * 864e5)); for (const k of Object.keys(f)) if (k < cut) delete f[k];
+  LS.set(FOLD_KEY, JSON.stringify(f));
+}
+
 function renderPlan(view) {
   const today = isoDay(new Date()); const yesterday = isoDay(new Date(Date.now() - 864e5));
   const sched = planSchedule(); const removed = removedIds();
@@ -846,8 +855,10 @@ function renderPlan(view) {
   view.innerHTML = `
     <div class="list"><div class="section-title">${icon('calendar-days', 16)}${t('planTitle')}</div>
       <div class="plan-note">${icon('clapperboard', 17)}<span>${t('planSchedule').replace('{a}', ta).replace('{b}', tb)} ${postLine} ${t('planQueueNote')}</span><button class="btn sm" id="planEdit">${icon('settings', 15)}</button></div></div>
-    ${Object.keys(byDay).sort().map(d => `<div class="day"><div class="day-head"><b>${dayLabel(d)}</b><span class="muted">${dateFmt(d)}</span></div>
-      ${byDay[d].sort((a, b) => a.sort - b.sort).map(e => e.p.wish ? wishCard(e) : planCard(e, d)).join('')}</div>`).join('')}
+    ${Object.keys(byDay).sort().map(d => { const open = dayOpen(d, today); const n = byDay[d].length; return `<div class="day ${open ? '' : 'folded'}">
+      <button class="day-head" data-fold="${d}" aria-expanded="${open}"><b>${dayLabel(d)}</b><span class="muted">${dateFmt(d)}</span>
+        <span class="day-sum">${t(n === 1 ? 'dayCount1' : 'dayCount').replace('{n}', n)}</span>${icon('chevron-right', 18)}</button>
+      ${open ? byDay[d].sort((a, b) => a.sort - b.sort).map(e => e.p.wish ? wishCard(e) : planCard(e, d)).join('') : ''}</div>`; }).join('')}
     ${trendsBox()}
     <div class="list"><div class="section-title">${icon('lightbulb', 16)}${t('planRequest')}</div></div>
     <div class="request-box"><input class="input" id="reqIn" placeholder="${esc(t('planRequestPh'))}"><button class="btn primary" id="reqAdd" title="${t('planRequestAdd')}" aria-label="${t('planRequestAdd')}">${icon('plus', 18)}</button></div>
@@ -856,6 +867,7 @@ function renderPlan(view) {
       <p class="muted ideas-hint">${t('ideasHint')}</p><div class="ideas">${ideas.map(i => `<button class="chip idea" data-idea="${esc(i)}">${icon('plus', 13)}${esc(i)}</button>`).join('')}</div>` : ''}`;
   const add = () => { const v = $('#reqIn').value.trim(); if (!v) return; commit({ type: 'request', id: '_req', text: v }, 'Themen-Wunsch'); };
   $('#planEdit').onclick = () => openSettings('production');
+  $$('[data-fold]').forEach(b => b.onclick = () => { setDayOpen(b.dataset.fold, !dayOpen(b.dataset.fold, today)); const y = window.scrollY; renderPlan(view); window.scrollTo(0, y); });
   $('#reqAdd').onclick = add; $('#reqIn').onkeydown = e => { if (e.key === 'Enter') add(); };
   $$('[data-rmreq]').forEach(b => b.onclick = () => commit({ type: 'removeRequest', id: '_req', at: b.dataset.rmreq }, 'Wunsch entfernt'));
   $$('[data-create]').forEach(b => b.onclick = async () => { b.disabled = true; await commit({ type: 'createNow', id: '_create', planId: b.dataset.create }, `Jetzt erstellen: ${b.dataset.create}`); toast(t('createToast')); });
