@@ -189,6 +189,11 @@
         "text": "The BMW M4 Competition's cylinder head is cast around 3D-printed sand 🏎️🖨️ Did you know?\n\n#didyouknow #facts #bmw #m4competition #cars #learnontiktok"
       },
       "queuedAt": "2026-12-06T11:10:47.434Z"
+    },
+    "2026-12-08-1": {
+      "status": "rejected",
+      "decidedAt": "2026-12-06T15:10:04.006Z",
+      "updatedAt": "2026-12-06T15:10:04.006Z"
     }
   },
   "settings": {
@@ -265,7 +270,7 @@
       "at": "2026-12-06T09:41:37.232Z"
     }
   ],
-  "updatedAt": "2026-12-06T12:44:33.624Z",
+  "updatedAt": "2026-12-06T15:10:04.278Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
