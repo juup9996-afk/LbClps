@@ -251,7 +251,8 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
 `content/probe-2d-set/script.json` (Sonne + kreisender Merkur, Personen winken/zeigen, Signal, Schnee, Icon-Figuren).
 
 - **Figuren** (`generator/player/actors.js`): `cow` (`holstein`, `brown`), `person` (`a`–`e`, verschiedene Haut-/Haarfarben),
-  `planet` (`mercury`, `moon`, `earth`, `mars`, `venus`, `jupiter`, `neptune`), `sun`.
+  `planet` (`mercury`, `moon`, `earth`, `mars`, `venus`, `jupiter`, `neptune`), `sun`,
+  `bird` (`blue`, `teal`, `red`; fliegt mit `motion: "float"` + `moves`, sitzt mit `flap: 0`, `flapSpeed` = Flügeltempo).
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),
   `scale`, `face: "left"`, `from: "left"|"right"` + `enter` + `walk` (Sekunden) = läuft herein,

@@ -1,0 +1,595 @@
+{
+  "id": "2026-12-06-2b",
+  "date": "2026-12-06",
+  "slot": 2,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "en": "James Bond was named after a real bird expert",
+    "de": "James Bond ist nach einem echten Vogelkundler benannt"
+  },
+  "category": {
+    "en": "History",
+    "de": "Geschichte"
+  },
+  "summary": {
+    "en": "Ian Fleming, a keen bird watcher, wrote his first spy novel in Jamaica in 1952 and took the hero's name from the American ornithologist James Bond, author of 'Birds of the West Indies' (1936) – he wanted 'the dullest name I ever heard'. In 1961 Bond's wife Mary wrote to Fleming; he apologised and offered his own name 'for some particularly horrible species of bird'. In 1964 the two met at Goldeneye, where Fleming inscribed a book 'To the real James Bond from the thief of his identity'. The real Bond also gave his name to 'Bond's Line', the boundary between Caribbean birds with northern roots and South American ones. In 'Die Another Day' (2002) 007 handles the real Bond's bird book.",
+    "de": "Ian Fleming, ein begeisterter Vogelbeobachter, schrieb 1952 auf Jamaika seinen ersten Spionageroman und nahm den Namen des Helden vom amerikanischen Ornithologen James Bond, Autor von „Birds of the West Indies“ (1936) – er wollte „den langweiligsten Namen, den ich je gehört habe“. 1961 schrieb Bonds Frau Mary an Fleming; er entschuldigte sich und bot seinen eigenen Namen an – „für eine besonders scheußliche Vogelart“. 1964 trafen sich die beiden in Goldeneye, Fleming signierte ein Buch: „Für den echten James Bond vom Dieb seiner Identität“. Nach dem echten Bond ist außerdem die „Bond-Linie“ benannt – die Grenze zwischen Karibik-Vögeln nördlicher Herkunft und südamerikanischen. In „Stirb an einem anderen Tag“ (2002) hält 007 das Vogelbuch des echten Bond in der Hand."
+  },
+  "trend": "Robert Pattinson als neuer Bond",
+  "sources": [
+    {
+      "title": "Smithsonian Magazine – Who Was the Real James Bond?",
+      "url": "https://www.smithsonianmag.com/arts-culture/who-was-the-real-james-bond-180978746/"
+    },
+    {
+      "title": "Wikipedia – James Bond (ornithologist)",
+      "url": "https://en.wikipedia.org/wiki/James_Bond_(ornithologist)"
+    },
+    {
+      "title": "Smithsonian Libraries – Bond, James Bond: Birds, Books, and Bond",
+      "url": "https://blog.library.si.edu/2016/06/bond-james-bond-birds-books-bond"
+    },
+    {
+      "title": "Te Papa – How James Bond got his name: ornithologist to superspy",
+      "url": "https://blog.tepapa.govt.nz/2019/08/22/how-james-bond-got-his-name-ornithologist-to-superspy/"
+    },
+    {
+      "title": "Wikipedia – Inspirations for James Bond (Fleming, The New Yorker 1962: 'the dullest name I ever heard')",
+      "url": "https://en.wikipedia.org/wiki/Inspirations_for_James_Bond"
+    },
+    {
+      "title": "Ian Fleming Publications – An Apology to Mrs. James Bond",
+      "url": "https://www.ianfleming.com/?p=5346"
+    },
+    {
+      "title": "Big Think – Licence to map: the other James Bond (Bond's Line)",
+      "url": "https://bigthink.com/strange-maps/672-licence-to-map-the-other-james-bond/"
+    },
+    {
+      "title": "Linda Hall Library – Scientist of the Day: James Bond",
+      "url": "https://www.lindahall.org/about/news/scientist-of-the-day/james-bond/"
+    }
+  ],
+  "coverAt": 2.2,
+  "post": {
+    "en": {
+      "title": "James Bond was named after a bird expert",
+      "caption": "The world's most famous spy got his name from a bird book 🐦🕵️ Did you know this one?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#learnontiktok",
+        "#jamesbond",
+        "#history",
+        "#birds"
+      ]
+    },
+    "de": {
+      "title": "James Bond ist nach einem Vogelkundler benannt",
+      "caption": "Der berühmteste Spion der Welt hat seinen Namen aus einem Vogelbuch 🐦🕵️ Wusstest du das?",
+      "hashtags": [
+        "#wusstestdu",
+        "#fakten",
+        "#lernenmittiktok",
+        "#jamesbond",
+        "#geschichte",
+        "#vögel"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "James Bond was named after a *bird expert*",
+        "de": "James Bond ist nach einem *Vogelkundler* benannt"
+      },
+      "titleSize": "md",
+      "actors": [
+        {
+          "actor": "person",
+          "variant": "c",
+          "x": 0.26,
+          "scale": 1.05,
+          "enter": 0.1,
+          "point": {
+            "at": {
+              "sentence": 1
+            },
+            "side": "right",
+            "dur": 2.6
+          }
+        },
+        {
+          "actor": "bird",
+          "variant": "blue",
+          "x": 1.15,
+          "y": 0.34,
+          "scale": 1.0,
+          "face": "left",
+          "motion": "float",
+          "enter": 0.2,
+          "moves": [
+            {
+              "at": 0.3,
+              "x": 0.66,
+              "dur": 1.8
+            }
+          ]
+        },
+        {
+          "actor": "bird",
+          "variant": "teal",
+          "x": 1.25,
+          "y": 0.16,
+          "scale": 0.75,
+          "face": "left",
+          "motion": "float",
+          "flapSpeed": 9,
+          "enter": 0.5,
+          "phase": 1.3,
+          "moves": [
+            {
+              "at": 0.7,
+              "x": 0.86,
+              "dur": 1.9
+            }
+          ]
+        },
+        {
+          "actor": "bird",
+          "variant": "red",
+          "x": 0.68,
+          "scale": 1.0,
+          "face": "left",
+          "flap": 0,
+          "motion": "hop",
+          "enter": 1.4,
+          "phase": 2
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "visual": "music-2",
+          "x": 0.68,
+          "y": 0.62,
+          "at": 1.8,
+          "every": 0.7,
+          "spread": 90,
+          "size": 0.45,
+          "life": 1.8,
+          "rise": 160
+        }
+      ],
+      "say": {
+        "en": "Did you know that James Bond is named after a real bird expert? Not a spy – a bird nerd.",
+        "de": "Wusstest du, dass James Bond nach einem echten Vogelkundler benannt ist? Kein Spion – ein Vogel-Nerd."
+      }
+    },
+    {
+      "type": "text",
+      "visual": "emoji:🏝️",
+      "size": "md",
+      "text": {
+        "en": "Jamaica, *1952*",
+        "de": "Jamaika, *1952*"
+      },
+      "sub": {
+        "en": "Ian Fleming writes his first spy novel",
+        "de": "Ian Fleming schreibt seinen ersten Spionageroman"
+      },
+      "say": {
+        "en": "In 1952, Ian Fleming wrote his first spy novel in Jamaica. He loved watching birds.",
+        "de": "1952 schrieb Ian Fleming auf Jamaika seinen ersten Spionageroman. Er liebte es, Vögel zu beobachten."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "His favorite *bird book*",
+        "de": "Sein liebstes *Vogelbuch*"
+      },
+      "titleSize": "md",
+      "actors": [
+        {
+          "visual": "book-open",
+          "size": 250,
+          "x": 0.5,
+          "y": 0.5,
+          "enter": 0.2,
+          "motion": "pulse"
+        },
+        {
+          "actor": "bird",
+          "variant": "blue",
+          "x": 0.16,
+          "y": 0.3,
+          "scale": 0.85,
+          "motion": "float",
+          "enter": 0.6
+        },
+        {
+          "actor": "bird",
+          "variant": "teal",
+          "x": 0.84,
+          "y": 0.26,
+          "scale": 0.8,
+          "face": "left",
+          "motion": "float",
+          "flapSpeed": 8,
+          "enter": 0.9,
+          "phase": 1.5
+        },
+        {
+          "actor": "bird",
+          "variant": "red",
+          "x": 0.9,
+          "scale": 0.9,
+          "face": "left",
+          "flap": 0,
+          "enter": 1.3,
+          "phase": 0.7
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.74,
+          "text": {
+            "en": "Birds of the West Indies · 1936",
+            "de": "Birds of the West Indies · 1936"
+          },
+          "at": 0.8
+        },
+        {
+          "x": 0.5,
+          "y": 0.1,
+          "text": {
+            "en": "by *James Bond*",
+            "de": "von *James Bond*"
+          },
+          "at": {
+            "sentence": 2,
+            "plus": 0.8
+          }
+        }
+      ],
+      "say": {
+        "en": "On his shelf: a guide called Birds of the West Indies. The author? An American named… James Bond.",
+        "de": "In seinem Regal: ein Vogelführer namens Birds of the West Indies. Der Autor? Ein Amerikaner namens … James Bond."
+      }
+    },
+    {
+      "type": "text",
+      "visual": "quote",
+      "size": "md",
+      "text": {
+        "en": "“The *dullest* name I ever heard”",
+        "de": "„Der *langweiligste* Name, den ich je gehört habe“"
+      },
+      "sub": {
+        "en": "Ian Fleming, 1962",
+        "de": "Ian Fleming, 1962"
+      },
+      "say": {
+        "en": "Fleming wanted a plain name for his hero – the dullest name he'd ever heard.",
+        "de": "Fleming wollte einen schlichten Namen für seinen Helden – den langweiligsten, den er je gehört hatte."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Then the *real* Bond found out",
+        "de": "Dann erfuhr es der *echte* Bond"
+      },
+      "titleSize": "md",
+      "actors": [
+        {
+          "actor": "person",
+          "variant": "d",
+          "x": 0.2,
+          "scale": 1.0,
+          "enter": 0.1
+        },
+        {
+          "actor": "person",
+          "variant": "a",
+          "x": 0.8,
+          "scale": 1.0,
+          "enter": 0.3,
+          "phase": 1.2
+        },
+        {
+          "visual": "mail",
+          "size": 110,
+          "x": 0.27,
+          "y": 0.42,
+          "enter": {
+            "sentence": 1,
+            "plus": 0.2
+          },
+          "motion": "float",
+          "moves": [
+            {
+              "at": {
+                "sentence": 1,
+                "plus": 0.9
+              },
+              "x": 0.72,
+              "dur": 1.6
+            }
+          ]
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.13,
+          "text": {
+            "en": "“You took a real man's name!”",
+            "de": "„Sie haben den Namen eines echten Menschen genommen!“"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 2.0
+          }
+        }
+      ],
+      "say": {
+        "en": "But here's the twist. Years later, Bond's wife wrote to Fleming: you took a real man's name for your rascal!",
+        "de": "Aber jetzt kommt der Twist. Jahre später schrieb Bonds Frau an Fleming: Sie haben für Ihren Schurken den Namen eines echten Menschen genommen!"
+      }
+    },
+    {
+      "type": "text",
+      "visual": "bird",
+      "size": "md",
+      "text": {
+        "en": "Fleming's offer: *his own name*",
+        "de": "Flemings Angebot: *sein eigener Name*"
+      },
+      "sub": {
+        "en": "for “some particularly horrible species of bird”",
+        "de": "für „eine besonders scheußliche Vogelart“"
+      },
+      "say": {
+        "en": "Fleming said sorry – and offered his own name for some particularly horrible species of bird.",
+        "de": "Fleming entschuldigte sich – und bot seinen eigenen Namen an, für eine besonders scheußliche Vogelart."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Jamaica, *1964*",
+        "de": "Jamaika, *1964*"
+      },
+      "titleSize": "md",
+      "actors": [
+        {
+          "actor": "person",
+          "variant": "a",
+          "x": 0.3,
+          "scale": 1.0,
+          "enter": 0.1,
+          "wave": {
+            "at": 1.6,
+            "dur": 1.8
+          }
+        },
+        {
+          "actor": "person",
+          "variant": "c",
+          "x": 0.7,
+          "scale": 1.0,
+          "from": "right",
+          "enter": 0.2,
+          "walk": 1.6,
+          "phase": 0.8
+        },
+        {
+          "visual": "book-open",
+          "size": 120,
+          "x": 0.5,
+          "y": 0.42,
+          "enter": {
+            "sentence": 1
+          },
+          "motion": "float"
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.1,
+          "text": {
+            "en": "“To the real James Bond –",
+            "de": "„Für den echten James Bond –"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 1.0
+          }
+        },
+        {
+          "x": 0.5,
+          "y": 0.2,
+          "text": {
+            "en": "from the *thief of his identity*”",
+            "de": "vom *Dieb seiner Identität*“"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 2.0
+          }
+        }
+      ],
+      "say": {
+        "en": "In 1964, they finally met. Fleming signed a book: To the real James Bond, from the thief of his identity.",
+        "de": "1964 trafen sie sich endlich. Fleming signierte ein Buch: Für den echten James Bond – vom Dieb seiner Identität."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "His own line on the map: *Bond's Line*",
+        "de": "Seine eigene Linie: die *Bond-Linie*"
+      },
+      "titleSize": "md",
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "bird",
+          "variant": "blue",
+          "x": 0.3,
+          "y": 0.47,
+          "scale": 0.85,
+          "motion": "float",
+          "enter": 0.3
+        },
+        {
+          "actor": "bird",
+          "variant": "teal",
+          "x": 0.66,
+          "y": 0.41,
+          "scale": 0.75,
+          "face": "left",
+          "motion": "float",
+          "flapSpeed": 8,
+          "enter": 0.6,
+          "phase": 1.1
+        },
+        {
+          "actor": "bird",
+          "variant": "red",
+          "x": 0.5,
+          "scale": 0.9,
+          "flap": 0,
+          "motion": "hop",
+          "enter": {
+            "sentence": 1,
+            "plus": 0.4
+          },
+          "phase": 0.4
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.08,
+          "text": {
+            "en": "Caribbean birds: *from the north*",
+            "de": "Karibik-Vögel: *aus dem Norden*"
+          },
+          "at": {
+            "sentence": 1
+          }
+        },
+        {
+          "x": 0.84,
+          "y": 0.62,
+          "text": {
+            "en": "Bond's Line",
+            "de": "Bond-Linie"
+          },
+          "at": {
+            "sentence": 2
+          }
+        },
+        {
+          "x": 0.18,
+          "y": 0.72,
+          "text": {
+            "en": "South America",
+            "de": "Südamerika"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 1.0
+          }
+        }
+      ],
+      "fx": [
+        {
+          "type": "ring",
+          "cx": 0.5,
+          "cy": 0.55,
+          "r": 600,
+          "ry": 5,
+          "at": {
+            "sentence": 2
+          },
+          "tone": "sun"
+        },
+        {
+          "type": "beam",
+          "x1": 0.0,
+          "y1": 0.55,
+          "x2": 1.0,
+          "y2": 0.55,
+          "at": {
+            "sentence": 2
+          },
+          "dur": 1.6,
+          "repeat": 1.2,
+          "tone": "sun"
+        }
+      ],
+      "say": {
+        "en": "The real Bond even got a line on the map. He found that most Caribbean birds came from the north, not from South America. That border is called Bond's Line.",
+        "de": "Der echte Bond bekam sogar eine Linie auf der Karte. Er fand heraus: Die meisten Vögel der Karibik kamen aus dem Norden, nicht aus Südamerika. Diese Grenze heißt Bond-Linie."
+      }
+    },
+    {
+      "type": "text",
+      "visual": "clapperboard",
+      "size": "md",
+      "text": {
+        "en": "*Die Another Day* · 2002",
+        "de": "*Stirb an einem anderen Tag* · 2002"
+      },
+      "sub": {
+        "en": "007 reads the real Bond's bird book",
+        "de": "007 liest das Vogelbuch des echten Bond"
+      },
+      "say": {
+        "en": "And in Die Another Day, 007 even reads his bird book.",
+        "de": "Und in „Stirb an einem anderen Tag“ liest 007 sogar sein Vogelbuch."
+      }
+    },
+    {
+      "type": "text",
+      "visual": "bird",
+      "size": "md",
+      "text": {
+        "en": "The world's most famous spy – named after a *bird watcher*",
+        "de": "Der berühmteste Spion der Welt – benannt nach einem *Vogelbeobachter*"
+      },
+      "say": {
+        "en": "So the world's most famous spy is named after a bird watcher.",
+        "de": "Der berühmteste Spion der Welt ist also nach einem Vogelbeobachter benannt."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "help-circle",
+      "title": {
+        "en": "What would *you* name a secret agent?",
+        "de": "Wie würdest *du* einen Geheimagenten nennen?"
+      },
+      "sub": {
+        "en": "New facts every day",
+        "de": "Jeden Tag neue Fakten"
+      },
+      "cta": {
+        "en": "Follow",
+        "de": "Folgen"
+      },
+      "say": {
+        "en": "What would you name a secret agent? Follow for new facts every day.",
+        "de": "Wie würdest du einen Geheimagenten nennen? Folge für neue Fakten – jeden Tag."
+      }
+    }
+  ]
+}

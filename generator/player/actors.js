@@ -159,5 +159,44 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, sun, person };
+  /* ---------- bird: small songbird / tropical bird, side view facing right.
+     Parts: wingL (near wing, flaps – `flap: 0` = perched, `flapSpeed`), wingR (far wing), tail, head (nod), lid, body,
+     legL/legR (hop step when it walks). Flying = `motion: "float"` + `moves`; perched = `flap: 0`. ---------- */
+  const BIRD = {
+    blue: { body: '#3b82f6', belly: '#cfe6ff', wing: '#1e4fbf', far: '#183f99', tail: '#1e4fbf', beak: '#f59e0b', leg: '#f59e0b' },
+    teal: { body: '#22c3a6', belly: '#d7fff6', wing: '#13897a', far: '#0f6e62', tail: '#13897a', beak: '#f59e0b', leg: '#f59e0b' },
+    red: { body: '#ef4444', belly: '#ffd9cf', wing: '#b91c1c', far: '#8f1515', tail: '#b91c1c', beak: '#fbbf24', leg: '#fbbf24' },
+  };
+  function bird(variant) {
+    const c = BIRD[variant] || BIRD.blue;
+    const wing = (fill) => `<path d="M118 96 C 98 84, 62 92, 44 118 C 64 124, 92 128, 116 116 Z" fill="${fill}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>`;
+    const leg = (part, x) => `<g data-part="${part}"><path d="M${x} 146 L ${x - 2} 184" stroke="${O}" stroke-width="9" stroke-linecap="round"/><path d="M${x} 146 L ${x - 2} 184" stroke="${c.leg}" stroke-width="4" stroke-linecap="round"/>
+      <path d="M${x - 16} 188 h 26" stroke="${O}" stroke-width="9" stroke-linecap="round"/><path d="M${x - 16} 188 h 26" stroke="${c.leg}" stroke-width="4" stroke-linecap="round"/></g>`;
+    return {
+      w: 230, h: 196,
+      pivots: { wingL: [116, 100], wingR: [120, 92], tail: [66, 118], head: [150, 96], body: [112, 150], legL: [104, 146], legR: [126, 146], lid: [0, 0] },
+      svg: `<svg viewBox="0 0 230 196" width="230" height="196" overflow="visible">
+        <g data-part="wingR" opacity=".95"><path d="M124 88 C 108 66, 74 64, 54 84 C 74 96, 100 102, 124 98 Z" fill="${c.far}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/></g>
+        <g data-part="tail"><path d="M72 112 C 50 118, 22 134, 8 150 C 30 152, 52 144, 78 130 Z" fill="${c.tail}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M70 120 C 50 132, 34 150, 26 166 C 44 160, 62 146, 80 132 Z" fill="${c.tail}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/></g>
+        ${leg('legL', 104)}${leg('legR', 128)}
+        <g data-part="body">
+          <path d="M64 118 C 62 90, 92 74, 128 76 C 162 78, 178 104, 170 128 C 162 150, 132 160, 104 156 C 80 152, 66 138, 64 118 Z" fill="${c.body}" stroke="${O}" stroke-width="5"/>
+          <path d="M122 150 C 146 150, 164 138, 168 120 C 160 112, 146 112, 136 120 C 126 130, 112 142, 104 152 C 110 153, 116 152, 122 150 Z" fill="${c.belly}"/>
+        </g>
+        <g data-part="wingL">${wing(c.wing)}<path d="M104 104 C 88 104, 72 110, 62 118 M108 112 C 94 114, 82 118, 74 122" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round" opacity=".5"/></g>
+        <g data-part="head">
+          <circle cx="166" cy="70" r="34" fill="${c.body}" stroke="${O}" stroke-width="5"/>
+          <path d="M152 44 C 150 30, 160 22, 170 24 C 164 30, 166 36, 170 40 C 172 32, 180 28, 188 32 C 180 36, 180 42, 182 46" fill="${c.body}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M196 62 L 226 72 L 196 82 Z" fill="${c.beak}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M197 72 L 220 72" stroke="${O}" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="178" cy="64" r="7.5" fill="${O}"/><circle cx="180.5" cy="61.5" r="2.4" fill="#fff"/>
+          <g data-part="lid"><circle cx="178" cy="64" r="9" fill="${c.body}"/><path d="M170 65 h 16" stroke="${O}" stroke-width="4" stroke-linecap="round"/></g>
+          <circle cx="166" cy="84" r="7" fill="#ff8fab" opacity=".45"/>
+        </g>
+      </svg>`,
+    };
+  }
+
+  return { cow, planet, sun, person, bird };
 })();
