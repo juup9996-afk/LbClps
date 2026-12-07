@@ -81,15 +81,15 @@
       "publishId": "v_inbox_file~v2.7716213712088516630"
     },
     "2026-12-07-1-r2": {
-      "status": "processing",
+      "status": "inbox",
       "lang": "en",
       "mode": "inbox",
       "error": null,
-      "at": "2026-12-07T07:02:12+00:00",
-      "publishId": "v_inbox_file~v2.7716453859782248470"
+      "at": "2026-12-07T07:41:08+00:00",
+      "publishId": "v_inbox_file~v2.7716463660326979606"
     }
   },
-  "updatedAt": "2026-12-07T07:02:12+00:00",
+  "updatedAt": "2026-12-07T07:41:08+00:00",
   "slots": {
     "2026-12-06 16:30": "2026-12-08-1-r2"
   }
