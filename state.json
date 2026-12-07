@@ -263,6 +263,36 @@
         "text": "The world's most famous spy got his name from a bird book 🐦🕵️ Did you know this one?\n\n#didyouknow #facts #learnontiktok #jamesbond #history #birds"
       },
       "queuedAt": "2026-12-06T19:50:40.060Z"
+    },
+    "2026-12-08-2": {
+      "status": "queued",
+      "decidedAt": "2026-12-07T12:57:42.436Z",
+      "updatedAt": "2026-12-07T12:57:42.436Z",
+      "post": {
+        "lang": "en",
+        "description": "On Mercury, one day lasts two whole years – and sometimes the Sun rises twice ☀️🪐 Would you wait 176 days for a sunrise?",
+        "hashtags": [
+          "#didyouknow",
+          "#facts",
+          "#space",
+          "#mercury",
+          "#astronomy",
+          "#learnontiktok"
+        ],
+        "privacy": "PUBLIC_TO_EVERYONE",
+        "allowComments": true,
+        "allowDuet": true,
+        "allowStitch": true,
+        "aigc": true,
+        "disclose": false,
+        "yourBrand": false,
+        "branded": false,
+        "coverMs": 2000,
+        "mode": "inbox",
+        "scheduleAt": "2026-12-08T07:00:00.000Z",
+        "text": "On Mercury, one day lasts two whole years – and sometimes the Sun rises twice ☀️🪐 Would you wait 176 days for a sunrise?\n\n#didyouknow #facts #space #mercury #astronomy #learnontiktok"
+      },
+      "queuedAt": "2026-12-07T12:57:42.436Z"
     }
   },
   "settings": {
@@ -344,7 +374,7 @@
       "at": "2026-12-06T19:35:41.723Z"
     }
   ],
-  "updatedAt": "2026-12-06T19:50:40.367Z",
+  "updatedAt": "2026-12-07T12:57:42.772Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
