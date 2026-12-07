@@ -82,8 +82,11 @@
     icons(p, d) {
       const root = h('div', 'scene');
       const n = p.count || 3;
-      const size = n <= 3 ? 230 : n <= 8 ? 170 : n <= 15 ? 130 : 100;
-      const grid = h('div', 'grid'); grid.style.gap = (n <= 8 ? 34 : 22) + 'px';
+      const gap = n <= 8 ? 34 : 22;
+      // cols: fixed number of icons per row (e.g. 7 + 7) – icons shrink to fit
+      const size = Math.min(n <= 3 ? 230 : n <= 8 ? 170 : n <= 15 ? 130 : 100, p.cols ? Math.floor((900 - (p.cols - 1) * gap) / p.cols) : 999);
+      const grid = h('div', 'grid'); grid.style.gap = gap + 'px';
+      if (p.cols) grid.style.maxWidth = p.cols * size + (p.cols - 1) * gap + 'px';
       const cells = [];
       for (let i = 0; i < n; i++) {
         const c = h('div', 'cell'); c.style.width = c.style.height = size + 'px'; c.style.borderRadius = Math.round(size * 0.26) + 'px';
@@ -471,6 +474,7 @@
           rot(A.parts.armL, aL, P.armL); rot(A.parts.armR, aR, P.armR);
           if (A.parts.wingL || A.parts.wingR) { const fl = (a.flap ?? 1) * 26 * Math.sin(t * (a.flapSpeed || 7) + A.ph); rot(A.parts.wingL, fl, P.wingL); rot(A.parts.wingR, -fl, P.wingR); }
           if (A.parts.rays) rot(A.parts.rays, t * (a.raySpeed ?? 10), P.rays);
+          if (A.parts.trail) A.parts.trail.setAttribute('stroke-dashoffset', (1 - (a.trail ? ease.inOut(prog(t, T(a.trail.at ?? a.trail), a.trail.dur || 2.5)) : 0)).toFixed(4));
           if (A.parts.halo) A.parts.halo.style.opacity = 0.75 + 0.25 * Math.sin(t * 2.4);
           if (A.parts.surface && A.def.surfaceW && a.rotate) {
             const turn = Math.max(0, t - (T(a.rotateAt) ?? t0)) / a.rotate;  // a.rotate = seconds per full turn

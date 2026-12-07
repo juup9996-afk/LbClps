@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T05:55:40Z",
+  "updatedAt": "2026-12-07T14:29:50Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -231,7 +231,7 @@
       "id": "2026-12-09-1",
       "date": "2026-12-07",
       "slot": 2,
-      "time": "15:30",
+      "time": "15:29",
       "category": {
         "de": "Geschichte",
         "en": "History"
@@ -242,8 +242,25 @@
       },
       "facts": "Suzanne Collins nennt den griechischen Mythos von Theseus (Athen schickt 7 junge Männer + 7 junge Frauen nach Kreta zum Minotaurus) und römische Gladiatorenkämpfe als Vorbild (Interviews, Scholastic). Trend-Hashtag: #hungergames",
       "visualIdea": "Zeitstrahl Mythos → Rom → Panem, Icon-Raster 7 + 7, Split Mythos vs. Buch",
-      "sources": [],
-      "status": "planned",
+      "sources": [
+        {
+          "title": "School Library Journal – A Killer Story: An Interview with Suzanne Collins (2008)",
+          "url": "https://slj.com/story/a-killer-story-an-interview-with-suzanne-collins-author-of-the-hunger-games"
+        },
+        {
+          "title": "Scholastic – Suzanne Collins Q&A (The Hunger Games press kit)",
+          "url": "https://www.scholastic.com/content/dam/newsroom/press-kit/hunger-games/Suzanne%20Collins%20QA%20no%20contact.pdf"
+        },
+        {
+          "title": "Britannica – Minotaur",
+          "url": "https://www.britannica.com/topic/Minotaur"
+        },
+        {
+          "title": "National Geographic – The monstrous Minotaur riveted ancient Greece and Rome",
+          "url": "https://www.nationalgeographic.com/history/history-magazine/article/minotaur-in-greek-roman-mythology"
+        }
+      ],
+      "status": "produced",
       "trend": "Hunger Games"
     },
     {

@@ -198,5 +198,24 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, sun, person, bird };
+  /* ---------- maze: square labyrinth seen from above (anchor centre). Part `trail` = golden thread from the entrance
+     (bottom) to the centre room, drawn bit by bit with `trail: {at, dur}`. The centre room is free for an icon actor. ---------- */
+  function maze() {
+    const walls = ['M240 400 H400 V20 H20 V400 H180', 'M180 75 H75 V345 H345 V75 H240', 'M240 290 H290 V130 H130 V290 H180',
+      'M345 210 H400', 'M75 210 H130'];
+    const wall = d => `<path d="${d}" fill="none" stroke="${O}" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const top = d => `<path d="${d}" fill="none" stroke="#86aef0" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>`;
+    return {
+      w: 420, h: 420, anchor: 'center', pivots: {},
+      svg: `<svg viewBox="0 0 420 420" width="420" height="420" overflow="visible">
+        <rect x="4" y="4" width="412" height="412" rx="30" fill="#13224a" stroke="${O}" stroke-width="6"/>
+        <rect x="138" y="138" width="144" height="144" rx="10" fill="#1d3166"/>
+        <path data-part="trail" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M210 452 V372 H47 V47 H210 V102 H317 V317 H210 V252"
+          fill="none" stroke="#ffc94d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        ${walls.map(wall).join('')}${walls.map(top).join('')}
+      </svg>`,
+    };
+  }
+
+  return { cow, planet, sun, person, bird, maze };
 })();

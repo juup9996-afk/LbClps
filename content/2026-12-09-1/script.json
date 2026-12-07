@@ -1,0 +1,522 @@
+{
+  "id": "2026-12-09-1",
+  "date": "2026-12-07",
+  "slot": 2,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Die Tribute von Panem haben ein 2.500 Jahre altes Vorbild",
+    "en": "The Hunger Games are based on a 2,500-year-old myth"
+  },
+  "category": {
+    "de": "Geschichte",
+    "en": "History"
+  },
+  "summary": {
+    "de": "Suzanne Collins hat die Tribute von Panem nach dem griechischen Mythos von Theseus und dem Minotaurus gebaut: Athen musste Kreta alle neun Jahre sieben junge Männer und sieben junge Frauen als Tribut schicken – bis Theseus sich freiwillig meldete. Und der Name Panem stammt aus dem römischen Spruch „panem et circenses“ – Brot und Spiele.",
+    "en": "Suzanne Collins based The Hunger Games on the Greek myth of Theseus and the Minotaur: every nine years Athens had to send seven young men and seven young women to Crete as a tribute – until Theseus volunteered. And the name Panem comes from the Roman saying “panem et circenses” – bread and circuses."
+  },
+  "sources": [
+    {
+      "title": "School Library Journal – A Killer Story: An Interview with Suzanne Collins (2008)",
+      "url": "https://slj.com/story/a-killer-story-an-interview-with-suzanne-collins-author-of-the-hunger-games"
+    },
+    {
+      "title": "Scholastic – Suzanne Collins Q&A (The Hunger Games press kit)",
+      "url": "https://www.scholastic.com/content/dam/newsroom/press-kit/hunger-games/Suzanne%20Collins%20QA%20no%20contact.pdf"
+    },
+    {
+      "title": "Britannica – Minotaur",
+      "url": "https://www.britannica.com/topic/Minotaur"
+    },
+    {
+      "title": "National Geographic – The monstrous Minotaur riveted ancient Greece and Rome",
+      "url": "https://www.nationalgeographic.com/history/history-magazine/article/minotaur-in-greek-roman-mythology"
+    },
+    {
+      "title": "Britannica – The Hunger Games trilogy",
+      "url": "https://britannica.com/topic/The-Hunger-Games-trilogy"
+    },
+    {
+      "title": "Wikipedia – Bread and circuses (Juvenal, Satire 10)",
+      "url": "https://en.wikipedia.org/wiki/Bread_and_circuses"
+    },
+    {
+      "title": "Mental Floss – The meaning behind the name Panem",
+      "url": "https://mentalfloss.com/meaning-behind-panem-name-the-hunger-games"
+    }
+  ],
+  "coverAt": 2.0,
+  "post": {
+    "en": {
+      "title": "The Hunger Games is based on a 2,500-year-old myth 🏛️",
+      "caption": "The Hunger Games is based on a Greek myth that's over 2,500 years old 🏛️🔥 Would you rather face the Labyrinth or the arena?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#hungergames",
+        "#greekmythology",
+        "#history",
+        "#learnontiktok"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "The Hunger Games is based on a *2,500-year-old* myth"
+      },
+      "titleSize": "sm",
+      "height": 680,
+      "actors": [
+        {
+          "actor": "maze",
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 1.1
+        },
+        {
+          "visual": "emoji:🐂",
+          "size": 120,
+          "x": 0.5,
+          "y": 0.5,
+          "enter": 0.5,
+          "motion": "pulse"
+        }
+      ],
+      "say": {
+        "en": "The Hunger Games is based on a myth that's over 2,500 years old."
+      }
+    },
+    {
+      "type": "text",
+      "visual": "book-open",
+      "size": "md",
+      "text": {
+        "en": "Its author read the myth *at age eight*"
+      },
+      "sub": {
+        "en": "Theseus and the Minotaur – a Greek legend"
+      },
+      "say": {
+        "en": "Suzanne Collins, who wrote it, read that myth when she was eight. It's the story of Theseus and the Minotaur."
+      }
+    },
+    {
+      "type": "icons",
+      "visual": "user",
+      "count": 14,
+      "steps": [
+        {
+          "highlight": [],
+          "label": {
+            "en": "Athens → Crete, every *9* years"
+          }
+        },
+        {
+          "highlight": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "sentence": 1,
+          "label": {
+            "en": "*7* young men"
+          }
+        },
+        {
+          "highlight": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "sentence": 2,
+          "label": {
+            "en": "*7* young women"
+          }
+        }
+      ],
+      "say": {
+        "en": "Every nine years, Athens had to send a tribute to the island of Crete. Seven young men. Seven young women."
+      },
+      "cols": 7
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Into the *Labyrinth*"
+      },
+      "height": 800,
+      "ground": 0.97,
+      "actors": [
+        {
+          "actor": "maze",
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 1.05
+        },
+        {
+          "visual": "emoji:🐂",
+          "size": 120,
+          "x": 0.5,
+          "y": 0.5,
+          "enter": {
+            "sentence": 1,
+            "plus": 0.0
+          },
+          "motion": "pulse",
+          "highlight": {
+            "sentence": 1,
+            "plus": 0.3
+          }
+        },
+        {
+          "actor": "person",
+          "variant": "a",
+          "scale": 0.36,
+          "from": "left",
+          "x": 0.5,
+          "enter": 0.2,
+          "walk": 2.0,
+          "moves": [
+            {
+              "at": 2.3,
+              "y": 0.81,
+              "scale": 0.8,
+              "dur": 0.8
+            }
+          ],
+          "exit": 2.8
+        },
+        {
+          "actor": "person",
+          "variant": "d",
+          "scale": 0.36,
+          "from": "right",
+          "x": 0.5,
+          "enter": 0.7,
+          "walk": 2.0,
+          "moves": [
+            {
+              "at": 2.7,
+              "y": 0.81,
+              "scale": 0.8,
+              "dur": 0.8
+            }
+          ],
+          "exit": 3.2
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.86,
+          "text": {
+            "en": "Minotaur"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.8
+          }
+        }
+      ],
+      "say": {
+        "en": "They were sent into a giant maze, the Labyrinth. Inside waited the Minotaur, half man, half bull."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Then one *volunteered*"
+      },
+      "height": 760,
+      "ground": 0.86,
+      "actors": [
+        {
+          "actor": "person",
+          "variant": "a",
+          "x": 0.14,
+          "scale": 0.6
+        },
+        {
+          "actor": "person",
+          "variant": "b",
+          "x": 0.32,
+          "scale": 0.6
+        },
+        {
+          "actor": "person",
+          "variant": "e",
+          "x": 0.5,
+          "scale": 0.6,
+          "moves": [
+            {
+              "at": {
+                "sentence": 1,
+                "plus": 0.6
+              },
+              "y": 0.97,
+              "scale": 1.2,
+              "dur": 1.0
+            }
+          ],
+          "highlight": {
+            "sentence": 1,
+            "plus": 1.0
+          },
+          "wave": {
+            "at": {
+              "sentence": 1,
+              "plus": 1.6
+            },
+            "dur": 1.8
+          }
+        },
+        {
+          "actor": "person",
+          "variant": "c",
+          "x": 0.68,
+          "scale": 0.6
+        },
+        {
+          "actor": "person",
+          "variant": "d",
+          "x": 0.86,
+          "scale": 0.6
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.36,
+          "text": {
+            "en": "Theseus"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 1.4
+          }
+        }
+      ],
+      "say": {
+        "en": "Here's the twist. One year, a young prince named Theseus volunteered to go."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Ariadne's *thread*"
+      },
+      "height": 800,
+      "actors": [
+        {
+          "actor": "maze",
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 1.1,
+          "trail": {
+            "at": 0.6,
+            "dur": 3.4
+          }
+        },
+        {
+          "visual": "emoji:🐂",
+          "size": 120,
+          "x": 0.5,
+          "y": 0.5,
+          "motion": "pulse",
+          "exit": 3.9
+        }
+      ],
+      "say": {
+        "en": "With a ball of thread from Princess Ariadne, he beat the Minotaur and found his way back out."
+      }
+    },
+    {
+      "type": "split",
+      "left": {
+        "visual": "landmark",
+        "title": {
+          "en": "Greek myth"
+        },
+        "sub": {
+          "en": "14 young people · Theseus volunteers"
+        }
+      },
+      "right": {
+        "visual": "flame",
+        "title": {
+          "en": "The Hunger Games"
+        },
+        "sub": {
+          "en": "24 tributes · Katniss volunteers"
+        }
+      },
+      "say": {
+        "en": "Sound familiar? In the book, Katniss volunteers too. Collins even calls her a futuristic Theseus."
+      }
+    },
+    {
+      "type": "text",
+      "visual": "wheat",
+      "size": "md",
+      "text": {
+        "en": "Even the name *Panem* is a clue"
+      },
+      "sub": {
+        "en": "Panem = Latin for “bread”"
+      },
+      "say": {
+        "en": "And even the name {Panem|Pannem} is a clue. It's Latin for bread."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Bread and *circuses*"
+      },
+      "height": 820,
+      "ground": 0.92,
+      "actors": [
+        {
+          "actor": "person",
+          "variant": "a",
+          "x": 0.2,
+          "scale": 0.62
+        },
+        {
+          "actor": "person",
+          "variant": "b",
+          "x": 0.4,
+          "scale": 0.62,
+          "wave": {
+            "at": {
+              "sentence": 1,
+              "plus": 2.0
+            },
+            "dur": 2.2
+          }
+        },
+        {
+          "actor": "person",
+          "variant": "c",
+          "x": 0.6,
+          "scale": 0.62
+        },
+        {
+          "actor": "person",
+          "variant": "d",
+          "x": 0.8,
+          "scale": 0.62,
+          "wave": {
+            "at": {
+              "sentence": 1,
+              "plus": 2.3
+            },
+            "dur": 2.0
+          }
+        },
+        {
+          "visual": "swords",
+          "size": 150,
+          "x": 0.5,
+          "y": 0.32,
+          "enter": {
+            "sentence": 1,
+            "plus": 1.6
+          },
+          "motion": "pulse"
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.08,
+          "text": {
+            "en": "*panem et circenses*"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.2
+          }
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "visual": "croissant",
+          "x": 0.5,
+          "y": 0.2,
+          "at": {
+            "sentence": 1,
+            "plus": 0.0
+          },
+          "every": 0.32,
+          "life": 2.4,
+          "spread": 420,
+          "size": 1.0,
+          "rise": 560,
+          "fall": true
+        }
+      ],
+      "say": {
+        "en": "About 1,900 years ago, a Roman poet wrote that people only wanted two things. Bread and circuses: free food and big shows, like chariot races and gladiator fights."
+      }
+    },
+    {
+      "type": "list",
+      "sync": true,
+      "title": {
+        "en": "The recipe for *Panem*"
+      },
+      "items": [
+        {
+          "visual": "landmark",
+          "text": {
+            "en": "A Greek myth"
+          }
+        },
+        {
+          "visual": "swords",
+          "text": {
+            "en": "Roman gladiator games"
+          }
+        },
+        {
+          "visual": "tv",
+          "text": {
+            "en": "Modern reality TV"
+          }
+        }
+      ],
+      "say": {
+        "en": "A Greek myth. Roman gladiator games. And modern reality TV. That's the recipe for {Panem|Pannem}."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "swords",
+      "title": {
+        "en": "Labyrinth or arena – which would *you* face?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "say": {
+        "en": "Would you rather face the Labyrinth or the arena? Follow for new facts every day."
+      }
+    }
+  ]
+}

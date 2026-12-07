@@ -678,6 +678,76 @@
       }
     },
     {
+      "id": "2026-12-09-1",
+      "date": "2026-12-07",
+      "slot": 2,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-07T14:29:41+00:00",
+      "topic": {
+        "de": "Die Tribute von Panem haben ein 2.500 Jahre altes Vorbild",
+        "en": "The Hunger Games are based on a 2,500-year-old myth"
+      },
+      "category": {
+        "de": "Geschichte",
+        "en": "History"
+      },
+      "summary": {
+        "de": "Suzanne Collins hat die Tribute von Panem nach dem griechischen Mythos von Theseus und dem Minotaurus gebaut: Athen musste Kreta alle neun Jahre sieben junge Männer und sieben junge Frauen als Tribut schicken – bis Theseus sich freiwillig meldete. Und der Name Panem stammt aus dem römischen Spruch „panem et circenses“ – Brot und Spiele.",
+        "en": "Suzanne Collins based The Hunger Games on the Greek myth of Theseus and the Minotaur: every nine years Athens had to send seven young men and seven young women to Crete as a tribute – until Theseus volunteered. And the name Panem comes from the Roman saying “panem et circenses” – bread and circuses."
+      },
+      "sources": [
+        {
+          "title": "School Library Journal – A Killer Story: An Interview with Suzanne Collins (2008)",
+          "url": "https://slj.com/story/a-killer-story-an-interview-with-suzanne-collins-author-of-the-hunger-games"
+        },
+        {
+          "title": "Scholastic – Suzanne Collins Q&A (The Hunger Games press kit)",
+          "url": "https://www.scholastic.com/content/dam/newsroom/press-kit/hunger-games/Suzanne%20Collins%20QA%20no%20contact.pdf"
+        },
+        {
+          "title": "Britannica – Minotaur",
+          "url": "https://www.britannica.com/topic/Minotaur"
+        },
+        {
+          "title": "National Geographic – The monstrous Minotaur riveted ancient Greece and Rome",
+          "url": "https://www.nationalgeographic.com/history/history-magazine/article/minotaur-in-greek-roman-mythology"
+        },
+        {
+          "title": "Britannica – The Hunger Games trilogy",
+          "url": "https://britannica.com/topic/The-Hunger-Games-trilogy"
+        },
+        {
+          "title": "Wikipedia – Bread and circuses (Juvenal, Satire 10)",
+          "url": "https://en.wikipedia.org/wiki/Bread_and_circuses"
+        },
+        {
+          "title": "Mental Floss – The meaning behind the name Panem",
+          "url": "https://mentalfloss.com/meaning-behind-panem-name-the-hunger-games"
+        }
+      ],
+      "coverMs": 2000,
+      "script": "content/2026-12-09-1/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-09-1/en.mp4",
+          "cover": "media/2026-12-09-1/cover-en.jpg",
+          "duration": 72.962,
+          "sizeBytes": 6988507,
+          "title": "The Hunger Games is based on a 2,500-year-old myth 🏛️",
+          "caption": "The Hunger Games is based on a Greek myth that's over 2,500 years old 🏛️🔥 Would you rather face the Labyrinth or the arena?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#hungergames",
+            "#greekmythology",
+            "#history",
+            "#learnontiktok"
+          ]
+        }
+      }
+    },
+    {
       "id": "2026-12-10-1",
       "date": "2026-12-10",
       "slot": 1,
@@ -735,5 +805,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-07T05:55:22+00:00"
+  "updatedAt": "2026-12-07T14:29:41+00:00"
 }

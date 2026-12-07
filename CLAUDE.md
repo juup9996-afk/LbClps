@@ -252,7 +252,9 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
 
 - **Figuren** (`generator/player/actors.js`): `cow` (`holstein`, `brown`), `person` (`a`–`e`, verschiedene Haut-/Haarfarben),
   `planet` (`mercury`, `moon`, `earth`, `mars`, `venus`, `jupiter`, `neptune`), `sun`,
-  `bird` (`blue`, `teal`, `red`; fliegt mit `motion: "float"` + `moves`, sitzt mit `flap: 0`, `flapSpeed` = Flügeltempo).
+  `bird` (`blue`, `teal`, `red`; fliegt mit `motion: "float"` + `moves`, sitzt mit `flap: 0`, `flapSpeed` = Flügeltempo),
+  `maze` (Labyrinth von oben, Mitte frei für ein Icon wie `emoji:🐂`; `trail: {at, dur}` zeichnet einen goldenen Faden
+  vom Eingang bis zur Mitte – Beispiel `content/2026-12-09-1`).
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),
   `scale`, `face: "left"`, `from: "left"|"right"` + `enter` + `walk` (Sekunden) = läuft herein,
@@ -289,7 +291,7 @@ oder Emoji als `"emoji:🐙"` (wird automatisch blau eingefärbt).
 | `hook` | `visual`, `title`, `subtitle?`, `titleSize?` (`md`/`sm`) | Einstieg mit großem Icon im Ring |
 | `text` | `text`, `visual?`, `sub?`, `size?` | Aussage-Karte |
 | `counter` | `value`, `from?`, `decimals?`, `prefix?`, `suffix?`, `label`, `visual?`, `sub?` | hochzählende Zahl |
-| `icons` | `visual`/`visuals[]`, `count`, `steps:[{highlight:[i], label, sentence?}]` | Icon-Raster, Schritt für Schritt hervorheben |
+| `icons` | `visual`/`visuals[]`, `count`, `cols?` (Icons pro Reihe), `steps:[{highlight:[i], label, sentence?}]` | Icon-Raster, Schritt für Schritt hervorheben |
 | `compare` | `title?`, `items:[{label, value, visual?, unit?, display?, dim?}]`, `sync?` | Balkenvergleich |
 | `scale` | `title?`, `items:[{label, value, visual?, sub?}]`, `mode?` (`area`/`diameter`) | Größenvergleich mit Kreisen |
 | `timeline` | `title?`, `items:[{label, sub?, value?}]`, `spans:[{from, to, label, sentence?}]`, `sync?` | Zeitstrahl (mit `value` proportional) |
