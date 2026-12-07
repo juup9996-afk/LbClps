@@ -327,8 +327,15 @@
       const W = 1000, H = p.height || 760, G = p.ground ?? 0.9;
       const st = h('div', 'stage'); st.style.width = W + 'px'; st.style.height = H + 'px';
       const T = v => v == null ? null : typeof v === 'object' ? at(p, v.sentence || 0, d, 0) + (v.plus || 0) : v;
-      if (p.groundLine ?? (p.actors || []).some(a => !a.orbit && (a.anchor || (a.actor && window.ACTORS?.[a.actor]?.().anchor) || (a.visual ? 'center' : 'bottom')) === 'bottom')) {
-        const g = h('div', 'stage-ground'); g.style.top = G * H + 'px'; st.appendChild(g);
+      // land: filled ground below the horizon – hides actors with `behind: true` (a setting/rising sun, a ship below the horizon)
+      if (p.land) {
+        const craters = [[90, 40, 70, 16], [300, 96, 110, 22], [560, 34, 60, 12], [760, 110, 130, 26], [930, 56, 64, 14], [180, 170, 90, 18], [470, 200, 120, 24]];
+        const lh = H - G * H, land = h('div', 'stage-land' + (typeof p.land === 'string' ? ' ' + p.land : ''),
+          `<svg width="${W}" height="${lh}" viewBox="0 0 ${W} ${lh}">${craters.filter(c => c[1] < lh - 10).map(([cx, cy, rx, ry]) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>`).join('')}</svg>`);
+        land.style.top = G * H + 'px'; land.style.height = lh + 'px'; st.appendChild(land);
+      }
+      if (p.land || (p.groundLine ?? (p.actors || []).some(a => !a.orbit && (a.anchor || (a.actor && window.ACTORS?.[a.actor]?.().anchor) || (a.visual ? 'center' : 'bottom')) === 'bottom'))) {
+        const g = h('div', 'stage-ground'); g.style.top = G * H + 'px'; if (p.land) g.style.zIndex = 2; st.appendChild(g);
       }
       const under = h('div', 'stage-under'); st.appendChild(under);
       const fxLayer = h('div', 'stage-fx'); st.appendChild(fxLayer);
@@ -348,7 +355,8 @@
         el.style.transformOrigin = anchor === 'center' ? '50% 50%' : '50% 100%';
         if (def.node) el.appendChild(def.node);
         if (shadow) st.append(shadow); if (ring) st.append(ring); st.append(el);
-        if (a.z != null) el.style.zIndex = a.z;
+        if (a.z != null) el.style.zIndex = a.z; else if (p.land) el.style.zIndex = a.behind ? 0 : 3;
+        if (p.land && shadow) shadow.style.zIndex = 2; if (p.land && ring) ring.style.zIndex = 2;
         const parts = {}; el.querySelectorAll('[data-part]').forEach(g => { parts[g.dataset.part] = g; });
         if (a.marker) ['marker', 'marker2'].forEach(k => parts[k] && (parts[k].style.display = ''));
         const x0 = a.from === 'left' ? -def.w * s * 0.6 : a.from === 'right' ? W + def.w * s * 0.6 : x1;
@@ -357,7 +365,7 @@
           flip: a.face === 'left' ? -1 : 1, ph: i * 1.37 + (a.phase || 0), waves: list(a.wave).map(w => ({ t0: T(w.at ?? w) ?? 0, dur: w.dur || 1.8 })),
           points: list(a.point).map(w => ({ t0: T(w.at) ?? 0, dur: w.dur || 99, side: w.side || 'left' })) };
       }).filter(Boolean);
-      const labels = (p.labels || []).map(l => { const e = h('div', 'stage-label', `<span>${fmt(l.text)}</span>`); e.style.left = l.x * W + 'px'; e.style.top = l.y * H + 'px'; st.appendChild(e); return { l, e }; });
+      const labels = (p.labels || []).map(l => { const e = h('div', 'stage-label', `<span>${fmt(l.text)}</span>`); e.style.left = l.x * W + 'px'; e.style.top = l.y * H + 'px'; if (p.land) e.style.zIndex = 6; st.appendChild(e); return { l, e }; });
       const heartSvg = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.7 1.2 5.2 3 1.5-1.8 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>';
       const fx = (p.fx || []).map(f => {
         if (f.type === 'hearts' || f.type === 'particles') {

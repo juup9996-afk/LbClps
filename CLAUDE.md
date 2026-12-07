@@ -262,6 +262,8 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   `rotate` (Sekunden pro Umdrehung der Planeten-Oberfläche) + `marker: true` (Fähnchen macht die Drehung sichtbar),
   `wave: {at, dur?}` / `point: {at, side: "left"|"right", dur?}` (Person), `nuzzle: {at, dx, tilt}` + `restless` (Tiere),
   `highlight: <Zeit>` (Leuchtring), `exit: <Zeit>` (ausblenden), `z` (Ebene), `phase` (Versatz der Leerlauf-Bewegung).
+- **Horizont (`land`):** gefüllter Boden unter `ground`; Figuren mit `behind: true` verschwinden dahinter – z. B. Sonne
+  geht auf/unter (`y` unterhalb des Bodens starten, mit `moves` hoch/runter; Beispiel `content/2026-12-08-2`, Szene 3).
 - **Effekte (`fx`):** `particles` `{visual?, x, y, at, until?, every, life, spread, size, rise, fall: true}` (ohne `visual`
   = Herzchen; Schnee, Funken, Blasen …), `beam` `{x1, y1, x2, y2, at, dur, repeat (Pause), tone: "sun"|"hot"}`
   (Licht, Nervensignal, Schall …), `ring` `{cx, cy, r, ry?, at, tone?}` (gestrichelte Umlaufbahn/Umriss, liegt hinten),
@@ -294,7 +296,7 @@ oder Emoji als `"emoji:🐙"` (wird automatisch blau eingefärbt).
 | `split` | `left/right:{visual, title, sub}`, `verdict?` (`left`/`right`), `verdictSentence?`, `vs?` | Gegenüberstellung |
 | `list` | `title?`, `items:[{visual?, text}]`, `sync?` | Aufzählung |
 | `photo` | `image` (Pfad relativ zum Skript, z. B. `img/auto.jpg`), `credit`, `title?`, `sub?`, `height?` (Bildhöhe px, Standard 620, max. ≈ 680 mit Titel), `pos?` (CSS `object-position`), `zoom?` (Standard 0.08), `focus?: {x, y, r, label?, sentence?, labelAbove?}` (x/y = Anteil 0–1 im Bild, r = Radius px) | Echtes Foto mit Markierung + Bildnachweis |
-| `stage` | `title?`, `titleSize?`, `height?` (px, Standard 760), `ground?` (0–1, Bodenlinie, Standard 0.9), `groundLine?`, `actors:[…]`, `labels?:[{x, y, text, at?, until?}]`, `fx?:[…]` | 2D-Bühne mit animierten Figuren – Details unten |
+| `stage` | `title?`, `titleSize?`, `height?` (px, Standard 760), `ground?` (0–1, Bodenlinie, Standard 0.9), `groundLine?`, `land?` (`true` = Kraterboden, `"earth"` = glatt), `actors:[…]`, `labels?:[{x, y, text, at?, until?}]`, `fx?:[…]` | 2D-Bühne mit animierten Figuren – Details unten |
 | `outro` | `title`, `sub?`, `cta`, `visual?` | Abschluss mit Folgen-Button |
 
 `sync: true` / `sentence: n` = Element erscheint genau, wenn Satz n der Szene gesprochen wird.

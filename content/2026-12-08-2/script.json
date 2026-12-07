@@ -1,0 +1,235 @@
+{
+  "id": "2026-12-08-2",
+  "date": "2026-12-07",
+  "slot": 1,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Auf dem Merkur dauert ein Tag zwei Jahre",
+    "en": "On Mercury, one day lasts two years"
+  },
+  "category": {
+    "de": "Weltall",
+    "en": "Space"
+  },
+  "summary": {
+    "de": "Der Merkur umrundet die Sonne in 88 Erdtagen, dreht sich aber so, dass von einem Sonnenaufgang zum nächsten 176 Erdtage vergehen – zwei Merkurjahre. Nahe der Sonne wird er so schnell, dass die Sonne an manchen Orten kurz aufgeht, stehen bleibt, zurücksinkt und wieder aufgeht.",
+    "en": "Mercury orbits the Sun in 88 Earth days, but from one sunrise to the next takes 176 Earth days – two Mercury years. Close to the Sun it speeds up so much that in some places the Sun rises a little, stops, sinks back and rises again."
+  },
+  "sources": [
+    {
+      "title": "NASA Science – Mercury: Facts",
+      "url": "https://science.nasa.gov/mercury/facts"
+    },
+    {
+      "title": "ESA – Meet Mercury (BepiColombo)",
+      "url": "https://esa.int/Our_Activities/Space_Science/BepiColombo/Meet_Mercury"
+    },
+    {
+      "title": "Britannica – Mercury: Basic astronomical data",
+      "url": "https://www.britannica.com/place/Mercury-planet/Basic-astronomical-data"
+    },
+    {
+      "title": "OpenStax Astronomy – 9.5 Mercury",
+      "url": "https://openstax.org/books/astronomy/pages/9-5-mercury"
+    }
+  ],
+  "coverAt": 2.0,
+  "post": {
+    "en": {
+      "title": "On Mercury, one day lasts two years ☀️",
+      "caption": "On Mercury, one day lasts two whole years – and sometimes the Sun rises twice ☀️🪐 Would you wait 176 days for a sunrise?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#space",
+        "#mercury",
+        "#astronomy",
+        "#learnontiktok"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "On Mercury, one day lasts *two years*"
+      },
+      "titleSize": "sm",
+      "height": 680,
+      "actors": [
+        {
+          "actor": "sun",
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 0.66
+        },
+        {
+          "actor": "planet",
+          "variant": "mercury",
+          "scale": 0.5,
+          "marker": true,
+          "rotate": 4,
+          "orbit": {
+            "cx": 0.5,
+            "cy": 0.5,
+            "r": 350,
+            "ry": 260,
+            "period": 6,
+            "start": 200
+          }
+        }
+      ],
+      "fx": [
+        {
+          "type": "ring",
+          "cx": 0.5,
+          "cy": 0.5,
+          "r": 350,
+          "ry": 260,
+          "tone": "sun"
+        }
+      ],
+      "say": {
+        "en": "Did you know that on Mercury, one day lasts two whole years?"
+      }
+    },
+    {
+      "type": "compare",
+      "sync": true,
+      "title": {
+        "en": "Measured in Earth days"
+      },
+      "items": [
+        {
+          "label": {
+            "en": "One year"
+          },
+          "value": 88,
+          "visual": "orbit",
+          "unit": {
+            "en": "days"
+          },
+          "dim": true
+        },
+        {
+          "label": {
+            "en": "Sunrise to sunrise"
+          },
+          "value": 176,
+          "visual": "sunrise",
+          "unit": {
+            "en": "days"
+          }
+        }
+      ],
+      "say": {
+        "en": "Mercury circles the Sun in just 88 Earth days. But sunrise to sunrise takes 176 days."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "The Sun goes *backwards*"
+      },
+      "height": 820,
+      "ground": 0.62,
+      "land": true,
+      "actors": [
+        {
+          "actor": "sun",
+          "behind": true,
+          "x": 0.66,
+          "y": 0.76,
+          "scale": 0.55,
+          "moves": [
+            {
+              "at": {
+                "sentence": 1,
+                "plus": 1.0
+              },
+              "y": 0.58,
+              "dur": 1.1
+            },
+            {
+              "at": {
+                "sentence": 1,
+                "plus": 2.9
+              },
+              "y": 0.67,
+              "dur": 1.0
+            },
+            {
+              "at": {
+                "sentence": 2,
+                "plus": 0.0
+              },
+              "y": 0.3,
+              "dur": 1.3
+            }
+          ]
+        },
+        {
+          "actor": "person",
+          "variant": "a",
+          "x": 0.24,
+          "scale": 0.85,
+          "point": {
+            "at": {
+              "sentence": 1,
+              "plus": 1.2
+            },
+            "side": "right"
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.86,
+          "text": {
+            "en": "Sunrise – *twice*"
+          },
+          "at": {
+            "sentence": 2,
+            "plus": 0.5
+          }
+        }
+      ],
+      "say": {
+        "en": "And it gets even stranger. In some places, the Sun rises a little, stops, and sinks back down. Then it rises again."
+      },
+      "minDuration": 8.5
+    },
+    {
+      "type": "text",
+      "visual": "gauge",
+      "size": "md",
+      "text": {
+        "en": "Near the Sun, Mercury *speeds up*"
+      },
+      "sub": {
+        "en": "For a few days, it moves around the Sun faster than it turns."
+      },
+      "say": {
+        "en": "That's because near the Sun, Mercury speeds up so much that it orbits faster than it spins."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "sunrise",
+      "title": {
+        "en": "Would *you* wait 176 days for a sunrise?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "say": {
+        "en": "Would you wait 176 days for a sunrise? Follow for new facts every day."
+      }
+    }
+  ]
+}
