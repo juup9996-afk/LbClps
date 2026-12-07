@@ -242,6 +242,22 @@ def main():
 
     failures = 0
     for vid, post in todo:
+        # a re-try of an upload that hung: ask TikTok about the old one first – it may have arrived after all
+        old = log["items"].get(vid) or {}
+        if not a.dry_run and old.get("status") in RUNNING and old.get("publishId"):
+            try:
+                s = tiktok.status(token, old["publishId"])
+                if s.get("status") in ("SEND_TO_USER_INBOX", "PUBLISH_COMPLETE"):
+                    ids = s.get("publicaly_available_post_id") or s.get("publicly_available_post_id") or []
+                    done = dict(status="inbox") if s["status"] == "SEND_TO_USER_INBOX" else dict(
+                        status="published", postId=str(ids[0]) if ids else None,
+                        url=f"https://www.tiktok.com/@{info.get('username')}/video/{ids[0]}" if ids and info.get("username") else None)
+                    write(vid, **done)
+                    print(f"✓ {vid}: früherer Upload doch angekommen ({s['status']}) – kein neuer Upload")
+                    continue
+                print(f"Früherer Upload {vid}: {s.get('status')} – lade neu hoch")
+            except Exception as e:  # noqa: BLE001
+                print("Statusabfrage fehlgeschlagen:", vid, e)
         v = videos.get(vid)
         extra = {}
         if post.get("auto"):
