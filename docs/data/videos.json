@@ -748,6 +748,68 @@
       }
     },
     {
+      "id": "2026-12-09-2",
+      "date": "2026-12-08",
+      "slot": 1,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-08T05:53:55+00:00",
+      "topic": {
+        "de": "Wasser kann gleichzeitig kochen und gefrieren",
+        "en": "Water can boil and freeze at the same time"
+      },
+      "category": {
+        "de": "Physik",
+        "en": "Physics"
+      },
+      "summary": {
+        "de": "Pumpt man die Luft aus einem Glasgefäß, beginnt Wasser schon bei Zimmertemperatur zu kochen. Das Kochen entzieht ihm Wärme – bis es gefriert, während es noch blubbert. Am Tripelpunkt (0,01 °C und nur etwa 0,6 % des normalen Luftdrucks) gibt es Eis, Wasser und Dampf gleichzeitig.",
+        "en": "Pump the air out of a glass jar and water boils even at room temperature. Boiling takes heat away – until the water freezes while it is still bubbling. At the triple point (0.01 °C and only about 0.6 % of normal air pressure) ice, liquid water and vapour exist at the same time."
+      },
+      "sources": [
+        {
+          "title": "NIST – Kelvin: present realization (triple point of water)",
+          "url": "https://www.nist.gov/si-redefinition/kelvin-present-realization"
+        },
+        {
+          "title": "NIST Journal of Research (1976) – Vapor pressure of water at its triple point",
+          "url": "https://nvlpubs.nist.gov/nistpubs/jres/80A/jresv80An3p505_A1b.pdf"
+        },
+        {
+          "title": "University of Oregon Physics Demos – Cold boiling: water in a vacuum",
+          "url": "https://physdemo.uoregon.edu/index.php/Cold_Boiling--water_in_a_vacuum"
+        },
+        {
+          "title": "University of Wisconsin–Madison Physics – Freezing by evaporation",
+          "url": "https://wiki.physics.wisc.edu/facultywiki/Freezing_by_Evaporation"
+        },
+        {
+          "title": "Wikipedia – Triple point",
+          "url": "https://en.wikipedia.org/wiki/Triple_point"
+        }
+      ],
+      "coverMs": 2000,
+      "script": "content/2026-12-09-2/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-09-2/en.mp4",
+          "cover": "media/2026-12-09-2/cover-en.jpg",
+          "duration": 31.009,
+          "sizeBytes": 2899459,
+          "title": "Water can boil and freeze at the same time 🧊",
+          "caption": "Water can boil and freeze at the same time – no fire needed 🧊🫧 Would you want to see this live?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#physics",
+            "#science",
+            "#triplepoint",
+            "#learnontiktok"
+          ]
+        }
+      }
+    },
+    {
       "id": "2026-12-10-1",
       "date": "2026-12-10",
       "slot": 1,
@@ -805,5 +867,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-07T14:29:41+00:00"
+  "updatedAt": "2026-12-08T05:53:55+00:00"
 }

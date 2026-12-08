@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T14:29:50Z",
+  "updatedAt": "2026-12-08T05:54:18Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -267,7 +267,7 @@
       "id": "2026-12-09-2",
       "date": "2026-12-08",
       "slot": 1,
-      "time": "07:00",
+      "time": "06:53",
       "category": {
         "de": "Physik",
         "en": "Physics"
@@ -278,8 +278,25 @@
       },
       "facts": "Tripelpunkt: 0,01 °C und ~611 Pa (≈ 0,6 % des Luftdrucks) – Eis, Wasser und Dampf gleichzeitig; im Vakuum-Experiment sichtbar",
       "visualIdea": "Drei Icons (Schneeflocke, Tropfen, Dampf), Druck-Zähler",
-      "sources": [],
-      "status": "planned",
+      "sources": [
+        {
+          "title": "NIST – Kelvin: present realization (triple point of water)",
+          "url": "https://www.nist.gov/si-redefinition/kelvin-present-realization"
+        },
+        {
+          "title": "NIST Journal of Research (1976) – Vapor pressure of water at its triple point",
+          "url": "https://nvlpubs.nist.gov/nistpubs/jres/80A/jresv80An3p505_A1b.pdf"
+        },
+        {
+          "title": "University of Oregon Physics Demos – Cold boiling: water in a vacuum",
+          "url": "https://physdemo.uoregon.edu/index.php/Cold_Boiling--water_in_a_vacuum"
+        },
+        {
+          "title": "University of Wisconsin–Madison Physics – Freezing by evaporation",
+          "url": "https://wiki.physics.wisc.edu/facultywiki/Freezing_by_Evaporation"
+        }
+      ],
+      "status": "produced",
       "requestAt": "2026-12-05T14:03:56.403Z"
     },
     {
@@ -547,6 +564,24 @@
       "sources": [],
       "status": "planned",
       "time": "07:00"
+    },
+    {
+      "id": "2026-12-15-2b",
+      "category": {
+        "de": "Mathe",
+        "en": "Math"
+      },
+      "topic": {
+        "de": "Bei 23 Leuten haben wahrscheinlich zwei am selben Tag Geburtstag",
+        "en": "In a group of 23 people, two probably share a birthday"
+      },
+      "facts": "Geburtstagsparadoxon: ab 23 Personen > 50 % Wahrscheinlichkeit, ab 70 Personen > 99,9 % – weil man alle Paare zählt (253 Paare bei 23 Leuten)",
+      "visualIdea": "Bühne: Personen kommen herein, Verbindungslinien zwischen allen Paaren, Prozent-Zähler steigt",
+      "sources": [],
+      "status": "planned",
+      "date": "2026-12-15",
+      "slot": 2,
+      "time": "15:30"
     }
   ],
   "ideas": [

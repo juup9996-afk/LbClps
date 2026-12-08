@@ -475,6 +475,20 @@
           if (A.parts.wingL || A.parts.wingR) { const fl = (a.flap ?? 1) * 26 * Math.sin(t * (a.flapSpeed || 7) + A.ph); rot(A.parts.wingL, fl, P.wingL); rot(A.parts.wingR, -fl, P.wingR); }
           if (A.parts.rays) rot(A.parts.rays, t * (a.raySpeed ?? 10), P.rays);
           if (A.parts.trail) A.parts.trail.setAttribute('stroke-dashoffset', (1 - (a.trail ? ease.inOut(prog(t, T(a.trail.at ?? a.trail), a.trail.dur || 2.5)) : 0)).toFixed(4));
+          // jar: pump (air out + gauge down), freeze (ice fades in), boil (bubbles rise) – {at, dur} / {at, until}
+          const kp = a.pump ? ease.inOut(prog(t, T(a.pump.at ?? a.pump), a.pump.dur || 3)) : 0;
+          if (A.parts.air) A.parts.air.style.opacity = (1 - kp).toFixed(3);
+          rot(A.parts.needle, -100 * kp, P.needle);
+          if (A.parts.ice) A.parts.ice.style.opacity = (a.freeze ? ease.inOut(prog(t, T(a.freeze.at ?? a.freeze), a.freeze.dur || 2)) : 0).toFixed(3);
+          if (A.parts.bubbles) {
+            const b0 = a.boil ? T(a.boil.at ?? a.boil) : null, b1 = a.boil?.until != null ? T(a.boil.until) : 1e9;
+            A.parts.bubbles.querySelectorAll('circle').forEach((c, i) => {
+              const tt = t - (b0 ?? 1e9) - i * 0.17, per = 0.9 + (i % 3) * 0.15;
+              if (b0 == null || tt < 0 || t - i * 0.17 > b1 + per) { c.setAttribute('opacity', 0); return; }
+              const k = (tt % per) / per; c.setAttribute('transform', `translate(${(Math.sin(tt * 5 + i) * 4).toFixed(1)} ${(-k * 76).toFixed(1)})`);
+              c.setAttribute('opacity', (Math.min(1, k * 5, (1 - k) * 4)).toFixed(2));
+            });
+          }
           if (A.parts.halo) A.parts.halo.style.opacity = 0.75 + 0.25 * Math.sin(t * 2.4);
           if (A.parts.surface && A.def.surfaceW && a.rotate) {
             const turn = Math.max(0, t - (T(a.rotateAt) ?? t0)) / a.rotate;  // a.rotate = seconds per full turn

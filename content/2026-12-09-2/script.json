@@ -1,0 +1,224 @@
+{
+  "id": "2026-12-09-2",
+  "date": "2026-12-08",
+  "slot": 1,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Wasser kann gleichzeitig kochen und gefrieren",
+    "en": "Water can boil and freeze at the same time"
+  },
+  "category": {
+    "de": "Physik",
+    "en": "Physics"
+  },
+  "summary": {
+    "de": "Pumpt man die Luft aus einem Glasgefäß, beginnt Wasser schon bei Zimmertemperatur zu kochen. Das Kochen entzieht ihm Wärme – bis es gefriert, während es noch blubbert. Am Tripelpunkt (0,01 °C und nur etwa 0,6 % des normalen Luftdrucks) gibt es Eis, Wasser und Dampf gleichzeitig.",
+    "en": "Pump the air out of a glass jar and water boils even at room temperature. Boiling takes heat away – until the water freezes while it is still bubbling. At the triple point (0.01 °C and only about 0.6 % of normal air pressure) ice, liquid water and vapour exist at the same time."
+  },
+  "sources": [
+    {
+      "title": "NIST – Kelvin: present realization (triple point of water)",
+      "url": "https://www.nist.gov/si-redefinition/kelvin-present-realization"
+    },
+    {
+      "title": "NIST Journal of Research (1976) – Vapor pressure of water at its triple point",
+      "url": "https://nvlpubs.nist.gov/nistpubs/jres/80A/jresv80An3p505_A1b.pdf"
+    },
+    {
+      "title": "University of Oregon Physics Demos – Cold boiling: water in a vacuum",
+      "url": "https://physdemo.uoregon.edu/index.php/Cold_Boiling--water_in_a_vacuum"
+    },
+    {
+      "title": "University of Wisconsin–Madison Physics – Freezing by evaporation",
+      "url": "https://wiki.physics.wisc.edu/facultywiki/Freezing_by_Evaporation"
+    },
+    {
+      "title": "Wikipedia – Triple point",
+      "url": "https://en.wikipedia.org/wiki/Triple_point"
+    }
+  ],
+  "coverAt": 2.0,
+  "post": {
+    "en": {
+      "title": "Water can boil and freeze at the same time 🧊",
+      "caption": "Water can boil and freeze at the same time – no fire needed 🧊🫧 Would you want to see this live?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#physics",
+        "#science",
+        "#triplepoint",
+        "#learnontiktok"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "Water can *boil* and *freeze* at once"
+      },
+      "titleSize": "sm",
+      "height": 720,
+      "ground": 0.98,
+      "actors": [
+        {
+          "actor": "jar",
+          "x": 0.5,
+          "scale": 1.5,
+          "pump": {
+            "at": 0,
+            "dur": 0.01
+          },
+          "boil": 0.2,
+          "freeze": {
+            "at": 0.9,
+            "dur": 1.3
+          }
+        }
+      ],
+      "say": {
+        "en": "Did you know that water can boil and freeze at the same time?"
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Pump the *air* out"
+      },
+      "height": 800,
+      "ground": 0.97,
+      "actors": [
+        {
+          "actor": "jar",
+          "x": 0.5,
+          "scale": 1.45,
+          "pump": {
+            "at": {
+              "sentence": 0,
+              "plus": 0.4
+            },
+            "dur": 2.4
+          },
+          "boil": {
+            "sentence": 0,
+            "plus": 2.4
+          },
+          "freeze": {
+            "at": {
+              "sentence": 2,
+              "plus": 1.2
+            },
+            "dur": 1.6
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.04,
+          "text": {
+            "en": "Room temperature – *boiling*"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 2.6
+          },
+          "until": {
+            "sentence": 2,
+            "plus": 1.0
+          }
+        },
+        {
+          "x": 0.5,
+          "y": 0.04,
+          "text": {
+            "en": "*Freezing* – still boiling"
+          },
+          "at": {
+            "sentence": 2,
+            "plus": 1.6
+          }
+        }
+      ],
+      "say": {
+        "en": "Pump the air out of a jar, and the water starts to boil, even at room temperature. Boiling steals heat. So it cools down until it freezes, still bubbling."
+      }
+    },
+    {
+      "type": "compare",
+      "title": {
+        "en": "Only at *0.01 °C* – and almost no air"
+      },
+      "items": [
+        {
+          "label": {
+            "en": "Normal air pressure"
+          },
+          "value": 100,
+          "display": "100 %",
+          "visual": "wind",
+          "dim": true
+        },
+        {
+          "label": {
+            "en": "Triple point"
+          },
+          "value": 0.6,
+          "display": "0.6 %",
+          "visual": "snowflake"
+        }
+      ],
+      "say": {
+        "en": "It happens at {0.01|zero point zero one} degrees Celsius, with less than one percent of normal air pressure."
+      }
+    },
+    {
+      "type": "list",
+      "sync": true,
+      "title": {
+        "en": "The *triple point*"
+      },
+      "items": [
+        {
+          "visual": "snowflake",
+          "text": {
+            "en": "Ice"
+          }
+        },
+        {
+          "visual": "droplet",
+          "text": {
+            "en": "Water"
+          }
+        },
+        {
+          "visual": "cloud",
+          "text": {
+            "en": "Steam"
+          }
+        }
+      ],
+      "say": {
+        "en": "Ice. Water. Steam. All three at once – it's called the triple point."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "snowflake",
+      "title": {
+        "en": "Would *you* want to see this live?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "say": {
+        "en": "Would you want to see this live? Follow for new facts every day."
+      }
+    }
+  ]
+}

@@ -217,5 +217,43 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, sun, person, bird, maze };
+
+  /* ---------- jar: vacuum bell jar with a beaker of water + pump. Parts: air (dots – fade out with `pump`),
+     needle (pressure gauge, turns down with `pump`), bubbles (rise with `boil`), ice (fades in with `freeze`) ---------- */
+  function jar() {
+    const air = [[80, 90], [130, 70], [205, 62], [262, 84], [300, 130], [92, 150], [160, 120], [236, 132], [284, 196],
+      [70, 214], [118, 196], [300, 252], [74, 280], [292, 320], [196, 188]]
+      .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" fill="#86aef0" opacity=".75"/>`).join('');
+    const bub = [[140, 9], [162, 6], [184, 8], [205, 5], [226, 9], [150, 5], [196, 7], [236, 6], [172, 5], [214, 7]]
+      .map(([x, r]) => `<circle cx="${x}" cy="378" r="${r}" fill="#dcecff" fill-opacity=".25" stroke="#eaf4ff" stroke-width="3" opacity="0"/>`).join('');
+    const crystal = (x, y, s) => `<path d="M${x} ${y - s} V${y + s} M${x - s * .87} ${y - s / 2} L${x + s * .87} ${y + s / 2} M${x - s * .87} ${y + s / 2} L${x + s * .87} ${y - s / 2}" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>`;
+    return { w: 460, h: 440, pivots: { needle: [412, 336] },
+      svg: `<svg viewBox="0 0 460 440" width="460" height="440" overflow="visible">
+        <rect x="16" y="392" width="338" height="30" rx="9" fill="#2a4a8a" stroke="${O}" stroke-width="5"/>
+        <path d="M354 407 H376" stroke="${O}" stroke-width="16" stroke-linecap="round"/><path d="M354 407 H376" stroke="#6f86b8" stroke-width="8" stroke-linecap="round"/>
+        <rect x="372" y="300" width="80" height="122" rx="12" fill="#1d3166" stroke="${O}" stroke-width="5"/>
+        <circle cx="412" cy="336" r="26" fill="#0f1d40" stroke="#86aef0" stroke-width="4"/>
+        <path d="M394 346 A20 20 0 0 1 430 346" fill="none" stroke="#2f4f8f" stroke-width="3"/>
+        <g data-part="needle"><path d="M412 336 L432 318" stroke="#ffc94d" stroke-width="5" stroke-linecap="round"/></g>
+        <circle cx="412" cy="336" r="5" fill="#ffc94d"/>
+        <rect x="390" y="376" width="44" height="30" rx="6" fill="#13224a" stroke="#86aef0" stroke-width="3"/>
+        <path d="M120 250 V378 Q120 392 134 392 H236 Q250 392 250 378 V250" fill="#13224a" fill-opacity=".55" stroke="${O}" stroke-width="10"/>
+        <path d="M126 300 H244 V378 Q244 386 236 386 H134 Q126 386 126 378 Z" fill="#3d8bff"/>
+        <path d="M126 300 H244" stroke="#9cc6ff" stroke-width="5"/>
+        <g data-part="bubbles">${bub}</g>
+        <g data-part="ice" opacity="0">
+          <path d="M126 286 H244 V322 Q214 330 185 322 Q156 314 126 324 Z" fill="#dff1ff" stroke="#ffffff" stroke-width="3"/>
+          <path d="M140 296 L152 312 M196 292 L206 308 M226 298 L232 314" stroke="#9cc6ff" stroke-width="3" stroke-linecap="round"/>
+          ${crystal(160, 262, 12)}${crystal(214, 248, 10)}
+        </g>
+        <path d="M120 250 V378 Q120 392 134 392 H236 Q250 392 250 378 V250" fill="none" stroke="#86aef0" stroke-width="5"/>
+        <g data-part="air">${air}</g>
+        <path d="M46 392 V176 A139 139 0 0 1 324 176 V392" fill="#86aef0" fill-opacity=".1" stroke="${O}" stroke-width="12"/>
+        <path d="M46 392 V176 A139 139 0 0 1 324 176 V392" fill="none" stroke="#9cc0f5" stroke-width="6"/>
+        <path d="M78 330 V180 A108 108 0 0 1 132 86" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="9" stroke-linecap="round"/>
+        <rect x="170" y="22" width="30" height="20" rx="6" fill="#2a4a8a" stroke="${O}" stroke-width="5"/>
+      </svg>` };
+  }
+
+  return { cow, planet, sun, person, bird, maze, jar };
 })();

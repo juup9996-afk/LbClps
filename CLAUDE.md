@@ -255,6 +255,8 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   `bird` (`blue`, `teal`, `red`; fliegt mit `motion: "float"` + `moves`, sitzt mit `flap: 0`, `flapSpeed` = Flügeltempo),
   `maze` (Labyrinth von oben, Mitte frei für ein Icon wie `emoji:🐂`; `trail: {at, dur}` zeichnet einen goldenen Faden
   vom Eingang bis zur Mitte – Beispiel `content/2026-12-09-1`).
+  `jar` (Vakuum-Glasglocke mit Wasserglas + Pumpe; `pump: {at, dur}` = Luftpunkte verschwinden, Zeiger fällt,
+  `boil: <Zeit> | {at, until}` = Blasen steigen, `freeze: {at, dur}` = Eisschicht erscheint – Beispiel `content/2026-12-09-2`).
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),
   `scale`, `face: "left"`, `from: "left"|"right"` + `enter` + `walk` (Sekunden) = läuft herein,
