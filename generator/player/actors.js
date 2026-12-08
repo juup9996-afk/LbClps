@@ -255,5 +255,49 @@ window.ACTORS = (() => {
       </svg>` };
   }
 
-  return { cow, planet, sun, person, bird, maze, jar };
+  /* ---------- pterosaur: flying reptile, side view facing right, wings up. Parts: wingL (near wing) + wingF (far wing)
+     flap together (`flap`, `flapSpeed` like the bird), head (nod), finger (the long wing finger – shown brighter with
+     `finger: <time>`). Variants: teal, blue, sand ---------- */
+  const PTERO = {
+    teal: { body: '#2bb3a3', belly: '#bff3e8', wing: '#3d8bff', far: '#2559b8', crest: '#ff8a3d', beak: '#f6d27a' },
+    blue: { body: '#4c7fe0', belly: '#d6e4ff', wing: '#22c3a6', far: '#14806f', crest: '#ffc94d', beak: '#f6d27a' },
+    sand: { body: '#c99a5b', belly: '#f6e3c4', wing: '#d97a3a', far: '#9c5424', crest: '#3d8bff', beak: '#f6e3c4' },
+  };
+  function pterosaur(variant) {
+    const c = PTERO[variant] || PTERO.teal;
+    return {
+      w: 440, h: 250,
+      pivots: { wingL: [236, 152], wingF: [222, 150], head: [300, 128], body: [210, 170] },
+      svg: `<svg viewBox="0 0 440 250" width="440" height="250" overflow="visible">
+        <g data-part="wingF"><path d="M226 148 L 200 96 L 156 66 L 70 34 C 98 78, 136 122, 172 168 Z" fill="${c.far}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/></g>
+        <path d="M162 186 C 148 200, 132 210, 116 214 M176 188 C 166 204, 152 218, 138 224" fill="none" stroke="${O}" stroke-width="12" stroke-linecap="round"/>
+        <path d="M162 186 C 148 200, 132 210, 116 214 M176 188 C 166 204, 152 218, 138 224" fill="none" stroke="${c.body}" stroke-width="5" stroke-linecap="round"/>
+        <path d="M262 158 C 284 148, 296 138, 306 124" fill="none" stroke="${O}" stroke-width="30" stroke-linecap="round"/>
+        <path d="M262 158 C 284 148, 296 138, 306 124" fill="none" stroke="${c.body}" stroke-width="20" stroke-linecap="round"/>
+        <g data-part="body">
+          <path d="M138 174 C 146 152, 196 142, 246 146 C 278 150, 292 164, 284 178 C 270 196, 204 200, 164 192 C 148 188, 136 182, 138 174 Z" fill="${c.body}" stroke="${O}" stroke-width="5"/>
+          <path d="M170 186 C 206 192, 252 190, 276 178 C 262 186, 214 194, 170 186 Z" fill="${c.belly}"/>
+          <path d="M142 172 L 112 168 L 140 180 Z" fill="${c.body}" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+        </g>
+        <g data-part="head">
+          <path d="M298 108 C 282 82, 258 62, 228 52 C 254 82, 276 104, 292 122 Z" fill="${c.crest}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M292 116 C 304 100, 332 98, 350 108 L 432 126 L 350 132 C 330 140, 302 138, 292 126 Z" fill="${c.body}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M350 110 L 432 126 L 350 131 Z" fill="${c.beak}" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M346 121 L 420 126" stroke="${O}" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="322" cy="114" r="7" fill="${O}"/><circle cx="324.5" cy="111.5" r="2.3" fill="#fff"/>
+        </g>
+        <g data-part="wingL">
+          <path d="M240 152 L 216 90 L 172 56 L 60 14 C 92 70, 132 124, 164 182 Z" fill="${c.wing}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M200 132 C 168 104, 130 76, 92 52 M188 160 C 160 128, 130 98, 104 74" fill="none" stroke="${O}" stroke-width="2.5" opacity=".35" stroke-linecap="round"/>
+          <path d="M240 152 L 216 90 L 172 56" fill="none" stroke="${O}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M240 152 L 216 90 L 172 56" fill="none" stroke="${c.body}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g data-part="finger"><path d="M172 56 L 60 14" fill="none" stroke="${O}" stroke-width="9" stroke-linecap="round"/>
+            <path data-part="fingerGlow" data-c="${c.body}" d="M172 56 L 60 14" fill="none" stroke="${c.body}" stroke-width="4.5" stroke-linecap="round"/></g>
+          <path d="M172 56 l 6 -16 M172 56 l 14 -8 M172 56 l 16 2" stroke="${O}" stroke-width="5" stroke-linecap="round"/>
+        </g>
+      </svg>`,
+    };
+  }
+
+  return { cow, planet, sun, person, bird, maze, jar, pterosaur };
 })();

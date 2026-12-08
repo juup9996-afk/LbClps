@@ -472,7 +472,9 @@
           for (const w of A.waves) { const k = clamp(Math.min(prog(t, w.t0, 0.35), 1 - prog(t, w.t0 + w.dur - 0.35, 0.35))); aL = lerp(aL, 145 + 18 * Math.sin((t - w.t0) * 9), k); }
           for (const w of A.points) { const k = clamp(Math.min(prog(t, w.t0, 0.4), 1 - prog(t, w.t0 + w.dur - 0.4, 0.4))); if (w.side === 'left') aL = lerp(aL, 95, k); else aR = lerp(aR, -95, k); }
           rot(A.parts.armL, aL, P.armL); rot(A.parts.armR, aR, P.armR);
-          if (A.parts.wingL || A.parts.wingR) { const fl = (a.flap ?? 1) * 26 * Math.sin(t * (a.flapSpeed || 7) + A.ph); rot(A.parts.wingL, fl, P.wingL); rot(A.parts.wingR, -fl, P.wingR); }
+          if (A.parts.wingL || A.parts.wingR) { const fl = (a.flap ?? 1) * 26 * Math.sin(t * (a.flapSpeed || 7) + A.ph); rot(A.parts.wingL, fl, P.wingL); rot(A.parts.wingR, -fl, P.wingR); rot(A.parts.wingF, fl * 0.85, P.wingF); }
+          // pterosaur: `finger: <time>` makes the long wing finger glow gold
+          if (A.parts.fingerGlow) { const kf = a.finger != null ? clamp(prog(t, T(a.finger), 0.5)) : 0; A.parts.fingerGlow.setAttribute('stroke', kf > 0.01 ? '#ffc94d' : A.parts.fingerGlow.dataset.c); A.parts.fingerGlow.setAttribute('stroke-width', (4.5 + 3 * kf).toFixed(2)); }
           if (A.parts.rays) rot(A.parts.rays, t * (a.raySpeed ?? 10), P.rays);
           if (A.parts.trail) A.parts.trail.setAttribute('stroke-dashoffset', (1 - (a.trail ? ease.inOut(prog(t, T(a.trail.at ?? a.trail), a.trail.dur || 2.5)) : 0)).toFixed(4));
           // jar: pump (air out + gauge down), freeze (ice fades in), boil (bubbles rise) – {at, dur} / {at, until}

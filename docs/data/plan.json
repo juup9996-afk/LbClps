@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T05:54:18Z",
+  "updatedAt": "2026-12-08T14:26:11Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -303,7 +303,7 @@
       "id": "2026-12-10-2",
       "date": "2026-12-08",
       "slot": 2,
-      "time": "15:30",
+      "time": "15:25",
       "category": {
         "de": "Tiere",
         "en": "Animals"
@@ -314,8 +314,25 @@
       },
       "facts": "Flugsaurier (Pterosaurier) sind keine Dinosaurier; Pterodactylus selbst nur ~1 m Spannweite; Quetzalcoatlus ~10–11 m Spannweite, stehend so hoch wie eine Giraffe (NHM, Smithsonian prüfen). Das virale Video nicht als echt darstellen. Trend-Hashtag: #pterodactyl",
       "visualIdea": "Größenvergleich Kreise/Balken: Mensch, Pterodactylus, Quetzalcoatlus, Kleinflugzeug",
-      "sources": [],
-      "status": "planned",
+      "sources": [
+        {
+          "title": "Natural History Museum London – The truth about pterosaurs",
+          "url": "https://www.nhm.ac.uk/discover/the-truth-about-pterosaurs.html"
+        },
+        {
+          "title": "AMNH – Not a Bird, Not a Dinosaur: What Is a Pterosaur?",
+          "url": "https://www.amnh.org/explore/news-blogs/what-is-a-pterosaur"
+        },
+        {
+          "title": "Britannica – Why are pterodactyls not dinosaurs?",
+          "url": "https://www.britannica.com/story/why-are-pterodactyls-not-dinosaurs"
+        },
+        {
+          "title": "Live Science – Pterodactyl: facts about Pterodactylus and other pterosaurs",
+          "url": "https://www.livescience.com/24071-pterodactyl-pteranodon-flying-dinosaurs.html"
+        }
+      ],
+      "status": "produced",
       "trend": "Pterodactyl-Video (Ciudad Juárez)"
     },
     {
@@ -582,6 +599,24 @@
       "date": "2026-12-15",
       "slot": 2,
       "time": "15:30"
+    },
+    {
+      "id": "2026-12-16-1",
+      "date": "2026-12-16",
+      "slot": 1,
+      "time": "07:00",
+      "category": {
+        "de": "Psychologie",
+        "en": "Psychology"
+      },
+      "topic": {
+        "de": "Dein Gehirn blendet deine eigene Nase aus",
+        "en": "Your brain hides your own nose from you"
+      },
+      "facts": "Die Nase ist ständig im Blickfeld, aber das Gehirn filtert unveränderliche Reize heraus (sensorische Anpassung / Troxler-Effekt); mit einem Auge zu wird sie sichtbar",
+      "visualIdea": "Bühne: Person, Blickfeld-Kegel mit Nase am Rand, die verblasst; Augen zu → Nase taucht auf",
+      "sources": [],
+      "status": "planned"
     }
   ],
   "ideas": [

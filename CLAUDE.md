@@ -257,6 +257,8 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   vom Eingang bis zur Mitte – Beispiel `content/2026-12-09-1`).
   `jar` (Vakuum-Glasglocke mit Wasserglas + Pumpe; `pump: {at, dur}` = Luftpunkte verschwinden, Zeiger fällt,
   `boil: <Zeit> | {at, until}` = Blasen steigen, `freeze: {at, dur}` = Eisschicht erscheint – Beispiel `content/2026-12-09-2`).
+  `pterosaur` (Flugsaurier von der Seite, `teal`/`blue`/`sand`; fliegt mit `motion: "float"` + `from`/`moves`, `flap`/`flapSpeed`
+  wie beim Vogel, `finger: <Zeit>` lässt den langen Flügelfinger golden leuchten; in der Luft `shadow: false` – Beispiel `content/2026-12-10-2`).
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),
   `scale`, `face: "left"`, `from: "left"|"right"` + `enter` + `walk` (Sekunden) = läuft herein,

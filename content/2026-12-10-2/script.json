@@ -1,0 +1,508 @@
+{
+  "id": "2026-12-10-2",
+  "date": "2026-12-08",
+  "slot": 2,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Der „Pterodactylus“ war kein Dinosaurier – und manche Flugsaurier waren so groß wie ein Flugzeug",
+    "en": "Pterodactyls weren't dinosaurs – and some were as big as a small plane"
+  },
+  "category": {
+    "de": "Tiere",
+    "en": "Animals"
+  },
+  "summary": {
+    "de": "Flugsaurier (Pterosaurier) waren keine Dinosaurier, sondern eine eigene Gruppe fliegender Reptilien – die ersten Wirbeltiere, die fliegen konnten, schon vor über 200 Millionen Jahren. Ihre Flügel hingen an einem einzigen, extrem langen Finger („Pterodactylus“ = Flügelfinger). Der erste Fund von 1784 war klein (etwa 1 m Spannweite) und wurde für ein Meerestier gehalten. Sein Verwandter Quetzalcoatlus hatte etwa 10–11 m Spannweite – so breit wie ein Kleinflugzeug – und startete wohl mit einem Sprung.",
+    "en": "Pterosaurs were not dinosaurs but a separate group of flying reptiles – the first vertebrates to fly, more than 200 million years ago. Their wings hung from one extremely long finger (“pterodactyl” = wing finger). The first find, from 1784, was small (about 1 m wingspan) and was first taken for a sea animal. Its relative Quetzalcoatlus had a wingspan of about 10–11 m – as wide as a small plane – and probably took off with a leap."
+  },
+  "sources": [
+    {
+      "title": "Natural History Museum London – The truth about pterosaurs",
+      "url": "https://www.nhm.ac.uk/discover/the-truth-about-pterosaurs.html"
+    },
+    {
+      "title": "AMNH – Not a Bird, Not a Dinosaur: What Is a Pterosaur?",
+      "url": "https://www.amnh.org/explore/news-blogs/what-is-a-pterosaur"
+    },
+    {
+      "title": "Britannica – Why are pterodactyls not dinosaurs?",
+      "url": "https://www.britannica.com/story/why-are-pterodactyls-not-dinosaurs"
+    },
+    {
+      "title": "Live Science – Pterodactyl: facts about Pterodactylus and other pterosaurs",
+      "url": "https://www.livescience.com/24071-pterodactyl-pteranodon-flying-dinosaurs.html"
+    },
+    {
+      "title": "Britannica – Quetzalcoatlus",
+      "url": "https://www.britannica.com/animal/Quetzalcoatlus"
+    },
+    {
+      "title": "UT Austin Jackson School of Geosciences – World's largest pterosaur leaped aloft to fly (2021)",
+      "url": "https://www.jsg.utexas.edu/news/2021/12/worlds-largest-pterosaur-leaped-aloft-to-fly/"
+    },
+    {
+      "title": "Britannica – Archaeopteryx",
+      "url": "https://www.britannica.com/animal/Archaeopteryx"
+    },
+    {
+      "title": "Wikipedia – Onychonycteris (early bat, ~52 million years)",
+      "url": "https://en.wikipedia.org/wiki/Onychonycteris"
+    }
+  ],
+  "coverAt": 2.2,
+  "post": {
+    "en": {
+      "title": "Pterodactyls weren't dinosaurs 🦖",
+      "caption": "Pterodactyls weren't dinosaurs – and one cousin was as wide as a small plane 🦖✈️ Would you want one flying over your town?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#pterodactyl",
+        "#dinosaurs",
+        "#paleontology",
+        "#learnontiktok"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "Pterodactyls were *not* dinosaurs"
+      },
+      "titleSize": "sm",
+      "height": 700,
+      "actors": [
+        {
+          "actor": "pterosaur",
+          "variant": "blue",
+          "scale": 0.42,
+          "x": 0.22,
+          "y": 0.34,
+          "motion": "float",
+          "flapSpeed": 6,
+          "phase": 1.2,
+          "z": 1,
+          "from": "left",
+          "enter": 0,
+          "walk": 2.2,
+          "shadow": false
+        },
+        {
+          "actor": "pterosaur",
+          "variant": "teal",
+          "scale": 1.15,
+          "x": 0.52,
+          "y": 0.86,
+          "motion": "float",
+          "flapSpeed": 4.5,
+          "from": "right",
+          "enter": 0,
+          "walk": 1.6,
+          "face": "left",
+          "moves": [
+            {
+              "at": 1.7,
+              "face": "right"
+            }
+          ],
+          "shadow": false
+        }
+      ],
+      "say": {
+        "en": "Did you know that pterodactyls weren't dinosaurs at all?"
+      }
+    },
+    {
+      "type": "split",
+      "left": {
+        "visual": "emoji:🦖",
+        "title": {
+          "en": "Dinosaurs"
+        },
+        "sub": {
+          "en": "Walked on land"
+        }
+      },
+      "right": {
+        "visual": "wind",
+        "title": {
+          "en": "Pterosaurs"
+        },
+        "sub": {
+          "en": "Flying reptiles"
+        }
+      },
+      "vs": "≠",
+      "say": {
+        "en": "They were pterosaurs, flying reptiles. Close cousins of the dinosaurs, but a separate group."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Wings on *one finger*"
+      },
+      "height": 760,
+      "ground": 0.86,
+      "actors": [
+        {
+          "actor": "pterosaur",
+          "variant": "teal",
+          "scale": 1.6,
+          "x": 0.5,
+          "flap": 0.18,
+          "flapSpeed": 2.2,
+          "motion": "float",
+          "finger": {
+            "sentence": 0,
+            "plus": 2.2
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.3,
+          "y": 0.2,
+          "text": {
+            "en": "Wing *finger*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.2
+          }
+        }
+      ],
+      "say": {
+        "en": "Their wings were skin, stretched from one super long finger. That's what pterodactyl means: wing finger."
+      }
+    },
+    {
+      "type": "compare",
+      "sync": true,
+      "title": {
+        "en": "The *first* to fly"
+      },
+      "items": [
+        {
+          "label": {
+            "en": "Pterosaurs"
+          },
+          "value": 215,
+          "display": "≈ 215",
+          "visual": "wind",
+          "unit": {
+            "en": "million years ago"
+          }
+        },
+        {
+          "label": {
+            "en": "Birds"
+          },
+          "value": 150,
+          "display": "≈ 150",
+          "visual": "bird",
+          "unit": {
+            "en": "million years ago"
+          },
+          "dim": true
+        },
+        {
+          "label": {
+            "en": "Bats"
+          },
+          "value": 50,
+          "display": "≈ 50",
+          "visual": "emoji:🦇",
+          "unit": {
+            "en": "million years ago"
+          },
+          "dim": true
+        }
+      ],
+      "say": {
+        "en": "They were the first animals with a backbone to fly, over 200 million years ago. Birds came about 150 million years ago. Bats, around 50 million."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "The first one found was *small*"
+      },
+      "height": 760,
+      "ground": 0.88,
+      "actors": [
+        {
+          "actor": "person",
+          "variant": "c",
+          "x": 0.34,
+          "scale": 0.95,
+          "point": {
+            "at": {
+              "sentence": 1,
+              "plus": 0.3
+            },
+            "side": "right"
+          }
+        },
+        {
+          "actor": "pterosaur",
+          "variant": "sand",
+          "scale": 0.42,
+          "x": 0.68,
+          "y": 0.42,
+          "motion": "float",
+          "flapSpeed": 7,
+          "from": "right",
+          "enter": 0.3,
+          "walk": 1.8,
+          "face": "left",
+          "shadow": false
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.68,
+          "y": 0.12,
+          "text": {
+            "en": "Wings ≈ *1 m*"
+          },
+          "at": {
+            "sentence": 2,
+            "plus": 0.3
+          }
+        }
+      ],
+      "say": {
+        "en": "But here's the twist. The first pterodactyl ever found, back in {1784|seventeen eighty-four}, was small. Its wings were only about one meter wide."
+      }
+    },
+    {
+      "type": "text",
+      "visual": "waves",
+      "size": "md",
+      "text": {
+        "en": "Its finder thought it was a *sea animal*"
+      },
+      "sub": {
+        "en": "…paddling with that long finger"
+      },
+      "say": {
+        "en": "And the scientist who first described it thought it was a sea animal, paddling with that long finger."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Then came a *giant*"
+      },
+      "height": 800,
+      "ground": 0.9,
+      "actors": [
+        {
+          "actor": "person",
+          "variant": "a",
+          "x": 0.82,
+          "scale": 0.32,
+          "wave": {
+            "at": {
+              "sentence": 1,
+              "plus": 0.4
+            },
+            "dur": 2.2
+          }
+        },
+        {
+          "actor": "person",
+          "variant": "d",
+          "x": 0.9,
+          "scale": 0.32
+        },
+        {
+          "actor": "pterosaur",
+          "variant": "teal",
+          "scale": 2.0,
+          "x": 0.44,
+          "y": 0.7,
+          "motion": "float",
+          "flapSpeed": 3.2,
+          "from": "left",
+          "enter": 0.2,
+          "walk": 2.4,
+          "shadow": false
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.06,
+          "text": {
+            "en": "*Quetzalcoatlus*"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 2.6
+          }
+        }
+      ],
+      "say": {
+        "en": "In Texas, scientists found its giant cousin, {Quetzalcoatlus|Quetzal-co-atlus}. Its wings were about 10 meters wide."
+      }
+    },
+    {
+      "type": "compare",
+      "title": {
+        "en": "Wingspan"
+      },
+      "items": [
+        {
+          "label": {
+            "en": "Pterodactylus"
+          },
+          "value": 1,
+          "display": "≈ 1 m",
+          "visual": "emoji:🦇",
+          "dim": true
+        },
+        {
+          "label": {
+            "en": "Your arm span"
+          },
+          "value": 1.8,
+          "display": "≈ 1.8 m",
+          "visual": "user",
+          "dim": true
+        },
+        {
+          "label": {
+            "en": "Quetzalcoatlus"
+          },
+          "value": 10.5,
+          "display": "≈ 10–11 m",
+          "visual": "wind"
+        },
+        {
+          "label": {
+            "en": "Small plane"
+          },
+          "value": 11,
+          "display": "≈ 11 m",
+          "visual": "plane"
+        }
+      ],
+      "say": {
+        "en": "That's as wide as a small plane, and more than five times your arm span."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "How did it *take off*?"
+      },
+      "height": 780,
+      "ground": 0.9,
+      "actors": [
+        {
+          "actor": "pterosaur",
+          "variant": "teal",
+          "scale": 1.25,
+          "x": 0.45,
+          "flap": 0.5,
+          "flapSpeed": 2.6,
+          "moves": [
+            {
+              "at": {
+                "sentence": 1,
+                "plus": 1.3
+              },
+              "y": 0.55,
+              "dur": 0.6,
+              "walk": false
+            },
+            {
+              "at": {
+                "sentence": 1,
+                "plus": 2.0
+              },
+              "y": 0.4,
+              "x": 0.6,
+              "dur": 2.4,
+              "walk": false
+            }
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "visual": "cloud",
+          "x": 0.45,
+          "y": 0.88,
+          "at": {
+            "sentence": 1,
+            "plus": 1.3
+          },
+          "until": {
+            "sentence": 1,
+            "plus": 1.9
+          },
+          "every": 0.08,
+          "life": 1.0,
+          "spread": 180,
+          "size": 0.8,
+          "rise": 60
+        }
+      ],
+      "say": {
+        "en": "So how did a giant like that take off? Scientists think it crouched and leaped into the air, then flapped its huge wings."
+      }
+    },
+    {
+      "type": "list",
+      "sync": true,
+      "title": {
+        "en": "Pterosaurs, in short"
+      },
+      "items": [
+        {
+          "visual": "x",
+          "text": {
+            "en": "Not dinosaurs"
+          }
+        },
+        {
+          "visual": "wind",
+          "text": {
+            "en": "First vertebrates to fly"
+          }
+        },
+        {
+          "visual": "plane",
+          "text": {
+            "en": "As wide as a plane"
+          }
+        }
+      ],
+      "say": {
+        "en": "Not dinosaurs. The first flying vertebrates. And as wide as a plane."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "wind",
+      "title": {
+        "en": "Would *you* want one flying over your town?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "say": {
+        "en": "Would you want one flying over your town? Follow for new facts every day."
+      }
+    }
+  ]
+}
