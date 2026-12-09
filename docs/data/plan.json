@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T14:28:10Z",
+  "updatedAt": "2026-12-09T16:26:48Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -376,10 +376,29 @@
       "time": "15:30"
     },
     {
-      "id": "2026-12-12-1",
+      "id": "2026-12-11-1b",
       "date": "2026-12-11",
       "slot": 1,
-      "time": "07:00",
+      "category": {
+        "de": "Tiere",
+        "en": "Animals"
+      },
+      "topic": {
+        "de": "Adeliepinguine schenken ihrer Partnerin Steine",
+        "en": "Adélie penguins give their partner stones"
+      },
+      "facts": "Männchen sammeln Kieselsteine für das Nest (hält Eier über Schmelzwasser trocken) und bringen sie der Partnerin; Steine sind knapp – Nachbarn klauen sie sich gegenseitig",
+      "visualIdea": "Bühne: Pinguin watschelt mit Stein zum Partner, Nest wächst; ein Nachbar klaut heimlich",
+      "sources": [],
+      "status": "planned",
+      "requestAt": "2026-12-09T16:26:15.921Z",
+      "time": "07:00"
+    },
+    {
+      "id": "2026-12-12-1",
+      "date": "2026-12-11",
+      "slot": 2,
+      "time": "15:30",
       "category": {
         "de": "Evolution",
         "en": "Evolution"
@@ -397,9 +416,9 @@
     },
     {
       "id": "2026-12-12-2",
-      "date": "2026-12-11",
-      "slot": 2,
-      "time": "15:30",
+      "date": "2026-12-12",
+      "slot": 1,
+      "time": "07:00",
       "category": {
         "de": "Essen",
         "en": "Food"
@@ -416,8 +435,27 @@
       "status": "planned"
     },
     {
-      "id": "2026-12-13-1",
+      "id": "2026-12-12-2b",
       "date": "2026-12-12",
+      "slot": 2,
+      "category": {
+        "de": "Weltall",
+        "en": "Space"
+      },
+      "topic": {
+        "de": "Die Erde ist Anfang Januar der Sonne am nächsten – und trotzdem ist bei uns Winter",
+        "en": "Earth is closest to the Sun in early January – yet it's winter here"
+      },
+      "facts": "Perihel Anfang Januar (~147 Mio. km), Aphel Anfang Juli (~152 Mio. km); Jahreszeiten kommen von der Achsneigung (~23,4°), nicht vom Abstand – auf der Südhalbkugel ist dann Sommer",
+      "visualIdea": "Bühne: Erde auf leicht ovaler Bahn um die Sonne, geneigte Achse, Nord-/Südhalbkugel abwechselnd beleuchtet",
+      "sources": [],
+      "status": "planned",
+      "requestAt": "2026-12-09T16:26:11.732Z",
+      "time": "15:30"
+    },
+    {
+      "id": "2026-12-13-1",
+      "date": "2026-12-13",
       "slot": 1,
       "time": "07:00",
       "category": {
@@ -437,7 +475,7 @@
     },
     {
       "id": "2026-12-13-2",
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "slot": 2,
       "time": "15:30",
       "category": {
@@ -455,7 +493,7 @@
     },
     {
       "id": "2026-12-14-1",
-      "date": "2026-12-13",
+      "date": "2026-12-14",
       "slot": 1,
       "time": "07:00",
       "category": {
@@ -473,7 +511,7 @@
     },
     {
       "id": "2026-12-14-2",
-      "date": "2026-12-13",
+      "date": "2026-12-14",
       "slot": 2,
       "time": "15:30",
       "category": {
@@ -493,7 +531,7 @@
     },
     {
       "id": "2026-12-15-1",
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "slot": 1,
       "time": "07:00",
       "category": {
@@ -513,7 +551,7 @@
     },
     {
       "id": "2026-12-15-2",
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "slot": 2,
       "time": "15:30",
       "category": {
@@ -531,7 +569,7 @@
     },
     {
       "id": "2026-12-15-1b",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "slot": 1,
       "category": {
         "de": "Technik",
@@ -561,13 +599,13 @@
       "visualIdea": "Bühne: Personen kommen herein, Verbindungslinien zwischen allen Paaren, Prozent-Zähler steigt",
       "sources": [],
       "status": "planned",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "slot": 2,
       "time": "15:30"
     },
     {
       "id": "2026-12-16-1",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "slot": 1,
       "time": "07:00",
       "category": {
@@ -585,7 +623,7 @@
     },
     {
       "id": "2026-12-16-2",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "slot": 2,
       "category": {
         "de": "Tiere",
@@ -603,7 +641,7 @@
     },
     {
       "id": "2026-12-17-1",
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "slot": 1,
       "category": {
         "de": "Essen",
@@ -626,9 +664,9 @@
     "Die kürzeste Kriegsdauer der Geschichte (Anglo-Sansibar-Krieg, ~38 Min.)",
     "Warum wir Gänsehaut bekommen",
     "Ameisen gesamt vs. Menschen gesamt (Biomasse)",
-    "Adeliepinguine schenken ihrer Partnerin Steine",
-    "Die Erde ist Anfang Januar der Sonne am nächsten – und trotzdem ist bei uns Winter",
-    "Erdnüsse sind gar keine Nüsse – sondern Hülsenfrüchte wie Erbsen"
+    "Erdnüsse sind gar keine Nüsse – sondern Hülsenfrüchte wie Erbsen",
+    "Seeotter halten sich beim Schlafen an den Pfoten, damit sie nicht wegtreiben",
+    "Eine Schäfchenwolke wiegt so viel wie rund 100 Elefanten"
   ],
   "trendsAt": "2026-12-06T09:42:52.050Z",
   "ideasDoneAt": "2026-12-06T19:28:40.825Z"
