@@ -35,3 +35,6 @@ Neue Regeln unten anhängen: `- (Datum) Regel – Anlass`.
 - (06.12.2026) Videos aus lauter Zahlen + Balken wirken langweilig (Feedback GTA-Video: „Fakt langweilig“, „Animation“):
   den stärksten Vergleich **zeigen** statt nur nennen (Menschenmenge mit Controllern über den Köpfen, Geldregen,
   startende Rakete) – Balken/Zähler nur dazwischen.
+- (09.12.2026) Besitzer will ausdrücklich, dass die Videos **aktiv nach der Statistik angepasst** werden („sollst du gerne
+  machen“): bei jedem Lauf Themenwahl, Hook und Visualisierung an den stärksten Videos ausrichten, Tendenzen sofort beim
+  Planen nutzen (feste Regel erst ab ≥ 6 vergleichbaren Videos, s. CLAUDE.md 2b) und im Reiter „Analyse“ zeigen, was sich ändert.
