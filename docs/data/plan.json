@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T14:26:11Z",
+  "updatedAt": "2026-12-09T05:52:41Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -339,7 +339,7 @@
       "id": "2026-12-11-1",
       "date": "2026-12-09",
       "slot": 1,
-      "time": "07:00",
+      "time": "06:52",
       "category": {
         "de": "Weltall",
         "en": "Space"
@@ -350,8 +350,25 @@
       },
       "facts": "Licht braucht ~8 Min. 20 s von der Sonnenoberfläche zur Erde; die Energie aus dem Kern braucht davor Zehntausende Jahre bis zur Oberfläche (Schätzungen schwanken stark)",
       "visualIdea": "Zeitstrahl Kern → Oberfläche → Erde, Counter 8:20",
-      "sources": [],
-      "status": "planned",
+      "sources": [
+        {
+          "title": "Smithsonian NASM – How long does it take light from the Sun to get to Earth?",
+          "url": "https://howthingsfly.si.edu/ask-an-explainer/how-long-does-it-take-light-sun-get-earth"
+        },
+        {
+          "title": "UCAR Center for Science Education – Energy from the Sun",
+          "url": "https://scied.ucar.edu/learning-zone/earth-system/energy-from-sun"
+        },
+        {
+          "title": "Astronomy Magazine – How long would it take to feel the absence of the Sun's gravity?",
+          "url": "https://www.astronomy.com/science/if-the-sun-suddenly-disappeared-it-would-take-about-eight-minutes-for-earth-to-become-dark-due-to-the-speed-of-light-how-long-would-it-take-to-feel-the-absence-of-the-suns-gravity/"
+        },
+        {
+          "title": "Mitalas & Sills (1992), On the Photon Diffusion Time Scale for the Sun – ApJ 401",
+          "url": "https://ui.adsabs.harvard.edu/abs/1992ApJ...401..759M/abstract"
+        }
+      ],
+      "status": "produced",
       "requestAt": "2026-12-05T14:04:14.008Z"
     },
     {
@@ -617,17 +634,35 @@
       "visualIdea": "Bühne: Person, Blickfeld-Kegel mit Nase am Rand, die verblasst; Augen zu → Nase taucht auf",
       "sources": [],
       "status": "planned"
+    },
+    {
+      "id": "2026-12-16-2",
+      "date": "2026-12-16",
+      "slot": 2,
+      "category": {
+        "de": "Tiere",
+        "en": "Animals"
+      },
+      "topic": {
+        "de": "Flamingos sind nur wegen ihres Futters rosa",
+        "en": "Flamingos are only pink because of their food"
+      },
+      "facts": "Farbe aus Carotinoiden in Algen und Krebstierchen; Küken schlüpfen grau-weiß; ohne carotinoidreiches Futter verblassen sie (Zoos füttern zu); Flamingo-Kropfmilch – Eltern füttern rötliche Milch und verblassen dabei selbst",
+      "visualIdea": "Bühne: grauer Flamingo frisst Krebschen → färbt sich rosa; Küken grau; Eltern füttern Milch und werden blasser",
+      "sources": [],
+      "status": "planned",
+      "time": "15:30"
     }
   ],
   "ideas": [
     "Warum ist der Himmel blau? (Rayleigh-Streuung)",
-    "Warum Flamingos rosa sind",
     "Wie viele Bakterien in deinem Körper leben",
     "Die kürzeste Kriegsdauer der Geschichte (Anglo-Sansibar-Krieg, ~38 Min.)",
     "Warum wir Gänsehaut bekommen",
     "Ameisen gesamt vs. Menschen gesamt (Biomasse)",
     "Adeliepinguine schenken ihrer Partnerin Steine",
-    "Warum Zwiebeln uns zum Weinen bringen"
+    "Warum Zwiebeln uns zum Weinen bringen",
+    "Die Erde ist Anfang Januar der Sonne am nächsten – und trotzdem ist bei uns Winter"
   ],
   "trendsAt": "2026-12-06T09:42:52.050Z",
   "ideasDoneAt": "2026-12-06T19:28:40.825Z"

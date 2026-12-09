@@ -1,0 +1,274 @@
+{
+  "id": "2026-12-11-1",
+  "date": "2026-12-09",
+  "slot": 1,
+  "version": 1,
+  "revisionOf": null,
+  "requestAt": "2026-12-05T14:04:14.008Z",
+  "topic": {
+    "de": "Das Sonnenlicht ist über 8 Minuten alt",
+    "en": "Sunlight is over 8 minutes old"
+  },
+  "category": {
+    "de": "Weltall",
+    "en": "Space"
+  },
+  "summary": {
+    "de": "Licht braucht für die rund 150 Millionen Kilometer von der Sonnenoberfläche zur Erde etwa 8 Minuten und 20 Sekunden – verschwände die Sonne, sähen wir sie noch so lange. Die Energie in diesem Licht entsteht im Sonnenkern und braucht vorher Tausende Jahre (Schätzungen: rund 10.000 bis 170.000) bis zur Oberfläche.",
+    "en": "Light needs about 8 minutes and 20 seconds to cross the roughly 150 million kilometers from the Sun's surface to Earth – if the Sun vanished, we would still see it that long. The energy in that light is made in the core and first needs thousands of years (estimates: about 10,000 to 170,000) to reach the surface."
+  },
+  "sources": [
+    {
+      "title": "Smithsonian NASM – How long does it take light from the Sun to get to Earth?",
+      "url": "https://howthingsfly.si.edu/ask-an-explainer/how-long-does-it-take-light-sun-get-earth"
+    },
+    {
+      "title": "UCAR Center for Science Education – Energy from the Sun",
+      "url": "https://scied.ucar.edu/learning-zone/earth-system/energy-from-sun"
+    },
+    {
+      "title": "Astronomy Magazine – How long would it take to feel the absence of the Sun's gravity?",
+      "url": "https://www.astronomy.com/science/if-the-sun-suddenly-disappeared-it-would-take-about-eight-minutes-for-earth-to-become-dark-due-to-the-speed-of-light-how-long-would-it-take-to-feel-the-absence-of-the-suns-gravity/"
+    },
+    {
+      "title": "Mitalas & Sills (1992), On the Photon Diffusion Time Scale for the Sun – ApJ 401",
+      "url": "https://ui.adsabs.harvard.edu/abs/1992ApJ...401..759M/abstract"
+    },
+    {
+      "title": "ScienceAlert – The sunlight on your face took 8 minutes to reach Earth, but first it spent 170,000 years escaping the Sun",
+      "url": "https://www.sciencealert.com/the-sunlight-on-your-face-took-8-minutes-to-reach-earth-but-first-it-spent-170000-years-escaping-the-sun"
+    }
+  ],
+  "coverAt": 1.8,
+  "post": {
+    "en": {
+      "title": "Your sunlight is over 8 minutes old ☀️",
+      "caption": "The sunlight on your face left the Sun more than 8 minutes ago – and its energy is thousands of years older ☀️🌍 Did you know that?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#space",
+        "#sun",
+        "#astronomy",
+        "#learnontiktok"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "Sunlight is over *8 minutes* old"
+      },
+      "titleSize": "sm",
+      "height": 680,
+      "actors": [
+        {
+          "actor": "sun",
+          "x": 0.18,
+          "y": 0.52,
+          "scale": 0.8
+        },
+        {
+          "actor": "planet",
+          "variant": "earth",
+          "x": 0.84,
+          "y": 0.52,
+          "scale": 0.62,
+          "rotate": 8,
+          "marker": true
+        }
+      ],
+      "fx": [
+        {
+          "type": "beam",
+          "x1": 0.36,
+          "y1": 0.52,
+          "x2": 0.73,
+          "y2": 0.52,
+          "at": 0.3,
+          "dur": 1.6,
+          "repeat": 0.5,
+          "tone": "sun"
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.545,
+          "y": 0.27,
+          "text": {
+            "en": "*8 min 20 s*"
+          },
+          "at": 0.9
+        }
+      ],
+      "say": {
+        "en": "The sunlight on your face is more than eight minutes old."
+      }
+    },
+    {
+      "type": "counter",
+      "value": 150,
+      "suffix": " million",
+      "visual": "sun",
+      "label": {
+        "en": "kilometers from the Sun to *Earth*"
+      },
+      "sub": {
+        "en": "≈ 8 min 20 s, even at light speed"
+      },
+      "say": {
+        "en": "It races about 150 million kilometers to reach us. Even at light speed, that takes 8 minutes and 20 seconds."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "If the Sun *vanished*…"
+      },
+      "height": 700,
+      "actors": [
+        {
+          "actor": "sun",
+          "x": 0.18,
+          "y": 0.55,
+          "scale": 0.8,
+          "exit": {
+            "sentence": 0,
+            "plus": 0.9
+          }
+        },
+        {
+          "actor": "planet",
+          "variant": "earth",
+          "x": 0.84,
+          "y": 0.55,
+          "scale": 0.62,
+          "rotate": 8,
+          "marker": true
+        }
+      ],
+      "fx": [
+        {
+          "type": "ring",
+          "cx": 0.18,
+          "cy": 0.55,
+          "r": 120,
+          "at": {
+            "sentence": 0,
+            "plus": 1.1
+          },
+          "tone": "sun"
+        },
+        {
+          "type": "beam",
+          "x1": 0.36,
+          "y1": 0.55,
+          "x2": 0.73,
+          "y2": 0.55,
+          "at": 0.2,
+          "dur": 4.0,
+          "repeat": 0,
+          "tone": "sun"
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.18,
+          "y": 0.2,
+          "text": {
+            "en": "*Gone*"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.2
+          }
+        },
+        {
+          "x": 0.84,
+          "y": 0.2,
+          "text": {
+            "en": "Still *bright*"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 2.0
+          }
+        }
+      ],
+      "say": {
+        "en": "If the Sun vanished, we'd still see it shine for over eight minutes."
+      }
+    },
+    {
+      "type": "timeline",
+      "sync": true,
+      "title": {
+        "en": "But its *energy* is older"
+      },
+      "items": [
+        {
+          "label": {
+            "en": "Sun's core"
+          },
+          "sub": {
+            "en": "energy is made"
+          }
+        },
+        {
+          "label": {
+            "en": "Surface"
+          },
+          "sub": {
+            "en": "light escapes"
+          }
+        },
+        {
+          "label": {
+            "en": "Earth"
+          },
+          "sub": {
+            "en": "your face"
+          }
+        }
+      ],
+      "spans": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": {
+            "en": "≈ 10,000–170,000 years"
+          },
+          "sentence": 1
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": {
+            "en": "8 min 20 s"
+          },
+          "sentence": 1
+        }
+      ],
+      "say": {
+        "en": "But here's the twist. Its energy was made in the Sun's core and spent thousands of years, maybe even 170,000, getting out."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "sun",
+      "title": {
+        "en": "Did *you* know it was that old?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "say": {
+        "en": "Did you know your sunlight was that old? Follow for new facts every day."
+      }
+    }
+  ]
+}

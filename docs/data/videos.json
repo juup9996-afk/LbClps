@@ -884,6 +884,68 @@
       }
     },
     {
+      "id": "2026-12-11-1",
+      "date": "2026-12-09",
+      "slot": 1,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-09T05:52:15+00:00",
+      "topic": {
+        "de": "Das Sonnenlicht ist über 8 Minuten alt",
+        "en": "Sunlight is over 8 minutes old"
+      },
+      "category": {
+        "de": "Weltall",
+        "en": "Space"
+      },
+      "summary": {
+        "de": "Licht braucht für die rund 150 Millionen Kilometer von der Sonnenoberfläche zur Erde etwa 8 Minuten und 20 Sekunden – verschwände die Sonne, sähen wir sie noch so lange. Die Energie in diesem Licht entsteht im Sonnenkern und braucht vorher Tausende Jahre (Schätzungen: rund 10.000 bis 170.000) bis zur Oberfläche.",
+        "en": "Light needs about 8 minutes and 20 seconds to cross the roughly 150 million kilometers from the Sun's surface to Earth – if the Sun vanished, we would still see it that long. The energy in that light is made in the core and first needs thousands of years (estimates: about 10,000 to 170,000) to reach the surface."
+      },
+      "sources": [
+        {
+          "title": "Smithsonian NASM – How long does it take light from the Sun to get to Earth?",
+          "url": "https://howthingsfly.si.edu/ask-an-explainer/how-long-does-it-take-light-sun-get-earth"
+        },
+        {
+          "title": "UCAR Center for Science Education – Energy from the Sun",
+          "url": "https://scied.ucar.edu/learning-zone/earth-system/energy-from-sun"
+        },
+        {
+          "title": "Astronomy Magazine – How long would it take to feel the absence of the Sun's gravity?",
+          "url": "https://www.astronomy.com/science/if-the-sun-suddenly-disappeared-it-would-take-about-eight-minutes-for-earth-to-become-dark-due-to-the-speed-of-light-how-long-would-it-take-to-feel-the-absence-of-the-suns-gravity/"
+        },
+        {
+          "title": "Mitalas & Sills (1992), On the Photon Diffusion Time Scale for the Sun – ApJ 401",
+          "url": "https://ui.adsabs.harvard.edu/abs/1992ApJ...401..759M/abstract"
+        },
+        {
+          "title": "ScienceAlert – The sunlight on your face took 8 minutes to reach Earth, but first it spent 170,000 years escaping the Sun",
+          "url": "https://www.sciencealert.com/the-sunlight-on-your-face-took-8-minutes-to-reach-earth-but-first-it-spent-170000-years-escaping-the-sun"
+        }
+      ],
+      "coverMs": 1800,
+      "script": "content/2026-12-11-1/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-11-1/en.mp4",
+          "cover": "media/2026-12-11-1/cover-en.jpg",
+          "duration": 30.877,
+          "sizeBytes": 2945450,
+          "title": "Your sunlight is over 8 minutes old ☀️",
+          "caption": "The sunlight on your face left the Sun more than 8 minutes ago – and its energy is thousands of years older ☀️🌍 Did you know that?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#space",
+            "#sun",
+            "#astronomy",
+            "#learnontiktok"
+          ]
+        }
+      }
+    },
+    {
       "id": "2026-12-10-1",
       "date": "2026-12-10",
       "slot": 1,
@@ -941,5 +1003,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-08T14:25:57+00:00"
+  "updatedAt": "2026-12-09T05:52:15+00:00"
 }
