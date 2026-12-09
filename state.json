@@ -383,6 +383,36 @@
         "text": "The sunlight on your face left the Sun more than 8 minutes ago – and its energy is thousands of years older ☀️🌍 Did you know that?\n\n#didyouknow #facts #space #sun #astronomy #learnontiktok"
       },
       "queuedAt": "2026-12-09T15:21:47.366Z"
+    },
+    "2026-12-09-2b": {
+      "status": "queued",
+      "decidedAt": "2026-12-09T15:23:20.401Z",
+      "updatedAt": "2026-12-09T15:23:20.401Z",
+      "post": {
+        "lang": "en",
+        "description": "One teaspoon of soil can hold more living things than there are people on Earth – and over half of all species may live underground 🌱🦠 Will you look at dirt the same way?",
+        "hashtags": [
+          "#didyouknow",
+          "#facts",
+          "#nature",
+          "#soil",
+          "#science",
+          "#learnontiktok"
+        ],
+        "privacy": "PUBLIC_TO_EVERYONE",
+        "allowComments": true,
+        "allowDuet": true,
+        "allowStitch": true,
+        "aigc": true,
+        "disclose": false,
+        "yourBrand": false,
+        "branded": false,
+        "coverMs": 2200,
+        "mode": "inbox",
+        "scheduleAt": "2026-12-10T15:30:00.000Z",
+        "text": "One teaspoon of soil can hold more living things than there are people on Earth – and over half of all species may live underground 🌱🦠 Will you look at dirt the same way?\n\n#didyouknow #facts #nature #soil #science #learnontiktok"
+      },
+      "queuedAt": "2026-12-09T15:23:20.401Z"
     }
   },
   "settings": {
@@ -465,7 +495,7 @@
       "at": "2026-12-06T19:35:41.723Z"
     }
   ],
-  "updatedAt": "2026-12-09T15:22:23.288Z",
+  "updatedAt": "2026-12-09T15:23:20.807Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
