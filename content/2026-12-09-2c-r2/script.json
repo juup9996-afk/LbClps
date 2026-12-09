@@ -1,0 +1,472 @@
+{
+  "id": "2026-12-09-2c-r2",
+  "date": "2026-12-09",
+  "slot": 2,
+  "version": 2,
+  "revisionOf": "2026-12-09-2c",
+  "requestAt": "2026-12-09T16:56:09.477Z",
+  "topic": {
+    "de": "Rentiere bekommen im Winter blaue Augen",
+    "en": "Reindeer get blue eyes in winter"
+  },
+  "category": {
+    "de": "Tiere",
+    "en": "Animals"
+  },
+  "summary": {
+    "de": "Die Spiegelschicht hinter der Netzhaut (Tapetum lucidum) ist bei Rentieren im Sommer goldgelb und im dunklen Arktis-Winter tiefblau – vermutlich, weil die Pupillen dauerhaft weit sind, der Augeninnendruck steigt und die Schicht zusammengedrückt wird. Außerdem sehen Rentiere UV-Licht. Und: Männchen werfen ihr Geweih meist im Frühwinter ab, Weibchen behalten es bis zum Frühjahr – Rentiere mit Geweih an Weihnachten sind also wahrscheinlich Weibchen.",
+    "en": "The mirror layer behind the retina (tapetum lucidum) is golden in summer and deep blue in the dark Arctic winter – probably because the pupils stay wide, pressure in the eye rises and the layer gets squeezed. Reindeer can also see UV light. And males usually drop their antlers in early winter while females keep theirs until spring – so reindeer with antlers at Christmas are probably female."
+  },
+  "sources": [
+    {
+      "title": "UCL – How reindeer eyes transform in winter to give them twilight vision (2022)",
+      "url": "https://www.ucl.ac.uk/news/2022/jul/opinion-how-reindeer-eyes-transform-winter-give-them-twilight-vision"
+    },
+    {
+      "title": "National Geographic – Why are reindeer eyes golden in summer but blue in winter?",
+      "url": "https://www.nationalgeographic.com/science/article/why-are-reindeer-eyes-golden-in-summer-but-blue-in-winter"
+    },
+    {
+      "title": "Christian Science Monitor – Reindeer eyes turn blue in winter, study finds (Stokkan et al. 2013, Proc. R. Soc. B)",
+      "url": "https://www.csmonitor.com/Science/2013/1030/Reindeer-eyes-turn-blue-in-winter-study-finds"
+    },
+    {
+      "title": "Phys.org – Reindeer see a weird and wonderful world of ultraviolet light (Hogg et al. 2011)",
+      "url": "https://phys.org/news/2011-05-reindeer-weird-world-ultraviolet.pdf"
+    },
+    {
+      "title": "UWA – Reindeer vision keeps the wolf from the door",
+      "url": "https://www.news.uwa.edu.au/201105273590/international/reindeer-vision-keeps-wolf-door"
+    },
+    {
+      "title": "PBS Nature – Reindeer fact sheet",
+      "url": "https://www.pbs.org/wnet/nature/blog/reindeer-fact-sheet"
+    },
+    {
+      "title": "BBC Discover Wildlife – Why do female reindeer grow antlers?",
+      "url": "https://www.discoverwildlife.com/animal-facts/mammals/why-do-female-reindeer-grow-antlers/"
+    }
+  ],
+  "coverAt": 2.6,
+  "post": {
+    "en": {
+      "title": "Reindeer eyes turn blue in winter 🦌",
+      "caption": "Reindeer eyes switch from gold in summer to blue in winter – and they can see UV light 🦌❄️ Would you want eyes that change with the seasons?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#reindeer",
+        "#animals",
+        "#christmas",
+        "#learnontiktok"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "Reindeer eyes turn *blue* in winter"
+      },
+      "titleSize": "sm",
+      "height": 760,
+      "ground": 0.8,
+      "land": "snow",
+      "actors": [
+        {
+          "actor": "reindeer",
+          "variant": "brown",
+          "x": 0.48,
+          "y": 0.8,
+          "scale": 1.55,
+          "eyes": {
+            "from": "gold",
+            "to": "blue",
+            "at": 1.3,
+            "dur": 1.4
+          },
+          "from": "left",
+          "enter": 0,
+          "walk": 1.1
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "visual": "snowflake",
+          "x": 0.5,
+          "y": 0.02,
+          "at": 0,
+          "every": 0.22,
+          "life": 3.6,
+          "spread": 950,
+          "size": 0.32,
+          "fall": true
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.06,
+          "text": {
+            "en": "gold → *blue*"
+          },
+          "at": 1.4
+        }
+      ],
+      "say": {
+        "en": "Did you know that reindeer eyes change color, from gold in summer to deep blue in winter?"
+      }
+    },
+    {
+      "type": "split",
+      "left": {
+        "visual": "sun",
+        "title": {
+          "en": "Summer"
+        },
+        "sub": {
+          "en": "Arctic sun barely sets"
+        }
+      },
+      "right": {
+        "visual": "moon",
+        "title": {
+          "en": "Winter"
+        },
+        "sub": {
+          "en": "dark for weeks"
+        }
+      },
+      "say": {
+        "en": "In the Arctic summer, the sun barely sets. In winter, it can stay dark for weeks."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "A *mirror* behind the eye"
+      },
+      "height": 760,
+      "ground": 0.99,
+      "actors": [
+        {
+          "actor": "reindeer",
+          "variant": "brown",
+          "x": 0.36,
+          "y": 0.99,
+          "scale": 2.0,
+          "eyes": "gold",
+          "shadow": false
+        }
+      ],
+      "fx": [
+        {
+          "type": "beam",
+          "x1": 0.98,
+          "y1": 0.2,
+          "x2": 0.65,
+          "y2": 0.46,
+          "at": 0.6,
+          "dur": 0.9,
+          "repeat": 0.7,
+          "tone": "sun"
+        },
+        {
+          "type": "beam",
+          "x1": 0.65,
+          "y1": 0.46,
+          "x2": 0.98,
+          "y2": 0.62,
+          "at": {
+            "sentence": 1,
+            "plus": 0.2
+          },
+          "dur": 0.9,
+          "repeat": 0.7,
+          "tone": "sun"
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.78,
+          "y": 0.86,
+          "text": {
+            "en": "light bounces *back*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.3
+          }
+        }
+      ],
+      "say": {
+        "en": "Like cats, they have a mirror behind the eye. It bounces light back for a second look."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Winter turns it *blue*"
+      },
+      "height": 760,
+      "ground": 0.99,
+      "actors": [
+        {
+          "actor": "reindeer",
+          "variant": "brown",
+          "x": 0.36,
+          "y": 0.99,
+          "scale": 2.0,
+          "shadow": false,
+          "eyes": {
+            "from": "gold",
+            "to": "blue",
+            "at": {
+              "sentence": 1,
+              "plus": 0.6
+            },
+            "dur": 1.6
+          }
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "visual": "snowflake",
+          "x": 0.5,
+          "y": 0.02,
+          "at": 0,
+          "every": 0.25,
+          "life": 3.6,
+          "spread": 950,
+          "size": 0.3,
+          "fall": true
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.8,
+          "y": 0.86,
+          "text": {
+            "en": "pupils wide open"
+          },
+          "at": 0.4
+        }
+      ],
+      "say": {
+        "en": "In winter, their pupils stay wide open. Scientists think the pressure squeezes the mirror, and it turns blue."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "They see *ultraviolet*"
+      },
+      "height": 720,
+      "ground": 0.78,
+      "land": "snow",
+      "actors": [
+        {
+          "actor": "reindeer",
+          "variant": "brown",
+          "x": 0.3,
+          "y": 0.78,
+          "scale": 1.05,
+          "eyes": "blue",
+          "moves": [
+            {
+              "at": 0.3,
+              "x": 0.38,
+              "dur": 1.6
+            }
+          ]
+        },
+        {
+          "visual": "sprout",
+          "size": 90,
+          "x": 0.66,
+          "y": 0.86,
+          "highlight": {
+            "sentence": 1,
+            "plus": 0.2
+          }
+        },
+        {
+          "visual": "sprout",
+          "size": 76,
+          "x": 0.84,
+          "y": 0.9,
+          "highlight": {
+            "sentence": 1,
+            "plus": 0.5
+          }
+        }
+      ],
+      "fx": [
+        {
+          "type": "beam",
+          "x1": 0.5,
+          "y1": 0.4,
+          "x2": 0.66,
+          "y2": 0.84,
+          "at": {
+            "sentence": 1
+          },
+          "dur": 1.0,
+          "repeat": 0.8
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.7,
+          "y": 0.12,
+          "text": {
+            "en": "*UV* vision"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.2
+          }
+        }
+      ],
+      "say": {
+        "en": "But it gets even stranger. Reindeer can see ultraviolet light, which we can't."
+      }
+    },
+    {
+      "type": "text",
+      "visual": "eye",
+      "text": {
+        "en": "On snow, UV makes *food* and *wolves* stand out"
+      },
+      "sub": {
+        "en": "things that absorb UV look like dark spots"
+      },
+      "say": {
+        "en": "On bright snow, things that soak up UV look like dark spots. That may help them spot food and wolves."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Antlers at *Christmas*?"
+      },
+      "height": 760,
+      "ground": 0.8,
+      "land": "snow",
+      "actors": [
+        {
+          "actor": "reindeer",
+          "variant": "brown",
+          "x": 0.3,
+          "y": 0.8,
+          "scale": 0.95,
+          "eyes": "blue",
+          "shed": {
+            "sentence": 1,
+            "plus": 0.6
+          }
+        },
+        {
+          "actor": "reindeer",
+          "variant": "grey",
+          "x": 0.72,
+          "y": 0.8,
+          "scale": 0.9,
+          "face": "left",
+          "eyes": "blue",
+          "highlight": {
+            "sentence": 3,
+            "plus": 0.2
+          }
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "visual": "snowflake",
+          "x": 0.5,
+          "y": 0.02,
+          "at": 0,
+          "every": 0.3,
+          "life": 3.6,
+          "spread": 950,
+          "size": 0.28,
+          "fall": true
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.3,
+          "y": 0.9,
+          "text": {
+            "en": "male"
+          },
+          "at": {
+            "sentence": 1
+          }
+        },
+        {
+          "x": 0.72,
+          "y": 0.9,
+          "text": {
+            "en": "*female*"
+          },
+          "at": {
+            "sentence": 2
+          }
+        }
+      ],
+      "say": {
+        "en": "And at Christmas? Males usually drop their antlers in early winter. Females keep theirs until spring. So reindeer with antlers at Christmas are probably female."
+      }
+    },
+    {
+      "type": "list",
+      "sync": true,
+      "title": {
+        "en": "Built for the *dark*"
+      },
+      "items": [
+        {
+          "visual": "eye",
+          "text": {
+            "en": "Eyes turn *blue* in winter"
+          }
+        },
+        {
+          "visual": "sun-dim",
+          "text": {
+            "en": "They see *UV* light"
+          }
+        },
+        {
+          "visual": "snowflake",
+          "text": {
+            "en": "Females keep their *antlers*"
+          }
+        }
+      ],
+      "say": {
+        "en": "Blue winter eyes. UV vision. Winter antlers."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "eye",
+      "title": {
+        "en": "Would *you* want eyes that change with the seasons?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "say": {
+        "en": "Would you want eyes that change with the seasons? Follow for new facts every day."
+      }
+    }
+  ]
+}

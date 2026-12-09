@@ -38,3 +38,6 @@ Neue Regeln unten anhängen: `- (Datum) Regel – Anlass`.
 - (09.12.2026) Besitzer will ausdrücklich, dass die Videos **aktiv nach der Statistik angepasst** werden („sollst du gerne
   machen“): bei jedem Lauf Themenwahl, Hook und Visualisierung an den stärksten Videos ausrichten, Tendenzen sofort beim
   Planen nutzen (feste Regel erst ab ≥ 6 vergleichbaren Videos, s. CLAUDE.md 2b) und im Reiter „Analyse“ zeigen, was sich ändert.
+- (09.12.2026) Feedback „slow“ beim Rentier-Video (Pausen „lang“, 77 s): **zügig bleiben** – kurze Sätze, alle 5–7 s ein
+  neuer Szenen- oder Bewegungswechsel, schon im Einstieg Bewegung (Figur läuft ins Bild). Der Besitzer hat die Pausen danach auf
+  „mittel“ gestellt; lange Videos eher Richtung 62–68 s statt 75–80 s.
