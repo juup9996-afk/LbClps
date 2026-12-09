@@ -45,6 +45,12 @@ const DEFAULT_SETTINGS = {
 const postPrivacy = () => settings().posting.privacy || prefs.defaultPrivacy;
 const postUpload = () => settings().posting.upload || prefs.defaultMode;
 const DEFAULT_VOICE = { en: 'af_bella', de: 'de-kerstin-low' };  // owner's choice: voice 2 (Bella)
+/** plan source: URL string or {title, url} – never let one bad entry break the whole plan */
+function srcLink(x) {
+  const u = typeof x === 'string' ? x : x?.url || ''; let host = '';
+  try { host = new URL(u).hostname.replace('www.', ''); } catch { host = (typeof x === 'object' && x?.title) || u; }
+  return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host)}</a>` : esc(host);
+}
 function settings() {
   const st = S.state.settings || {}; const d = DEFAULT_SETTINGS;
   return {
@@ -844,7 +850,7 @@ function renderPlan(view) {
                <button class="icon-btn sm" data-move="${esc(p.id)}" title="${t('moveBtn')}" aria-label="${t('moveBtn')}">${icon('arrow-up-down', 16)}</button>`}</span>` : ''}</div>
           <h3>${esc(pickL(p.topic))}</h3>${planPostLine(p, open, plan)}
           <dl><dt>${t('planFacts')}</dt><dd>${esc(p.facts || '')}</dd><dt>${t('planVisual')}</dt><dd>${esc(p.visualIdea || '')}</dd>
-          ${(p.sources || []).length ? `<dt>${t('sources')}</dt><dd>${p.sources.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname.replace('www.', ''))}</a>`).join(', ')}</dd>` : ''}</dl>
+          ${(p.sources || []).length ? `<dt>${t('sources')}</dt><dd>${p.sources.map(srcLink).join(', ')}</dd>` : ''}</dl>
         </div></div>`; };
   const wishRow = r => {
     const planned = wishPlanned(r); const order = wishOrder(r); const w = planned && sched.find(x => x.p === planned);

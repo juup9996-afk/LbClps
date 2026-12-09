@@ -170,6 +170,7 @@ Arbeite die Schritte der Reihe nach ab. Sprache in Commits/Notizen: Deutsch.
      (die Webseite zeigt dem Besitzer Deutsch).
    - `ideas` als Ideen-Pool ergänzen (8–15 Einträge). Einträge sind Text (DE) oder Objekte wie bei „Neue Idee“ (oben);
      **vom Besitzer angefragte Ideen (Objekte mit `at`) nicht wegkürzen** – nur ältere Text-Einträge zählen zur Obergrenze.
+   - `sources` im Plan = **Liste von URL-Strings** (nicht `{title, url}` wie im Skript) – die Webseite zeigt die Domains.
    - `updatedAt` setzen.
 
 6. **Aufräumen** – Für Videos, die laut `origin/app-state:publish-log.json` seit > 14 Tagen veröffentlicht sind

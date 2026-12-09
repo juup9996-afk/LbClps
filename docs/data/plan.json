@@ -211,18 +211,9 @@
       "facts": "Sonnentag ~176 Erdtage = 2 Merkurjahre (je ~88 Tage); Sonne kann am Himmel kurz anhalten und rückwärts laufen; ~430 °C bis −180 °C. Anderer Blickwinkel als das Venus-Video",
       "visualIdea": "Umlaufbahn mit Sonnen-Icon, Zeitstrahl Tag vs. Jahr",
       "sources": [
-        {
-          "title": "NASA Science – Mercury: Facts",
-          "url": "https://science.nasa.gov/mercury/facts"
-        },
-        {
-          "title": "ESA – Meet Mercury (BepiColombo)",
-          "url": "https://esa.int/Our_Activities/Space_Science/BepiColombo/Meet_Mercury"
-        },
-        {
-          "title": "Britannica – Mercury: Basic astronomical data",
-          "url": "https://www.britannica.com/place/Mercury-planet/Basic-astronomical-data"
-        }
+        "https://science.nasa.gov/mercury/facts",
+        "https://esa.int/Our_Activities/Space_Science/BepiColombo/Meet_Mercury",
+        "https://www.britannica.com/place/Mercury-planet/Basic-astronomical-data"
       ],
       "status": "produced",
       "requestAt": "2026-12-05T14:03:42.158Z"
@@ -243,22 +234,10 @@
       "facts": "Suzanne Collins nennt den griechischen Mythos von Theseus (Athen schickt 7 junge Männer + 7 junge Frauen nach Kreta zum Minotaurus) und römische Gladiatorenkämpfe als Vorbild (Interviews, Scholastic). Trend-Hashtag: #hungergames",
       "visualIdea": "Zeitstrahl Mythos → Rom → Panem, Icon-Raster 7 + 7, Split Mythos vs. Buch",
       "sources": [
-        {
-          "title": "School Library Journal – A Killer Story: An Interview with Suzanne Collins (2008)",
-          "url": "https://slj.com/story/a-killer-story-an-interview-with-suzanne-collins-author-of-the-hunger-games"
-        },
-        {
-          "title": "Scholastic – Suzanne Collins Q&A (The Hunger Games press kit)",
-          "url": "https://www.scholastic.com/content/dam/newsroom/press-kit/hunger-games/Suzanne%20Collins%20QA%20no%20contact.pdf"
-        },
-        {
-          "title": "Britannica – Minotaur",
-          "url": "https://www.britannica.com/topic/Minotaur"
-        },
-        {
-          "title": "National Geographic – The monstrous Minotaur riveted ancient Greece and Rome",
-          "url": "https://www.nationalgeographic.com/history/history-magazine/article/minotaur-in-greek-roman-mythology"
-        }
+        "https://slj.com/story/a-killer-story-an-interview-with-suzanne-collins-author-of-the-hunger-games",
+        "https://www.scholastic.com/content/dam/newsroom/press-kit/hunger-games/Suzanne%20Collins%20QA%20no%20contact.pdf",
+        "https://www.britannica.com/topic/Minotaur",
+        "https://www.nationalgeographic.com/history/history-magazine/article/minotaur-in-greek-roman-mythology"
       ],
       "status": "produced",
       "trend": "Hunger Games"
@@ -279,22 +258,10 @@
       "facts": "Tripelpunkt: 0,01 °C und ~611 Pa (≈ 0,6 % des Luftdrucks) – Eis, Wasser und Dampf gleichzeitig; im Vakuum-Experiment sichtbar",
       "visualIdea": "Drei Icons (Schneeflocke, Tropfen, Dampf), Druck-Zähler",
       "sources": [
-        {
-          "title": "NIST – Kelvin: present realization (triple point of water)",
-          "url": "https://www.nist.gov/si-redefinition/kelvin-present-realization"
-        },
-        {
-          "title": "NIST Journal of Research (1976) – Vapor pressure of water at its triple point",
-          "url": "https://nvlpubs.nist.gov/nistpubs/jres/80A/jresv80An3p505_A1b.pdf"
-        },
-        {
-          "title": "University of Oregon Physics Demos – Cold boiling: water in a vacuum",
-          "url": "https://physdemo.uoregon.edu/index.php/Cold_Boiling--water_in_a_vacuum"
-        },
-        {
-          "title": "University of Wisconsin–Madison Physics – Freezing by evaporation",
-          "url": "https://wiki.physics.wisc.edu/facultywiki/Freezing_by_Evaporation"
-        }
+        "https://www.nist.gov/si-redefinition/kelvin-present-realization",
+        "https://nvlpubs.nist.gov/nistpubs/jres/80A/jresv80An3p505_A1b.pdf",
+        "https://physdemo.uoregon.edu/index.php/Cold_Boiling--water_in_a_vacuum",
+        "https://wiki.physics.wisc.edu/facultywiki/Freezing_by_Evaporation"
       ],
       "status": "produced",
       "requestAt": "2026-12-05T14:03:56.403Z"
@@ -315,22 +282,10 @@
       "facts": "Flugsaurier (Pterosaurier) sind keine Dinosaurier; Pterodactylus selbst nur ~1 m Spannweite; Quetzalcoatlus ~10–11 m Spannweite, stehend so hoch wie eine Giraffe (NHM, Smithsonian prüfen). Das virale Video nicht als echt darstellen. Trend-Hashtag: #pterodactyl",
       "visualIdea": "Größenvergleich Kreise/Balken: Mensch, Pterodactylus, Quetzalcoatlus, Kleinflugzeug",
       "sources": [
-        {
-          "title": "Natural History Museum London – The truth about pterosaurs",
-          "url": "https://www.nhm.ac.uk/discover/the-truth-about-pterosaurs.html"
-        },
-        {
-          "title": "AMNH – Not a Bird, Not a Dinosaur: What Is a Pterosaur?",
-          "url": "https://www.amnh.org/explore/news-blogs/what-is-a-pterosaur"
-        },
-        {
-          "title": "Britannica – Why are pterodactyls not dinosaurs?",
-          "url": "https://www.britannica.com/story/why-are-pterodactyls-not-dinosaurs"
-        },
-        {
-          "title": "Live Science – Pterodactyl: facts about Pterodactylus and other pterosaurs",
-          "url": "https://www.livescience.com/24071-pterodactyl-pteranodon-flying-dinosaurs.html"
-        }
+        "https://www.nhm.ac.uk/discover/the-truth-about-pterosaurs.html",
+        "https://www.amnh.org/explore/news-blogs/what-is-a-pterosaur",
+        "https://www.britannica.com/story/why-are-pterodactyls-not-dinosaurs",
+        "https://www.livescience.com/24071-pterodactyl-pteranodon-flying-dinosaurs.html"
       ],
       "status": "produced",
       "trend": "Pterodactyl-Video (Ciudad Juárez)"
@@ -351,22 +306,10 @@
       "facts": "Licht braucht ~8 Min. 20 s von der Sonnenoberfläche zur Erde; die Energie aus dem Kern braucht davor Zehntausende Jahre bis zur Oberfläche (Schätzungen schwanken stark)",
       "visualIdea": "Zeitstrahl Kern → Oberfläche → Erde, Counter 8:20",
       "sources": [
-        {
-          "title": "Smithsonian NASM – How long does it take light from the Sun to get to Earth?",
-          "url": "https://howthingsfly.si.edu/ask-an-explainer/how-long-does-it-take-light-sun-get-earth"
-        },
-        {
-          "title": "UCAR Center for Science Education – Energy from the Sun",
-          "url": "https://scied.ucar.edu/learning-zone/earth-system/energy-from-sun"
-        },
-        {
-          "title": "Astronomy Magazine – How long would it take to feel the absence of the Sun's gravity?",
-          "url": "https://www.astronomy.com/science/if-the-sun-suddenly-disappeared-it-would-take-about-eight-minutes-for-earth-to-become-dark-due-to-the-speed-of-light-how-long-would-it-take-to-feel-the-absence-of-the-suns-gravity/"
-        },
-        {
-          "title": "Mitalas & Sills (1992), On the Photon Diffusion Time Scale for the Sun – ApJ 401",
-          "url": "https://ui.adsabs.harvard.edu/abs/1992ApJ...401..759M/abstract"
-        }
+        "https://howthingsfly.si.edu/ask-an-explainer/how-long-does-it-take-light-sun-get-earth",
+        "https://scied.ucar.edu/learning-zone/earth-system/energy-from-sun",
+        "https://www.astronomy.com/science/if-the-sun-suddenly-disappeared-it-would-take-about-eight-minutes-for-earth-to-become-dark-due-to-the-speed-of-light-how-long-would-it-take-to-feel-the-absence-of-the-suns-gravity/",
+        "https://ui.adsabs.harvard.edu/abs/1992ApJ...401..759M/abstract"
       ],
       "status": "produced",
       "requestAt": "2026-12-05T14:04:14.008Z"
@@ -386,22 +329,10 @@
       "facts": "Ein Teelöffel (≈ 5 g) gesunder Boden: Milliarden Bakterien, dazu Pilzfäden, Einzeller, Fadenwürmer – mehr Lebewesen als ~8,1 Mrd. Menschen (Zahlen je Boden sehr unterschiedlich, vorsichtig formulieren; FAO „State of knowledge of soil biodiversity“, USDA NRCS prüfen).",
       "visualIdea": "Teelöffel-Icon, Zoom hinein (Bakterien, Pilzfäden, Fadenwurm), Zähler Lebewesen vs. Weltbevölkerung",
       "sources": [
-        {
-          "title": "Natural History Museum (UK) – Life in soil",
-          "url": "https://nhm.ac.uk/discover/life-in-soil.html"
-        },
-        {
-          "title": "Smithsonian – Forces of Change: Soils",
-          "url": "https://forces.si.edu/SOILS/02_04_00.html"
-        },
-        {
-          "title": "UC Davis – Uncovering the hidden life in soil",
-          "url": "https://www.ucdavis.edu/news/uncovering-hidden-life-soil"
-        },
-        {
-          "title": "Anthony, Bender & van der Heijden (2023) – Enumerating soil biodiversity, PNAS",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/10437432"
-        }
+        "https://nhm.ac.uk/discover/life-in-soil.html",
+        "https://forces.si.edu/SOILS/02_04_00.html",
+        "https://www.ucdavis.edu/news/uncovering-hidden-life-soil",
+        "https://pmc.ncbi.nlm.nih.gov/articles/10437432"
       ],
       "status": "produced",
       "requestAt": "2026-12-06T09:41:23.957Z",
