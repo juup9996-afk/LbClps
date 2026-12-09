@@ -353,6 +353,36 @@
         "text": "Pterodactyls weren't dinosaurs – and one cousin was as wide as a small plane 🦖✈️ Would you want one flying over your town?\n\n#didyouknow #facts #pterodactyl #dinosaurs #paleontology #learnontiktok"
       },
       "queuedAt": "2026-12-09T15:21:12.568Z"
+    },
+    "2026-12-11-1": {
+      "status": "queued",
+      "decidedAt": "2026-12-09T15:21:47.366Z",
+      "updatedAt": "2026-12-09T15:21:47.366Z",
+      "post": {
+        "lang": "en",
+        "description": "The sunlight on your face left the Sun more than 8 minutes ago – and its energy is thousands of years older ☀️🌍 Did you know that?",
+        "hashtags": [
+          "#didyouknow",
+          "#facts",
+          "#space",
+          "#sun",
+          "#astronomy",
+          "#learnontiktok"
+        ],
+        "privacy": "PUBLIC_TO_EVERYONE",
+        "allowComments": true,
+        "allowDuet": true,
+        "allowStitch": true,
+        "aigc": true,
+        "disclose": false,
+        "yourBrand": false,
+        "branded": false,
+        "coverMs": 1800,
+        "mode": "inbox",
+        "scheduleAt": "2026-12-10T07:00:00.000Z",
+        "text": "The sunlight on your face left the Sun more than 8 minutes ago – and its energy is thousands of years older ☀️🌍 Did you know that?\n\n#didyouknow #facts #space #sun #astronomy #learnontiktok"
+      },
+      "queuedAt": "2026-12-09T15:21:47.366Z"
     }
   },
   "settings": {
@@ -434,7 +464,7 @@
       "at": "2026-12-06T19:35:41.723Z"
     }
   ],
-  "updatedAt": "2026-12-09T15:21:13.063Z",
+  "updatedAt": "2026-12-09T15:21:47.794Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
