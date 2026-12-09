@@ -29,6 +29,8 @@ import tts  # noqa: E402
 MARK = re.compile(r"\{([^|{}]+)\|([^{}]+)\}")  # {display|spoken}
 LANGS = ("de", "en")
 LENGTHS = ("short", "long", "mix")
+# settings.pauses: silence after each sentence / scene in seconds – the music swells up in every pause (ducking)
+PAUSES = {"short": (0.22, 0.4), "medium": (0.45, 0.85), "long": (0.7, 1.3)}
 
 
 def load_config(state_path: str | None) -> dict:
@@ -49,6 +51,10 @@ def load_config(state_path: str | None) -> dict:
             cfg["musicLevel"] = max(-30.0, min(-4.0, float(st["musicLevel"])))
         if isinstance(st.get("speed"), (int, float)):
             cfg["speed"] = max(0.75, min(1.25, float(st["speed"])))
+        if st.get("pauses") in PAUSES:
+            cfg["pauses"] = st["pauses"]
+            sent, scene = PAUSES[st["pauses"]]
+            cfg["gaps"] = {**cfg["gaps"], "sentence": sent, "scene": scene}
         if (st.get("production") or {}).get("length") in LENGTHS:
             cfg["length"] = st["production"]["length"]
     return cfg
@@ -345,7 +351,8 @@ def main():
             "createdAt": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "source": vid,
             "topic": script.get("topic"),
             "settings": {"voices": {l: cfg["voices"][l] for l in entry_langs}, "speed": cfg.get("speed", 1.0),
-                         "music": cfg.get("music"), "musicLevel": cfg.get("musicLevel", -13.0), "brand": brand_text(cfg)},
+                         "music": cfg.get("music"), "musicLevel": cfg.get("musicLevel", -13.0), "pauses": cfg.get("pauses", "short"),
+                         "brand": brand_text(cfg)},
             "langs": entry_langs,
         }
         (ROOT / "docs" / "data" / "test.json").write_text(json.dumps(test, ensure_ascii=False, indent=2) + "\n")

@@ -52,6 +52,7 @@ function settings() {
     production: { ...d.production, ...(st.production || {}) }, posting: { ...d.posting, ...(st.posting || {}) },
     music: st.music || d.music, voices: st.voices || {}, tiktok: { ...d.tiktok, ...(st.tiktok || {}) },
     speed: typeof st.speed === 'number' ? st.speed : 1, musicLevel: typeof st.musicLevel === 'number' ? st.musicLevel : -13,
+    pauses: ['short', 'medium', 'long'].includes(st.pauses) ? st.pauses : 'short',
   };
 }
 const voiceKey = v => v?.model || v?.voice || '';
@@ -1234,8 +1235,10 @@ async function renderStudio(view) {
         <div class="set-row"><span class="lbl">${t('stLang')}</span>${segH('stLang', lang, [['en', 'English'], ['de', 'Deutsch']])}</div>
         <div class="voice-grid">${VOICES[lang].map((o, i) => `<button class="voice-chip ${o.key === cur ? 'on' : ''}" data-voice="${o.key}"><b>${i + 1}. ${esc(o.name)}</b><small>${esc(o.region || o.note || '')}${(ST.preview?.clips?.[lang] || {})[o.key] ? '' : ' · ' + t('stClipSoon')}</small></button>`).join('')}</div>
         <div class="set-row col"><span class="lbl">${t('stSpeed')}<small id="stSpeedVal">${Math.round(cfg.speed * 100)} %</small></span>
-          <input type="range" class="range wide" id="stSpeed" min="0.85" max="1.15" step="0.05" value="${cfg.speed}">
+          <input type="range" class="range wide" id="stSpeed" min="0.85" max="1.25" step="0.05" value="${cfg.speed}">
           <div class="range-labels"><span>${t('stSlower')}</span><span>${t('stFaster')}</span></div></div>
+        <div class="set-row col"><span class="lbl">${t('stPauses')}<small>${t('stPauseHint')}</small></span>
+          ${segH('stPauses', cfg.pauses, [['short', t('stPauseShort')], ['medium', t('stPauseMedium')], ['long', t('stPauseLong')]])}</div>
       </div>
       <div class="group-title">${icon('music', 15)}${t('sMusic')}</div>
       <div class="group">
@@ -1291,6 +1294,10 @@ async function renderStudio(view) {
   });
   $('#stSpeed').oninput = e => { const k = +e.target.value; setSpeed(k); $('#stSpeedVal').textContent = `${Math.round(k * 100)} %`; };
   $('#stSpeed').onchange = e => saveSetting({ speed: +e.target.value }, `Sprechtempo: ${Math.round(e.target.value * 100)} %`);
+  $$('#stPauses button').forEach(b => b.onclick = () => {
+    $$('#stPauses button').forEach(x => x.classList.toggle('on', x === b));
+    saveSetting({ pauses: b.dataset.v }, `Sprechpausen: ${b.dataset.v}`);
+  });
   $$('#stMusic button').forEach(b => b.onclick = () => {
     $$('#stMusic button').forEach(x => x.classList.toggle('on', x === b));
     saveSetting({ music: b.dataset.v }, `Musik: ${b.dataset.v}`); $('#stLevel').disabled = b.dataset.v === 'none';

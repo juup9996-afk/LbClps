@@ -19,6 +19,7 @@ Die Webseite speichert sie im Branch `app-state` in `state.json` → `settings`:
 | `music` | Hintergrundmusik `none`/`calm`/`keys`/`pulse` | `calm` (Ruhig) |
 | `voices.en`, `voices.de` | gewählte Stimme | Bella (`af_bella`) / Kerstin |
 | `speed`, `musicLevel` | Sprechtempo (1.0 = normal) und Musik-Lautstärke in dB unter der Stimme – `make_video.py` übernimmt beides | `1.0`, `-13` |
+| `pauses` | Sprechpausen zwischen Sätzen/Szenen: `short` (0,22/0,4 s), `medium` (0,45/0,85 s), `long` (0,7/1,3 s) – in den Pausen kommt die Musik hoch (Wunsch des Besitzers: „damit man die Musik hört und entspannen kann“). `make_video.py` übernimmt es; längere Pausen = **weniger Wörter** fürs gleiche Längen-Ziel (siehe Stil-Leitfaden) | `short` |
 | `posting.mode`, `posting.times`, `posting.privacy`, `posting.upload` | Post = Swipe / Post = Zeit (Autopilot: postet zu jeder Zeit das älteste unbewertete Video – erledigt `publish.yml`, nichts zu tun) | `swipe` |
 | `planOrder`, `planRemoved` (oberste Ebene) | Plan → ↕ „Verschieben“: neue Reihenfolge `{ids, at}` bzw. aus dem Plan genommene Einträge `[{id, at}]` – übernimmt `generator/replan.py` automatisch (Reihenfolge, Thema zurück in den Ideen-Pool). Die Reihenfolge des Besitzers nicht wieder umwerfen | – |
 | `postAt` (oberste Ebene, nicht in `settings`) | Eigene Posting-Zeit pro Video `{id: ISO-Zeit}` aus dem Plan – `publish.py` postet das Video dann (bis 12 Std. danach), nichts zu tun. Gleiches gilt für `requests[].postAt` (Zeit an einem Wunsch) – darum beim Einplanen immer `requestAt` setzen | – |
@@ -197,6 +198,9 @@ Arbeite die Schritte der Reihe nach ab. Sprache in Commits/Notizen: Deutsch.
 - **Outro-Formel (fest):** gesprochen endet es mit „Follow for new facts every day.“ (DE: „Folge für neue Fakten – jeden Tag.“),
   `sub` = „New facts every day“ / „Jeden Tag neue Fakten“. **Nie eine Anzahl pro Tag versprechen** („two facts“ o. Ä.).
 - Kurz: 4–6 Szenen, ≈ 70–90 gesprochene Wörter, max. ~2 Sätze pro Szene. Kurze Sätze (gut für TTS und Untertitel).
+  Wortzahl an `pauses` anpassen (gemessen 09.12. mit Tempo 1.2): `short` ≈ 80 Wörter → 31 s; `medium` ≈ 80 Wörter → 34 s,
+  also kurz ≈ 70–75 und lang ≈ 150–165 Wörter; `long` ≈ 80 Wörter → 38 s, also kurz ≈ 65 und lang ≈ 140–150 Wörter.
+  Die Länge prüft der Schnellcheck (`!! AUSSERHALB`).
 - **Lange Videos** (`production.length` = `long`, bzw. `mix` im Abend-Slot): **62–80 s**, 8–11 Szenen, ≈ 150–185 Wörter.
   Die Länge kommt aus **mehr Inhalt**, nie aus langsamerem Sprechen, Pausen oder Füllsätzen. Aufbau:
   Hook (1–2 s) → Kern-Fakt erklären (2–3 Szenen) → **Re-Hook bei ≈ 25–30 s** („But it gets even stranger…“,
