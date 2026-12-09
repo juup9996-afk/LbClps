@@ -111,10 +111,29 @@
       "error": null,
       "at": "2026-12-08T15:32:14+00:00",
       "publishId": "v_inbox_file~v2.7716956277691975702"
+    },
+    "2026-12-09-2": {
+      "status": "processing",
+      "lang": "en",
+      "mode": "inbox",
+      "error": null,
+      "auto": true,
+      "slot": "2026-12-09 08:00",
+      "ownTime": null,
+      "post": {
+        "lang": "en",
+        "text": "Water can boil and freeze at the same time – no fire needed 🧊🫧 Would you want to see this live?\n\n#didyouknow #facts #physics #science #triplepoint #learnontiktok",
+        "privacy": "PUBLIC_TO_EVERYONE",
+        "mode": "inbox",
+        "coverMs": 2000
+      },
+      "at": "2026-12-09T07:02:00+00:00",
+      "publishId": "v_inbox_file~v2.7717195955820480534"
     }
   },
-  "updatedAt": "2026-12-08T15:32:14+00:00",
+  "updatedAt": "2026-12-09T07:02:00+00:00",
   "slots": {
-    "2026-12-06 16:30": "2026-12-08-1-r2"
+    "2026-12-06 16:30": "2026-12-08-1-r2",
+    "2026-12-09 08:00": "2026-12-09-2"
   }
 }
