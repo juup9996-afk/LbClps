@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T16:28:02Z",
+  "updatedAt": "2026-12-09T16:38:34+00:00",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -679,6 +679,56 @@
   ],
   "ideas": [
     {
+      "de": "Dein Handy rechnet über 100.000-mal schneller als der Computer der Mondlandung",
+      "en": "Your phone computes over 100,000 times faster than the Moon landing computer",
+      "why": {
+        "de": "Neue Top-Handys (z. B. Xiaomi 18 Pro Max) sind gerade Trend auf TikTok – der Vergleich zur Apollo-Technik verblüfft.",
+        "en": "New flagship phones (e.g. Xiaomi 18 Pro Max) are trending on TikTok – the Apollo comparison is mind-blowing."
+      },
+      "src": "trend",
+      "at": "2026-12-09T16:38:34.000Z"
+    },
+    {
+      "de": "Rund 9 von 10 Menschen haben mindestens einmal pro Woche einen Ohrwurm",
+      "en": "About 9 in 10 people get an earworm at least once a week",
+      "why": {
+        "de": "Grammy-Nominierungen und Musik-Awards sind gerade Trend – jeder kennt das Lied, das nicht aus dem Kopf geht.",
+        "en": "Grammy nominations and music awards are trending – everyone knows the song that won't leave your head."
+      },
+      "src": "trend",
+      "at": "2026-12-09T16:38:34.000Z"
+    },
+    {
+      "de": "Schnee ist eigentlich gar nicht weiß – sondern durchsichtig",
+      "en": "Snow isn't actually white – it's translucent",
+      "why": {
+        "de": "Der erste Schnee kommt – ein Alltagsding mit Überraschung, wie bei unseren stärksten Videos.",
+        "en": "The first snow is coming – an everyday thing with a twist, like our strongest videos."
+      },
+      "src": "season",
+      "at": "2026-12-09T16:38:34.000Z"
+    },
+    {
+      "de": "Der Mistelzweig ist ein Schmarotzer – er zapft Bäumen das Wasser ab",
+      "en": "Mistletoe is a parasite – it taps trees for their water",
+      "why": {
+        "de": "Weihnachtszeit – unter dem Mistelzweig wird geküsst, aber kaum jemand weiß, wie er lebt.",
+        "en": "Christmas season – people kiss under the mistletoe, but few know how it lives."
+      },
+      "src": "season",
+      "at": "2026-12-09T16:38:34.000Z"
+    },
+    {
+      "de": "Eine Ananas-Pflanze braucht rund 2 Jahre – für eine einzige Ananas",
+      "en": "A pineapple plant needs about 2 years – for a single pineapple",
+      "why": {
+        "de": "Statistik: Überraschende Fakten über Alltags-Essen (Bananen sind Beeren) laufen bei uns am besten.",
+        "en": "Stats: surprising facts about everyday food (bananas are berries) perform best for us."
+      },
+      "src": "stats",
+      "at": "2026-12-09T16:38:34.000Z"
+    },
+    {
       "de": "Der Wüstenplanet aus „Dune“ wurde von echten Wanderdünen in Oregon inspiriert",
       "en": "Dune's desert planet was inspired by real moving dunes in Oregon",
       "why": {
@@ -727,5 +777,5 @@
     "Eine Schäfchenwolke wiegt so viel wie rund 100 Elefanten"
   ],
   "trendsAt": "2026-12-06T09:42:52.050Z",
-  "ideasDoneAt": "2026-12-09T16:26:29.552Z"
+  "ideasDoneAt": "2026-12-09T16:37:38.362Z"
 }
