@@ -424,7 +424,8 @@
         "length_scale": 1.12
       }
     },
-    "speed": 1.1
+    "speed": 1.1,
+    "pauses": "medium"
   },
   "requests": [
     {
@@ -464,7 +465,7 @@
       "at": "2026-12-06T19:35:41.723Z"
     }
   ],
-  "updatedAt": "2026-12-09T15:22:02.464Z",
+  "updatedAt": "2026-12-09T15:22:05.357Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
