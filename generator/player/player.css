@@ -169,6 +169,8 @@ body { font-family: "InterDisplay", "Noto Color Emoji", sans-serif; color: var(-
 .stage-land ellipse { fill: rgba(8, 14, 32, 0.55); stroke: rgba(140, 170, 220, 0.18); stroke-width: 3; }
 .stage-land.earth { background: linear-gradient(#1d4a5c, #0f2836 50%, #0c1f2e 82%, rgba(8, 16, 38, 0) 100%); }
 .stage-land.earth ellipse { display: none; }
+.stage-land.snow { background: linear-gradient(#cfe0f5, #9fb9dc 45%, #5f7fb0 80%, rgba(8, 16, 38, 0) 100%); }
+.stage-land.snow ellipse { display: none; }
 .stage-under { position: absolute; inset: 0; pointer-events: none; }
 .ring-fx { position: absolute; left: 0; top: 0; opacity: 0; }
 .ring-fx svg { display: block; overflow: visible; }

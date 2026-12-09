@@ -1016,6 +1016,76 @@
       }
     },
     {
+      "id": "2026-12-09-2c",
+      "date": "2026-12-09",
+      "slot": 2,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-09T17:03:55+00:00",
+      "topic": {
+        "de": "Rentiere bekommen im Winter blaue Augen",
+        "en": "Reindeer get blue eyes in winter"
+      },
+      "category": {
+        "de": "Tiere",
+        "en": "Animals"
+      },
+      "summary": {
+        "de": "Die Spiegelschicht hinter der Netzhaut (Tapetum lucidum) ist bei Rentieren im Sommer goldgelb und im dunklen Arktis-Winter tiefblau – vermutlich, weil die Pupillen dauerhaft weit sind, der Augeninnendruck steigt und die Schicht zusammengedrückt wird. Außerdem sehen Rentiere UV-Licht. Und: Männchen werfen ihr Geweih meist im Frühwinter ab, Weibchen behalten es bis zum Frühjahr – Rentiere mit Geweih an Weihnachten sind also wahrscheinlich Weibchen.",
+        "en": "The mirror layer behind the retina (tapetum lucidum) is golden in summer and deep blue in the dark Arctic winter – probably because the pupils stay wide, pressure in the eye rises and the layer gets squeezed. Reindeer can also see UV light. And males usually drop their antlers in early winter while females keep theirs until spring – so reindeer with antlers at Christmas are probably female."
+      },
+      "sources": [
+        {
+          "title": "UCL – How reindeer eyes transform in winter to give them twilight vision (2022)",
+          "url": "https://www.ucl.ac.uk/news/2022/jul/opinion-how-reindeer-eyes-transform-winter-give-them-twilight-vision"
+        },
+        {
+          "title": "National Geographic – Why are reindeer eyes golden in summer but blue in winter?",
+          "url": "https://www.nationalgeographic.com/science/article/why-are-reindeer-eyes-golden-in-summer-but-blue-in-winter"
+        },
+        {
+          "title": "Christian Science Monitor – Reindeer eyes turn blue in winter, study finds (Stokkan et al. 2013, Proc. R. Soc. B)",
+          "url": "https://www.csmonitor.com/Science/2013/1030/Reindeer-eyes-turn-blue-in-winter-study-finds"
+        },
+        {
+          "title": "Phys.org – Reindeer see a weird and wonderful world of ultraviolet light (Hogg et al. 2011)",
+          "url": "https://phys.org/news/2011-05-reindeer-weird-world-ultraviolet.pdf"
+        },
+        {
+          "title": "UWA – Reindeer vision keeps the wolf from the door",
+          "url": "https://www.news.uwa.edu.au/201105273590/international/reindeer-vision-keeps-wolf-door"
+        },
+        {
+          "title": "PBS Nature – Reindeer fact sheet",
+          "url": "https://www.pbs.org/wnet/nature/blog/reindeer-fact-sheet"
+        },
+        {
+          "title": "BBC Discover Wildlife – Why do female reindeer grow antlers?",
+          "url": "https://www.discoverwildlife.com/animal-facts/mammals/why-do-female-reindeer-grow-antlers/"
+        }
+      ],
+      "coverMs": 2600,
+      "script": "content/2026-12-09-2c/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-09-2c/en.mp4",
+          "cover": "media/2026-12-09-2c/cover-en.jpg",
+          "duration": 77.25,
+          "sizeBytes": 7366762,
+          "title": "Reindeer eyes turn blue in winter 🦌",
+          "caption": "Reindeer eyes switch from gold in summer to blue in winter – and they can see UV light 🦌❄️ Would you want eyes that change with the seasons?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#reindeer",
+            "#animals",
+            "#christmas",
+            "#learnontiktok"
+          ]
+        }
+      }
+    },
+    {
       "id": "2026-12-10-1",
       "date": "2026-12-10",
       "slot": 1,
@@ -1073,5 +1143,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-09T14:28:01+00:00"
+  "updatedAt": "2026-12-09T17:03:55+00:00"
 }

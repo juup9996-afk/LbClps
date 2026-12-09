@@ -299,5 +299,52 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, sun, person, bird, maze, jar, pterosaur };
+  /* ---------- reindeer: side view facing right (like the cow). Parts: legs (walk), tail, body, head, ear, lid,
+     iris + eyeGlow (eye shine: `eyes: "gold"|"blue"` or {from, to, at, dur} – the tapetum changes colour with the season),
+     antlers (`shed: <time>` = antlers drop off and fade). Variants: brown, grey ---------- */
+  const DEER = {
+    brown: { body: '#9a6a45', dark: '#6f4a2f', mane: '#eadcc6', far: '#7d5537', hoof: '#3a2a20', antler: '#ecdcb8', nose: '#2b201a' },
+    grey: { body: '#a89a8a', dark: '#7c6f62', mane: '#f2ece2', far: '#8a7d70', hoof: '#3a2f28', antler: '#f1e6cc', nose: '#2b201a' },
+  };
+  function reindeer(variant) {
+    const c = DEER[variant] || DEER.brown;
+    const leg = (part, x, fill) => `<g data-part="${part}">
+        <rect x="${x}" y="176" width="20" height="98" rx="9" fill="${fill}" stroke="${O}" stroke-width="5"/>
+        <rect x="${x - 3}" y="262" width="26" height="20" rx="7" fill="${c.hoof}" stroke="${O}" stroke-width="5"/></g>`;
+    const ant = (d) => `<path d="${d}" fill="none" stroke="${O}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="${d}" fill="none" stroke="${c.antler}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+    return {
+      w: 430, h: 300,
+      pivots: { legFB: [128, 180], legFF: [262, 180], legNB: [110, 180], legNF: [244, 180], tail: [88, 124], head: [300, 128], ear: [326, 92], lid: [354, 96], body: [190, 196] },
+      svg: `<svg viewBox="0 0 430 300" width="430" height="300" overflow="visible">
+        ${leg('legFB', 118, c.far)}${leg('legFF', 252, c.far)}
+        <g data-part="tail"><path d="M90 122 C 74 116, 64 126, 68 140 C 80 142, 90 134, 92 128 Z" fill="${c.mane}" stroke="${O}" stroke-width="4" stroke-linejoin="round"/></g>
+        <g data-part="body">
+          <rect x="82" y="102" width="214" height="94" rx="47" fill="${c.body}" stroke="${O}" stroke-width="5"/>
+          <path d="M112 186 C 160 196, 220 196, 262 186" fill="none" stroke="${c.dark}" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+          <path d="M250 110 C 286 112, 304 140, 300 176 C 292 196, 278 206, 266 210 L 262 198 L 252 208 L 248 194 L 238 202 C 236 170, 238 132, 250 110 Z" fill="${c.mane}" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+        </g>
+        ${leg('legNB', 100, c.body)}${leg('legNF', 234, c.body)}
+        <g data-part="head">
+          <path d="M262 132 C 272 108, 292 86, 314 80 L 332 126 C 314 138, 292 150, 272 160 Z" fill="${c.body}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+          <g data-part="antlers">
+            ${ant('M342 78 C 336 54, 322 34, 300 18 M330 50 C 316 44, 302 46, 292 52 M318 34 C 322 20, 318 8, 312 -2 M300 18 C 290 10, 280 8, 270 10')}
+            ${ant('M356 76 C 356 50, 350 28, 338 10 M354 48 C 364 40, 372 32, 376 22 M346 26 C 338 18, 332 14, 324 14')}
+          </g>
+          <g data-part="ear"><path d="M330 90 C 314 72, 298 70, 292 76 C 300 90, 316 96, 330 96 Z" fill="${c.body}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M322 90 C 312 82, 304 81, 300 84 C 306 90, 314 92, 322 92 Z" fill="${c.mane}"/></g>
+          <path d="M314 88 C 326 72, 352 70, 368 82 L 400 110 C 412 122, 406 142, 388 144 L 352 144 C 330 142, 314 126, 310 106 Z" fill="${c.body}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M372 128 C 384 134, 396 134, 404 128" fill="none" stroke="${O}" stroke-width="3.5" stroke-linecap="round"/>
+          <ellipse cx="400" cy="114" rx="10" ry="8.5" fill="${c.nose}"/>
+          <circle data-part="eyeGlow" cx="354" cy="98" r="19" fill="#ffc94d" opacity=".25"/>
+          <circle cx="354" cy="98" r="11" fill="${O}"/>
+          <circle data-part="iris" cx="355" cy="98" r="6.5" fill="#ffc94d"/>
+          <circle cx="357.5" cy="95" r="2.3" fill="#fff"/>
+          <g data-part="lid"><path d="M342 98 a 12 12 0 0 1 24 0 z" fill="${c.body}" stroke="${O}" stroke-width="4" stroke-linejoin="round"/></g>
+        </g>
+      </svg>`,
+    };
+  }
+
+  return { cow, planet, sun, person, bird, maze, jar, pterosaur, reindeer };
 })();

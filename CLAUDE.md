@@ -264,6 +264,8 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   `boil: <Zeit> | {at, until}` = Blasen steigen, `freeze: {at, dur}` = Eisschicht erscheint – Beispiel `content/2026-12-09-2`).
   `pterosaur` (Flugsaurier von der Seite, `teal`/`blue`/`sand`; fliegt mit `motion: "float"` + `from`/`moves`, `flap`/`flapSpeed`
   wie beim Vogel, `finger: <Zeit>` lässt den langen Flügelfinger golden leuchten; in der Luft `shadow: false` – Beispiel `content/2026-12-10-2`).
+  `reindeer` (Rentier von der Seite wie die Kuh, `brown`/`grey`; läuft mit `from`/`moves`; `eyes: "gold"|"blue"` oder
+  `{from, to, at, dur}` = Augen-Leuchten wechselt die Farbe, `shed: <Zeit>` = Geweih fällt ab – Beispiel `content/2026-12-09-2c`).
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),
   `scale`, `face: "left"`, `from: "left"|"right"` + `enter` + `walk` (Sekunden) = läuft herein,
@@ -273,7 +275,7 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   `rotate` (Sekunden pro Umdrehung der Planeten-Oberfläche) + `marker: true` (Fähnchen macht die Drehung sichtbar),
   `wave: {at, dur?}` / `point: {at, side: "left"|"right", dur?}` (Person), `nuzzle: {at, dx, tilt}` + `restless` (Tiere),
   `highlight: <Zeit>` (Leuchtring), `exit: <Zeit>` (ausblenden), `z` (Ebene), `phase` (Versatz der Leerlauf-Bewegung).
-- **Horizont (`land`):** gefüllter Boden unter `ground`; Figuren mit `behind: true` verschwinden dahinter – z. B. Sonne
+- **Horizont (`land`):** gefüllter Boden unter `ground` (`true` = Krater, `"earth"` = glatt, `"snow"` = Schnee); Figuren mit `behind: true` verschwinden dahinter – z. B. Sonne
   geht auf/unter (`y` unterhalb des Bodens starten, mit `moves` hoch/runter; Beispiel `content/2026-12-08-2`, Szene 3).
 - **Effekte (`fx`):** `particles` `{visual?, x, y, at, until?, every, life, spread, size, rise, fall: true}` (ohne `visual`
   = Herzchen; Schnee, Funken, Blasen …), `beam` `{x1, y1, x2, y2, at, dur, repeat (Pause), tone: "sun"|"hot"}`

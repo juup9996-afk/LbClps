@@ -475,6 +475,21 @@
           if (A.parts.wingL || A.parts.wingR) { const fl = (a.flap ?? 1) * 26 * Math.sin(t * (a.flapSpeed || 7) + A.ph); rot(A.parts.wingL, fl, P.wingL); rot(A.parts.wingR, -fl, P.wingR); rot(A.parts.wingF, fl * 0.85, P.wingF); }
           // pterosaur: `finger: <time>` makes the long wing finger glow gold
           if (A.parts.fingerGlow) { const kf = a.finger != null ? clamp(prog(t, T(a.finger), 0.5)) : 0; A.parts.fingerGlow.setAttribute('stroke', kf > 0.01 ? '#ffc94d' : A.parts.fingerGlow.dataset.c); A.parts.fingerGlow.setAttribute('stroke-width', (4.5 + 3 * kf).toFixed(2)); }
+          // reindeer: eye shine (tapetum) gold ↔ blue – `eyes: "blue"` or {from, to, at, dur}; antlers drop with `shed: <time>`
+          if (A.parts.iris) {
+            const EC = { gold: '#ffc94d', blue: '#4fb3ff' }, ey = a.eyes;
+            const mix = (c1, c2, k) => '#' + [1, 3, 5].map(i => Math.round(lerp(parseInt(c1.substr(i, 2), 16), parseInt(c2.substr(i, 2), 16), k)).toString(16).padStart(2, '0')).join('');
+            let col = EC.gold;
+            if (typeof ey === 'string') col = EC[ey] || ey;
+            else if (ey) col = mix(EC[ey.from] || EC.gold, EC[ey.to] || EC.blue, ease.inOut(prog(t, T(ey.at), ey.dur || 1.6)));
+            A.parts.iris.setAttribute('fill', col);
+            if (A.parts.eyeGlow) { A.parts.eyeGlow.setAttribute('fill', col); A.parts.eyeGlow.setAttribute('opacity', (0.22 + 0.22 * Math.abs(Math.sin(t * 1.8 + A.ph))).toFixed(2)); }
+          }
+          if (A.parts.antlers && a.shed != null) {
+            const ks = ease.in ? ease.in(prog(t, T(a.shed), 0.9)) : prog(t, T(a.shed), 0.9) ** 2;
+            A.parts.antlers.setAttribute('transform', `translate(${(-30 * ks).toFixed(1)} ${(150 * ks).toFixed(1)}) rotate(${(-35 * ks).toFixed(1)} 340 60)`);
+            A.parts.antlers.style.opacity = (1 - clamp((prog(t, T(a.shed), 0.9) - 0.6) / 0.4)).toFixed(3);
+          }
           if (A.parts.rays) rot(A.parts.rays, t * (a.raySpeed ?? 10), P.rays);
           if (A.parts.trail) A.parts.trail.setAttribute('stroke-dashoffset', (1 - (a.trail ? ease.inOut(prog(t, T(a.trail.at ?? a.trail), a.trail.dur || 2.5)) : 0)).toFixed(4));
           // jar: pump (air out + gauge down), freeze (ice fades in), boil (bubbles rise) – {at, dur} / {at, until}

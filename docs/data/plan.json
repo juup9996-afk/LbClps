@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T16:38:34+00:00",
+  "updatedAt": "2026-12-09T17:04:02Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -339,6 +339,30 @@
       "time": "15:28"
     },
     {
+      "id": "2026-12-09-2c",
+      "date": "2026-12-09",
+      "slot": 2,
+      "category": {
+        "de": "Tiere",
+        "en": "Animals"
+      },
+      "topic": {
+        "de": "Rentiere bekommen im Winter blaue Augen",
+        "en": "Reindeer get blue eyes in winter"
+      },
+      "facts": "Tapetum lucidum (Spiegelschicht hinter der Netzhaut) ist im Sommer goldgelb, im dunklen Arktis-Winter blau (Stokkan/Jeffery 2013); Rentiere sehen UV-Licht (Hogg 2011); Männchen werfen das Geweih im Frühwinter ab, Weibchen behalten es bis zum Frühjahr",
+      "visualIdea": "Bühne: Rentier im Schnee, Augen wechseln von Gold zu Blau; Männchen verliert Geweih, Weibchen behält es",
+      "sources": [
+        "https://www.ucl.ac.uk/news/2022/jul/opinion-how-reindeer-eyes-transform-winter-give-them-twilight-vision",
+        "https://www.nationalgeographic.com/science/article/why-are-reindeer-eyes-golden-in-summer-but-blue-in-winter",
+        "https://www.csmonitor.com/Science/2013/1030/Reindeer-eyes-turn-blue-in-winter-study-finds",
+        "https://phys.org/news/2011-05-reindeer-weird-world-ultraviolet.pdf"
+      ],
+      "status": "produced",
+      "requestAt": "2026-12-09T16:56:09.477Z",
+      "time": "18:03"
+    },
+    {
       "id": "2026-12-11-2",
       "date": "2026-12-10",
       "slot": 1,
@@ -473,10 +497,29 @@
       "time": "07:00"
     },
     {
-      "id": "2026-12-13-1",
+      "id": "2026-12-13-2b",
       "date": "2026-12-13",
       "slot": 2,
-      "time": "15:30",
+      "category": {
+        "de": "Technik",
+        "en": "Tech"
+      },
+      "topic": {
+        "de": "Dein Handy rechnet über 100.000-mal schneller als der Computer der Mondlandung",
+        "en": "Your phone computes over 100,000 times faster than the Moon landing computer"
+      },
+      "facts": "Apollo Guidance Computer: ~2 MHz Takt, ~4 KB RAM / 72 KB Festspeicher, grob 40.000–85.000 Befehle/s; heutige Smartphones: Milliarden Operationen pro Sekunde",
+      "visualIdea": "Bühne: Rakete startet, daneben Handy; Zähler, wie oft das Handy schneller ist",
+      "sources": [],
+      "status": "planned",
+      "requestAt": "2026-12-09T16:55:52.578Z",
+      "time": "15:30"
+    },
+    {
+      "id": "2026-12-13-1",
+      "date": "2026-12-14",
+      "slot": 1,
+      "time": "07:00",
       "category": {
         "de": "Tiere",
         "en": "Animals"
@@ -495,8 +538,8 @@
     {
       "id": "2026-12-13-2",
       "date": "2026-12-14",
-      "slot": 1,
-      "time": "07:00",
+      "slot": 2,
+      "time": "15:30",
       "category": {
         "de": "Physik",
         "en": "Physics"
@@ -512,9 +555,9 @@
     },
     {
       "id": "2026-12-14-1",
-      "date": "2026-12-14",
-      "slot": 2,
-      "time": "15:30",
+      "date": "2026-12-15",
+      "slot": 1,
+      "time": "07:00",
       "category": {
         "de": "Weltall",
         "en": "Space"
@@ -529,8 +572,27 @@
       "status": "planned"
     },
     {
-      "id": "2026-12-14-2",
+      "id": "2026-12-15-2c",
       "date": "2026-12-15",
+      "slot": 2,
+      "category": {
+        "de": "Natur",
+        "en": "Nature"
+      },
+      "topic": {
+        "de": "Der Mistelzweig ist ein Schmarotzer – er zapft Bäumen das Wasser ab",
+        "en": "Mistletoe is a parasite – it taps trees for their water"
+      },
+      "facts": "Misteln sind Halbschmarotzer: grüne Blätter (eigene Photosynthese), aber Wasser und Mineralien zapfen sie mit einem Senker (Haustorium) aus dem Holz des Wirtsbaums; Samen verbreiten Vögel (Misteldrossel)",
+      "visualIdea": "Bühne: Baum mit Mistelkugel, Wassertropfen fließen vom Ast in die Mistel; Vogel bringt Samen",
+      "sources": [],
+      "status": "planned",
+      "requestAt": "2026-12-09T16:55:58.904Z",
+      "time": "15:30"
+    },
+    {
+      "id": "2026-12-14-2",
+      "date": "2026-12-16",
       "slot": 1,
       "time": "07:00",
       "category": {
@@ -550,7 +612,7 @@
     },
     {
       "id": "2026-12-15-1",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "slot": 2,
       "time": "15:30",
       "category": {
@@ -569,10 +631,29 @@
       "status": "planned"
     },
     {
-      "id": "2026-12-15-2",
-      "date": "2026-12-16",
+      "id": "2026-12-17-1b",
+      "date": "2026-12-17",
       "slot": 1,
-      "time": "07:00",
+      "category": {
+        "de": "Essen",
+        "en": "Food"
+      },
+      "topic": {
+        "de": "Eine Ananas-Pflanze braucht rund 2 Jahre – für eine einzige Ananas",
+        "en": "A pineapple plant needs about 2 years – for a single pineapple"
+      },
+      "facts": "Von der Pflanzung bis zur Ernte 18–24 Monate (UF/IFAS); pro Pflanze meist nur eine Frucht, eine zweite manchmal über einen Seitentrieb; die Ananas ist eine Sammelfrucht aus vielen Einzelbeeren",
+      "visualIdea": "Bühne: Ananas-Pflanze wächst im Zeitraffer, Sonne kreist; am Ende eine einzige Ananas",
+      "sources": [],
+      "status": "planned",
+      "requestAt": "2026-12-09T16:56:04.247Z",
+      "time": "07:00"
+    },
+    {
+      "id": "2026-12-15-2",
+      "date": "2026-12-17",
+      "slot": 2,
+      "time": "15:30",
       "category": {
         "de": "Tiere",
         "en": "Animals"
@@ -588,8 +669,8 @@
     },
     {
       "id": "2026-12-15-1b",
-      "date": "2026-12-16",
-      "slot": 2,
+      "date": "2026-12-18",
+      "slot": 1,
       "category": {
         "de": "Technik",
         "en": "Technology"
@@ -602,7 +683,7 @@
       "visualIdea": "Bühne: Rakete neben Freiheitsstatue-Silhouette/Person, Start mit Flammen-Partikeln; Größenvergleich",
       "sources": [],
       "status": "planned",
-      "time": "15:30"
+      "time": "07:00"
     },
     {
       "id": "2026-12-15-2b",
@@ -618,15 +699,15 @@
       "visualIdea": "Bühne: Personen kommen herein, Verbindungslinien zwischen allen Paaren, Prozent-Zähler steigt",
       "sources": [],
       "status": "planned",
-      "date": "2026-12-17",
-      "slot": 1,
-      "time": "07:00"
+      "date": "2026-12-18",
+      "slot": 2,
+      "time": "15:30"
     },
     {
       "id": "2026-12-16-1",
-      "date": "2026-12-17",
-      "slot": 2,
-      "time": "15:30",
+      "date": "2026-12-19",
+      "slot": 1,
+      "time": "07:00",
       "category": {
         "de": "Psychologie",
         "en": "Psychology"
@@ -642,8 +723,8 @@
     },
     {
       "id": "2026-12-16-2",
-      "date": "2026-12-18",
-      "slot": 1,
+      "date": "2026-12-19",
+      "slot": 2,
       "category": {
         "de": "Tiere",
         "en": "Animals"
@@ -656,12 +737,12 @@
       "visualIdea": "Bühne: grauer Flamingo frisst Krebschen → färbt sich rosa; Küken grau; Eltern füttern Milch und werden blasser",
       "sources": [],
       "status": "planned",
-      "time": "07:00"
+      "time": "15:30"
     },
     {
       "id": "2026-12-17-1",
-      "date": "2026-12-18",
-      "slot": 2,
+      "date": "2026-12-20",
+      "slot": 1,
       "category": {
         "de": "Essen",
         "en": "Food"
@@ -674,20 +755,10 @@
       "visualIdea": "Bühne: Person schneidet Zwiebel, Gaswolke steigt auf (Partikel) → Tränen fallen; Szene mit Kühlschrank-Trick",
       "sources": [],
       "status": "planned",
-      "time": "15:30"
+      "time": "07:00"
     }
   ],
   "ideas": [
-    {
-      "de": "Dein Handy rechnet über 100.000-mal schneller als der Computer der Mondlandung",
-      "en": "Your phone computes over 100,000 times faster than the Moon landing computer",
-      "why": {
-        "de": "Neue Top-Handys (z. B. Xiaomi 18 Pro Max) sind gerade Trend auf TikTok – der Vergleich zur Apollo-Technik verblüfft.",
-        "en": "New flagship phones (e.g. Xiaomi 18 Pro Max) are trending on TikTok – the Apollo comparison is mind-blowing."
-      },
-      "src": "trend",
-      "at": "2026-12-09T16:38:34.000Z"
-    },
     {
       "de": "Rund 9 von 10 Menschen haben mindestens einmal pro Woche einen Ohrwurm",
       "en": "About 9 in 10 people get an earworm at least once a week",
@@ -706,26 +777,6 @@
         "en": "The first snow is coming – an everyday thing with a twist, like our strongest videos."
       },
       "src": "season",
-      "at": "2026-12-09T16:38:34.000Z"
-    },
-    {
-      "de": "Der Mistelzweig ist ein Schmarotzer – er zapft Bäumen das Wasser ab",
-      "en": "Mistletoe is a parasite – it taps trees for their water",
-      "why": {
-        "de": "Weihnachtszeit – unter dem Mistelzweig wird geküsst, aber kaum jemand weiß, wie er lebt.",
-        "en": "Christmas season – people kiss under the mistletoe, but few know how it lives."
-      },
-      "src": "season",
-      "at": "2026-12-09T16:38:34.000Z"
-    },
-    {
-      "de": "Eine Ananas-Pflanze braucht rund 2 Jahre – für eine einzige Ananas",
-      "en": "A pineapple plant needs about 2 years – for a single pineapple",
-      "why": {
-        "de": "Statistik: Überraschende Fakten über Alltags-Essen (Bananen sind Beeren) laufen bei uns am besten.",
-        "en": "Stats: surprising facts about everyday food (bananas are berries) perform best for us."
-      },
-      "src": "stats",
       "at": "2026-12-09T16:38:34.000Z"
     },
     {
@@ -754,16 +805,6 @@
       "why": {
         "de": "Bei uns geht die Sonne Mitte Dezember am frühesten unter – die Wintersonnenwende ist erst am 21.12.",
         "en": "Here the Sun sets earliest in mid-December – the winter solstice is only on Dec 21."
-      },
-      "src": "season",
-      "at": "2026-12-09T16:28:02.000Z"
-    },
-    {
-      "de": "Rentiere bekommen im Winter blaue Augen",
-      "en": "Reindeer get blue eyes in winter",
-      "why": {
-        "de": "Weihnachtszeit – und in der Arktis ist gerade Polarnacht, genau dann werden ihre Augen blau.",
-        "en": "Christmas season – and it's polar night in the Arctic, exactly when their eyes turn blue."
       },
       "src": "season",
       "at": "2026-12-09T16:28:02.000Z"
