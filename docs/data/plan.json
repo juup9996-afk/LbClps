@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T16:26:48Z",
+  "updatedAt": "2026-12-09T16:28:02Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -454,10 +454,29 @@
       "time": "15:30"
     },
     {
-      "id": "2026-12-13-1",
+      "id": "2026-12-13-1b",
       "date": "2026-12-13",
       "slot": 1,
-      "time": "07:00",
+      "category": {
+        "de": "Körper",
+        "en": "Body"
+      },
+      "topic": {
+        "de": "Warum wir Gänsehaut bekommen",
+        "en": "Why we get goosebumps"
+      },
+      "facts": "Winzige Muskeln an den Haarwurzeln (Arrector pili) ziehen sich zusammen – gesteuert vom Sympathikus bei Kälte, Angst oder Gänsehaut-Musik; bei Fell-Tieren plustert das Fell auf (wärmt/macht größer), bei uns ein Überbleibsel",
+      "visualIdea": "Bühne: Person friert, Härchen stellen sich auf; Katze plustert sich auf",
+      "sources": [],
+      "status": "planned",
+      "requestAt": "2026-12-09T16:26:19.326Z",
+      "time": "07:00"
+    },
+    {
+      "id": "2026-12-13-1",
+      "date": "2026-12-13",
+      "slot": 2,
+      "time": "15:30",
       "category": {
         "de": "Tiere",
         "en": "Animals"
@@ -475,9 +494,9 @@
     },
     {
       "id": "2026-12-13-2",
-      "date": "2026-12-13",
-      "slot": 2,
-      "time": "15:30",
+      "date": "2026-12-14",
+      "slot": 1,
+      "time": "07:00",
       "category": {
         "de": "Physik",
         "en": "Physics"
@@ -494,8 +513,8 @@
     {
       "id": "2026-12-14-1",
       "date": "2026-12-14",
-      "slot": 1,
-      "time": "07:00",
+      "slot": 2,
+      "time": "15:30",
       "category": {
         "de": "Weltall",
         "en": "Space"
@@ -511,9 +530,9 @@
     },
     {
       "id": "2026-12-14-2",
-      "date": "2026-12-14",
-      "slot": 2,
-      "time": "15:30",
+      "date": "2026-12-15",
+      "slot": 1,
+      "time": "07:00",
       "category": {
         "de": "Physik",
         "en": "Physics"
@@ -532,8 +551,8 @@
     {
       "id": "2026-12-15-1",
       "date": "2026-12-15",
-      "slot": 1,
-      "time": "07:00",
+      "slot": 2,
+      "time": "15:30",
       "category": {
         "de": "Geschichte",
         "en": "History"
@@ -551,9 +570,9 @@
     },
     {
       "id": "2026-12-15-2",
-      "date": "2026-12-15",
-      "slot": 2,
-      "time": "15:30",
+      "date": "2026-12-16",
+      "slot": 1,
+      "time": "07:00",
       "category": {
         "de": "Tiere",
         "en": "Animals"
@@ -570,7 +589,7 @@
     {
       "id": "2026-12-15-1b",
       "date": "2026-12-16",
-      "slot": 1,
+      "slot": 2,
       "category": {
         "de": "Technik",
         "en": "Technology"
@@ -583,7 +602,7 @@
       "visualIdea": "Bühne: Rakete neben Freiheitsstatue-Silhouette/Person, Start mit Flammen-Partikeln; Größenvergleich",
       "sources": [],
       "status": "planned",
-      "time": "07:00"
+      "time": "15:30"
     },
     {
       "id": "2026-12-15-2b",
@@ -599,15 +618,15 @@
       "visualIdea": "Bühne: Personen kommen herein, Verbindungslinien zwischen allen Paaren, Prozent-Zähler steigt",
       "sources": [],
       "status": "planned",
-      "date": "2026-12-16",
-      "slot": 2,
-      "time": "15:30"
+      "date": "2026-12-17",
+      "slot": 1,
+      "time": "07:00"
     },
     {
       "id": "2026-12-16-1",
       "date": "2026-12-17",
-      "slot": 1,
-      "time": "07:00",
+      "slot": 2,
+      "time": "15:30",
       "category": {
         "de": "Psychologie",
         "en": "Psychology"
@@ -623,8 +642,8 @@
     },
     {
       "id": "2026-12-16-2",
-      "date": "2026-12-17",
-      "slot": 2,
+      "date": "2026-12-18",
+      "slot": 1,
       "category": {
         "de": "Tiere",
         "en": "Animals"
@@ -637,12 +656,12 @@
       "visualIdea": "Bühne: grauer Flamingo frisst Krebschen → färbt sich rosa; Küken grau; Eltern füttern Milch und werden blasser",
       "sources": [],
       "status": "planned",
-      "time": "15:30"
+      "time": "07:00"
     },
     {
       "id": "2026-12-17-1",
       "date": "2026-12-18",
-      "slot": 1,
+      "slot": 2,
       "category": {
         "de": "Essen",
         "en": "Food"
@@ -655,19 +674,58 @@
       "visualIdea": "Bühne: Person schneidet Zwiebel, Gaswolke steigt auf (Partikel) → Tränen fallen; Szene mit Kühlschrank-Trick",
       "sources": [],
       "status": "planned",
-      "time": "07:00"
+      "time": "15:30"
     }
   ],
   "ideas": [
+    {
+      "de": "Der Wüstenplanet aus „Dune“ wurde von echten Wanderdünen in Oregon inspiriert",
+      "en": "Dune's desert planet was inspired by real moving dunes in Oregon",
+      "why": {
+        "de": "„Dune: Part Three“ startet am 18.12. im Kino – das Thema ist gerade überall.",
+        "en": "“Dune: Part Three” hits cinemas on Dec 18 – the topic is everywhere right now."
+      },
+      "src": "world",
+      "at": "2026-12-09T16:28:02.000Z"
+    },
+    {
+      "de": "Die Geminiden-Sternschnuppen stammen von einem Asteroiden – nicht von einem Kometen",
+      "en": "The Geminid shooting stars come from an asteroid – not a comet",
+      "why": {
+        "de": "Höhepunkt in der Nacht vom 13. auf den 14.12. – der stärkste Sternschnuppenstrom des Jahres.",
+        "en": "Peak on the night of Dec 13–14 – the strongest meteor shower of the year."
+      },
+      "src": "season",
+      "at": "2026-12-09T16:28:02.000Z"
+    },
+    {
+      "de": "Der früheste Sonnenuntergang ist nicht am kürzesten Tag des Jahres",
+      "en": "The earliest sunset is not on the shortest day of the year",
+      "why": {
+        "de": "Bei uns geht die Sonne Mitte Dezember am frühesten unter – die Wintersonnenwende ist erst am 21.12.",
+        "en": "Here the Sun sets earliest in mid-December – the winter solstice is only on Dec 21."
+      },
+      "src": "season",
+      "at": "2026-12-09T16:28:02.000Z"
+    },
+    {
+      "de": "Rentiere bekommen im Winter blaue Augen",
+      "en": "Reindeer get blue eyes in winter",
+      "why": {
+        "de": "Weihnachtszeit – und in der Arktis ist gerade Polarnacht, genau dann werden ihre Augen blau.",
+        "en": "Christmas season – and it's polar night in the Arctic, exactly when their eyes turn blue."
+      },
+      "src": "season",
+      "at": "2026-12-09T16:28:02.000Z"
+    },
     "Warum ist der Himmel blau? (Rayleigh-Streuung)",
     "Wie viele Bakterien in deinem Körper leben",
     "Die kürzeste Kriegsdauer der Geschichte (Anglo-Sansibar-Krieg, ~38 Min.)",
-    "Warum wir Gänsehaut bekommen",
     "Ameisen gesamt vs. Menschen gesamt (Biomasse)",
     "Erdnüsse sind gar keine Nüsse – sondern Hülsenfrüchte wie Erbsen",
     "Seeotter halten sich beim Schlafen an den Pfoten, damit sie nicht wegtreiben",
     "Eine Schäfchenwolke wiegt so viel wie rund 100 Elefanten"
   ],
   "trendsAt": "2026-12-06T09:42:52.050Z",
-  "ideasDoneAt": "2026-12-06T19:28:40.825Z"
+  "ideasDoneAt": "2026-12-09T16:26:29.552Z"
 }
