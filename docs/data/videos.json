@@ -946,6 +946,76 @@
       }
     },
     {
+      "id": "2026-12-09-2b",
+      "date": "2026-12-09",
+      "slot": 2,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-09T14:28:01+00:00",
+      "topic": {
+        "de": "Ein Teelöffel Erde enthält mehr Lebewesen als es Menschen gibt",
+        "en": "A teaspoon of soil holds more living things than there are people"
+      },
+      "category": {
+        "de": "Natur",
+        "en": "Nature"
+      },
+      "summary": {
+        "de": "In einem Teelöffel gesunder Erde können mehr Mikroben leben, als es Menschen gibt (≈ 8 Mrd.) – schon ein Gramm enthält leicht eine Milliarde Bakterien. Dazu Pilzfäden, Fadenwürmer und Einzeller. Eine Studie von 2023 schätzt, dass etwa 59 % aller Arten im Boden leben (Pilze ≈ 90 %, Pflanzen ≈ 85 %, Säugetiere ≈ 4 %). Und Boden wächst extrem langsam: wenige Zentimeter brauchen etwa 1.000 Jahre.",
+        "en": "A teaspoon of healthy soil can hold more microbes than there are people (≈ 8 billion) – a single gram easily contains a billion bacteria. Plus fungal threads, tiny worms and single-celled hunters. A 2023 study estimates that about 59% of all species live in soil (fungi ≈ 90%, plants ≈ 85%, mammals ≈ 4%). And soil grows extremely slowly: a few centimeters take about 1,000 years."
+      },
+      "sources": [
+        {
+          "title": "Natural History Museum (UK) – Life in soil",
+          "url": "https://nhm.ac.uk/discover/life-in-soil.html"
+        },
+        {
+          "title": "Smithsonian – Forces of Change: Soils",
+          "url": "https://forces.si.edu/SOILS/02_04_00.html"
+        },
+        {
+          "title": "UC Davis – Uncovering the hidden life in soil",
+          "url": "https://www.ucdavis.edu/news/uncovering-hidden-life-soil"
+        },
+        {
+          "title": "Anthony, Bender & van der Heijden (2023) – Enumerating soil biodiversity, PNAS",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/10437432"
+        },
+        {
+          "title": "Scientific American – More than half of Earth's species live underground",
+          "url": "https://www.scientificamerican.com/article/more-than-half-of-earths-species-live-underground/"
+        },
+        {
+          "title": "FAO – Soil is a non-renewable resource",
+          "url": "https://www.fao.org/fao-stories/article/en/c/1069275/"
+        },
+        {
+          "title": "UNCCD/FAO – 90 per cent of Earth's topsoil at risk by 2050",
+          "url": "https://www.unccd.int/resources/unccd-library/fao-warns-90-cent-earths-topsoil-risk-2050"
+        }
+      ],
+      "coverMs": 2200,
+      "script": "content/2026-12-09-2b/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-09-2b/en.mp4",
+          "cover": "media/2026-12-09-2b/cover-en.jpg",
+          "duration": 65.058,
+          "sizeBytes": 6273515,
+          "title": "One teaspoon of soil, billions of lives 🌱",
+          "caption": "One teaspoon of soil can hold more living things than there are people on Earth – and over half of all species may live underground 🌱🦠 Will you look at dirt the same way?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#nature",
+            "#soil",
+            "#science",
+            "#learnontiktok"
+          ]
+        }
+      }
+    },
+    {
       "id": "2026-12-10-1",
       "date": "2026-12-10",
       "slot": 1,
@@ -1003,5 +1073,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-09T05:52:15+00:00"
+  "updatedAt": "2026-12-09T14:28:01+00:00"
 }

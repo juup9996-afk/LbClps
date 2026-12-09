@@ -1,15 +1,51 @@
 {
-  "updatedAt": "2026-12-06T15:45:00Z",
+  "updatedAt": "2026-12-09T14:28:34Z",
   "summary": {
-    "de": "Noch keine TikTok-Zahlen – die Statistik-Berechtigung fehlt noch. Bis dahin lerne ich aus deinen Swipes und deinem Feedback.",
-    "en": "No TikTok numbers yet – the stats permission is still missing. Until then I learn from your swipes and feedback."
+    "de": "Die ersten TikTok-Zahlen sind da: Vorn liegen „Bananen sind Beeren“ (616 Aufrufe) und „Mehr Schachpartien als Atome“ (584) – kurze Alltags-Fakten mit Überraschung. Lange Videos mit Animation bekommen dafür deutlich mehr Likes pro Aufruf.",
+    "en": "The first TikTok numbers are in: “Bananas are berries” (616 views) and “More chess games than atoms” (584) lead – short everyday facts with a twist. Long animated videos get clearly more likes per view."
   },
   "insights": [
-    {"at": "2026-12-06", "text": {"de": "Dein Feedback zeigt: Videos aus reinen Zahlen und Balken wirken langweilig (GTA, BMW). Animierte Szenen mit Figuren und ein starker Vergleich am Anfang kommen besser an.", "en": "Your feedback shows: videos made only of numbers and bars feel boring (GTA, BMW). Animated scenes with figures and a strong comparison at the start work better."}},
-    {"at": "2026-12-06", "text": {"de": "Einstieg mit „Did you know …?“ ist jetzt Standard (≈ 3 von 4 Videos). Sobald Zahlen da sind, vergleiche ich ihn mit anderen Einstiegen.", "en": "Opening with “Did you know …?” is now the default (≈ 3 of 4 videos). Once numbers arrive I compare it with other openings."}}
+    {
+      "at": "2026-12-09",
+      "text": {
+        "de": "Kurze Fakten über Alltagsdinge (Banane, Schach) holen bisher 3–4× so viele Aufrufe wie die anderen Videos. Noch vorsichtig: Es sind auch die ältesten Videos – nach 7 Tagen vergleiche ich fair.",
+        "en": "Short facts about everyday things (banana, chess) get 3–4× the views of the other videos so far. Still cautious: they are also the oldest – after 7 days I compare fairly."
+      }
+    },
+    {
+      "at": "2026-12-09",
+      "text": {
+        "de": "Like-Rate: Lange Videos mit 2D-Animation liegen vorn (GTA 4,8 %, Hunger Games 8,2 %), kurze bei 1–2 %. Wer länger zuschaut, liked eher.",
+        "en": "Like rate: long videos with 2D animation lead (GTA 4.8%, Hunger Games 8.2%), short ones sit at 1–2%. People who watch longer like more."
+      }
+    },
+    {
+      "at": "2026-12-06",
+      "text": {
+        "de": "Dein Feedback zeigt: Videos aus reinen Zahlen und Balken wirken langweilig (GTA, BMW). Animierte Szenen mit Figuren und ein starker Vergleich am Anfang kommen besser an.",
+        "en": "Your feedback shows: videos made only of numbers and bars feel boring (GTA, BMW). Animated scenes with figures and a strong comparison at the start work better."
+      }
+    },
+    {
+      "at": "2026-12-06",
+      "text": {
+        "de": "Einstieg mit „Did you know …?“ ist jetzt Standard (≈ 3 von 4 Videos). Sobald Zahlen da sind, vergleiche ich ihn mit anderen Einstiegen.",
+        "en": "Opening with “Did you know …?” is now the default (≈ 3 of 4 videos). Once numbers arrive I compare it with other openings."
+      }
+    }
   ],
   "next": [
-    {"de": "Jedes neue Video bekommt mindestens eine 2D-Animation, die den Fakt zeigt.", "en": "Every new video gets at least one 2D animation that shows the fact."},
-    {"de": "Wenn TikTok die Statistik freigibt: Top/Flop nach 2 und 7 Tagen, Kategorien und Längen vergleichen und den Plan danach ausrichten.", "en": "Once TikTok approves stats: compare top/flop after 2 and 7 days, categories and lengths, and steer the plan accordingly."}
+    {
+      "de": "Mehr Alltags-Fakten mit Überraschung einplanen (z. B. Zwiebeln, Honig) – ohne die Themen-Abwechslung aufzugeben.",
+      "en": "Plan more everyday facts with a twist (e.g. onions, honey) – without giving up topic variety."
+    },
+    {
+      "de": "Abends weiter lange Videos mit Animation – sie holen die meisten Likes.",
+      "en": "Keep long animated videos in the evening – they collect the most likes."
+    },
+    {
+      "de": "Ab 16.12. Aufrufe nach 2 und 7 Tagen vergleichen (Hook mit/ohne „Did you know“, Kategorien, Uhrzeit).",
+      "en": "From Dec 16 compare views after 2 and 7 days (hook with/without “Did you know”, categories, time of day)."
+    }
   ]
 }

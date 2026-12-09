@@ -1,0 +1,443 @@
+{
+  "id": "2026-12-09-2b",
+  "date": "2026-12-09",
+  "slot": 2,
+  "version": 1,
+  "revisionOf": null,
+  "requestAt": "2026-12-06T09:41:23.957Z",
+  "topic": {
+    "de": "Ein Teelöffel Erde enthält mehr Lebewesen als es Menschen gibt",
+    "en": "A teaspoon of soil holds more living things than there are people"
+  },
+  "category": {
+    "de": "Natur",
+    "en": "Nature"
+  },
+  "summary": {
+    "de": "In einem Teelöffel gesunder Erde können mehr Mikroben leben, als es Menschen gibt (≈ 8 Mrd.) – schon ein Gramm enthält leicht eine Milliarde Bakterien. Dazu Pilzfäden, Fadenwürmer und Einzeller. Eine Studie von 2023 schätzt, dass etwa 59 % aller Arten im Boden leben (Pilze ≈ 90 %, Pflanzen ≈ 85 %, Säugetiere ≈ 4 %). Und Boden wächst extrem langsam: wenige Zentimeter brauchen etwa 1.000 Jahre.",
+    "en": "A teaspoon of healthy soil can hold more microbes than there are people (≈ 8 billion) – a single gram easily contains a billion bacteria. Plus fungal threads, tiny worms and single-celled hunters. A 2023 study estimates that about 59% of all species live in soil (fungi ≈ 90%, plants ≈ 85%, mammals ≈ 4%). And soil grows extremely slowly: a few centimeters take about 1,000 years."
+  },
+  "sources": [
+    {
+      "title": "Natural History Museum (UK) – Life in soil",
+      "url": "https://nhm.ac.uk/discover/life-in-soil.html"
+    },
+    {
+      "title": "Smithsonian – Forces of Change: Soils",
+      "url": "https://forces.si.edu/SOILS/02_04_00.html"
+    },
+    {
+      "title": "UC Davis – Uncovering the hidden life in soil",
+      "url": "https://www.ucdavis.edu/news/uncovering-hidden-life-soil"
+    },
+    {
+      "title": "Anthony, Bender & van der Heijden (2023) – Enumerating soil biodiversity, PNAS",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/10437432"
+    },
+    {
+      "title": "Scientific American – More than half of Earth's species live underground",
+      "url": "https://www.scientificamerican.com/article/more-than-half-of-earths-species-live-underground/"
+    },
+    {
+      "title": "FAO – Soil is a non-renewable resource",
+      "url": "https://www.fao.org/fao-stories/article/en/c/1069275/"
+    },
+    {
+      "title": "UNCCD/FAO – 90 per cent of Earth's topsoil at risk by 2050",
+      "url": "https://www.unccd.int/resources/unccd-library/fao-warns-90-cent-earths-topsoil-risk-2050"
+    }
+  ],
+  "coverAt": 2.2,
+  "post": {
+    "en": {
+      "title": "One teaspoon of soil, billions of lives 🌱",
+      "caption": "One teaspoon of soil can hold more living things than there are people on Earth – and over half of all species may live underground 🌱🦠 Will you look at dirt the same way?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#nature",
+        "#soil",
+        "#science",
+        "#learnontiktok"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "One teaspoon of soil, *billions* of lives"
+      },
+      "titleSize": "sm",
+      "height": 760,
+      "ground": 0.9,
+      "actors": [
+        {
+          "actor": "person",
+          "variant": "c",
+          "x": 0.2,
+          "y": 0.9,
+          "scale": 1.0,
+          "point": {
+            "at": 0.5,
+            "side": "right"
+          }
+        },
+        {
+          "visual": "emoji:🥄",
+          "size": 300,
+          "x": 0.62,
+          "y": 0.62,
+          "motion": "float"
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "visual": "germ",
+          "x": 0.62,
+          "y": 0.5,
+          "at": 0.4,
+          "every": 0.18,
+          "spread": 300,
+          "size": 0.55,
+          "life": 1.8,
+          "rise": 200
+        }
+      ],
+      "say": {
+        "en": "Did you know that one teaspoon of soil can hold more living things than there are people on Earth?"
+      }
+    },
+    {
+      "type": "split",
+      "verdict": "right",
+      "verdictSentence": 1,
+      "left": {
+        "visual": "users",
+        "title": {
+          "en": "People on Earth"
+        },
+        "sub": {
+          "en": "≈ 8 billion"
+        }
+      },
+      "right": {
+        "visual": "emoji:🥄",
+        "title": {
+          "en": "1 teaspoon of soil"
+        },
+        "sub": {
+          "en": "can hold even more microbes"
+        }
+      },
+      "say": {
+        "en": "There are about eight billion people. A single teaspoon of healthy soil can contain even more tiny organisms."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Too small to *see*"
+      },
+      "height": 760,
+      "ground": 0.9,
+      "actors": [
+        {
+          "actor": "person",
+          "variant": "a",
+          "x": 0.2,
+          "y": 0.9,
+          "scale": 1.0,
+          "point": {
+            "at": 0.6,
+            "side": "right"
+          }
+        },
+        {
+          "visual": "emoji:🔬",
+          "size": 280,
+          "x": 0.66,
+          "y": 0.6,
+          "motion": "sway"
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "visual": "germ",
+          "x": 0.66,
+          "y": 0.3,
+          "at": {
+            "sentence": 1
+          },
+          "every": 0.16,
+          "spread": 340,
+          "size": 0.5,
+          "life": 1.6,
+          "rise": 90
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.6,
+          "y": 0.12,
+          "text": {
+            "en": "1 gram ≈ *1 billion* bacteria"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.3
+          }
+        }
+      ],
+      "say": {
+        "en": "Most of them are bacteria, far too small to see. Just one gram of soil can hold around a billion of them."
+      }
+    },
+    {
+      "type": "list",
+      "sync": true,
+      "title": {
+        "en": "Who lives in there?"
+      },
+      "items": [
+        {
+          "visual": "germ",
+          "text": {
+            "en": "*Bacteria* break down dead leaves"
+          }
+        },
+        {
+          "visual": "emoji:🍄",
+          "text": {
+            "en": "*Fungi* spread long threads"
+          }
+        },
+        {
+          "visual": "emoji:🪱",
+          "text": {
+            "en": "*Tiny worms* wriggle through"
+          }
+        },
+        {
+          "visual": "emoji:🔬",
+          "text": {
+            "en": "*Single-celled hunters* eat bacteria"
+          }
+        }
+      ],
+      "say": {
+        "en": "Bacteria break down dead leaves. Fungi spread long, thin threads. Tiny worms wriggle through. And single-celled hunters eat the bacteria."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "But here's the *twist*"
+      },
+      "height": 720,
+      "actors": [
+        {
+          "actor": "planet",
+          "variant": "earth",
+          "x": 0.5,
+          "y": 0.52,
+          "scale": 1.15,
+          "rotate": 7,
+          "marker": true,
+          "highlight": {
+            "sentence": 1,
+            "plus": 0.2
+          }
+        }
+      ],
+      "fx": [
+        {
+          "type": "ring",
+          "cx": 0.5,
+          "cy": 0.52,
+          "r": 230,
+          "at": 0.3,
+          "tone": "sun"
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.1,
+          "text": {
+            "en": "*Over half* of all species?"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.3
+          }
+        }
+      ],
+      "say": {
+        "en": "But here's the twist. Soil may be home to more than half of all species on Earth."
+      }
+    },
+    {
+      "type": "icons",
+      "visual": "sprout",
+      "count": 10,
+      "cols": 5,
+      "steps": [
+        {
+          "highlight": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "label": {
+            "en": "≈ *59 %* of all species live in soil"
+          }
+        }
+      ],
+      "say": {
+        "en": "A {2023|twenty twenty-three} study estimated about 59 percent. That makes soil the richest single habitat on the planet."
+      }
+    },
+    {
+      "type": "compare",
+      "sync": true,
+      "title": {
+        "en": "Species that need *soil*"
+      },
+      "items": [
+        {
+          "label": {
+            "en": "Fungi"
+          },
+          "value": 90,
+          "visual": "emoji:🍄",
+          "unit": {
+            "en": "%"
+          }
+        },
+        {
+          "label": {
+            "en": "Plants"
+          },
+          "value": 85,
+          "visual": "sprout",
+          "unit": {
+            "en": "%"
+          }
+        },
+        {
+          "label": {
+            "en": "Mammals"
+          },
+          "value": 4,
+          "visual": "paw-print",
+          "unit": {
+            "en": "%"
+          },
+          "dim": true
+        }
+      ],
+      "say": {
+        "en": "About ninety percent of fungi depend on it. Most plants too. Mammals? Only about four percent."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "New soil grows *slowly*"
+      },
+      "height": 780,
+      "ground": 0.62,
+      "land": "earth",
+      "actors": [
+        {
+          "actor": "sun",
+          "behind": true,
+          "scale": 0.42,
+          "orbit": {
+            "cx": 0.5,
+            "cy": 0.62,
+            "r": 380,
+            "ry": 185,
+            "period": 1.3,
+            "start": 180
+          }
+        },
+        {
+          "actor": "person",
+          "variant": "e",
+          "x": 0.27,
+          "y": 0.62,
+          "scale": 0.95,
+          "wave": {
+            "at": 0.4
+          }
+        },
+        {
+          "visual": "emoji:🌱",
+          "size": 190,
+          "x": 0.68,
+          "y": 0.54,
+          "scale": 0.55,
+          "moves": [
+            {
+              "at": 0.3,
+              "scale": 1.15,
+              "dur": 4.5
+            }
+          ]
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.8,
+          "text": {
+            "en": "a few cm ≈ *1,000 years*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.3
+          }
+        }
+      ],
+      "say": {
+        "en": "And soil grows incredibly slowly. Making just a few centimeters can take about a thousand years."
+      }
+    },
+    {
+      "type": "text",
+      "visual": "footprints",
+      "text": {
+        "en": "The dirt under your feet is *alive*"
+      },
+      "sub": {
+        "en": "old, busy and worth protecting"
+      },
+      "say": {
+        "en": "So the dirt under your feet is alive, very old, and worth protecting."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "sprout",
+      "title": {
+        "en": "Will *you* look at dirt differently?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "say": {
+        "en": "Will you ever look at dirt the same way? Follow for new facts every day."
+      }
+    }
+  ]
+}

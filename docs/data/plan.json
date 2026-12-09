@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T05:52:41Z",
+  "updatedAt": "2026-12-09T14:28:10Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -385,10 +385,27 @@
       },
       "facts": "Ein Teelöffel (≈ 5 g) gesunder Boden: Milliarden Bakterien, dazu Pilzfäden, Einzeller, Fadenwürmer – mehr Lebewesen als ~8,1 Mrd. Menschen (Zahlen je Boden sehr unterschiedlich, vorsichtig formulieren; FAO „State of knowledge of soil biodiversity“, USDA NRCS prüfen).",
       "visualIdea": "Teelöffel-Icon, Zoom hinein (Bakterien, Pilzfäden, Fadenwurm), Zähler Lebewesen vs. Weltbevölkerung",
-      "sources": [],
-      "status": "planned",
+      "sources": [
+        {
+          "title": "Natural History Museum (UK) – Life in soil",
+          "url": "https://nhm.ac.uk/discover/life-in-soil.html"
+        },
+        {
+          "title": "Smithsonian – Forces of Change: Soils",
+          "url": "https://forces.si.edu/SOILS/02_04_00.html"
+        },
+        {
+          "title": "UC Davis – Uncovering the hidden life in soil",
+          "url": "https://www.ucdavis.edu/news/uncovering-hidden-life-soil"
+        },
+        {
+          "title": "Anthony, Bender & van der Heijden (2023) – Enumerating soil biodiversity, PNAS",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/10437432"
+        }
+      ],
+      "status": "produced",
       "requestAt": "2026-12-06T09:41:23.957Z",
-      "time": "15:30"
+      "time": "15:28"
     },
     {
       "id": "2026-12-11-2",
@@ -652,6 +669,24 @@
       "sources": [],
       "status": "planned",
       "time": "15:30"
+    },
+    {
+      "id": "2026-12-17-1",
+      "date": "2026-12-17",
+      "slot": 1,
+      "category": {
+        "de": "Essen",
+        "en": "Food"
+      },
+      "topic": {
+        "de": "Warum Zwiebeln uns zum Weinen bringen",
+        "en": "Why onions make us cry"
+      },
+      "facts": "Beim Schneiden mischen sich Stoffe aus zerstörten Zellen; das Enzym Lachrymatory-Factor-Synthase bildet ein flüchtiges Reizgas (syn-Propanthial-S-oxid), das die Augen reizt → Tränen. Tipps: Zwiebel kühlen, scharfes Messer",
+      "visualIdea": "Bühne: Person schneidet Zwiebel, Gaswolke steigt auf (Partikel) → Tränen fallen; Szene mit Kühlschrank-Trick",
+      "sources": [],
+      "status": "planned",
+      "time": "07:00"
     }
   ],
   "ideas": [
@@ -661,8 +696,8 @@
     "Warum wir Gänsehaut bekommen",
     "Ameisen gesamt vs. Menschen gesamt (Biomasse)",
     "Adeliepinguine schenken ihrer Partnerin Steine",
-    "Warum Zwiebeln uns zum Weinen bringen",
-    "Die Erde ist Anfang Januar der Sonne am nächsten – und trotzdem ist bei uns Winter"
+    "Die Erde ist Anfang Januar der Sonne am nächsten – und trotzdem ist bei uns Winter",
+    "Erdnüsse sind gar keine Nüsse – sondern Hülsenfrüchte wie Erbsen"
   ],
   "trendsAt": "2026-12-06T09:42:52.050Z",
   "ideasDoneAt": "2026-12-06T19:28:40.825Z"
