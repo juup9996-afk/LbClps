@@ -455,6 +455,35 @@
         "text": "Reindeer eyes switch from gold in summer to blue in winter – and they can see UV light 🦌❄️ Would you want eyes that change with the seasons?\n\n#didyouknow #facts #reindeer #animals #christmas #learnontiktok"
       },
       "queuedAt": "2026-12-09T17:30:32.113Z"
+    },
+    "2026-12-11-2": {
+      "status": "queued",
+      "decidedAt": "2026-12-10T16:49:11.127Z",
+      "updatedAt": "2026-12-10T16:49:11.127Z",
+      "post": {
+        "lang": "en",
+        "description": "Some of your nerve signals hit about 430 km/h – but pain takes the slow lane 🐌⚡ Ever noticed the delay when you stub your toe?",
+        "hashtags": [
+          "#didyouknow",
+          "#facts",
+          "#humanbody",
+          "#science",
+          "#learnontiktok"
+        ],
+        "privacy": "PUBLIC_TO_EVERYONE",
+        "allowComments": true,
+        "allowDuet": true,
+        "allowStitch": true,
+        "aigc": true,
+        "disclose": false,
+        "yourBrand": false,
+        "branded": false,
+        "coverMs": 1600,
+        "mode": "inbox",
+        "scheduleAt": "2026-12-11T15:30:00.000Z",
+        "text": "Some of your nerve signals hit about 430 km/h – but pain takes the slow lane 🐌⚡ Ever noticed the delay when you stub your toe?\n\n#didyouknow #facts #humanbody #science #learnontiktok"
+      },
+      "queuedAt": "2026-12-10T16:49:11.127Z"
     }
   },
   "settings": {
@@ -565,7 +594,7 @@
       "at": "2026-12-09T16:56:09.477Z"
     }
   ],
-  "updatedAt": "2026-12-09T17:30:32.559Z",
+  "updatedAt": "2026-12-10T16:49:11.139Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
