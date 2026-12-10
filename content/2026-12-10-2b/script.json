@@ -1,0 +1,455 @@
+{
+  "id": "2026-12-10-2b",
+  "date": "2026-12-10",
+  "slot": 2,
+  "version": 1,
+  "revisionOf": null,
+  "requestAt": "2026-12-06T09:41:37.232Z",
+  "topic": {
+    "de": "Der Mount Everest wächst noch – ein paar Millimeter pro Jahr",
+    "en": "Mount Everest is still growing – a few millimetres every year"
+  },
+  "category": {
+    "de": "Erde",
+    "en": "Earth"
+  },
+  "summary": {
+    "de": "Indien schiebt sich jedes Jahr rund 4 cm nach Norden gegen Asien – etwa so schnell, wie Fingernägel wachsen. Dadurch hebt sich der Himalaya; GPS-Messungen zeigen, dass der Everest-Gipfel rund 2 mm pro Jahr steigt (offizielle Höhe seit 2020: 8.848,86 m). Das Gestein ganz oben war einmal Meeresboden des Tethys-Ozeans und enthält Fossilien von Meerestieren. Eine Studie von 2024 vermutet, dass auch ein Fluss (Arun) hilft: Er trägt Gestein ab, die Erdkruste federt nach – das könnte den Everest 15–50 m höher gemacht haben (umstritten).",
+    "en": "India pushes about 4 cm north into Asia every year – roughly as fast as fingernails grow. That lifts the Himalayas; GPS shows Everest's summit rising about 2 mm a year (official height since 2020: 8,848.86 m). The rock at the very top was once the floor of the Tethys Ocean and holds fossils of sea creatures. A 2024 study suggests a river (the Arun) helps too: by carving away rock it lets the crust spring up, which may have added 15–50 m (debated)."
+  },
+  "sources": [
+    {
+      "title": "UCL – River erosion can explain Mount Everest's anomalous height (2024)",
+      "url": "https://www.ucl.ac.uk/mathematical-physical-sciences/news/2024/sep/river-pushing-mount-everests-peak"
+    },
+    {
+      "title": "USGS – The Himalayas: Two continents collide",
+      "url": "https://pubs.usgs.gov/gip/dynamic/himalaya.html"
+    },
+    {
+      "title": "Eos – How to build the world's highest mountain",
+      "url": "https://eos.org/features/how-to-build-the-worlds-highest-mountain"
+    },
+    {
+      "title": "Geological Society – Continental collision",
+      "url": "https://geolsoc.org.uk/Plate-Tectonics/Chap3-Plate-Margins/Convergent/Continental-Collision"
+    },
+    {
+      "title": "NBC News – Mount Everest is growing even taller, study finds",
+      "url": "https://www.nbcnews.com/news/world/everest-worlds-tallest-mountain-growing-even-taller-rcna173395"
+    }
+  ],
+  "coverAt": 2.0,
+  "post": {
+    "en": {
+      "title": "Mount Everest is still growing 🏔️",
+      "caption": "Everest gets about 2 mm taller every year – and its summit used to be the bottom of a sea 🏔️🐚 How tall do you think it will get?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#everest",
+        "#geology",
+        "#science",
+        "#learnontiktok"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "Everest is still *growing*"
+      },
+      "height": 760,
+      "ground": 0.86,
+      "land": "earth",
+      "actors": [
+        {
+          "actor": "mountain",
+          "x": 0.5,
+          "y": 1.1,
+          "scale": 1.25,
+          "behind": true,
+          "marker": true,
+          "moves": [
+            {
+              "at": 0.1,
+              "y": 0.86,
+              "dur": 1.8
+            }
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "visual": "emoji:❄️",
+          "x": 0.5,
+          "y": 0.02,
+          "fall": true,
+          "rise": 380,
+          "every": 0.35,
+          "spread": 800,
+          "size": 0.55,
+          "life": 2.6
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.8,
+          "y": 0.24,
+          "text": {
+            "en": "*+2 mm* every year"
+          },
+          "at": 1.6
+        }
+      ],
+      "say": {
+        "en": "Mount Everest isn't finished. It's still growing, right now."
+      }
+    },
+    {
+      "type": "counter",
+      "value": 8848.86,
+      "decimals": 2,
+      "suffix": "",
+      "visual": "mountain-snow",
+      "label": {
+        "en": "*meters* – official since 2020"
+      },
+      "sub": {
+        "en": "measured by China and Nepal"
+      },
+      "say": {
+        "en": "Officially, it's {8,848.86|eight thousand eight hundred forty-eight point eight six} meters tall. But that number is already out of date."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "India crashes into *Asia*"
+      },
+      "height": 700,
+      "ground": 0.9,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "mountain",
+          "x": 0.5,
+          "y": 0.67,
+          "scale": 0.25,
+          "z": 1,
+          "moves": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 0.6
+              },
+              "scale": 1.6,
+              "dur": 2.0
+            },
+            {
+              "at": {
+                "sentence": 1
+              },
+              "scale": 2.6,
+              "dur": 2.4
+            }
+          ]
+        },
+        {
+          "actor": "plate",
+          "variant": "asia",
+          "x": 0.73,
+          "y": 0.87,
+          "z": 2
+        },
+        {
+          "actor": "plate",
+          "variant": "india",
+          "x": 0.18,
+          "y": 0.87,
+          "z": 2,
+          "moves": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 0.4
+              },
+              "x": 0.28,
+              "dur": 3.2
+            }
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "type": "beam",
+          "x1": 0.0,
+          "y1": 0.77,
+          "x2": 0.16,
+          "y2": 0.77,
+          "at": {
+            "sentence": 0,
+            "plus": 0.4
+          },
+          "dur": 0.7,
+          "repeat": 0.4
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.22,
+          "y": 0.95,
+          "text": {
+            "en": "India"
+          },
+          "at": 0.4
+        },
+        {
+          "x": 0.76,
+          "y": 0.95,
+          "text": {
+            "en": "Asia"
+          },
+          "at": 0.4
+        },
+        {
+          "x": 0.2,
+          "y": 0.42,
+          "text": {
+            "en": "*≈ 4 cm* per year"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.6
+          }
+        }
+      ],
+      "say": {
+        "en": "The reason? India is still crashing into Asia. It pushes north about four centimeters every year."
+      }
+    },
+    {
+      "type": "split",
+      "vs": "=",
+      "left": {
+        "visual": "hand",
+        "title": {
+          "en": "Your nails"
+        },
+        "sub": {
+          "en": "≈ 4 cm a year"
+        }
+      },
+      "right": {
+        "visual": "globe",
+        "title": {
+          "en": "India"
+        },
+        "sub": {
+          "en": "≈ 4 cm a year"
+        }
+      },
+      "say": {
+        "en": "That's about as fast as your fingernails grow."
+      }
+    },
+    {
+      "type": "counter",
+      "value": 2,
+      "suffix": " mm",
+      "prefix": "+",
+      "visual": "arrow-up",
+      "label": {
+        "en": "higher *every year*"
+      },
+      "sub": {
+        "en": "measured by GPS"
+      },
+      "say": {
+        "en": "All that squeezing lifts the peak about two millimeters a year."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "The top was a *sea floor*"
+      },
+      "height": 760,
+      "ground": 0.88,
+      "land": "earth",
+      "actors": [
+        {
+          "actor": "mountain",
+          "x": 0.5,
+          "y": 0.88,
+          "scale": 1.25,
+          "marker": true
+        },
+        {
+          "visual": "emoji:🐟",
+          "size": 110,
+          "x": 0.12,
+          "y": 0.3,
+          "motion": "float",
+          "z": 5,
+          "moves": [
+            {
+              "at": {
+                "sentence": 1,
+                "plus": 0.4
+              },
+              "x": 0.86,
+              "y": 0.22,
+              "dur": 4.0
+            }
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "visual": "emoji:🐚",
+          "x": 0.5,
+          "y": 0.24,
+          "at": {
+            "sentence": 1,
+            "plus": 0.8
+          },
+          "every": 0.3,
+          "life": 1.8,
+          "spread": 260,
+          "size": 0.7,
+          "rise": 70
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.8,
+          "y": 0.42,
+          "text": {
+            "en": "ancient *sea floor*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 1.0
+          }
+        }
+      ],
+      "say": {
+        "en": "But here's the twist. The rock at the very top was once the floor of an ancient sea."
+      }
+    },
+    {
+      "type": "text",
+      "visual": "emoji:🐚",
+      "text": {
+        "en": "Sea fossils at *8.8 km*"
+      },
+      "sub": {
+        "en": "trilobites, sea lilies and more"
+      },
+      "say": {
+        "en": "It still holds fossils of tiny sea creatures, almost nine kilometers up."
+      }
+    },
+    {
+      "type": "timeline",
+      "sync": true,
+      "title": {
+        "en": "From sea floor to *summit*"
+      },
+      "items": [
+        {
+          "label": {
+            "en": "≈ 50 million years ago"
+          },
+          "sub": {
+            "en": "India hits Asia"
+          }
+        },
+        {
+          "label": {
+            "en": "Today"
+          },
+          "sub": {
+            "en": "old sea floor on top"
+          }
+        }
+      ],
+      "spans": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": {
+            "en": "pushed up ever since"
+          },
+          "sentence": 0
+        }
+      ],
+      "say": {
+        "en": "About fifty million years ago, India hit Asia and slowly pushed that sea floor into the sky."
+      }
+    },
+    {
+      "type": "text",
+      "visual": "waves",
+      "text": {
+        "en": "A river may *help*"
+      },
+      "sub": {
+        "en": "2024 study: maybe 15–50 m extra height"
+      },
+      "say": {
+        "en": "A river may even help. As it carves a deep valley nearby, the land around it springs up a little."
+      }
+    },
+    {
+      "type": "list",
+      "sync": true,
+      "title": {
+        "en": "Still under *construction*"
+      },
+      "items": [
+        {
+          "visual": "arrow-right",
+          "text": {
+            "en": "India pushes *≈ 4 cm* a year"
+          }
+        },
+        {
+          "visual": "arrow-up",
+          "text": {
+            "en": "The peak rises *≈ 2 mm* a year"
+          }
+        },
+        {
+          "visual": "emoji:🐚",
+          "text": {
+            "en": "The summit was a *sea floor*"
+          }
+        }
+      ],
+      "say": {
+        "en": "So the world's tallest mountain is still being built."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "mountain-snow",
+      "title": {
+        "en": "How tall will *it* get?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "say": {
+        "en": "How tall do you think it will get? Follow for new facts every day."
+      }
+    }
+  ]
+}

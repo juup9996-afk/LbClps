@@ -266,10 +266,13 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   wie beim Vogel, `finger: <Zeit>` lässt den langen Flügelfinger golden leuchten; in der Luft `shadow: false` – Beispiel `content/2026-12-10-2`).
   `reindeer` (Rentier von der Seite wie die Kuh, `brown`/`grey`; läuft mit `from`/`moves`; `eyes: "gold"|"blue"` oder
   `{from, to, at, dur}` = Augen-Leuchten wechselt die Farbe, `shed: <Zeit>` = Geweih fällt ab – Beispiel `content/2026-12-09-2c`).
+  `mountain` (verschneiter Gipfel mit Gesteinsschichten + gelbem Band, `everest`/`dusk`; `marker: true` = Gipfelfahne;
+  wächst mit `moves: [{scale}]` oder steigt mit `behind: true` + `land` hinter dem Horizont auf),
+  `plate` (Erdplatte im Querschnitt, `india` türkis / `asia` blau; mit `moves` gegeneinander schieben – Beispiel `content/2026-12-10-2b`).
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),
   `scale`, `face: "left"`, `from: "left"|"right"` + `enter` + `walk` (Sekunden) = läuft herein,
-  `moves: [{at, x?, y?, scale?, dur?, face?}]` = später woandershin laufen/fliegen/wachsen,
+  `moves: [{at, x?, y?, scale?, dur?, face?}]` = später woandershin laufen/fliegen/wachsen (`scale` = Faktor zur Startgröße, 2 = doppelt so groß),
   `orbit: {cx, cy, r, ry?, period, start?, dir?}` = kreisen (Grad, `dir` −1 = gegen den Uhrzeigersinn),
   `motion: "float"|"hop"|"pulse"|"shake"|"sway"` (auch als Liste), `spin` (Grad/s, ganze Figur),
   `rotate` (Sekunden pro Umdrehung der Planeten-Oberfläche) + `marker: true` (Fähnchen macht die Drehung sichtbar),

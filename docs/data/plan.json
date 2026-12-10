@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T05:53:50Z",
+  "updatedAt": "2026-12-10T14:25:26Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -397,12 +397,18 @@
         "de": "Der Mount Everest wächst noch – ein paar Millimeter pro Jahr",
         "en": "Mount Everest is still growing – a few millimetres every year"
       },
-      "facts": "Indien schiebt sich unter Asien, der Himalaya hebt sich; GPS: Everest-Gipfel steigt ein paar mm pro Jahr (Zahl prüfen, ~4 mm). Offizielle Höhe seit 2020 (China + Nepal): 8.848,86 m. Studie 2024 (Nature Geoscience): Flusserosion lässt ihn zusätzlich wachsen.",
-      "visualIdea": "Platten-Animation Indien → Asien, Höhenzähler 8.848,86 m, Lineal mm pro Jahr, Zeitstrahl",
-      "sources": [],
-      "status": "planned",
+      "facts": "Indien schiebt ~4 cm/Jahr nach Norden (≈ Fingernägel); Gipfel steigt laut GPS ~2 mm/Jahr; Höhe 8.848,86 m (2020); Gipfelgestein = alter Meeresboden mit Fossilien; Studie 2024: Fluss Arun → 15–50 m extra (umstritten)",
+      "visualIdea": "Neue Figuren: Berg steigt aus dem Horizont, Platten schieben sich zusammen und der Berg wächst; Fisch schwimmt am Gipfel vorbei",
+      "sources": [
+        "https://www.ucl.ac.uk/mathematical-physical-sciences/news/2024/sep/river-pushing-mount-everests-peak",
+        "https://pubs.usgs.gov/gip/dynamic/himalaya.html",
+        "https://eos.org/features/how-to-build-the-worlds-highest-mountain",
+        "https://geolsoc.org.uk/Plate-Tectonics/Chap3-Plate-Margins/Convergent/Continental-Collision",
+        "https://www.nbcnews.com/news/world/everest-worlds-tallest-mountain-growing-even-taller-rcna173395"
+      ],
+      "status": "produced",
       "requestAt": "2026-12-06T09:41:37.232Z",
-      "time": "15:30"
+      "time": "15:25"
     },
     {
       "id": "2026-12-11-1b",

@@ -346,5 +346,52 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, sun, person, bird, maze, jar, pterosaur, reindeer };
+
+  /* ---------- mountain: snowy peak (Everest-like) with rock layers and a sand-coloured "yellow band" near the top.
+     Stands on the ground (bottom anchor). Parts: marker (summit flag, shown with `marker: true`).
+     Grows with `moves: [{scale}]`, rises from behind the horizon with `behind: true` + `y` below the ground ---------- */
+  const MOUNTAIN = {
+    everest: { far: '#1d3a78', rock: '#3d5fa8', shade: '#2c4a8e', band: '#d9c493' },
+    dusk: { far: '#1a2f63', rock: '#34528f', shade: '#273f77', band: '#c9b383' },
+  };
+  function mountain(variant) {
+    const c = MOUNTAIN[variant] || MOUNTAIN.everest; const id = 'mtn' + (++n);
+    const peak = 'M60 420 L230 170 L270 190 L310 40 L360 150 L400 135 L550 420 Z';
+    const layer = y => `<path d="M0 ${y} C 120 ${y - 14}, 220 ${y + 12}, 320 ${y - 6} S 520 ${y + 10}, 600 ${y - 4}" fill="none" stroke="#9fc0ff" stroke-opacity=".16" stroke-width="5"/>`;
+    return {
+      w: 600, h: 420, pivots: {},
+      svg: `<svg viewBox="0 0 600 420" width="600" height="420" overflow="visible">
+        <defs><clipPath id="${id}c"><path d="${peak}"/></clipPath></defs>
+        <path d="M10 420 L150 235 L225 300 L330 160 L430 285 L485 225 L595 420 Z" fill="${c.far}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+        <path d="${peak}" fill="${c.rock}" stroke="${O}" stroke-width="6" stroke-linejoin="round"/>
+        <g clip-path="url(#${id}c)">
+          <path d="M310 40 L360 150 L400 135 L550 420 L370 420 L330 230 Z" fill="${c.shade}"/>
+          ${[250, 300, 350, 395].map(layer).join('')}
+          <path d="M0 118 C 150 104, 260 130, 330 112 S 520 124, 600 110 L600 146 C 520 158, 420 140, 330 150 S 150 138, 0 152 Z" fill="${c.band}" opacity=".85"/>
+        </g>
+        <path d="M310 40 L283 140 L298 128 L312 146 L328 126 L341 142 L355 139 Z" fill="#eef5ff" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+        <path d="${peak}" fill="none" stroke="${O}" stroke-width="6" stroke-linejoin="round"/>
+        <g data-part="marker" style="display:none"><line x1="310" y1="44" x2="310" y2="-14" stroke="${O}" stroke-width="5" stroke-linecap="round"/>
+          <path d="M311 -12 l 40 11 l -40 11 z" fill="#ffc94d" stroke="${O}" stroke-width="4" stroke-linejoin="round"/></g>
+      </svg>`,
+    };
+  }
+
+  /* ---------- plate: a slab of Earth's crust seen from the side (cross-section), `india` (teal) / `asia` (blue).
+     Bottom anchor; push it with `moves: [{at, x}]` ---------- */
+  const PLATE = { india: { top: '#22c3a6', mid: '#178f7c', low: '#0f5f56' }, asia: { top: '#4f8ff7', mid: '#2f63c4', low: '#1d3f86' } };
+  function plate(variant) {
+    const c = PLATE[variant] || PLATE.asia;
+    return {
+      w: 460, h: 140, pivots: {},
+      svg: `<svg viewBox="0 0 460 140" width="460" height="140" overflow="visible">
+        <rect x="4" y="4" width="452" height="132" rx="18" fill="${c.low}" stroke="${O}" stroke-width="6"/>
+        <rect x="4" y="4" width="452" height="80" rx="18" fill="${c.mid}" stroke="${O}" stroke-width="6"/>
+        <rect x="4" y="4" width="452" height="36" rx="16" fill="${c.top}" stroke="${O}" stroke-width="6"/>
+        <path d="M30 110 h70 M140 104 h90 M270 112 h60 M370 106 h56" stroke="#ffffff" stroke-opacity=".15" stroke-width="6" stroke-linecap="round"/>
+      </svg>`,
+    };
+  }
+
+  return { cow, planet, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate };
 })();

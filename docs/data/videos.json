@@ -1268,7 +1268,69 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-10-2b",
+      "date": "2026-12-10",
+      "slot": 2,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-10T14:25:25+00:00",
+      "topic": {
+        "de": "Der Mount Everest wächst noch – ein paar Millimeter pro Jahr",
+        "en": "Mount Everest is still growing – a few millimetres every year"
+      },
+      "category": {
+        "de": "Erde",
+        "en": "Earth"
+      },
+      "summary": {
+        "de": "Indien schiebt sich jedes Jahr rund 4 cm nach Norden gegen Asien – etwa so schnell, wie Fingernägel wachsen. Dadurch hebt sich der Himalaya; GPS-Messungen zeigen, dass der Everest-Gipfel rund 2 mm pro Jahr steigt (offizielle Höhe seit 2020: 8.848,86 m). Das Gestein ganz oben war einmal Meeresboden des Tethys-Ozeans und enthält Fossilien von Meerestieren. Eine Studie von 2024 vermutet, dass auch ein Fluss (Arun) hilft: Er trägt Gestein ab, die Erdkruste federt nach – das könnte den Everest 15–50 m höher gemacht haben (umstritten).",
+        "en": "India pushes about 4 cm north into Asia every year – roughly as fast as fingernails grow. That lifts the Himalayas; GPS shows Everest's summit rising about 2 mm a year (official height since 2020: 8,848.86 m). The rock at the very top was once the floor of the Tethys Ocean and holds fossils of sea creatures. A 2024 study suggests a river (the Arun) helps too: by carving away rock it lets the crust spring up, which may have added 15–50 m (debated)."
+      },
+      "sources": [
+        {
+          "title": "UCL – River erosion can explain Mount Everest's anomalous height (2024)",
+          "url": "https://www.ucl.ac.uk/mathematical-physical-sciences/news/2024/sep/river-pushing-mount-everests-peak"
+        },
+        {
+          "title": "USGS – The Himalayas: Two continents collide",
+          "url": "https://pubs.usgs.gov/gip/dynamic/himalaya.html"
+        },
+        {
+          "title": "Eos – How to build the world's highest mountain",
+          "url": "https://eos.org/features/how-to-build-the-worlds-highest-mountain"
+        },
+        {
+          "title": "Geological Society – Continental collision",
+          "url": "https://geolsoc.org.uk/Plate-Tectonics/Chap3-Plate-Margins/Convergent/Continental-Collision"
+        },
+        {
+          "title": "NBC News – Mount Everest is growing even taller, study finds",
+          "url": "https://www.nbcnews.com/news/world/everest-worlds-tallest-mountain-growing-even-taller-rcna173395"
+        }
+      ],
+      "coverMs": 2000,
+      "script": "content/2026-12-10-2b/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-10-2b/en.mp4",
+          "cover": "media/2026-12-10-2b/cover-en.jpg",
+          "duration": 65.122,
+          "sizeBytes": 6015781,
+          "title": "Mount Everest is still growing 🏔️",
+          "caption": "Everest gets about 2 mm taller every year – and its summit used to be the bottom of a sea 🏔️🐚 How tall do you think it will get?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#everest",
+            "#geology",
+            "#science",
+            "#learnontiktok"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-10T05:53:22+00:00"
+  "updatedAt": "2026-12-10T14:25:25+00:00"
 }
