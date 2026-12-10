@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T17:11:49Z",
+  "updatedAt": "2026-12-10T05:53:50Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -366,7 +366,7 @@
       "id": "2026-12-11-2",
       "date": "2026-12-10",
       "slot": 1,
-      "time": "07:00",
+      "time": "06:53",
       "category": {
         "de": "Körper",
         "en": "Body"
@@ -375,10 +375,15 @@
         "de": "Deine Nerven sind schneller als ein Rennwagen",
         "en": "Your nerves are faster than a race car"
       },
-      "facts": "Schnellste Nervensignale ~120 m/s ≈ 430 km/h",
-      "visualIdea": "Balkenvergleich km/h",
-      "sources": [],
-      "status": "planned"
+      "facts": "Schnellste Nervenfasern bis ~120 m/s ≈ 430 km/h; dumpfer Schmerz (C-Fasern) ~0,5–2 m/s ≈ Gehtempo → Zeh anstoßen: erst Stoß, dann Schmerz",
+      "visualIdea": "Person mit Nervensignal + Rennwagen, Zähler, Balken, Zeh stößt an Stein: schnelles vs. langsames Signal",
+      "sources": [
+        "https://staff.washington.edu/chudler/cv.html",
+        "https://lecerveau.mcgill.ca/flash/capsules/articles_pdf/conduction_velocity.pdf",
+        "https://www.livescience.com/stubbing-your-toe-pain",
+        "https://opentext.uoregon.edu/neurobiology/chapter/pain/"
+      ],
+      "status": "produced"
     },
     {
       "id": "2026-12-10-2b",

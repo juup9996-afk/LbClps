@@ -1,0 +1,305 @@
+{
+  "id": "2026-12-11-2",
+  "date": "2026-12-10",
+  "slot": 1,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Deine Nerven sind schneller als ein Rennwagen",
+    "en": "Your nerves are faster than a race car"
+  },
+  "category": {
+    "de": "Körper",
+    "en": "Body"
+  },
+  "summary": {
+    "de": "Die schnellsten Nervenfasern (dick, mit Myelin-Hülle) leiten Signale mit bis zu rund 120 m/s – etwa 430 km/h, mehr als die Spitzengeschwindigkeit eines Rennwagens. Schmerz ist dagegen teils langsam: Die dünnen C-Fasern für den dumpfen Schmerz schaffen nur etwa 0,5–2 m/s, ungefähr Gehtempo. Darum spürt man beim Zehen-Anstoßen zuerst den Stoß und den tiefen Schmerz einen Moment später.",
+    "en": "The fastest nerve fibers (thick, wrapped in myelin) carry signals at up to about 120 m/s – roughly 430 km/h, more than a race car's top speed. Some pain is slow, though: thin C fibers for dull pain manage only about 0.5–2 m/s, roughly walking speed. That is why, when you stub your toe, you feel the bump first and the deep ache a moment later."
+  },
+  "sources": [
+    {
+      "title": "University of Washington (Neuroscience for Kids) – Conduction velocity",
+      "url": "https://staff.washington.edu/chudler/cv.html"
+    },
+    {
+      "title": "McGill – The Brain from Top to Bottom: Conduction velocity",
+      "url": "https://lecerveau.mcgill.ca/flash/capsules/articles_pdf/conduction_velocity.pdf"
+    },
+    {
+      "title": "Live Science – Why does stubbing your toe hurt so much?",
+      "url": "https://www.livescience.com/stubbing-your-toe-pain"
+    },
+    {
+      "title": "University of Oregon – Neurobiology: Pain",
+      "url": "https://opentext.uoregon.edu/neurobiology/chapter/pain/"
+    }
+  ],
+  "coverAt": 1.6,
+  "post": {
+    "en": {
+      "title": "Your nerves beat a race car ⚡",
+      "caption": "Some of your nerve signals hit about 430 km/h – but pain takes the slow lane 🐌⚡ Ever noticed the delay when you stub your toe?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#humanbody",
+        "#science",
+        "#learnontiktok"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "Your nerves beat a *race car*"
+      },
+      "height": 700,
+      "ground": 0.9,
+      "land": "earth",
+      "actors": [
+        {
+          "actor": "person",
+          "variant": "a",
+          "x": 0.25,
+          "scale": 1.7
+        },
+        {
+          "visual": "emoji:🏎️",
+          "size": 300,
+          "x": 0.74,
+          "y": 0.78,
+          "from": "right",
+          "enter": 0.1,
+          "walk": 0.9,
+          "motion": "shake"
+        }
+      ],
+      "fx": [
+        {
+          "type": "beam",
+          "x1": 0.25,
+          "y1": 0.86,
+          "x2": 0.25,
+          "y2": 0.2,
+          "at": 0.3,
+          "dur": 0.45,
+          "repeat": 0.35
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.66,
+          "y": 0.22,
+          "text": {
+            "en": "nerve signal *430 km/h*"
+          },
+          "at": 0.9
+        },
+        {
+          "x": 0.74,
+          "y": 0.5,
+          "text": {
+            "en": "race car ≈ 350"
+          },
+          "at": 1.3
+        }
+      ],
+      "say": {
+        "en": "Did you know that your nerves are faster than a race car?"
+      }
+    },
+    {
+      "type": "counter",
+      "value": 430,
+      "suffix": " km/h",
+      "visual": "zap",
+      "label": {
+        "en": "your *fastest* nerve signals"
+      },
+      "sub": {
+        "en": "≈ 120 meters per second"
+      },
+      "say": {
+        "en": "Your fastest nerve signals zip along at about 430 kilometers per hour."
+      }
+    },
+    {
+      "type": "compare",
+      "title": {
+        "en": "Faster than a *race car*"
+      },
+      "items": [
+        {
+          "label": {
+            "en": "Nerve signal"
+          },
+          "value": 430,
+          "visual": "zap",
+          "unit": " km/h"
+        },
+        {
+          "label": {
+            "en": "Race car"
+          },
+          "value": 350,
+          "visual": "emoji:🏎️",
+          "unit": " km/h",
+          "display": "≈ 350 km/h"
+        },
+        {
+          "label": {
+            "en": "Cheetah"
+          },
+          "value": 110,
+          "visual": "emoji:🐆",
+          "unit": " km/h",
+          "display": "≈ 110 km/h",
+          "dim": true
+        }
+      ],
+      "say": {
+        "en": "That beats a race car at full speed."
+      }
+    },
+    {
+      "type": "split",
+      "left": {
+        "visual": "zap",
+        "title": {
+          "en": "Touch"
+        },
+        "sub": {
+          "en": "up to 430 km/h"
+        }
+      },
+      "right": {
+        "visual": "snail",
+        "title": {
+          "en": "Dull pain"
+        },
+        "sub": {
+          "en": "≈ walking speed"
+        }
+      },
+      "say": {
+        "en": "But pain can be slow. Some pain signals crawl at walking speed."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Bump first, *ouch* later"
+      },
+      "height": 700,
+      "ground": 0.9,
+      "land": "earth",
+      "actors": [
+        {
+          "actor": "person",
+          "variant": "c",
+          "x": 0.36,
+          "scale": 1.6,
+          "from": "left",
+          "enter": 0,
+          "walk": 1.0
+        },
+        {
+          "visual": "emoji:🧱",
+          "size": 160,
+          "x": 0.53,
+          "y": 0.83
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "visual": "emoji:💥",
+          "x": 0.45,
+          "y": 0.86,
+          "at": {
+            "sentence": 0,
+            "plus": 0.9
+          },
+          "until": {
+            "sentence": 0,
+            "plus": 1.5
+          },
+          "every": 0.15,
+          "life": 0.7,
+          "spread": 60,
+          "size": 0.6,
+          "rise": 80
+        },
+        {
+          "type": "beam",
+          "x1": 0.41,
+          "y1": 0.88,
+          "x2": 0.38,
+          "y2": 0.13,
+          "at": {
+            "sentence": 0,
+            "plus": 1.0
+          },
+          "dur": 0.35
+        },
+        {
+          "type": "beam",
+          "x1": 0.33,
+          "y1": 0.88,
+          "x2": 0.34,
+          "y2": 0.13,
+          "at": {
+            "sentence": 0,
+            "plus": 1.0
+          },
+          "dur": 2.6,
+          "tone": "hot"
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.76,
+          "y": 0.2,
+          "text": {
+            "en": "⚡ bump"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.4
+          }
+        },
+        {
+          "x": 0.76,
+          "y": 0.36,
+          "text": {
+            "en": "*ouch!*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.3
+          }
+        }
+      ],
+      "say": {
+        "en": "So when you stub your toe, you feel the bump first. The deep ache arrives a moment later."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "zap",
+      "title": {
+        "en": "Ever noticed that *delay*?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "say": {
+        "en": "Have you ever noticed that delay? Follow for new facts every day."
+      }
+    }
+  ]
+}

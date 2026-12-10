@@ -1211,7 +1211,64 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-11-2",
+      "date": "2026-12-10",
+      "slot": 1,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-10T05:53:22+00:00",
+      "topic": {
+        "de": "Deine Nerven sind schneller als ein Rennwagen",
+        "en": "Your nerves are faster than a race car"
+      },
+      "category": {
+        "de": "Körper",
+        "en": "Body"
+      },
+      "summary": {
+        "de": "Die schnellsten Nervenfasern (dick, mit Myelin-Hülle) leiten Signale mit bis zu rund 120 m/s – etwa 430 km/h, mehr als die Spitzengeschwindigkeit eines Rennwagens. Schmerz ist dagegen teils langsam: Die dünnen C-Fasern für den dumpfen Schmerz schaffen nur etwa 0,5–2 m/s, ungefähr Gehtempo. Darum spürt man beim Zehen-Anstoßen zuerst den Stoß und den tiefen Schmerz einen Moment später.",
+        "en": "The fastest nerve fibers (thick, wrapped in myelin) carry signals at up to about 120 m/s – roughly 430 km/h, more than a race car's top speed. Some pain is slow, though: thin C fibers for dull pain manage only about 0.5–2 m/s, roughly walking speed. That is why, when you stub your toe, you feel the bump first and the deep ache a moment later."
+      },
+      "sources": [
+        {
+          "title": "University of Washington (Neuroscience for Kids) – Conduction velocity",
+          "url": "https://staff.washington.edu/chudler/cv.html"
+        },
+        {
+          "title": "McGill – The Brain from Top to Bottom: Conduction velocity",
+          "url": "https://lecerveau.mcgill.ca/flash/capsules/articles_pdf/conduction_velocity.pdf"
+        },
+        {
+          "title": "Live Science – Why does stubbing your toe hurt so much?",
+          "url": "https://www.livescience.com/stubbing-your-toe-pain"
+        },
+        {
+          "title": "University of Oregon – Neurobiology: Pain",
+          "url": "https://opentext.uoregon.edu/neurobiology/chapter/pain/"
+        }
+      ],
+      "coverMs": 1600,
+      "script": "content/2026-12-11-2/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-11-2/en.mp4",
+          "cover": "media/2026-12-11-2/cover-en.jpg",
+          "duration": 31.47,
+          "sizeBytes": 3082854,
+          "title": "Your nerves beat a race car ⚡",
+          "caption": "Some of your nerve signals hit about 430 km/h – but pain takes the slow lane 🐌⚡ Ever noticed the delay when you stub your toe?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#humanbody",
+            "#science",
+            "#learnontiktok"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-09T17:11:44+00:00"
+  "updatedAt": "2026-12-10T05:53:22+00:00"
 }

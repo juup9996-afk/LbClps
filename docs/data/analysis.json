@@ -1,10 +1,24 @@
 {
-  "updatedAt": "2026-12-09T14:28:34Z",
+  "updatedAt": "2026-12-10T05:53:50Z",
   "summary": {
-    "de": "Die ersten TikTok-Zahlen sind da: Vorn liegen „Bananen sind Beeren“ (616 Aufrufe) und „Mehr Schachpartien als Atome“ (584) – kurze Alltags-Fakten mit Überraschung. Lange Videos mit Animation bekommen dafür deutlich mehr Likes pro Aufruf.",
-    "en": "The first TikTok numbers are in: “Bananas are berries” (616 views) and “More chess games than atoms” (584) lead – short everyday facts with a twist. Long animated videos get clearly more likes per view."
+    "de": "Vorn liegen weiter „Bananen sind Beeren“ (616) und „Schachpartien“ (584). Neu: Aufrufe kommen fast nur am ersten Tag – und beide Top-Videos liefen spät abends, als in den USA Nachmittag war.",
+    "en": "“Bananas are berries” (616) and “chess games” (584) still lead. New: views come almost only on day one – and both top videos went out late in the evening, afternoon in the US."
   },
   "insights": [
+    {
+      "at": "2026-12-10",
+      "text": {
+        "de": "Nach dem ersten Tag wächst kein Video mehr nennenswert (09.→10.12.: ± 1 Aufruf). Ob ein Video läuft, entscheiden die ersten Stunden – darum bekommt jeder Einstieg sofort Bewegung und die stärkste Aussage.",
+        "en": "After day one no video grows much (Dec 9→10: ± 1 view). The first hours decide – so every opening gets motion and the strongest statement right away."
+      }
+    },
+    {
+      "at": "2026-12-10",
+      "text": {
+        "de": "Die zwei Top-Videos wurden um 21:25 und 00:34 Uhr gepostet (USA: Nachmittag/Abend), alle anderen zwischen 08:45 und 18:33 Uhr. Da die Videos englisch sind, schaut vermutlich vor allem US-Publikum. Noch eine Vermutung – kann auch der Start-Schub eines neuen Kontos sein.",
+        "en": "The two top videos went out at 21:25 and 00:34 Berlin time (US afternoon/evening), all others between 08:45 and 18:33. As the videos are in English, the audience is probably mostly American. Still a hunch – it could also be a new account's launch boost."
+      }
+    },
     {
       "at": "2026-12-09",
       "text": {
@@ -36,16 +50,16 @@
   ],
   "next": [
     {
-      "de": "Mehr Alltags-Fakten mit Überraschung einplanen (z. B. Zwiebeln, Honig) – ohne die Themen-Abwechslung aufzugeben.",
-      "en": "Plan more everyday facts with a twist (e.g. onions, honey) – without giving up topic variety."
+      "de": "Vorschlag: eine Posting-Zeit testweise auf ≈ 21–22 Uhr legen (⚙️ → Posten) – dann sehen wir, ob die Uhrzeit der Grund ist.",
+      "en": "Suggestion: move one posting time to ≈ 21:00–22:00 as a test (⚙️ → Posting) – then we'll see whether the time of day is the reason."
     },
     {
-      "de": "Abends weiter lange Videos mit Animation – sie holen die meisten Likes.",
-      "en": "Keep long animated videos in the evening – they collect the most likes."
+      "de": "Mehr Alltags-Fakten mit Überraschung (heute: Zeh anstoßen – erst der Stoß, dann der Schmerz) – ohne die Themen-Abwechslung aufzugeben.",
+      "en": "More everyday facts with a twist (today: stubbing your toe – bump first, pain later) – without giving up topic variety."
     },
     {
-      "de": "Ab 16.12. Aufrufe nach 2 und 7 Tagen vergleichen (Hook mit/ohne „Did you know“, Kategorien, Uhrzeit).",
-      "en": "From Dec 16 compare views after 2 and 7 days (hook with/without “Did you know”, categories, time of day)."
+      "de": "Abends weiter lange Videos mit Animation (höchste Like-Rate), zügig geschnitten; ab 16.12. Aufrufe nach 2 und 7 Tagen fair vergleichen.",
+      "en": "Keep long animated videos in the evening (highest like rate), cut briskly; from Dec 16 compare views after 2 and 7 days fairly."
     }
   ]
 }
