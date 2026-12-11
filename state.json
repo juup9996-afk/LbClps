@@ -514,6 +514,35 @@
         "text": "Everest gets about 2 mm taller every year – and its summit used to be the bottom of a sea 🏔️🐚 How tall do you think it will get?\n\n#didyouknow #facts #everest #geology #science #learnontiktok"
       },
       "queuedAt": "2026-12-10T16:50:26.028Z"
+    },
+    "2026-12-11-1b": {
+      "status": "queued",
+      "decidedAt": "2026-12-11T11:15:20.064Z",
+      "updatedAt": "2026-12-11T11:15:20.064Z",
+      "post": {
+        "lang": "en",
+        "description": "No twigs in Antarctica – so Adélie penguins build with pebbles, and good stones are worth stealing 🐧🪨 What would you gift?",
+        "hashtags": [
+          "#didyouknow",
+          "#facts",
+          "#penguins",
+          "#animalfacts",
+          "#learnontiktok"
+        ],
+        "privacy": "PUBLIC_TO_EVERYONE",
+        "allowComments": true,
+        "allowDuet": true,
+        "allowStitch": true,
+        "aigc": true,
+        "disclose": false,
+        "yourBrand": false,
+        "branded": false,
+        "coverMs": 2600,
+        "mode": "inbox",
+        "scheduleAt": "2026-12-12T15:30:00.000Z",
+        "text": "No twigs in Antarctica – so Adélie penguins build with pebbles, and good stones are worth stealing 🐧🪨 What would you gift?\n\n#didyouknow #facts #penguins #animalfacts #learnontiktok"
+      },
+      "queuedAt": "2026-12-11T11:15:20.064Z"
     }
   },
   "settings": {
@@ -624,7 +653,7 @@
       "at": "2026-12-09T16:56:09.477Z"
     }
   ],
-  "updatedAt": "2026-12-11T11:14:27.503Z",
+  "updatedAt": "2026-12-11T11:15:24.259Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
