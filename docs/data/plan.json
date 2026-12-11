@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T05:55:36Z",
+  "updatedAt": "2026-12-11T14:29:21Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -438,7 +438,7 @@
       "id": "2026-12-12-1",
       "date": "2026-12-11",
       "slot": 2,
-      "time": "15:30",
+      "time": "15:29",
       "category": {
         "de": "Evolution",
         "en": "Evolution"
@@ -447,12 +447,17 @@
         "de": "Haie sind älter als Bäume",
         "en": "Sharks are older than trees"
       },
-      "facts": "Hai-Schuppen ~450 Mio. Jahre (umstritten, sicher ~420), erste Bäume ~385–390 Mio. Jahre",
-      "visualIdea": "Zeitstrahl in Mio. Jahren, Hai- und Baum-Icon",
+      "facts": "Haiartige Fische ~450 Mio. J. (v. a. Schuppen), erste Bäume (Wattieza, ~8 m) ~385 Mio. J.; Knorpel versteinert selten → Zähne/Schuppen; bis ~30.000 Zähne im Leben; ≥ 4 Massenaussterben überlebt",
+      "visualIdea": "Neue Figuren Hai + Farnbaum, Bühne mit Wasser: Hai zuerst, Baum wächst später; Knorpel verschwindet, Zähne bleiben; Asteroid – Hai schwimmt weiter",
       "sources": [
-        "https://www.livescience.com/animals/sharks/are-sharks-really-older-than-trees"
+        "https://www.livescience.com/animals/sharks/are-sharks-really-older-than-trees",
+        "https://australian.museum/publications/sharks/ancient-ones/",
+        "https://www.nhm.ac.uk/discover/what-can-shark-teeth-tell-us.html",
+        "https://www.nationalgeographic.com/science/article/news-shark-dinosaur-asteroid-extinction",
+        "https://www.livescience.com/1439-world-tree-reconstructed.html",
+        "https://www.smithsonianmag.com/smart-news/respect-sharks-are-older-than-trees-3818/"
       ],
-      "status": "planned"
+      "status": "produced"
     },
     {
       "id": "2026-12-12-2",

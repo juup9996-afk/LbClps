@@ -406,6 +406,70 @@ window.ACTORS = (() => {
     };
   }
 
+  /* ---------- shark: side view facing right, friendly. Parts: tail (caudal fin, swishes fast – `swim: true`), body,
+     fin (pectoral). Variants: blue, grey, ancient (teal, for early shark-like fish). Use in `water` with `shadow: false`. ---------- */
+  const SHARK = {
+    blue: { body: '#5b86cf', belly: '#eaf2ff', fin: '#4670b8' },
+    grey: { body: '#8ea2c4', belly: '#eef3fb', fin: '#7489ad' },
+    ancient: { body: '#3f9aa6', belly: '#dff5f3', fin: '#2f7f8a' },
+  };
+  function shark(variant) {
+    const c = SHARK[variant] || SHARK.blue;
+    return {
+      w: 460, h: 200, swim: true,
+      pivots: { tail: [96, 100], body: [260, 100], fin: [286, 126] },
+      svg: `<svg viewBox="0 0 460 200" width="460" height="200" overflow="visible">
+        <g data-part="tail"><path d="M104 96 C 84 74, 62 46, 34 22 C 44 54, 52 80, 60 100 C 54 120, 46 140, 40 160 C 64 142, 86 124, 104 108 Z" fill="${c.fin}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/></g>
+        <path d="M236 64 C 246 38, 260 18, 282 6 C 282 28, 290 48, 304 64 Z" fill="${c.fin}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M134 86 L 146 62 L 160 84 Z" fill="${c.fin}" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M150 116 L 156 138 L 176 122 Z" fill="${c.fin}" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+        <g data-part="body">
+          <path d="M92 100 C 132 70, 220 54, 300 58 C 362 62, 412 80, 436 100 C 412 122, 354 138, 292 138 C 212 140, 134 126, 92 104 Z" fill="${c.body}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M124 112 C 204 128, 332 132, 426 106 C 404 124, 352 136, 292 136 C 214 138, 160 128, 124 112 Z" fill="${c.belly}"/>
+          <path d="M338 84 C 332 96, 332 108, 338 118 M350 82 C 344 94, 344 108, 350 118 M362 82 C 356 94, 356 106, 362 116" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+          <circle cx="388" cy="88" r="8" fill="${O}"/><circle cx="390.6" cy="85.4" r="2.6" fill="#fff"/>
+          <path d="M366 116 C 382 124, 402 122, 418 110" fill="none" stroke="${O}" stroke-width="4" stroke-linecap="round"/>
+          <path d="M376 119 l 4 7 l 4 -6 M390 120 l 4 7 l 4 -7 M404 116 l 3 6 l 4 -7" fill="#fff" stroke="${O}" stroke-width="1.6" stroke-linejoin="round"/>
+        </g>
+        <g data-part="fin"><path d="M300 124 C 290 150, 270 170, 244 180 C 254 160, 266 142, 274 126 Z" fill="${c.fin}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/></g>
+      </svg>`,
+    };
+  }
+
+  /* ---------- tree: `fern` = one of the first trees (Wattieza, ~385 million years ago: straight trunk, crown of fern-like
+     branches, no leaves), `leafy` = a modern round tree. The crown (part head) sways gently. Grow it with
+     `scale` small + `moves: [{at, scale}]` (it stands on its base). ---------- */
+  function tree(variant) {
+    const fern = variant !== 'leafy';
+    let crown = '';
+    if (fern) {
+      const angs = [-100, -72, -46, -20, 6, 32, 58, 84, -126, 110];
+      for (const a of angs) {
+        const r = Math.PI * (a - 90) / 180, L = a < -100 || a > 100 ? 92 : 118;
+        const ex = 120 + Math.cos(r) * L, ey = 112 + Math.sin(r) * L * 0.8 + (Math.abs(a) > 60 ? 26 : 0);
+        const mx = 120 + Math.cos(r) * L * 0.5, my = 112 + Math.sin(r) * L * 0.5 - 18;
+        const d = `M120 112 Q ${mx.toFixed(1)} ${my.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`;
+        crown += `<path d="${d}" fill="none" stroke="${O}" stroke-width="12" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#3cc0a8" stroke-width="6" stroke-linecap="round"/>`;
+        for (let k = 0.45; k < 1; k += 0.18) {
+          const px = (1 - k) * (1 - k) * 120 + 2 * (1 - k) * k * mx + k * k * ex, py = (1 - k) * (1 - k) * 112 + 2 * (1 - k) * k * my + k * k * ey;
+          crown += `<path d="M${px.toFixed(1)} ${py.toFixed(1)} l ${(Math.cos(r + 0.9) * 16).toFixed(1)} ${(Math.sin(r + 0.9) * 16).toFixed(1)} M${px.toFixed(1)} ${py.toFixed(1)} l ${(Math.cos(r - 0.9) * 16).toFixed(1)} ${(Math.sin(r - 0.9) * 16).toFixed(1)}" stroke="#2a9c88" stroke-width="5" stroke-linecap="round"/>`;
+        }
+      }
+    } else {
+      crown = `<circle cx="84" cy="110" r="58" fill="#2a9c88" stroke="${O}" stroke-width="5"/><circle cx="158" cy="104" r="60" fill="#2a9c88" stroke="${O}" stroke-width="5"/>
+        <circle cx="120" cy="66" r="66" fill="#3cc0a8" stroke="${O}" stroke-width="5"/><circle cx="104" cy="52" r="14" fill="#7fe0cc" opacity=".55"/>`;
+    }
+    const trunk = fern
+      ? `<path d="M108 116 C 106 220, 104 320, 96 380 C 88 398, 80 408, 72 414 L 168 414 C 160 408, 152 398, 144 380 C 136 320, 134 220, 132 116 Z" fill="#6f5a48" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+         <path d="M114 150 L 126 162 M112 210 L 126 222 M112 270 L 128 284 M110 330 L 128 344" stroke="${O}" stroke-width="3" opacity=".35" stroke-linecap="round"/>`
+      : `<path d="M104 140 C 102 260, 98 360, 86 414 L 154 414 C 142 360, 138 260, 136 140 Z" fill="#6f5a48" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>`;
+    return {
+      w: 240, h: 420,
+      pivots: { head: [120, 116] },
+      svg: `<svg viewBox="0 0 240 420" width="240" height="420" overflow="visible">${trunk}<g data-part="head">${crown}</g></svg>`,
+    };
+  }
+
   /* ---------- mountain: snowy peak (Everest-like) with rock layers and a sand-coloured "yellow band" near the top.
      Stands on the ground (bottom anchor). Parts: marker (summit flag, shown with `marker: true`).
      Grows with `moves: [{scale}]`, rises from behind the horizon with `behind: true` + `y` below the ground ---------- */
@@ -452,5 +516,5 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest };
+  return { cow, planet, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree };
 })();

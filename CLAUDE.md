@@ -273,6 +273,9 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   `carry: <Zeit> | {at, until}` = Kieselstein im Schnabel), `nest` (Steinhaufen-Nest; `count` = Steine am Anfang, `stones: [{at, n}]` =
   Steine kommen dazu/verschwinden, `{at, take: i}` = Stein i wird geklaut, `eggs: true`, `melt: {at}` = Schmelzwasser fließt –
   Beispiel `content/2026-12-11-1b`).
+  `shark` (Hai von der Seite, `blue`/`grey`/`ancient` (türkis = Ur-Hai); schwimmt mit `from`/`moves`, Schwanzflosse schlägt von selbst,
+  mit `motion: "float"` + `shadow: false` im Wasser), `tree` (`fern` = einer der ersten Bäume, Farnbaum ~385 Mio. J.; `leafy` = runder
+  Laubbaum; wachsen lassen mit kleinem `scale` + `moves: [{at, scale}]`) – Beispiel `content/2026-12-12-1`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),
   `scale`, `face: "left"`, `from: "left"|"right"` + `enter` + `walk` (Sekunden) = läuft herein,
@@ -282,6 +285,8 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   `rotate` (Sekunden pro Umdrehung der Planeten-Oberfläche) + `marker: true` (Fähnchen macht die Drehung sichtbar),
   `wave: {at, dur?}` / `point: {at, side: "left"|"right", dur?}` (Person), `nuzzle: {at, dx, tilt}` + `restless` (Tiere),
   `highlight: <Zeit>` (Leuchtring), `exit: <Zeit>` (ausblenden), `z` (Ebene), `phase` (Versatz der Leerlauf-Bewegung).
+- **Wasser (`water`):** `true` oder `{level, x0, x1, bottom, at}` (Anteile 0–1) = halbdurchsichtiges Meer mit wandernden Wellen,
+  liegt hinter den Figuren; mit `land` und `x1` < 1 = Küste (links Meer, rechts Land) – Beispiel `content/2026-12-12-1`.
 - **Horizont (`land`):** gefüllter Boden unter `ground` (`true` = Krater, `"earth"` = glatt, `"snow"` = Schnee); Figuren mit `behind: true` verschwinden dahinter – z. B. Sonne
   geht auf/unter (`y` unterhalb des Bodens starten, mit `moves` hoch/runter; Beispiel `content/2026-12-08-2`, Szene 3).
 - **Effekte (`fx`):** `particles` `{visual?, x, y, at, until?, every, life, spread, size, rise, fall: true}` (ohne `visual`

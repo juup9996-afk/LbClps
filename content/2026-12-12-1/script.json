@@ -1,0 +1,565 @@
+{
+  "id": "2026-12-12-1",
+  "date": "2026-12-11",
+  "slot": 2,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Haie sind älter als Bäume",
+    "en": "Sharks are older than trees"
+  },
+  "category": {
+    "de": "Evolution",
+    "en": "Evolution"
+  },
+  "summary": {
+    "de": "Die ersten haiartigen Fische tauchen vor etwa 450 Mio. Jahren auf (belegt vor allem durch winzige Hautschuppen), die ersten echten Bäume (Wattieza, Gilboa/New York) erst vor rund 385 Mio. Jahren – gut 8 m hohe Farnbäume. Damals gab es an Land nur winzige moosartige Pflanzen. Weil Hai-Skelette aus Knorpel sind und selten versteinern, kennen wir ihre Geschichte vor allem aus Zähnen und Schuppen; manche Haie verlieren im Leben rund 30.000 Zähne. Haie haben mindestens vier Massenaussterben überlebt, auch das der Dinosaurier.",
+    "en": "The first shark-like fish appear about 450 million years ago (known mostly from tiny skin scales); the first true trees (Wattieza, Gilboa, New York) only about 385 million years ago – fern-like trees about 8 m tall. Back then land only had tiny moss-like plants. Shark skeletons are cartilage and rarely fossilize, so their story comes mostly from teeth and scales; some sharks go through about 30,000 teeth in a lifetime. Sharks survived at least four mass extinctions, including the one that ended the dinosaurs."
+  },
+  "sources": [
+    {
+      "title": "Live Science – Are sharks really older than trees?",
+      "url": "https://www.livescience.com/animals/sharks/are-sharks-really-older-than-trees"
+    },
+    {
+      "title": "Australian Museum – Ancient survivors (sharks)",
+      "url": "https://australian.museum/publications/sharks/ancient-ones/"
+    },
+    {
+      "title": "Natural History Museum – What can shark teeth tell us?",
+      "url": "https://www.nhm.ac.uk/discover/what-can-shark-teeth-tell-us.html"
+    },
+    {
+      "title": "National Geographic – Sharks and the dinosaur-killing asteroid",
+      "url": "https://www.nationalgeographic.com/science/article/news-shark-dinosaur-asteroid-extinction"
+    },
+    {
+      "title": "Live Science – World's first tree reconstructed (Wattieza, Stein et al., Nature 2007)",
+      "url": "https://www.livescience.com/1439-world-tree-reconstructed.html"
+    },
+    {
+      "title": "Smithsonian Magazine – Respect: Sharks are older than trees",
+      "url": "https://www.smithsonianmag.com/smart-news/respect-sharks-are-older-than-trees-3818/"
+    }
+  ],
+  "coverAt": 2.9,
+  "post": {
+    "en": {
+      "title": "Sharks are older than trees 🦈🌳",
+      "caption": "Shark-like fish were swimming about 65 million years before the first tree grew 🦈🌳 Which ancient animal amazes you most?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#sharks",
+        "#evolution",
+        "#science",
+        "#learnontiktok"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "Sharks are older than *trees*"
+      },
+      "height": 760,
+      "ground": 0.86,
+      "land": "earth",
+      "water": {
+        "x0": 0,
+        "x1": 0.6,
+        "level": 0.26,
+        "bottom": 0.86
+      },
+      "actors": [
+        {
+          "actor": "shark",
+          "variant": "blue",
+          "x": 0.29,
+          "y": 0.66,
+          "scale": 1.0,
+          "from": "left",
+          "walk": 1.4,
+          "motion": "float",
+          "shadow": false,
+          "z": 4
+        },
+        {
+          "actor": "tree",
+          "variant": "fern",
+          "x": 0.8,
+          "y": 0.86,
+          "scale": 0.3,
+          "enter": 1.2,
+          "moves": [
+            {
+              "at": 1.3,
+              "scale": 3.6,
+              "dur": 1.5
+            }
+          ],
+          "z": 3
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "visual": "circle",
+          "x": 0.47,
+          "y": 0.5,
+          "at": 1.0,
+          "every": 0.45,
+          "life": 1.6,
+          "spread": 30,
+          "size": 0.32,
+          "rise": 150
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.29,
+          "y": 0.12,
+          "text": {
+            "en": "🦈 *first*"
+          },
+          "at": 0.8
+        },
+        {
+          "x": 0.8,
+          "y": 0.04,
+          "text": {
+            "en": "🌳 much *later*"
+          },
+          "at": 2.3
+        }
+      ],
+      "say": {
+        "en": "Did you know that sharks are older than trees?"
+      },
+      "minDuration": 3.8
+    },
+    {
+      "type": "timeline",
+      "sync": true,
+      "title": {
+        "en": "*65 million* years apart"
+      },
+      "items": [
+        {
+          "label": {
+            "en": "🦈 First shark-like fish"
+          },
+          "sub": {
+            "en": "≈ 450 million years ago"
+          }
+        },
+        {
+          "label": {
+            "en": "🌳 First real trees"
+          },
+          "sub": {
+            "en": "≈ 385 million years ago"
+          }
+        }
+      ],
+      "spans": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": {
+            "en": "≈ 65 million years"
+          },
+          "sentence": 1
+        }
+      ],
+      "say": {
+        "en": "Shark-like fish showed up about 450 million years ago. Trees took another 65 million years."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "No *forests* yet"
+      },
+      "height": 700,
+      "ground": 0.82,
+      "land": "earth",
+      "water": {
+        "x0": 0.46,
+        "x1": 1,
+        "level": 0.3,
+        "bottom": 0.82
+      },
+      "actors": [
+        {
+          "visual": "emoji:🌱",
+          "size": 64,
+          "x": 0.08,
+          "y": 0.77,
+          "enter": 0.3
+        },
+        {
+          "visual": "emoji:🌱",
+          "size": 50,
+          "x": 0.18,
+          "y": 0.785,
+          "enter": 0.5
+        },
+        {
+          "visual": "emoji:🌱",
+          "size": 70,
+          "x": 0.29,
+          "y": 0.765,
+          "enter": 0.7
+        },
+        {
+          "visual": "emoji:🌱",
+          "size": 46,
+          "x": 0.39,
+          "y": 0.79,
+          "enter": 0.9
+        },
+        {
+          "actor": "shark",
+          "variant": "ancient",
+          "x": 0.73,
+          "y": 0.68,
+          "scale": 0.85,
+          "from": "right",
+          "enter": {
+            "sentence": 1
+          },
+          "walk": 1.5,
+          "face": "left",
+          "motion": "float",
+          "shadow": false,
+          "z": 4
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.23,
+          "y": 0.42,
+          "text": {
+            "en": "only tiny *moss-like* plants"
+          },
+          "at": 0.8
+        },
+        {
+          "x": 0.73,
+          "y": 0.12,
+          "text": {
+            "en": "🦈 already *here*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.8
+          }
+        }
+      ],
+      "say": {
+        "en": "Back then, land had only tiny moss-like plants. But the seas already had sharks."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "The first *trees*"
+      },
+      "height": 760,
+      "ground": 0.9,
+      "land": "earth",
+      "actors": [
+        {
+          "actor": "tree",
+          "variant": "fern",
+          "x": 0.58,
+          "y": 0.9,
+          "scale": 0.3,
+          "enter": 0.2,
+          "moves": [
+            {
+              "at": 0.3,
+              "scale": 4.6,
+              "dur": 2.6
+            }
+          ]
+        },
+        {
+          "actor": "person",
+          "variant": "c",
+          "x": 0.28,
+          "y": 0.9,
+          "scale": 0.35,
+          "enter": 0.4
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.28,
+          "y": 0.64,
+          "text": {
+            "en": "you"
+          },
+          "at": 0.8
+        },
+        {
+          "x": 0.85,
+          "y": 0.2,
+          "text": {
+            "en": "≈ *8 m* tall"
+          },
+          "at": 2.4
+        },
+        {
+          "x": 0.85,
+          "y": 0.32,
+          "text": {
+            "en": "like a giant *fern*"
+          },
+          "at": 2.9
+        }
+      ],
+      "say": {
+        "en": "The first trees looked like giant ferns, about eight meters tall."
+      },
+      "minDuration": 4.8
+    },
+    {
+      "type": "text",
+      "visual": "search",
+      "text": {
+        "en": "But where are the *skeletons*?"
+      },
+      "sub": {
+        "en": "ancient shark skeletons are almost never found"
+      },
+      "say": {
+        "en": "Here's the twist: ancient shark skeletons almost never survive."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Cartilage *rots* – teeth *stay*"
+      },
+      "height": 760,
+      "ground": 0.88,
+      "land": "earth",
+      "water": {
+        "level": 0.1,
+        "bottom": 0.88
+      },
+      "actors": [
+        {
+          "actor": "shark",
+          "variant": "grey",
+          "x": 0.48,
+          "y": 0.6,
+          "scale": 1.05,
+          "enter": 0.1,
+          "motion": "float",
+          "shadow": false,
+          "exit": {
+            "sentence": 1,
+            "plus": 1.0
+          },
+          "z": 4
+        },
+        {
+          "visual": "emoji:🦷",
+          "size": 54,
+          "x": 0.36,
+          "y": 0.84,
+          "enter": {
+            "sentence": 2
+          }
+        },
+        {
+          "visual": "emoji:🦷",
+          "size": 48,
+          "x": 0.52,
+          "y": 0.85,
+          "enter": {
+            "sentence": 2,
+            "plus": 0.15
+          }
+        },
+        {
+          "visual": "emoji:🦷",
+          "size": 56,
+          "x": 0.67,
+          "y": 0.84,
+          "enter": {
+            "sentence": 2,
+            "plus": 0.3
+          }
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "visual": "emoji:🦷",
+          "x": 0.62,
+          "y": 0.5,
+          "at": {
+            "sentence": 1
+          },
+          "every": 0.5,
+          "life": 1.8,
+          "spread": 60,
+          "size": 0.8,
+          "fall": true,
+          "rise": 260
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.1,
+          "text": {
+            "en": "skeleton = *cartilage*"
+          },
+          "at": 0.6
+        },
+        {
+          "x": 0.5,
+          "y": 0.22,
+          "text": {
+            "en": "like the tip of your *nose*"
+          },
+          "at": 1.6,
+          "until": {
+            "sentence": 1,
+            "plus": 1.4
+          }
+        },
+        {
+          "x": 0.5,
+          "y": 0.22,
+          "text": {
+            "en": "teeth turn to *stone*"
+          },
+          "at": {
+            "sentence": 2,
+            "plus": 0.2
+          }
+        }
+      ],
+      "say": {
+        "en": "Their skeletons are cartilage, like the tip of your nose. It rots away. Teeth don't."
+      }
+    },
+    {
+      "type": "counter",
+      "value": 30000,
+      "visual": "emoji:🦷",
+      "label": {
+        "en": "*teeth* in one lifetime"
+      },
+      "sub": {
+        "en": "some sharks – new rows keep moving forward"
+      },
+      "say": {
+        "en": "Some sharks go through about {30,000|thirty thousand} teeth in a lifetime."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Survivors since *450 million* years"
+      },
+      "height": 760,
+      "ground": 0.9,
+      "land": "earth",
+      "water": {
+        "level": 0.4,
+        "bottom": 0.9
+      },
+      "actors": [
+        {
+          "visual": "emoji:☄️",
+          "size": 130,
+          "x": 0.95,
+          "y": 0.02,
+          "enter": 1.3,
+          "moves": [
+            {
+              "at": 1.3,
+              "x": 0.12,
+              "y": 0.4,
+              "dur": 1.3,
+              "walk": false
+            }
+          ],
+          "exit": 2.8
+        },
+        {
+          "actor": "shark",
+          "variant": "blue",
+          "x": 0.62,
+          "y": 0.78,
+          "scale": 0.95,
+          "from": "left",
+          "walk": 2.0,
+          "motion": "float",
+          "shadow": false,
+          "z": 4
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "visual": "emoji:✨",
+          "x": 0.1,
+          "y": 0.38,
+          "at": 2.5,
+          "until": 3.7,
+          "every": 0.12,
+          "life": 1.0,
+          "spread": 140,
+          "size": 0.5,
+          "rise": 170
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.06,
+          "text": {
+            "en": "*≥ 4* mass extinctions"
+          },
+          "at": 0.4
+        },
+        {
+          "x": 0.5,
+          "y": 0.18,
+          "text": {
+            "en": "🦖 gone · 🦈 still here"
+          },
+          "at": 3.0
+        }
+      ],
+      "say": {
+        "en": "Sharks survived at least four mass extinctions, even the one that ended the dinosaurs."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "fish",
+      "title": {
+        "en": "Which ancient animal *amazes* you?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "say": {
+        "en": "Which ancient animal amazes you most? Follow for new facts every day."
+      }
+    }
+  ]
+}

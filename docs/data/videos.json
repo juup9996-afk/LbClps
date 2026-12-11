@@ -1387,7 +1387,73 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-12-1",
+      "date": "2026-12-11",
+      "slot": 2,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-11T14:29:10+00:00",
+      "topic": {
+        "de": "Haie sind älter als Bäume",
+        "en": "Sharks are older than trees"
+      },
+      "category": {
+        "de": "Evolution",
+        "en": "Evolution"
+      },
+      "summary": {
+        "de": "Die ersten haiartigen Fische tauchen vor etwa 450 Mio. Jahren auf (belegt vor allem durch winzige Hautschuppen), die ersten echten Bäume (Wattieza, Gilboa/New York) erst vor rund 385 Mio. Jahren – gut 8 m hohe Farnbäume. Damals gab es an Land nur winzige moosartige Pflanzen. Weil Hai-Skelette aus Knorpel sind und selten versteinern, kennen wir ihre Geschichte vor allem aus Zähnen und Schuppen; manche Haie verlieren im Leben rund 30.000 Zähne. Haie haben mindestens vier Massenaussterben überlebt, auch das der Dinosaurier.",
+        "en": "The first shark-like fish appear about 450 million years ago (known mostly from tiny skin scales); the first true trees (Wattieza, Gilboa, New York) only about 385 million years ago – fern-like trees about 8 m tall. Back then land only had tiny moss-like plants. Shark skeletons are cartilage and rarely fossilize, so their story comes mostly from teeth and scales; some sharks go through about 30,000 teeth in a lifetime. Sharks survived at least four mass extinctions, including the one that ended the dinosaurs."
+      },
+      "sources": [
+        {
+          "title": "Live Science – Are sharks really older than trees?",
+          "url": "https://www.livescience.com/animals/sharks/are-sharks-really-older-than-trees"
+        },
+        {
+          "title": "Australian Museum – Ancient survivors (sharks)",
+          "url": "https://australian.museum/publications/sharks/ancient-ones/"
+        },
+        {
+          "title": "Natural History Museum – What can shark teeth tell us?",
+          "url": "https://www.nhm.ac.uk/discover/what-can-shark-teeth-tell-us.html"
+        },
+        {
+          "title": "National Geographic – Sharks and the dinosaur-killing asteroid",
+          "url": "https://www.nationalgeographic.com/science/article/news-shark-dinosaur-asteroid-extinction"
+        },
+        {
+          "title": "Live Science – World's first tree reconstructed (Wattieza, Stein et al., Nature 2007)",
+          "url": "https://www.livescience.com/1439-world-tree-reconstructed.html"
+        },
+        {
+          "title": "Smithsonian Magazine – Respect: Sharks are older than trees",
+          "url": "https://www.smithsonianmag.com/smart-news/respect-sharks-are-older-than-trees-3818/"
+        }
+      ],
+      "coverMs": 2900,
+      "script": "content/2026-12-12-1/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-12-1/en.mp4",
+          "cover": "media/2026-12-12-1/cover-en.jpg",
+          "duration": 70.511,
+          "sizeBytes": 6791649,
+          "title": "Sharks are older than trees 🦈🌳",
+          "caption": "Shark-like fish were swimming about 65 million years before the first tree grew 🦈🌳 Which ancient animal amazes you most?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#sharks",
+            "#evolution",
+            "#science",
+            "#learnontiktok"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-11T05:55:12+00:00"
+  "updatedAt": "2026-12-11T14:29:10+00:00"
 }

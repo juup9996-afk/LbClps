@@ -340,6 +340,15 @@
       if (p.land || (p.groundLine ?? (p.actors || []).some(a => !a.orbit && (a.anchor || (a.actor && window.ACTORS?.[a.actor]?.().anchor) || (a.visual ? 'center' : 'bottom')) === 'bottom'))) {
         const g = h('div', 'stage-ground'); g.style.top = G * H + 'px'; if (p.land) g.style.zIndex = 2; st.appendChild(g);
       }
+      // water: translucent sea with a moving wavy surface (`water: true | {level, x0, x1, bottom, at}`, shares of the stage)
+      let waterG = null, waterBox = null, waterAt = 0;
+      if (p.water) {
+        const wv = p.water === true ? {} : p.water, ww = ((wv.x1 ?? 1) - (wv.x0 ?? 0)) * W, top = (wv.level ?? 0.15) * H, hh = (wv.bottom ?? 1) * H - top + 14;
+        let surf = 'M -200 14'; for (let x = -200; x < ww + 100; x += 100) surf += ' q 25 -12 50 0 q 25 12 50 0';
+        waterBox = h('div', 'stage-water', `<svg width="${ww}" height="${hh}" viewBox="0 0 ${ww} ${hh}"><g><path d="${surf} L ${ww + 100} ${hh} L -200 ${hh} Z" fill="rgba(52,118,210,0.26)"/><path d="${surf}" fill="none" stroke="rgba(150,205,255,0.75)" stroke-width="4"/></g></svg>`);
+        waterBox.style.left = (wv.x0 ?? 0) * W + 'px'; waterBox.style.top = (top - 14) + 'px'; waterBox.style.zIndex = p.land ? 2 : 0;
+        st.appendChild(waterBox); waterG = waterBox.querySelector('g'); waterAt = wv.at ?? 0;
+      }
       const under = h('div', 'stage-under'); st.appendChild(under);
       const fxLayer = h('div', 'stage-fx'); st.appendChild(fxLayer);
       const rot = (el, deg, pv) => el && pv && el.setAttribute('transform', `rotate(${deg.toFixed(2)} ${pv[0]} ${pv[1]})`);
@@ -439,6 +448,7 @@
       if (title) root.append(title); root.append(st);
       return { root, update(t) {
         if (title) rise(title, prog(t, 0, 0.5));
+        if (waterG) { waterG.setAttribute('transform', `translate(${(-(t * 45) % 100).toFixed(1)} 0)`); waterBox.style.opacity = ease.out(prog(t, T(waterAt) ?? 0, 0.5)); }
         for (const A of acts) {
           const a = A.a, P = A.def.pivots, t0 = T(a.enter) ?? 0, dur = a.walk ?? 1.5, M = A.motion;
           const walks = A.x0 !== A.x1;
@@ -534,7 +544,8 @@
             const br = 1 + Math.sin(t * 2.1 + A.ph) * 0.014, [bx, by] = P.body;
             A.parts.body.setAttribute('transform', `translate(0 ${(-bob).toFixed(2)}) translate(${bx} ${by}) scale(1 ${br.toFixed(4)}) translate(${-bx} ${-by})`);
           }
-          if (P.tail) A.parts.tail?.setAttribute('transform', `translate(0 ${(-bob).toFixed(2)}) rotate(${(13 * Math.sin(t * 2.4 + A.ph) - 3).toFixed(2)} ${P.tail[0]} ${P.tail[1]})`);
+          if (P.tail) A.parts.tail?.setAttribute('transform', `translate(0 ${(-bob).toFixed(2)}) rotate(${(A.def.swim ? 11 * Math.sin(t * (6 + 4 * moving) + A.ph) : 13 * Math.sin(t * 2.4 + A.ph) - 3).toFixed(2)} ${P.tail[0]} ${P.tail[1]})`);
+          if (P.fin) rot(A.parts.fin, Math.sin(t * 2.2 + A.ph) * 6, P.fin);
           const nod = Math.sin(t * 1.4 + A.ph) * 3 + (a.restless ? Math.sin(t * 6.5 + A.ph) * 5 : 0) + nz * (a.nuzzle?.tilt ?? 12) + Math.sin(ph * 2) * 2 * moving;
           if (P.head) A.parts.head?.setAttribute('transform', `translate(0 ${(-bob * 0.8).toFixed(2)}) rotate(${nod.toFixed(2)} ${P.head[0]} ${P.head[1]})`);
           const e = (t + A.ph * 2.1) % 2.9; rot(A.parts.ear, e < 0.35 ? -24 * Math.sin(Math.PI * e / 0.35) : 0, P.ear);
