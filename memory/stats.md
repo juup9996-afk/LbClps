@@ -4,23 +4,28 @@ Pflegt die Tagesroutine (Schritt 2b) aus `app-state:stats.json`. Nur Videos verg
 
 ## Top / Flop
 
-Stand `stats.at` 2026-12-10T01:43Z. Alter in Klammern; „Aufrufe 7 T“ ab 16.12. aus `history`.
+Stand `stats.at` 2026-12-10T15:32Z. Alter in Klammern; „Aufrufe 7 T“ ab 16.12. aus `history`.
 
 | Video | Thema | Kategorie | Länge | Gepostet (Berlin) | Aufrufe (Alter) | Like-Rate | Bemerkung |
 |---|---|---|---|---|---|---|---|
-| 2026-12-06-2 | Bananen sind Beeren | Natur | kurz 31 s | 06.12. 00:34 | 616 (98 h) | 1,0 % | Alltagsding + Überraschung, DYK |
-| 2026-12-10-1 | Mehr Schachpartien als Atome | Mathe | kurz 30 s | 05.12. 21:25 | 584 (101 h) | 1,4 % | Alltagsding + Riesenzahl, kein DYK |
-| 2026-12-08-1-r2 | GTA V Verkaufsrekord (Rev.) | Technik | lang 73 s | 06.12. 18:33 | 208 (80 h) | 5,3 % | Bühne, Trend-Thema |
-| 2026-12-07-2 | Kühe haben beste Freundinnen | Tiere | kurz 28 s | 06.12. 13:48 | 167 (85 h) | 1,8 % | Wunsch |
-| 2026-12-06-2b | James Bond / Vogelkundler | Geschichte | lang 71 s | 07.12. 18:19 | 159 (56 h) | 0,6 % | Bühne, Trend |
-| 2026-12-07-1-r2 | BMW-Motor mit 3D-Druck (Rev.) | Technik | kurz 34 s | 07.12. 13:59 | 150 (61 h) | 2,7 % | Fotos |
+| 2026-12-06-2 | Bananen sind Beeren | Natur | kurz 31 s | 06.12. 00:34 | 616 (112 h) | 1,0 % | Alltagsding + Überraschung, DYK |
+| 2026-12-10-1 | Mehr Schachpartien als Atome | Mathe | kurz 30 s | 05.12. 21:25 | 584 (115 h) | 1,4 % | Alltagsding + Riesenzahl, kein DYK |
+| 2026-12-08-1-r2 | GTA V Verkaufsrekord (Rev.) | Technik | lang 73 s | 06.12. 18:33 | 208 (94 h) | 5,3 % | Bühne, Trend-Thema |
+| 2026-12-07-2 | Kühe haben beste Freundinnen | Tiere | kurz 28 s | 06.12. 13:48 | 167 (99 h) | 1,8 % | Wunsch |
+| 2026-12-06-2b | James Bond / Vogelkundler | Geschichte | lang 71 s | 07.12. 18:19 | 159 (70 h) | 0,6 % | Bühne, Trend |
+| 2026-12-07-1-r2 | BMW-Motor mit 3D-Druck (Rev.) | Technik | kurz 34 s | 07.12. 13:59 | 150 (75 h) | 2,7 % | Fotos |
+| 2026-12-08-2 | Merkur: Tag länger als Jahr | Weltall | kurz | 08.12. 16:30 | 74 (48 h) | 4,1 % | Bühne (Planet kreist), DYK |
 
-Noch nicht vergleichbar (< 48 h): Hunger Games 85 / 9,4 % Likes (33 h, 17:55), Merkur 74 / 4,1 % (34 h, 16:30),
-Tripelpunkt 66 / 3,0 % (18 h, 08:45), Flugsaurier 63 / 4,8 % (8 h, 18:31).
+Noch nicht vergleichbar (< 48 h): Hunger Games 85 / 9,4 % Likes (47 h, 17:55), Tripelpunkt 66 / 3,0 % (32 h, 08:45),
+Flugsaurier 63 / 6,3 % (22 h, 18:31), Sonnenlicht 60 / 8,3 % (7 h, 09:41). Erd-Video (09.12-2b) noch ohne Zahlen.
 Ausgeschlossen: Oktopus + Venus (05.12.) – privat gepostet, 0–1 Aufrufe.
 
 ## Beobachtungen
 
+- (11.12.2026) **Alle Videos seit dem 08.12. landen bei 60–85 Aufrufen**, egal ob kurz oder lang, morgens (08:45, 09:41)
+  oder am frühen Abend (16:30–18:31). Die einzigen 500+-Videos kamen um 21:25 und 00:34. Stützt die Vermutung zur
+  Posting-Zeit (≈ 21–22 Uhr testen) – noch keine Regel, Vorschlag an den Besitzer bleibt. Like-Raten der neuen Videos sind
+  hoch (Sonnenlicht 8,3 %, Flugsaurier 6,3 %) → Inhalte kommen an, es fehlt die Reichweite.
 - (10.12.2026) **Aufrufe kommen fast nur am ersten Tag:** zwischen 09.12. und 10.12. hat kein Video mehr zugelegt (± 1).
   Ob ein Video läuft, entscheidet sich in den ersten Stunden → Hook und die ersten 2 s sind das Wichtigste.
 - (10.12.2026) Die beiden Top-Videos wurden **spät abends** gepostet (21:25 und 00:34 Berlin = Nachmittag/Abend in den USA),

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T14:25:26Z",
+  "updatedAt": "2026-12-11T05:55:36Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -422,12 +422,17 @@
         "de": "Adeliepinguine schenken ihrer Partnerin Steine",
         "en": "Adélie penguins give their partner stones"
       },
-      "facts": "Männchen sammeln Kieselsteine für das Nest (hält Eier über Schmelzwasser trocken) und bringen sie der Partnerin; Steine sind knapp – Nachbarn klauen sie sich gegenseitig",
-      "visualIdea": "Bühne: Pinguin watschelt mit Stein zum Partner, Nest wächst; ein Nachbar klaut heimlich",
-      "sources": [],
-      "status": "planned",
+      "facts": "Keine Zweige in der Antarktis → Nest aus Kieselsteinen; der erhöhte Haufen lässt Schmelzwasser abfließen, Eier bleiben trocken. Partner tragen Steine zum Nest. Steine sind knapp – Nachbarn klauen, vor allem bei Rand-Nestern; Nester in der Mitte bleiben größer, mehr Bruterfolg.",
+      "visualIdea": "Bühne: Pinguin watschelt mit Stein im Schnabel zur Partnerin (neue Figuren penguin + nest), Schmelzwasser fließt um das Nest, Nachbar klaut einen Stein; Split Rand vs. Mitte",
+      "sources": [
+        "https://www.usgs.gov/publications/maintenance-nest-quality-adelie-penguins-pygoscelis-adeliae-additional-benefit-life",
+        "https://antarcticsun.usap.gov/science/4684",
+        "https://www.antarctica.gov.au/about-antarctica/animals/penguins/adelie-penguin/",
+        "https://www.discoverwildlife.com/animal-facts/birds/why-do-penguins-give-stones-to-each-other"
+      ],
+      "status": "produced",
       "requestAt": "2026-12-09T16:26:15.921Z",
-      "time": "07:00"
+      "time": "06:55"
     },
     {
       "id": "2026-12-12-1",

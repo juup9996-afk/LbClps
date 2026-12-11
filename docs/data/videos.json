@@ -1330,7 +1330,64 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-11-1b",
+      "date": "2026-12-11",
+      "slot": 1,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-11T05:55:12+00:00",
+      "topic": {
+        "de": "Adeliepinguine schenken ihrer Partnerin Steine",
+        "en": "Adélie penguins give their partner stones"
+      },
+      "category": {
+        "de": "Tiere",
+        "en": "Animals"
+      },
+      "summary": {
+        "de": "In der Antarktis gibt es keine Zweige – Adeliepinguine bauen ihre Nester aus Kieselsteinen. Der erhöhte Steinhaufen lässt Schmelzwasser abfließen, so bleiben die Eier trocken. Die Partner tragen Steine zum Nest, Männchen bringen sie der Partnerin. Gute Steine sind knapp: Nachbarn klauen sie, vor allem aus Nestern am Rand der Kolonie. Nester in der Mitte bleiben größer und haben mehr Bruterfolg.",
+        "en": "Antarctica has no twigs, so Adélie penguins build their nests from pebbles. The raised pile lets meltwater drain away and keeps the eggs dry. Partners carry stones to the nest, and males bring them to the female. Good stones are scarce: neighbors steal them, mostly from nests at the edge of the colony. Nests in the middle stay bigger and raise more chicks."
+      },
+      "sources": [
+        {
+          "title": "USGS – Maintenance of nest quality in Adélie penguins: an additional benefit to life in the center (Morandini et al. 2021)",
+          "url": "https://www.usgs.gov/publications/maintenance-nest-quality-adelie-penguins-pygoscelis-adeliae-additional-benefit-life"
+        },
+        {
+          "title": "The Antarctic Sun (U.S. Antarctic Program) – Stone thieves at Ross Island",
+          "url": "https://antarcticsun.usap.gov/science/4684"
+        },
+        {
+          "title": "Australian Antarctic Division – Adélie penguin",
+          "url": "https://www.antarctica.gov.au/about-antarctica/animals/penguins/adelie-penguin/"
+        },
+        {
+          "title": "BBC Wildlife (Discover Wildlife) – Do penguins really 'propose' with pebbles?",
+          "url": "https://www.discoverwildlife.com/animal-facts/birds/why-do-penguins-give-stones-to-each-other"
+        }
+      ],
+      "coverMs": 2600,
+      "script": "content/2026-12-11-1b/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-11-1b/en.mp4",
+          "cover": "media/2026-12-11-1b/cover-en.jpg",
+          "duration": 31.84,
+          "sizeBytes": 3230913,
+          "title": "Penguins gift stones 🐧🪨",
+          "caption": "No twigs in Antarctica – so Adélie penguins build with pebbles, and good stones are worth stealing 🐧🪨 What would you gift?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#penguins",
+            "#animalfacts",
+            "#learnontiktok"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-10T14:25:25+00:00"
+  "updatedAt": "2026-12-11T05:55:12+00:00"
 }

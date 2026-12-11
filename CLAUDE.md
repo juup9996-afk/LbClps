@@ -269,6 +269,10 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   `mountain` (verschneiter Gipfel mit Gesteinsschichten + gelbem Band, `everest`/`dusk`; `marker: true` = Gipfelfahne;
   wächst mit `moves: [{scale}]` oder steigt mit `behind: true` + `land` hinter dem Horizont auf),
   `plate` (Erdplatte im Querschnitt, `india` türkis / `asia` blau; mit `moves` gegeneinander schieben – Beispiel `content/2026-12-10-2b`).
+  `penguin` (Adeliepinguin von der Seite, `adelie`/`blue`; watschelt mit `from`/`moves`, Flossen = Arme (`wave` = empört flattern),
+  `carry: <Zeit> | {at, until}` = Kieselstein im Schnabel), `nest` (Steinhaufen-Nest; `count` = Steine am Anfang, `stones: [{at, n}]` =
+  Steine kommen dazu/verschwinden, `{at, take: i}` = Stein i wird geklaut, `eggs: true`, `melt: {at}` = Schmelzwasser fließt –
+  Beispiel `content/2026-12-11-1b`).
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),
   `scale`, `face: "left"`, `from: "left"|"right"` + `enter` + `walk` (Sekunden) = läuft herein,

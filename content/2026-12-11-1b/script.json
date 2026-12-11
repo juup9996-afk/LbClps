@@ -1,0 +1,353 @@
+{
+  "id": "2026-12-11-1b",
+  "date": "2026-12-11",
+  "slot": 1,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Adeliepinguine schenken ihrer Partnerin Steine",
+    "en": "Adélie penguins give their partner stones"
+  },
+  "category": {
+    "de": "Tiere",
+    "en": "Animals"
+  },
+  "summary": {
+    "de": "In der Antarktis gibt es keine Zweige – Adeliepinguine bauen ihre Nester aus Kieselsteinen. Der erhöhte Steinhaufen lässt Schmelzwasser abfließen, so bleiben die Eier trocken. Die Partner tragen Steine zum Nest, Männchen bringen sie der Partnerin. Gute Steine sind knapp: Nachbarn klauen sie, vor allem aus Nestern am Rand der Kolonie. Nester in der Mitte bleiben größer und haben mehr Bruterfolg.",
+    "en": "Antarctica has no twigs, so Adélie penguins build their nests from pebbles. The raised pile lets meltwater drain away and keeps the eggs dry. Partners carry stones to the nest, and males bring them to the female. Good stones are scarce: neighbors steal them, mostly from nests at the edge of the colony. Nests in the middle stay bigger and raise more chicks."
+  },
+  "sources": [
+    {
+      "title": "USGS – Maintenance of nest quality in Adélie penguins: an additional benefit to life in the center (Morandini et al. 2021)",
+      "url": "https://www.usgs.gov/publications/maintenance-nest-quality-adelie-penguins-pygoscelis-adeliae-additional-benefit-life"
+    },
+    {
+      "title": "The Antarctic Sun (U.S. Antarctic Program) – Stone thieves at Ross Island",
+      "url": "https://antarcticsun.usap.gov/science/4684"
+    },
+    {
+      "title": "Australian Antarctic Division – Adélie penguin",
+      "url": "https://www.antarctica.gov.au/about-antarctica/animals/penguins/adelie-penguin/"
+    },
+    {
+      "title": "BBC Wildlife (Discover Wildlife) – Do penguins really 'propose' with pebbles?",
+      "url": "https://www.discoverwildlife.com/animal-facts/birds/why-do-penguins-give-stones-to-each-other"
+    }
+  ],
+  "coverAt": 2.6,
+  "post": {
+    "en": {
+      "title": "Penguins gift stones 🐧🪨",
+      "caption": "No twigs in Antarctica – so Adélie penguins build with pebbles, and good stones are worth stealing 🐧🪨 What would you gift?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#penguins",
+        "#animalfacts",
+        "#learnontiktok"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "A gift of *stones*"
+      },
+      "height": 700,
+      "ground": 0.9,
+      "land": "snow",
+      "actors": [
+        {
+          "actor": "penguin",
+          "variant": "adelie",
+          "x": 0.71,
+          "y": 0.8,
+          "scale": 1.55,
+          "face": "left"
+        },
+        {
+          "actor": "penguin",
+          "variant": "blue",
+          "x": 0.3,
+          "scale": 1.6,
+          "from": "left",
+          "enter": 0,
+          "walk": 1.9,
+          "carry": {
+            "at": 0,
+            "until": 2.0
+          },
+          "z": 5
+        },
+        {
+          "actor": "nest",
+          "x": 0.68,
+          "scale": 1.8,
+          "count": 20,
+          "stones": [
+            {
+              "at": 2.0,
+              "n": 21
+            }
+          ],
+          "z": 4
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "x": 0.5,
+          "y": 0.3,
+          "at": 2.2,
+          "until": 3.6,
+          "every": 0.25,
+          "life": 1.4,
+          "spread": 120,
+          "size": 1.0,
+          "rise": 120
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.32,
+          "y": 0.08,
+          "text": {
+            "en": "one pebble = one *gift*"
+          },
+          "at": 2.3
+        }
+      ],
+      "say": {
+        "en": "Did you know that Adélie penguins bring their partner stones?"
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "No twigs, so: *pebbles*"
+      },
+      "height": 700,
+      "ground": 0.86,
+      "land": "snow",
+      "actors": [
+        {
+          "actor": "sun",
+          "x": 0.84,
+          "y": 0.17,
+          "scale": 0.45,
+          "anchor": "center"
+        },
+        {
+          "actor": "nest",
+          "x": 0.5,
+          "scale": 2.6,
+          "eggs": true,
+          "melt": {
+            "at": {
+              "sentence": 1,
+              "plus": 0.1
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.2,
+          "y": 0.2,
+          "text": {
+            "en": "🌿 no twigs"
+          },
+          "at": 0.4
+        },
+        {
+          "x": 0.5,
+          "y": 0.36,
+          "text": {
+            "en": "eggs stay *dry*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 1.4
+          }
+        },
+        {
+          "x": 0.15,
+          "y": 0.63,
+          "text": {
+            "en": "meltwater"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.4
+          }
+        }
+      ],
+      "say": {
+        "en": "Antarctica has no twigs, so their nests are piles of pebbles. Meltwater drains through the stones, and the eggs stay dry."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Stone *thieves*"
+      },
+      "height": 700,
+      "ground": 0.9,
+      "land": "snow",
+      "actors": [
+        {
+          "actor": "penguin",
+          "variant": "adelie",
+          "x": 0.4,
+          "y": 0.8,
+          "scale": 1.5,
+          "face": "left",
+          "moves": [
+            {
+              "at": {
+                "sentence": 1,
+                "plus": 1.0
+              },
+              "face": "right",
+              "dur": 0.2
+            }
+          ],
+          "wave": {
+            "at": {
+              "sentence": 1,
+              "plus": 1.1
+            },
+            "dur": 1.6
+          }
+        },
+        {
+          "actor": "nest",
+          "x": 0.42,
+          "scale": 1.8,
+          "count": 22,
+          "stones": [
+            {
+              "at": {
+                "sentence": 1,
+                "plus": 0.2
+              },
+              "take": 10
+            }
+          ],
+          "z": 4
+        },
+        {
+          "actor": "penguin",
+          "variant": "blue",
+          "x": 0.79,
+          "scale": 1.5,
+          "from": "right",
+          "face": "left",
+          "enter": 0.2,
+          "walk": 1.6,
+          "z": 5,
+          "carry": {
+            "sentence": 1,
+            "plus": 0.2
+          },
+          "moves": [
+            {
+              "at": {
+                "sentence": 1,
+                "plus": 0.5
+              },
+              "face": "right",
+              "dur": 0.2
+            },
+            {
+              "at": {
+                "sentence": 1,
+                "plus": 0.6
+              },
+              "x": 1.25,
+              "dur": 1.8
+            }
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "visual": "emoji:💢",
+          "x": 0.4,
+          "y": 0.3,
+          "at": {
+            "sentence": 1,
+            "plus": 1.1
+          },
+          "until": {
+            "sentence": 1,
+            "plus": 2.3
+          },
+          "every": 0.3,
+          "life": 0.9,
+          "spread": 70,
+          "size": 0.7,
+          "rise": 60
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.06,
+          "text": {
+            "en": "good stones are *rare*"
+          },
+          "at": 0.3
+        }
+      ],
+      "say": {
+        "en": "But good stones are rare. So neighbors steal them, one by one."
+      }
+    },
+    {
+      "type": "split",
+      "vs": "vs",
+      "left": {
+        "visual": "circle-dashed",
+        "title": {
+          "en": "Edge nest"
+        },
+        "sub": {
+          "en": "robbed most often"
+        }
+      },
+      "right": {
+        "visual": "target",
+        "title": {
+          "en": "Center nest"
+        },
+        "sub": {
+          "en": "bigger, more chicks"
+        }
+      },
+      "verdict": "right",
+      "verdictSentence": 1,
+      "say": {
+        "en": "Nests at the edge of the colony get robbed the most. Nests in the middle stay bigger and raise more chicks."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "gift",
+      "title": {
+        "en": "What would *you* gift?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "say": {
+        "en": "What would you gift? Follow for new facts every day."
+      }
+    }
+  ]
+}

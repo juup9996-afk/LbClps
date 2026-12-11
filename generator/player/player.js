@@ -362,6 +362,7 @@
         if (p.land && shadow) shadow.style.zIndex = 2; if (p.land && ring) ring.style.zIndex = 2;
         const parts = {}; el.querySelectorAll('[data-part]').forEach(g => { parts[g.dataset.part] = g; });
         if (a.marker) ['marker', 'marker2'].forEach(k => parts[k] && (parts[k].style.display = ''));
+        if (a.eggs && parts.eggs) parts.eggs.style.display = '';
         const x0 = a.from === 'left' ? -def.w * s * 0.6 : a.from === 'right' ? W + def.w * s * 0.6 : x1;
         const moves = list(a.moves).map(m => ({ ...m, t0: T(m.at) ?? 0 })).sort((u, v) => u.t0 - v.t0);
         return { a, def, el, parts, shadow, ring, s, gy, x0, x1, anchor, moves, motion: new Set(list(a.motion)),
@@ -490,6 +491,23 @@
             A.parts.antlers.setAttribute('transform', `translate(${(-30 * ks).toFixed(1)} ${(150 * ks).toFixed(1)}) rotate(${(-35 * ks).toFixed(1)} 340 60)`);
             A.parts.antlers.style.opacity = (1 - clamp((prog(t, T(a.shed), 0.9) - 0.6) / 0.4)).toFixed(3);
           }
+          // penguin: pebble in the beak – `carry: <time> | {at, until} | [...]`
+          if (A.parts.stone) A.parts.stone.style.display = list(a.carry).some(c => { const c0 = T(c.at ?? c) ?? 0, c1 = c.until != null ? T(c.until) : 1e9; return t >= c0 && t < c1; }) ? '' : 'none';
+          // nest: stones pop in / vanish – `count` + `stones: [{at, n}]`; meltwater `melt: {at, dur}`
+          if (A.def.stones) {
+            const N = A.def.stones, ev = list(a.stones).map(e => ({ t0: T(e.at) ?? 0, n: e.n != null ? Math.max(0, Math.min(N, e.n)) : null, take: list(e.take) })).sort((u, v) => u.t0 - v.t0);
+            let cur = Math.min(N, a.count ?? N); const born = Array(N).fill(null).map((_, i) => i < cur ? -1e9 : null), gone = Array(N).fill(null);
+            for (const e of ev) { if (e.t0 > t) break; e.take.forEach(i => { if (born[i] != null && gone[i] == null) gone[i] = e.t0; }); if (e.n == null) continue; for (let i = cur; i < e.n; i++) { born[i] = e.t0 + (i - cur) * 0.12; gone[i] = null; } for (let i = e.n; i < cur; i++) gone[i] = e.t0; cur = e.n; }
+            for (let i = 0; i < N; i++) {
+              const g = A.parts['st' + i]; if (!g) continue;
+              if (born[i] == null) { g.style.opacity = 0; continue; }
+              const kb = ease.out(prog(t, born[i], 0.35)), kg = gone[i] == null ? 0 : clamp((t - gone[i]) / 0.3);
+              g.style.opacity = (t < born[i] ? 0 : Math.min(1, prog(t, born[i], 0.12) * 1) * (1 - kg)).toFixed(2);
+              g.setAttribute('transform', `translate(0 ${((1 - kb) * -46 - kg * 18).toFixed(1)})`);
+            }
+          }
+          if (A.parts.melt) { const km = a.melt ? clamp(prog(t, T(a.melt.at ?? a.melt), 0.8)) * (a.melt.until != null ? 1 - clamp(prog(t, T(a.melt.until), 0.6)) : 1) : 0; A.parts.melt.style.opacity = km.toFixed(3); A.parts.melt.firstElementChild?.setAttribute('stroke-dashoffset', (-t * 60).toFixed(1)); }
+          if (A.def.waddle && moving > 0) deg += Math.sin(ph) * 8 * moving;
           if (A.parts.rays) rot(A.parts.rays, t * (a.raySpeed ?? 10), P.rays);
           if (A.parts.trail) A.parts.trail.setAttribute('stroke-dashoffset', (1 - (a.trail ? ease.inOut(prog(t, T(a.trail.at ?? a.trail), a.trail.dur || 2.5)) : 0)).toFixed(4));
           // jar: pump (air out + gauge down), freeze (ice fades in), boil (bubbles rise) – {at, dur} / {at, until}

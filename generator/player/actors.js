@@ -347,6 +347,65 @@ window.ACTORS = (() => {
   }
 
 
+  /* ---------- penguin: Adélie-style penguin, side view facing right (black head with white eye-ring, white belly).
+     Parts: legL/legR (feet, waddle walk – the whole body rocks), armL/armR (flippers: swing, `wave` = flap up),
+     head (nod), body, lid (blink), stone (pebble in the beak, shown with `carry: <time> | {at, until} | [...]`).
+     Variants: adelie, blue (lighter back) ---------- */
+  const PENGUIN = {
+    adelie: { back: '#1b2a55', far: '#132046', belly: '#eef4ff', foot: '#ff9a6b', beak: '#2a3150', beakTip: '#ff8a5c' },
+    blue: { back: '#2f5fb4', far: '#244b91', belly: '#eef4ff', foot: '#ff9a6b', beak: '#2a3150', beakTip: '#ff8a5c' },
+  };
+  function penguin(variant) {
+    const c = PENGUIN[variant] || PENGUIN.adelie;
+    const foot = (part, x) => `<g data-part="${part}"><rect x="${x}" y="246" width="15" height="26" rx="7" fill="${c.foot}" stroke="${O}" stroke-width="4"/>
+        <path d="M${x - 2} 268 h 34 a 6 6 0 0 1 0 12 h -34 a 6 6 0 0 1 0 -12 z" fill="${c.foot}" stroke="${O}" stroke-width="4"/></g>`;
+    return {
+      w: 220, h: 282, waddle: true,
+      pivots: { legL: [104, 250], legR: [126, 250], armL: [104, 124], armR: [96, 120], head: [120, 104], body: [112, 268], lid: [0, 0] },
+      svg: `<svg viewBox="0 0 220 282" width="220" height="282" overflow="visible">
+        <g data-part="armR"><path d="M98 116 C 78 132, 68 178, 70 216 C 82 208, 98 172, 108 130 Z" fill="${c.far}" stroke="${O}" stroke-width="4" stroke-linejoin="round"/></g>
+        ${foot('legR', 120)}${foot('legL', 96)}
+        <g data-part="body">
+          <path d="M72 118 C 64 72, 90 44, 120 44 C 152 44, 170 74, 166 120 C 176 178, 172 236, 152 260 C 132 276, 92 276, 76 260 C 56 236, 60 178, 72 118 Z" fill="${c.back}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M124 110 C 150 118, 164 156, 162 198 C 160 234, 148 254, 130 262 C 114 266, 102 260, 98 250 C 114 212, 114 150, 124 110 Z" fill="${c.belly}"/>
+        </g>
+        <g data-part="armL"><path d="M106 120 C 86 140, 80 188, 86 226 C 102 214, 116 172, 118 132 Z" fill="${c.back}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/></g>
+        <g data-part="head">
+          <circle cx="124" cy="72" r="44" fill="${c.back}" stroke="${O}" stroke-width="5"/>
+          <path d="M120 112 C 134 116, 150 112, 160 104" fill="none" stroke="${c.back}" stroke-width="9"/>
+          <path d="M156 66 C 174 66, 192 72, 202 80 C 192 86, 174 92, 156 92 Z" fill="${c.beak}" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M158 72 C 166 72, 170 74, 172 76 L 172 84 C 168 86, 164 88, 158 88 Z" fill="${c.beakTip}"/>
+          <g data-part="stone" style="display:none"><ellipse cx="206" cy="84" rx="13" ry="10" fill="#9fb2cf" stroke="${O}" stroke-width="4"/><ellipse cx="202" cy="80" rx="4" ry="2.6" fill="#dfe8f6"/></g>
+          <circle cx="140" cy="62" r="12" fill="#fff" stroke="${O}" stroke-width="3"/>
+          <circle cx="143" cy="62" r="6" fill="${O}"/><circle cx="145" cy="60" r="2" fill="#fff"/>
+          <g data-part="lid"><circle cx="140" cy="62" r="11" fill="${c.back}"/><path d="M130 63 h 20" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+          <circle cx="152" cy="86" r="5" fill="#ff8fab" opacity=".35"/>
+        </g>
+      </svg>`,
+    };
+  }
+
+  /* ---------- nest: a mound of pebbles (Adélie penguin nest), bottom anchor. Parts: st0…st25 (single stones –
+     `count` = how many are there at the start, `stones: [{at, n}]` = later the nest has n stones: new ones pop in,
+     missing ones vanish; `{at, take: i}` = stone i (0–10 bottom row left→right, 11–19 middle, 20–25 top) is taken away), eggs (shown with `eggs: true`), melt (meltwater flowing around the nest: `melt: {at, dur}`) ---------- */
+  function nest() {
+    const rows = [[92, 40, 22, 11], [72, 62, 22, 9], [54, 90, 24, 6]];
+    const cols = ['#8ea3c4', '#a9bad6', '#7a90b4', '#b7c6df'];
+    let st = '', i = 0;
+    for (const [y, x0, dx, k] of rows) for (let j = 0; j < k; j++, i++) {
+      const x = x0 + j * dx + ((i * 7) % 5) - 2, rx = 13 + (i % 3), ry = 10 + ((i * 5) % 3);
+      st += `<g data-part="st${i}"><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${cols[i % 4]}" stroke="${O}" stroke-width="3.5"/><ellipse cx="${x - 4}" cy="${y - 4}" rx="4" ry="2.4" fill="#e6eef9" opacity=".8"/></g>`;
+    }
+    return {
+      w: 300, h: 110, stones: i, pivots: {},
+      svg: `<svg viewBox="0 0 300 110" width="300" height="110" overflow="visible">
+        <g data-part="melt" style="opacity:0"><path d="M-90 104 C -60 96, -30 112, 0 104 S 60 96, 90 104 S 150 112, 210 104 S 270 96, 300 104 S 360 112, 390 104" fill="none" stroke="#4fb3ff" stroke-width="9" stroke-linecap="round" stroke-dasharray="26 16"/></g>
+        ${st}
+        <g data-part="eggs" style="display:none"><ellipse cx="134" cy="34" rx="16" ry="20" fill="#eef4ff" stroke="${O}" stroke-width="4"/><ellipse cx="166" cy="36" rx="16" ry="20" fill="#e2ecfb" stroke="${O}" stroke-width="4"/></g>
+      </svg>`,
+    };
+  }
+
   /* ---------- mountain: snowy peak (Everest-like) with rock layers and a sand-coloured "yellow band" near the top.
      Stands on the ground (bottom anchor). Parts: marker (summit flag, shown with `marker: true`).
      Grows with `moves: [{scale}]`, rises from behind the horizon with `behind: true` + `y` below the ground ---------- */
@@ -393,5 +452,5 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate };
+  return { cow, planet, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest };
 })();
