@@ -1,0 +1,539 @@
+{
+  "id": "2026-12-12-2b",
+  "date": "2026-12-12",
+  "slot": 2,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Die Erde ist Anfang Januar der Sonne am nächsten – und trotzdem ist bei uns Winter",
+    "en": "Earth is closest to the Sun in early January – yet it's winter here"
+  },
+  "category": {
+    "de": "Weltall",
+    "en": "Space"
+  },
+  "summary": {
+    "de": "Am 3. Januar ist die Erde der Sonne am nächsten (≈ 147 Mio. km, rund 5 Mio. km näher als im Juli). Die Jahreszeiten kommen aber von der Achsneigung (≈ 23,4°): Im Januar ist die Nordhalbkugel von der Sonne weggeneigt, die Sonne steht tief, das Licht fällt flach ein – in Australien ist Sommer. Zweiter Fakt: Nahe der Sonne ist die Erde schneller, darum ist der Nordwinter mit ≈ 89 Tagen die kürzeste Jahreszeit, der Sommer fast 5 Tage länger.",
+    "en": "On January 3, Earth is closest to the Sun (≈ 147 million km, about 5 million km closer than in July). Seasons come from the axial tilt (≈ 23.4°): in January the north leans away, the Sun stays low and its light comes in flat – while it's summer in Australia. Second fact: near the Sun Earth moves faster, so northern winter is the shortest season at ≈ 89 days, summer almost 5 days longer."
+  },
+  "sources": [
+    {
+      "title": "NASA Space Place – What Causes the Seasons?",
+      "url": "https://spaceplace.nasa.gov/seasons/en/"
+    },
+    {
+      "title": "NOAA NESDIS – Why Does Earth Have Seasons?",
+      "url": "https://www.nesdis.noaa.gov/about/k-12-education/understanding-our-planet/why-does-earth-have-seasons"
+    },
+    {
+      "title": "U.S. Naval Observatory – The Seasons and the Earth's Orbit",
+      "url": "https://aa.usno.navy.mil/faq/seasons_orbit"
+    },
+    {
+      "title": "EarthSky – Earth comes closest to the Sun every year in early January",
+      "url": "https://earthsky.org/tonight/earth-comes-closest-to-sun-every-year-in-early-january/"
+    },
+    {
+      "title": "EarthSky – The year's shortest season starts with the December solstice",
+      "url": "https://earthsky.org/tonight/years-shortest-season-starts-with-december-solstice/"
+    },
+    {
+      "title": "NOAA NCEI – Meteorological versus astronomical seasons",
+      "url": "https://www.ncei.noaa.gov/news/meteorological-versus-astronomical-seasons"
+    },
+    {
+      "title": "Ohio State University – Astronomy 161: The Four Seasons",
+      "url": "https://www.astronomy.ohio-state.edu/thompson.1847/161/seasons.html"
+    },
+    {
+      "title": "Scientific American – Earth's Aphelion Isn't the Reason for the Seasons",
+      "url": "https://www.scientificamerican.com/article/earths-aphelion-isnt-the-reason-for-the-seasons/"
+    },
+    {
+      "title": "Universe Today – Earth's Orbit Around the Sun",
+      "url": "https://www.universetoday.com/articles/earths-orbit-around-the-sun"
+    }
+  ],
+  "coverAt": 2.4,
+  "post": {
+    "en": {
+      "title": "Earth is closest to the Sun in January 🌍",
+      "caption": "Earth is closest to the Sun in early January – it's the tilt that makes it winter up north 🌍❄️ Is it winter or summer where you are?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#space",
+        "#earth",
+        "#astronomy",
+        "#learnontiktok"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "Closest to the Sun in *January*"
+      },
+      "titleSize": "sm",
+      "height": 700,
+      "actors": [
+        {
+          "actor": "sun",
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 0.6
+        },
+        {
+          "actor": "planet",
+          "variant": "earth",
+          "scale": 0.45,
+          "rotate": 3,
+          "orbit": {
+            "cx": 0.5,
+            "cy": 0.5,
+            "r": 360,
+            "ry": 230,
+            "period": 7,
+            "start": 150
+          }
+        }
+      ],
+      "fx": [
+        {
+          "type": "ring",
+          "cx": 0.5,
+          "cy": 0.5,
+          "r": 360,
+          "ry": 230,
+          "tone": "sun"
+        },
+        {
+          "type": "particles",
+          "visual": "emoji:❄️",
+          "x": 0.5,
+          "y": 0.0,
+          "at": {
+            "sentence": 1
+          },
+          "every": 0.16,
+          "life": 2.6,
+          "spread": 900,
+          "size": 0.55,
+          "fall": true
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.93,
+          "text": {
+            "en": "so why is it *cold*?"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.2
+          }
+        }
+      ],
+      "minDuration": 3.8,
+      "say": {
+        "en": "Earth is closest to the Sun in January. So why is it winter?"
+      }
+    },
+    {
+      "type": "compare",
+      "title": {
+        "en": "Distance to the *Sun*"
+      },
+      "items": [
+        {
+          "label": {
+            "en": "early July"
+          },
+          "value": 152.1,
+          "visual": "sun-dim",
+          "unit": {
+            "en": "million km"
+          },
+          "decimals": 1
+        },
+        {
+          "label": {
+            "en": "early January"
+          },
+          "value": 147.1,
+          "visual": "sun",
+          "unit": {
+            "en": "million km"
+          },
+          "decimals": 1
+        }
+      ],
+      "say": {
+        "en": "In early January, we're five million kilometers closer than in July."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "The real reason: the *tilt*"
+      },
+      "titleSize": "sm",
+      "height": 760,
+      "actors": [
+        {
+          "actor": "sun",
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 0.36
+        },
+        {
+          "actor": "globe",
+          "variant": "nightleft",
+          "x": 0.17,
+          "y": 0.5,
+          "scale": 0.86
+        },
+        {
+          "actor": "globe",
+          "variant": "nightright",
+          "x": 0.83,
+          "y": 0.5,
+          "scale": 0.86,
+          "motion": "pulse"
+        }
+      ],
+      "fx": [
+        {
+          "type": "ring",
+          "cx": 0.5,
+          "cy": 0.5,
+          "r": 330,
+          "ry": 70,
+          "tone": "sun"
+        },
+        {
+          "type": "beam",
+          "x1": 0.58,
+          "y1": 0.5,
+          "x2": 0.66,
+          "y2": 0.5,
+          "at": 0.4,
+          "dur": 0.6,
+          "repeat": 0.5,
+          "tone": "sun"
+        },
+        {
+          "type": "beam",
+          "x1": 0.42,
+          "y1": 0.5,
+          "x2": 0.34,
+          "y2": 0.5,
+          "at": 0.4,
+          "dur": 0.6,
+          "repeat": 0.5,
+          "tone": "sun"
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.16,
+          "y": 0.86,
+          "text": {
+            "en": "July"
+          },
+          "at": 0.3
+        },
+        {
+          "x": 0.84,
+          "y": 0.86,
+          "text": {
+            "en": "January"
+          },
+          "at": 0.3
+        },
+        {
+          "x": 0.5,
+          "y": 0.12,
+          "text": {
+            "en": "axis tilted ≈ *23°*"
+          },
+          "at": {
+            "sentence": 1
+          },
+          "until": {
+            "sentence": 2
+          }
+        },
+        {
+          "x": 0.5,
+          "y": 0.12,
+          "text": {
+            "en": "January: north leans *away*"
+          },
+          "at": {
+            "sentence": 2,
+            "plus": 0.2
+          }
+        }
+      ],
+      "say": {
+        "en": "It's the tilt. Earth's axis leans about 23 degrees. In January, the north leans away."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Low Sun, *flat* light"
+      },
+      "titleSize": "sm",
+      "height": 760,
+      "ground": 0.8,
+      "land": "snow",
+      "actors": [
+        {
+          "actor": "sun",
+          "behind": true,
+          "x": 0.16,
+          "y": 0.86,
+          "scale": 0.5,
+          "moves": [
+            {
+              "at": 0.2,
+              "y": 0.7,
+              "dur": 1.4
+            },
+            {
+              "at": 3.6,
+              "y": 0.95,
+              "dur": 1.6
+            }
+          ]
+        },
+        {
+          "actor": "person",
+          "variant": "b",
+          "x": 0.68,
+          "scale": 0.95,
+          "motion": "shake"
+        }
+      ],
+      "fx": [
+        {
+          "type": "beam",
+          "x1": 0.25,
+          "y1": 0.66,
+          "x2": 0.86,
+          "y2": 0.79,
+          "at": 0.9,
+          "dur": 1.0,
+          "repeat": 0.4,
+          "tone": "sun"
+        },
+        {
+          "type": "particles",
+          "visual": "emoji:❄️",
+          "x": 0.55,
+          "y": 0.0,
+          "at": 0.3,
+          "every": 0.2,
+          "life": 2.8,
+          "spread": 900,
+          "size": 0.45,
+          "fall": true
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.14,
+          "text": {
+            "en": "light comes in *flat*"
+          },
+          "at": 1.2,
+          "until": 3.6
+        },
+        {
+          "x": 0.5,
+          "y": 0.14,
+          "text": {
+            "en": "*short* days"
+          },
+          "at": 3.9
+        }
+      ],
+      "say": {
+        "en": "So the Sun stays low, its light comes in flat, and the days are short."
+      }
+    },
+    {
+      "type": "split",
+      "vs": "≠",
+      "left": {
+        "visual": "emoji:❄️",
+        "title": {
+          "en": "North: *winter*"
+        },
+        "sub": {
+          "en": "leans away"
+        }
+      },
+      "right": {
+        "visual": "sun",
+        "title": {
+          "en": "South: *summer*"
+        },
+        "sub": {
+          "en": "leans toward the Sun"
+        }
+      },
+      "say": {
+        "en": "Meanwhile, it's summer in Australia."
+      }
+    },
+    {
+      "type": "text",
+      "visual": "zap",
+      "text": {
+        "en": "But being close changes *one thing*"
+      },
+      "say": {
+        "en": "But being close does change one thing."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Faster near the *Sun*"
+      },
+      "titleSize": "sm",
+      "height": 720,
+      "actors": [
+        {
+          "actor": "sun",
+          "x": 0.662,
+          "y": 0.5,
+          "scale": 0.4
+        },
+        {
+          "actor": "planet",
+          "variant": "earth",
+          "scale": 0.36,
+          "rotate": 3,
+          "orbit": {
+            "cx": 0.5,
+            "cy": 0.5,
+            "r": 360,
+            "ry": 210,
+            "period": 4.2,
+            "start": 200,
+            "kepler": 0.45
+          }
+        }
+      ],
+      "fx": [
+        {
+          "type": "ring",
+          "cx": 0.5,
+          "cy": 0.5,
+          "r": 360,
+          "ry": 210,
+          "tone": "sun"
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.84,
+          "y": 0.08,
+          "text": {
+            "en": "January: *fast*"
+          },
+          "at": 0.4
+        },
+        {
+          "x": 0.2,
+          "y": 0.08,
+          "text": {
+            "en": "July: slow"
+          },
+          "at": 0.4
+        },
+        {
+          "x": 0.5,
+          "y": 0.95,
+          "text": {
+            "en": "oval exaggerated"
+          },
+          "at": 0.4
+        }
+      ],
+      "say": {
+        "en": "Near the Sun, Earth also moves faster."
+      },
+      "minDuration": 5.4
+    },
+    {
+      "type": "compare",
+      "sync": true,
+      "title": {
+        "en": "Northern seasons"
+      },
+      "items": [
+        {
+          "label": {
+            "en": "Winter"
+          },
+          "value": 89.0,
+          "visual": "snowflake",
+          "unit": {
+            "en": "days"
+          }
+        },
+        {
+          "label": {
+            "en": "Summer"
+          },
+          "value": 93.7,
+          "visual": "sun",
+          "unit": {
+            "en": "days"
+          },
+          "decimals": 1
+        }
+      ],
+      "say": {
+        "en": "So northern winter is the shortest season. Summer lasts almost five days longer."
+      }
+    },
+    {
+      "type": "text",
+      "visual": "orbit",
+      "text": {
+        "en": "*Tilt* makes the seasons"
+      },
+      "sub": {
+        "en": "distance just changes their length"
+      },
+      "say": {
+        "en": "Tilt makes the seasons. Distance just changes their length."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "emoji:🌍",
+      "title": {
+        "en": "Winter or *summer* where you are?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "say": {
+        "en": "Is it winter or summer where you are? Follow for new facts every day."
+      }
+    }
+  ]
+}

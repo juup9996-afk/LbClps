@@ -461,7 +461,9 @@
             if (m.face) A.flip = t >= m.t0 ? (m.face === 'left' ? -1 : 1) : A.flip;
           }
           if (a.orbit) {
-            const o = a.orbit, ang = ((o.start ?? 0) + (o.dir ?? -1) * 360 * Math.max(0, t - (T(o.at) ?? t0)) / (o.period || 6)) * Math.PI / 180;
+            const o = a.orbit; let ang = ((o.start ?? 0) + (o.dir ?? -1) * 360 * Math.max(0, t - (T(o.at) ?? t0)) / (o.period || 6)) * Math.PI / 180;
+            // `kepler: e` = real orbit speed: fast near the right end (closest to a Sun placed at cx + r·e), slow on the far side
+            if (o.kepler) { const e = o.kepler; let E = ang; for (let i = 0; i < 8; i++) E -= (E - e * Math.sin(E) - ang) / (1 - e * Math.cos(E)); ang = E; }
             x = (o.cx ?? 0.5) * W + (o.r || 300) * Math.cos(ang); y = (o.cy ?? 0.5) * H + (o.ry ?? o.r ?? 300) * Math.sin(ang);
           }
           const nz = a.nuzzle ? ease.inOut(prog(t, T(a.nuzzle.at), 0.7)) : 0;

@@ -109,6 +109,46 @@ window.ACTORS = (() => {
     };
   }
 
+  /* ---------- globe: Earth seen from the side with a tilted axis (23.4°, top leans right), equator and night side.
+     variant = which side is in shadow: 'nightright' | 'nightleft' | 'day'. North pole has a small gold "N" cap. ---------- */
+  function globe(variant) {
+    const id = 'gl' + (++n); const R = 120, P = 56, S = 2 * R + 2 * P, C = S / 2, TILT = 23.4;
+    const c = PLANET.earth;
+    const night = variant === 'nightleft' ? `M${C} ${C - R} A ${R} ${R} 0 0 0 ${C} ${C + R} Z`
+      : variant === 'day' ? '' : `M${C} ${C - R} A ${R} ${R} 0 0 1 ${C} ${C + R} Z`;
+    return {
+      w: S, h: S, anchor: 'center', pivots: { body: [C, C] },
+      svg: `<svg viewBox="0 0 ${S} ${S}" width="${S}" height="${S}" overflow="visible">
+        <defs>
+          <clipPath id="${id}c"><circle cx="${C}" cy="${C}" r="${R}"/></clipPath>
+          <radialGradient id="${id}g" cx="38%" cy="34%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
+        </defs>
+        <g data-part="body">
+          <circle cx="${C}" cy="${C}" r="${R}" fill="${c.base}"/>
+          <g clip-path="url(#${id}c)">
+            <g transform="rotate(${TILT} ${C} ${C})">
+              <path d="M${C - 70} ${C - 96} c 34 -18 78 -14 96 6 c 14 18 -6 34 -28 38 c -22 4 -30 22 -52 18 c -26 -4 -44 -40 -16 -62z" fill="${c.dark}"/>
+              <path d="M${C + 34} ${C - 52} c 30 -8 62 8 58 34 c -4 22 -30 22 -40 40 c -8 16 -30 8 -30 -16 c 0 -24 -8 -50 12 -58z" fill="${c.dark}"/>
+              <path d="M${C - 58} ${C + 22} c 26 -8 52 6 46 30 c -6 24 -12 44 -32 48 c -18 4 -22 -24 -26 -44 c -4 -18 -2 -30 12 -34z" fill="${c.dark}"/>
+              <path d="M${C + 38} ${C + 46} c 22 -4 40 8 36 24 c -4 14 -32 18 -44 8 c -10 -10 -6 -28 8 -32z" fill="${c.dark}"/>
+              <ellipse cx="${C}" cy="${C - R + 10}" rx="${R * 0.5}" ry="16" fill="#f4f8ff"/>
+              <ellipse cx="${C}" cy="${C + R - 10}" rx="${R * 0.5}" ry="16" fill="#f4f8ff"/>
+              <path d="M${C - R} ${C} Q ${C} ${C + 22} ${C + R} ${C}" stroke="#ffe08a" stroke-width="5" stroke-dasharray="14 10" fill="none" opacity=".9"/>
+            </g>
+            ${night ? `<path d="${night}" fill="#061230" opacity=".68"/>` : ''}
+          </g>
+          <circle cx="${C}" cy="${C}" r="${R}" fill="url(#${id}g)"/>
+          <circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="${O}" stroke-width="6"/>
+          <g transform="rotate(${TILT} ${C} ${C})">
+            <line x1="${C}" y1="${C - R - 40}" x2="${C}" y2="${C + R + 40}" stroke="#e9f4ff" stroke-width="7" stroke-linecap="round" stroke-dasharray="${R * 2 + 80}" opacity=".95"/>
+            <g transform="translate(${C} ${C - R - 40})"><circle r="22" fill="#ffc94d" stroke="${O}" stroke-width="5"/>
+              <text x="0" y="9" text-anchor="middle" font-size="26" font-weight="800" font-family="Inter, Arial, sans-serif" fill="${O}" transform="rotate(${-TILT})">N</text></g>
+          </g>
+        </g>
+      </svg>`,
+    };
+  }
+
   /* ---------- sun: glowing disc, rotating rays ---------- */
   function sun() {
     const id = 'sun' + (++n); const R = 110, S = 380, C = S / 2;
@@ -609,5 +649,5 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb };
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb };
 })();

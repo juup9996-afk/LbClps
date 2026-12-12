@@ -4,28 +4,31 @@ Pflegt die Tagesroutine (Schritt 2b) aus `app-state:stats.json`. Nur Videos verg
 
 ## Top / Flop
 
-Stand `stats.at` 2026-12-12T01:23Z. Alter in Klammern; „Aufrufe 7 T“ ab 16.12. aus `history`.
+Stand `stats.at` 2026-12-12T07:10Z. Alter in Klammern; „Aufrufe 7 T“ ab 16.12. aus `history`.
 
 | Video | Thema | Kategorie | Länge | Gepostet (Berlin) | Aufrufe (Alter) | Like-Rate | Bemerkung |
 |---|---|---|---|---|---|---|---|
-| 2026-12-06-2 | Bananen sind Beeren | Natur | kurz 31 s | 06.12. 00:34 | 616 (127 h) | 1,0 % | Alltagsding + Überraschung, DYK |
-| 2026-12-10-1 | Mehr Schachpartien als Atome | Mathe | kurz 30 s | 05.12. 21:25 | 585 (131 h) | 1,4 % | Alltagsding + Riesenzahl, kein DYK |
-| 2026-12-08-1-r2 | GTA V Verkaufsrekord (Rev.) | Technik | lang 73 s | 06.12. 18:33 | 208 (110 h) | 5,3 % | Bühne, Trend-Thema |
-| 2026-12-07-2 | Kühe haben beste Freundinnen | Tiere | kurz 28 s | 06.12. 13:48 | 167 (114 h) | 1,8 % | Wunsch |
-| 2026-12-06-2b | James Bond / Vogelkundler | Geschichte | lang 71 s | 07.12. 18:19 | 159 (86 h) | 0,6 % | Bühne, Trend |
-| 2026-12-07-1-r2 | BMW-Motor mit 3D-Druck (Rev.) | Technik | kurz 34 s | 07.12. 13:59 | 151 (90 h) | 2,6 % | Fotos |
-| 2026-12-09-1 | Hunger Games: echtes Vorbild | Geschichte | lang | 08.12. 17:55 | 85 (62 h) | 9,4 % | Bühne (Labyrinth), Trend |
-| 2026-12-08-2 | Merkur: Tag länger als Jahr | Weltall | kurz | 08.12. 16:30 | 74 (64 h) | 4,1 % | Bühne (Planet kreist), DYK |
-| 2026-12-09-2 | Tripelpunkt (kochen + gefrieren) | Physik | kurz | 09.12. 08:45 | 66 (66 h) | 3,0 % | Bühne (Glasglocke), DYK |
-| 2026-12-10-2 | Flugsaurier keine Dinos | Tiere | lang 71 s | 09.12. 18:31 | 63 (56 h) | 6,3 % | Bühne (Flugsaurier) |
+| 2026-12-06-2 | Bananen sind Beeren | Natur | kurz 31 s | 06.12. 00:34 | 616 (152 h) | 1,0 % | Alltagsding + Überraschung, DYK |
+| 2026-12-10-1 | Mehr Schachpartien als Atome | Mathe | kurz 30 s | 05.12. 21:25 | 585 (155 h) | 1,4 % | Alltagsding + Riesenzahl, kein DYK |
+| 2026-12-08-1-r2 | GTA V Verkaufsrekord (Rev.) | Technik | lang 73 s | 06.12. 18:33 | 208 (134 h) | 5,3 % | Bühne, Trend-Thema |
+| 2026-12-07-2 | Kühe haben beste Freundinnen | Tiere | kurz 28 s | 06.12. 13:48 | 167 (138 h) | 1,8 % | Wunsch |
+| 2026-12-06-2b | James Bond / Vogelkundler | Geschichte | lang 71 s | 07.12. 18:19 | 159 (110 h) | 0,6 % | Bühne, Trend |
+| 2026-12-07-1-r2 | BMW-Motor mit 3D-Druck (Rev.) | Technik | kurz 34 s | 07.12. 13:59 | 151 (114 h) | 2,6 % | Fotos |
+| 2026-12-09-1 | Hunger Games: echtes Vorbild | Geschichte | lang | 08.12. 17:55 | 85 (86 h) | 9,4 % | Bühne (Labyrinth), Trend |
+| 2026-12-08-2 | Merkur: Tag länger als Jahr | Weltall | kurz | 08.12. 16:30 | 74 (88 h) | 4,1 % | Bühne (Planet kreist), DYK |
+| 2026-12-09-2 | Tripelpunkt (kochen + gefrieren) | Physik | kurz | 09.12. 08:45 | 66 (71 h) | 3,0 % | Bühne (Glasglocke), DYK |
+| 2026-12-10-2 | Flugsaurier keine Dinos | Tiere | lang 71 s | 09.12. 18:31 | 63 (62 h) | 6,3 % | Bühne (Flugsaurier) |
 
-Noch nicht vergleichbar (< 48 h): Sonnenlicht 60 / 10 % (41 h, 09:41), Erd-Video (09.12-2b) 69 / 1,4 % (33 h, 17:51),
-Rentier-Revision 77 / 7,8 % (16 h, 10:34), Nerven (11.12-2) 60 / 1,7 % (8 h, 18:07). Gepostet-Zeit = wann der Besitzer den
+Noch nicht vergleichbar (< 48 h): Sonnenlicht 60 / 10 % (46 h, 09:41), Erd-Video (09.12-2b) 69 / 1,4 % (38 h, 17:51),
+Rentier-Revision 77 / 7,8 % (22 h, 10:34), Nerven (11.12-2) 60 / 1,7 % (14 h, 18:07). Everest (10.12-2b) hängt seit 12.12. 08:01
+bei TikTok in „processing“ – noch nicht im Posteingang angekommen. Gepostet-Zeit = wann der Besitzer den
 Entwurf im Posteingang fertigstellt (Upload „inbox“), nicht die Upload-Zeit.
 Ausgeschlossen: Oktopus + Venus (05.12.) – privat gepostet, 0–1 Aufrufe.
 
 ## Beobachtungen
 
+- (12.12.2026, abends) Seit 01:23Z hat sich **keine einzige Zahl** verändert – bestätigt: nach dem ersten Tag kommt nichts
+  mehr dazu. Neues Video (Perihel, Wunsch) lang mit 3 Bühnen, Hook ohne „Did you know“ (die letzten 3 hatten DYK).
 - (12.12.2026, morgens) Jetzt **9 Videos in Folge bei 60–85 Aufrufen** (Tripelpunkt 66 und Flugsaurier 63 sind inzwischen
   > 48 h alt und bleiben dort). Die Rentier-Revision (10:34) liegt mit 77 vorn, Like-Raten bleiben hoch (Rentier 7,8 %,
   Sonnenlicht 10 %). Thema, Länge und Hook ändern nichts – weiterhin Posting-Zeit (≈ 21–22 Uhr) als Test vorschlagen.

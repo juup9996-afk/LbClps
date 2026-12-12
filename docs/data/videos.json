@@ -1519,7 +1519,85 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-12-2b",
+      "date": "2026-12-12",
+      "slot": 2,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-12T14:27:42+00:00",
+      "topic": {
+        "de": "Die Erde ist Anfang Januar der Sonne am nächsten – und trotzdem ist bei uns Winter",
+        "en": "Earth is closest to the Sun in early January – yet it's winter here"
+      },
+      "category": {
+        "de": "Weltall",
+        "en": "Space"
+      },
+      "summary": {
+        "de": "Am 3. Januar ist die Erde der Sonne am nächsten (≈ 147 Mio. km, rund 5 Mio. km näher als im Juli). Die Jahreszeiten kommen aber von der Achsneigung (≈ 23,4°): Im Januar ist die Nordhalbkugel von der Sonne weggeneigt, die Sonne steht tief, das Licht fällt flach ein – in Australien ist Sommer. Zweiter Fakt: Nahe der Sonne ist die Erde schneller, darum ist der Nordwinter mit ≈ 89 Tagen die kürzeste Jahreszeit, der Sommer fast 5 Tage länger.",
+        "en": "On January 3, Earth is closest to the Sun (≈ 147 million km, about 5 million km closer than in July). Seasons come from the axial tilt (≈ 23.4°): in January the north leans away, the Sun stays low and its light comes in flat – while it's summer in Australia. Second fact: near the Sun Earth moves faster, so northern winter is the shortest season at ≈ 89 days, summer almost 5 days longer."
+      },
+      "sources": [
+        {
+          "title": "NASA Space Place – What Causes the Seasons?",
+          "url": "https://spaceplace.nasa.gov/seasons/en/"
+        },
+        {
+          "title": "NOAA NESDIS – Why Does Earth Have Seasons?",
+          "url": "https://www.nesdis.noaa.gov/about/k-12-education/understanding-our-planet/why-does-earth-have-seasons"
+        },
+        {
+          "title": "U.S. Naval Observatory – The Seasons and the Earth's Orbit",
+          "url": "https://aa.usno.navy.mil/faq/seasons_orbit"
+        },
+        {
+          "title": "EarthSky – Earth comes closest to the Sun every year in early January",
+          "url": "https://earthsky.org/tonight/earth-comes-closest-to-sun-every-year-in-early-january/"
+        },
+        {
+          "title": "EarthSky – The year's shortest season starts with the December solstice",
+          "url": "https://earthsky.org/tonight/years-shortest-season-starts-with-december-solstice/"
+        },
+        {
+          "title": "NOAA NCEI – Meteorological versus astronomical seasons",
+          "url": "https://www.ncei.noaa.gov/news/meteorological-versus-astronomical-seasons"
+        },
+        {
+          "title": "Ohio State University – Astronomy 161: The Four Seasons",
+          "url": "https://www.astronomy.ohio-state.edu/thompson.1847/161/seasons.html"
+        },
+        {
+          "title": "Scientific American – Earth's Aphelion Isn't the Reason for the Seasons",
+          "url": "https://www.scientificamerican.com/article/earths-aphelion-isnt-the-reason-for-the-seasons/"
+        },
+        {
+          "title": "Universe Today – Earth's Orbit Around the Sun",
+          "url": "https://www.universetoday.com/articles/earths-orbit-around-the-sun"
+        }
+      ],
+      "coverMs": 2400,
+      "script": "content/2026-12-12-2b/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-12-2b/en.mp4",
+          "cover": "media/2026-12-12-2b/cover-en.jpg",
+          "duration": 68.208,
+          "sizeBytes": 6556689,
+          "title": "Earth is closest to the Sun in January 🌍",
+          "caption": "Earth is closest to the Sun in early January – it's the tilt that makes it winter up north 🌍❄️ Is it winter or summer where you are?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#space",
+            "#earth",
+            "#astronomy",
+            "#learnontiktok"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-12T05:55:13+00:00"
+  "updatedAt": "2026-12-12T14:27:42+00:00"
 }

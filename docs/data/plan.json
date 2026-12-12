@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T05:55:42Z",
+  "updatedAt": "2026-12-12T14:27:54Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -496,12 +496,18 @@
         "de": "Die Erde ist Anfang Januar der Sonne am nächsten – und trotzdem ist bei uns Winter",
         "en": "Earth is closest to the Sun in early January – yet it's winter here"
       },
-      "facts": "Perihel Anfang Januar (~147 Mio. km), Aphel Anfang Juli (~152 Mio. km); Jahreszeiten kommen von der Achsneigung (~23,4°), nicht vom Abstand – auf der Südhalbkugel ist dann Sommer",
-      "visualIdea": "Bühne: Erde auf leicht ovaler Bahn um die Sonne, geneigte Achse, Nord-/Südhalbkugel abwechselnd beleuchtet",
-      "sources": [],
-      "status": "planned",
+      "facts": "Perihel 3. Januar (~147,1 Mio. km), Aphel Anfang Juli (~152,1 Mio. km), rund 5 Mio. km Unterschied; Jahreszeiten kommen von der Achsneigung (~23,4°) – im Januar ist der Norden weggeneigt, in Australien Sommer; nahe der Sonne ist die Erde schneller → Nordwinter ≈ 89 Tage (kürzeste Jahreszeit), Sommer ≈ 93,7 Tage",
+      "visualIdea": "Bühne: Erde kreist um die Sonne; neue Figur globe (geneigte Achse, Nachtseite) im Januar und Juli; tiefe Wintersonne mit flachem Lichtstrahl; Kepler-Bahn (schnell nahe der Sonne)",
+      "sources": [
+        "https://spaceplace.nasa.gov/seasons/en/",
+        "https://aa.usno.navy.mil/faq/seasons_orbit",
+        "https://earthsky.org/tonight/earth-comes-closest-to-sun-every-year-in-early-january/",
+        "https://earthsky.org/tonight/years-shortest-season-starts-with-december-solstice/",
+        "https://www.nesdis.noaa.gov/about/k-12-education/understanding-our-planet/why-does-earth-have-seasons"
+      ],
+      "status": "produced",
       "requestAt": "2026-12-09T16:26:11.732Z",
-      "time": "15:30"
+      "time": "15:27"
     },
     {
       "id": "2026-12-13-1b",

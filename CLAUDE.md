@@ -201,9 +201,10 @@ Arbeite die Schritte der Reihe nach ab. Sprache in Commits/Notizen: Deutsch.
 - Kurz: 4–6 Szenen, ≈ 70–90 gesprochene Wörter, max. ~2 Sätze pro Szene. Kurze Sätze (gut für TTS und Untertitel).
   Wortzahl an `pauses` anpassen (gemessen 09.12. mit Tempo 1.2): `short` ≈ 80 Wörter → 31 s; `medium` ≈ 80 Wörter → 34 s,
   also kurz ≈ 70–75 und lang ≈ 150–165 Wörter; `long` ≈ 80 Wörter → 38 s, also kurz ≈ 65 und lang ≈ 140–150 Wörter.
-  Die Länge prüft der Schnellcheck (`!! AUSSERHALB`). Gesprochene Zahlen („seventeen percent“, „450 million“) und lange Sätze
+  **Aktuell (Tempo 1.1 + `medium`, gemessen 12.12.): kurz ≈ 55–62 Wörter → 30–33 s, lang ≈ 105–115 Wörter → 65–70 s**
+  (155 Wörter ergaben 90 s). Die Länge prüft der Schnellcheck (`!! AUSSERHALB`). Gesprochene Zahlen („seventeen percent“, „450 million“) und lange Sätze
   ohne Komma brauchen spürbar länger (gemessen 11./12.12.: bis ≈ +40 %) – dann weniger Wörter einplanen, Sätze teilen.
-- **Lange Videos** (`production.length` = `long`, bzw. `mix` im Abend-Slot): **62–80 s**, 8–11 Szenen, ≈ 150–185 Wörter.
+- **Lange Videos** (`production.length` = `long`, bzw. `mix` im Abend-Slot): **62–80 s**, 8–11 Szenen, ≈ 150–185 Wörter (bei Tempo 1.1 + `medium` nur ≈ 105–115 – siehe oben).
   Die Länge kommt aus **mehr Inhalt**, nie aus langsamerem Sprechen, Pausen oder Füllsätzen. Aufbau:
   Hook (1–2 s) → Kern-Fakt erklären (2–3 Szenen) → **Re-Hook bei ≈ 25–30 s** („But it gets even stranger…“,
   „Here's the twist…“) → zweiter, verwandter Aha-Fakt oder „Wie hat man das herausgefunden?“ (2–3 Szenen) →
@@ -280,11 +281,14 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   `bee` (Honigbiene von der Seite, `honey`/`teal`; schwebt mit `motion: "float"` + `shadow: false`, `flapSpeed` 30–45 = Summen,
   `from`/`moves` zum Hereinfliegen, sitzt mit `flap: 0`), `honey` (Honigglas mit blauem Deckel und Waben-Etikett, `highlight` = leuchtet),
   `comb` (Honigwabe, offene + verdeckelte Zellen; Tropfen/Dampf mit `fx particles`) – Beispiel `content/2026-12-12-2`.
+  `globe` (Erde von der Seite mit **geneigter Achse** (23,4°, oben nach rechts), Äquator und goldenem „N“ am Nordpol; Variante =
+  Schattenseite `nightright`/`nightleft`/`day` – rechts der Sonne `nightright` = Nordwinter, links `nightleft` = Nordsommer) – Beispiel `content/2026-12-12-2b`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),
   `scale`, `face: "left"`, `from: "left"|"right"` + `enter` + `walk` (Sekunden) = läuft herein,
   `moves: [{at, x?, y?, scale?, dur?, face?}]` = später woandershin laufen/fliegen/wachsen (`scale` = Faktor zur Startgröße, 2 = doppelt so groß),
-  `orbit: {cx, cy, r, ry?, period, start?, dir?}` = kreisen (Grad, `dir` −1 = gegen den Uhrzeigersinn),
+  `orbit: {cx, cy, r, ry?, period, start?, dir?, kepler?}` = kreisen (Grad, `dir` −1 = gegen den Uhrzeigersinn; `kepler: e` (z. B. 0.45) =
+  echte Bahngeschwindigkeit – schnell am rechten Ende, die Sonne dann bei `cx + r·e/1000` setzen, Übertreibung als Label nennen),
   `motion: "float"|"hop"|"pulse"|"shake"|"sway"` (auch als Liste), `spin` (Grad/s, ganze Figur),
   `rotate` (Sekunden pro Umdrehung der Planeten-Oberfläche) + `marker: true` (Fähnchen macht die Drehung sichtbar),
   `wave: {at, dur?}` / `point: {at, side: "left"|"right", dur?}` (Person), `nuzzle: {at, dx, tilt}` + `restless` (Tiere),
