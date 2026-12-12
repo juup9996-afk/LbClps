@@ -4,7 +4,7 @@ Pflegt die Tagesroutine (Schritt 2b) aus `app-state:stats.json`. Nur Videos verg
 
 ## Top / Flop
 
-Stand `stats.at` 2026-12-11T07:10Z. Alter in Klammern; „Aufrufe 7 T“ ab 16.12. aus `history`.
+Stand `stats.at` 2026-12-12T01:23Z. Alter in Klammern; „Aufrufe 7 T“ ab 16.12. aus `history`.
 
 | Video | Thema | Kategorie | Länge | Gepostet (Berlin) | Aufrufe (Alter) | Like-Rate | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -16,13 +16,20 @@ Stand `stats.at` 2026-12-11T07:10Z. Alter in Klammern; „Aufrufe 7 T“ ab 16.1
 | 2026-12-07-1-r2 | BMW-Motor mit 3D-Druck (Rev.) | Technik | kurz 34 s | 07.12. 13:59 | 151 (90 h) | 2,6 % | Fotos |
 | 2026-12-09-1 | Hunger Games: echtes Vorbild | Geschichte | lang | 08.12. 17:55 | 85 (62 h) | 9,4 % | Bühne (Labyrinth), Trend |
 | 2026-12-08-2 | Merkur: Tag länger als Jahr | Weltall | kurz | 08.12. 16:30 | 74 (64 h) | 4,1 % | Bühne (Planet kreist), DYK |
+| 2026-12-09-2 | Tripelpunkt (kochen + gefrieren) | Physik | kurz | 09.12. 08:45 | 66 (66 h) | 3,0 % | Bühne (Glasglocke), DYK |
+| 2026-12-10-2 | Flugsaurier keine Dinos | Tiere | lang 71 s | 09.12. 18:31 | 63 (56 h) | 6,3 % | Bühne (Flugsaurier) |
 
-Noch nicht vergleichbar (< 48 h): Tripelpunkt 66 / 3,0 % (47 h, 08:45), Flugsaurier 63 / 6,3 % (38 h, 18:31),
-Sonnenlicht 60 / 10 % (22 h, 09:41), Erd-Video (09.12-2b) 69 / 1,4 % (14 h, 17:51). Rentier-Revision (heute 08:59) noch ohne Zahlen.
+Noch nicht vergleichbar (< 48 h): Sonnenlicht 60 / 10 % (41 h, 09:41), Erd-Video (09.12-2b) 69 / 1,4 % (33 h, 17:51),
+Rentier-Revision 77 / 7,8 % (16 h, 10:34), Nerven (11.12-2) 60 / 1,7 % (8 h, 18:07). Gepostet-Zeit = wann der Besitzer den
+Entwurf im Posteingang fertigstellt (Upload „inbox“), nicht die Upload-Zeit.
 Ausgeschlossen: Oktopus + Venus (05.12.) – privat gepostet, 0–1 Aufrufe.
 
 ## Beobachtungen
 
+- (12.12.2026, morgens) Jetzt **9 Videos in Folge bei 60–85 Aufrufen** (Tripelpunkt 66 und Flugsaurier 63 sind inzwischen
+  > 48 h alt und bleiben dort). Die Rentier-Revision (10:34) liegt mit 77 vorn, Like-Raten bleiben hoch (Rentier 7,8 %,
+  Sonnenlicht 10 %). Thema, Länge und Hook ändern nichts – weiterhin Posting-Zeit (≈ 21–22 Uhr) als Test vorschlagen.
+  Neues Video (Honig) bewusst als „Alltagsding + Überraschung“ wie die Bananen gebaut.
 - (11.12.2026, abends) Auch das Erd-Video (gepostet 17:51) liegt nach 14 h bei 69 Aufrufen – das 60–85-Muster hält jetzt
   bei 7 Videos in Folge (kurz wie lang, morgens wie nachmittags). Die Like-Rate von Sonnenlicht ist auf 10 % gestiegen.
   Thema/Format erklären den Unterschied zu den 500+-Videos nicht – Posting-Zeit bleibt der stärkste Kandidat.

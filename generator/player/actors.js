@@ -470,6 +470,99 @@ window.ACTORS = (() => {
     };
   }
 
+  /* ---------- bee: honeybee, side view facing right, wings up. Parts: wingL (near wing) + wingR (far wing) flap –
+     hovering = `motion: "float"` + `flapSpeed` 30–45 (buzz), sitting = `flap: 0`; body (breathe), head (nod), lid.
+     Variants: honey (gold + navy stripes), teal. ---------- */
+  const BEE = {
+    honey: { body: '#fbbf24', thorax: '#f59e0b', stripe: '#1c2f5e', head: '#26407a' },
+    teal: { body: '#5eead4', thorax: '#2cc3a8', stripe: '#1c2f5e', head: '#26407a' },
+  };
+  function bee(variant) {
+    const c = BEE[variant] || BEE.honey; const id = 'bee' + (++n);
+    const wing = (d, op) => `<path d="${d}" fill="rgba(214,236,255,${op})" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>`;
+    return {
+      w: 230, h: 170,
+      pivots: { wingL: [124, 66], wingR: [116, 62], body: [100, 110], head: [170, 96], lid: [0, 0] },
+      svg: `<svg viewBox="0 0 230 170" width="230" height="170" overflow="visible">
+        <defs><clipPath id="${id}a"><ellipse cx="84" cy="104" rx="60" ry="44"/></clipPath></defs>
+        <g data-part="wingR">${wing('M116 62 C 104 30, 76 8, 52 14 C 40 30, 64 56, 116 66 Z', 0.55)}</g>
+        <path d="M128 124 l -8 30 M146 124 l 0 32 M162 120 l 10 28" stroke="${O}" stroke-width="6" stroke-linecap="round"/>
+        <g data-part="body">
+          <path d="M30 108 L 6 116 L 28 120 Z" fill="${O}"/>
+          <ellipse cx="84" cy="104" rx="60" ry="44" fill="${c.body}"/>
+          <g clip-path="url(#${id}a)"><rect x="48" y="50" width="18" height="110" fill="${c.stripe}"/><rect x="84" y="50" width="18" height="110" fill="${c.stripe}"/>
+            <rect x="20" y="50" width="12" height="110" fill="${c.stripe}"/><ellipse cx="74" cy="80" rx="40" ry="10" fill="#fff" opacity=".22"/></g>
+          <ellipse cx="84" cy="104" rx="60" ry="44" fill="none" stroke="${O}" stroke-width="5"/>
+          <circle cx="146" cy="98" r="30" fill="${c.thorax}" stroke="${O}" stroke-width="5"/>
+          <path d="M128 82 q 6 -6 12 0 M144 76 q 6 -6 12 0 M136 96 q 6 -6 12 0" fill="none" stroke="${O}" stroke-width="2.5" opacity=".35" stroke-linecap="round"/>
+        </g>
+        <g data-part="head">
+          <path d="M184 72 C 184 50, 192 36, 204 30 M196 76 C 200 56, 212 46, 224 44" fill="none" stroke="${O}" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="204" cy="30" r="6" fill="${O}"/><circle cx="224" cy="44" r="6" fill="${O}"/>
+          <circle cx="186" cy="98" r="26" fill="${c.head}" stroke="${O}" stroke-width="5"/>
+          <circle cx="194" cy="90" r="9" fill="#fff"/><circle cx="196" cy="90" r="5" fill="${O}"/><circle cx="197.6" cy="88.2" r="1.8" fill="#fff"/>
+          <g data-part="lid"><circle cx="194" cy="90" r="10" fill="${c.head}"/><path d="M185 91 h 18" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+          <path d="M194 108 q 7 6 14 -1" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="180" cy="106" r="5" fill="#ff8fab" opacity=".55"/>
+        </g>
+        <g data-part="wingL">${wing('M124 66 C 118 28, 96 0, 66 0 C 50 18, 74 56, 124 70 Z', 0.8)}
+          <path d="M116 58 C 104 40, 92 26, 78 18" fill="none" stroke="${O}" stroke-width="2.5" opacity=".35" stroke-linecap="round"/></g>
+      </svg>`,
+    };
+  }
+
+  /* ---------- honey: glass jar of golden honey with a blue lid and a hexagon label (bottom anchor). Part body
+     (breathe). Make it shine with `highlight`. ---------- */
+  function honey() {
+    const id = 'hny' + (++n);
+    return {
+      w: 220, h: 270,
+      pivots: { body: [110, 250] },
+      svg: `<svg viewBox="0 0 220 270" width="220" height="270" overflow="visible">
+        <defs><clipPath id="${id}j"><rect x="22" y="62" width="176" height="200" rx="40"/></clipPath></defs>
+        <g data-part="body">
+          <rect x="22" y="62" width="176" height="200" rx="40" fill="rgba(190,220,255,.16)"/>
+          <g clip-path="url(#${id}j)">
+            <path d="M0 104 q 28 -12 55 0 t 55 0 t 55 0 t 55 0 V 280 H 0 Z" fill="#f59e0b"/>
+            <path d="M0 104 q 28 -12 55 0 t 55 0 t 55 0 t 55 0 V 122 q -28 -10 -55 0 t -55 0 t -55 0 t -55 0 Z" fill="#fcd34d" opacity=".9"/>
+            <ellipse cx="150" cy="200" rx="22" ry="40" fill="#fde68a" opacity=".35"/>
+          </g>
+          <path d="M80 150 l 30 -17 l 30 17 v 34 l -30 17 l -30 -17 Z" fill="#fff4cf" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M98 160 l 12 -7 l 12 7 v 14 l -12 7 l -12 -7 Z" fill="#f59e0b" opacity=".8"/>
+          <rect x="22" y="62" width="176" height="200" rx="40" fill="none" stroke="${O}" stroke-width="5"/>
+          <rect x="40" y="86" width="14" height="140" rx="7" fill="#fff" opacity=".28"/>
+        </g>
+        <rect x="34" y="30" width="152" height="40" rx="12" fill="#3b82f6" stroke="${O}" stroke-width="5"/>
+        <path d="M54 40 v 20 M78 40 v 20 M102 40 v 20 M126 40 v 20 M150 40 v 20" stroke="${O}" stroke-width="3" opacity=".3" stroke-linecap="round"/>
+      </svg>`,
+    };
+  }
+
+  /* ---------- comb: honeycomb, a patch of hexagon cells (bottom anchor). Some cells are open (golden honey),
+     some capped with pale wax. No moving parts – bees fan over it, droplets rise with fx particles. ---------- */
+  function comb() {
+    const r = 34, dx = r * Math.sqrt(3), dy = r * 1.5;
+    let cells = '';
+    const capped = new Set([1, 4, 8, 9, 13, 16, 20]);
+    let k = 0;
+    for (let row = 0; row < 4; row++) {
+      for (let col = 0; col < 6; col++) {
+        const cx = 50 + col * dx + (row % 2 ? dx / 2 : 0), cy = 44 + row * dy;
+        let pts = '';
+        for (let i = 0; i < 6; i++) { const a = Math.PI / 180 * (60 * i - 30); pts += (cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1) + ' '; }
+        const cap = capped.has(k++);
+        cells += `<polygon points="${pts.trim()}" fill="${cap ? '#fde68a' : '#f59e0b'}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>`;
+        cells += cap ? `<path d="M${cx - 12} ${cy - 4} q 12 -8 24 0" fill="none" stroke="#fff" stroke-width="3" opacity=".6" stroke-linecap="round"/>`
+                     : `<circle cx="${(cx - 8).toFixed(1)}" cy="${(cy - 9).toFixed(1)}" r="7" fill="#fcd34d" opacity=".9"/>`;
+      }
+    }
+    return {
+      w: 420, h: 236,
+      pivots: {},
+      svg: `<svg viewBox="0 0 420 236" width="420" height="236" overflow="visible">${cells}</svg>`,
+    };
+  }
+
   /* ---------- mountain: snowy peak (Everest-like) with rock layers and a sand-coloured "yellow band" near the top.
      Stands on the ground (bottom anchor). Parts: marker (summit flag, shown with `marker: true`).
      Grows with `moves: [{scale}]`, rises from behind the horizon with `behind: true` + `y` below the ground ---------- */
@@ -516,5 +609,5 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree };
+  return { cow, planet, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb };
 })();

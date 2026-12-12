@@ -1453,7 +1453,73 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-12-2",
+      "date": "2026-12-12",
+      "slot": 1,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-12T05:55:13+00:00",
+      "topic": {
+        "de": "Honig verdirbt (fast) nie",
+        "en": "Honey (almost) never spoils"
+      },
+      "category": {
+        "de": "Essen",
+        "en": "Food"
+      },
+      "summary": {
+        "de": "Honig hält jahrelang: Bienen fächeln das Wasser aus dem Nektar, bis nur noch etwa 17 % übrig sind – Keime finden darin zu wenig freies Wasser, um zu wachsen. Dazu ist Honig sauer (pH ≈ 3,2–4,5), und ein Bienen-Enzym (Glukoseoxidase) bildet winzige Mengen Wasserstoffperoxid. Nur wenn Wasser hineinkommt, kann er gären – also Deckel drauf. Kristalle sind kein Verderb.",
+        "en": "Honey keeps for years: bees fan the water out of nectar until only about 17% is left, so microbes don't find enough free water to grow. Honey is also acidic (pH ≈ 3.2–4.5), and a bee enzyme (glucose oxidase) makes tiny amounts of hydrogen peroxide. Only if it takes up water can it ferment – so keep the lid on. Crystals don't mean it has spoiled."
+      },
+      "sources": [
+        {
+          "title": "Smithsonian Magazine – The science behind honey's eternal shelf life",
+          "url": "https://www.smithsonianmag.com/science-nature/the-science-behind-honeys-eternal-shelf-life-1218690/"
+        },
+        {
+          "title": "Live Science – Does honey ever go bad?",
+          "url": "https://www.livescience.com/chemistry/does-honey-ever-go-bad"
+        },
+        {
+          "title": "FAO – Honey: composition and water content (fermentation risk)",
+          "url": "https://www.fao.org/4/y5110e/y5110e05.htm"
+        },
+        {
+          "title": "University of Georgia CAES – How honey bees stay clean (glucose oxidase)",
+          "url": "https://fieldreport.caes.uga.edu/news/how-honey-bees-stay-clean/"
+        },
+        {
+          "title": "Bucekova et al. – A current perspective on hydrogen peroxide production in honey (review, PubMed)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32688187/"
+        },
+        {
+          "title": "University of Sussex LASI – How bees make honey",
+          "url": "https://www.sussex.ac.uk/lasi/documents/pamphlet-howbeesmakeshoney-a4-1page-2011.pdf"
+        }
+      ],
+      "coverMs": 2400,
+      "script": "content/2026-12-12-2/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-12-2/en.mp4",
+          "cover": "media/2026-12-12-2/cover-en.jpg",
+          "duration": 32.983,
+          "sizeBytes": 3393743,
+          "title": "Honey almost never spoils 🍯🐝",
+          "caption": "Bees dry their honey until germs can't grow in it 🍯🐝 What's the oldest food in your kitchen?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#honey",
+            "#bees",
+            "#foodscience",
+            "#learnontiktok"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-11T14:29:10+00:00"
+  "updatedAt": "2026-12-12T05:55:13+00:00"
 }

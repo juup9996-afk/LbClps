@@ -1,0 +1,367 @@
+{
+  "id": "2026-12-12-2",
+  "date": "2026-12-12",
+  "slot": 1,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Honig verdirbt (fast) nie",
+    "en": "Honey (almost) never spoils"
+  },
+  "category": {
+    "de": "Essen",
+    "en": "Food"
+  },
+  "summary": {
+    "de": "Honig hält jahrelang: Bienen fächeln das Wasser aus dem Nektar, bis nur noch etwa 17 % übrig sind – Keime finden darin zu wenig freies Wasser, um zu wachsen. Dazu ist Honig sauer (pH ≈ 3,2–4,5), und ein Bienen-Enzym (Glukoseoxidase) bildet winzige Mengen Wasserstoffperoxid. Nur wenn Wasser hineinkommt, kann er gären – also Deckel drauf. Kristalle sind kein Verderb.",
+    "en": "Honey keeps for years: bees fan the water out of nectar until only about 17% is left, so microbes don't find enough free water to grow. Honey is also acidic (pH ≈ 3.2–4.5), and a bee enzyme (glucose oxidase) makes tiny amounts of hydrogen peroxide. Only if it takes up water can it ferment – so keep the lid on. Crystals don't mean it has spoiled."
+  },
+  "sources": [
+    {
+      "title": "Smithsonian Magazine – The science behind honey's eternal shelf life",
+      "url": "https://www.smithsonianmag.com/science-nature/the-science-behind-honeys-eternal-shelf-life-1218690/"
+    },
+    {
+      "title": "Live Science – Does honey ever go bad?",
+      "url": "https://www.livescience.com/chemistry/does-honey-ever-go-bad"
+    },
+    {
+      "title": "FAO – Honey: composition and water content (fermentation risk)",
+      "url": "https://www.fao.org/4/y5110e/y5110e05.htm"
+    },
+    {
+      "title": "University of Georgia CAES – How honey bees stay clean (glucose oxidase)",
+      "url": "https://fieldreport.caes.uga.edu/news/how-honey-bees-stay-clean/"
+    },
+    {
+      "title": "Bucekova et al. – A current perspective on hydrogen peroxide production in honey (review, PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32688187/"
+    },
+    {
+      "title": "University of Sussex LASI – How bees make honey",
+      "url": "https://www.sussex.ac.uk/lasi/documents/pamphlet-howbeesmakeshoney-a4-1page-2011.pdf"
+    }
+  ],
+  "coverAt": 2.4,
+  "post": {
+    "en": {
+      "title": "Honey almost never spoils 🍯🐝",
+      "caption": "Bees dry their honey until germs can't grow in it 🍯🐝 What's the oldest food in your kitchen?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#honey",
+        "#bees",
+        "#foodscience",
+        "#learnontiktok"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "Honey almost *never* spoils"
+      },
+      "height": 700,
+      "ground": 0.9,
+      "land": "earth",
+      "actors": [
+        {
+          "actor": "honey",
+          "x": 0.6,
+          "scale": 1.45,
+          "highlight": 2.0
+        },
+        {
+          "actor": "bee",
+          "variant": "honey",
+          "x": 0.27,
+          "y": 0.42,
+          "scale": 1.15,
+          "from": "left",
+          "enter": 0,
+          "walk": 1.5,
+          "motion": "float",
+          "flapSpeed": 38,
+          "shadow": false,
+          "z": 5
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "visual": "sparkles",
+          "x": 0.6,
+          "y": 0.45,
+          "at": 2.0,
+          "until": 3.6,
+          "every": 0.3,
+          "life": 1.2,
+          "spread": 200,
+          "size": 0.5,
+          "rise": 90
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.22,
+          "y": 0.74,
+          "text": {
+            "en": "still good *years* later"
+          },
+          "at": 1.9
+        }
+      ],
+      "minDuration": 3.6,
+      "say": {
+        "en": "Did you know that honey almost never goes bad?"
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Bees *dry* it"
+      },
+      "height": 700,
+      "ground": 0.92,
+      "actors": [
+        {
+          "actor": "comb",
+          "x": 0.5,
+          "scale": 1.45
+        },
+        {
+          "actor": "bee",
+          "variant": "honey",
+          "x": 0.3,
+          "y": 0.4,
+          "scale": 0.85,
+          "motion": "float",
+          "flapSpeed": 46,
+          "shadow": false,
+          "z": 5,
+          "from": "left",
+          "enter": 0,
+          "walk": 1.0
+        },
+        {
+          "actor": "bee",
+          "variant": "honey",
+          "x": 0.72,
+          "y": 0.34,
+          "scale": 0.8,
+          "face": "left",
+          "motion": "float",
+          "flapSpeed": 46,
+          "shadow": false,
+          "phase": 1.3,
+          "z": 5,
+          "from": "right",
+          "enter": 0.3,
+          "walk": 1.0
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "visual": "droplet",
+          "x": 0.5,
+          "y": 0.6,
+          "at": 0.6,
+          "every": 0.12,
+          "life": 1.6,
+          "spread": 440,
+          "size": 0.75,
+          "rise": 260
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.06,
+          "text": {
+            "en": "only ≈ *17 %* water left"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.6
+          }
+        }
+      ],
+      "say": {
+        "en": "Bees dry the nectar with their wings. Only {17|seventeen} percent water is left."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Germs go *thirsty*"
+      },
+      "height": 700,
+      "ground": 0.9,
+      "land": "earth",
+      "actors": [
+        {
+          "actor": "honey",
+          "x": 0.5,
+          "scale": 1.35
+        },
+        {
+          "visual": "emoji:🦠",
+          "size": 110,
+          "x": 0.17,
+          "y": 0.62,
+          "from": "left",
+          "enter": 0,
+          "walk": 1.3,
+          "motion": "hop",
+          "moves": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 0.4
+              },
+              "x": 0.34,
+              "dur": 0.9
+            },
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 1.6
+              },
+              "scale": 0.35,
+              "dur": 1.0
+            }
+          ],
+          "exit": {
+            "sentence": 0,
+            "plus": 2.6
+          }
+        },
+        {
+          "visual": "emoji:🦠",
+          "size": 120,
+          "x": 0.83,
+          "y": 0.5,
+          "from": "right",
+          "enter": 0.2,
+          "walk": 1.3,
+          "motion": "hop",
+          "phase": 0.7,
+          "moves": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 0.55
+              },
+              "x": 0.66,
+              "dur": 0.9
+            },
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 1.8
+              },
+              "scale": 0.35,
+              "dur": 1.0
+            }
+          ],
+          "exit": {
+            "sentence": 0,
+            "plus": 2.8000000000000003
+          }
+        },
+        {
+          "visual": "emoji:🦠",
+          "size": 90,
+          "x": 0.84,
+          "y": 0.77,
+          "from": "right",
+          "enter": 0.5,
+          "walk": 1.2,
+          "motion": "hop",
+          "phase": 1.4,
+          "moves": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 0.7
+              },
+              "x": 0.64,
+              "dur": 0.9
+            },
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 2.0
+              },
+              "scale": 0.35,
+              "dur": 1.0
+            }
+          ],
+          "exit": {
+            "sentence": 0,
+            "plus": 3.0
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.06,
+          "text": {
+            "en": "no free water → *no growth*"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.4
+          }
+        }
+      ],
+      "say": {
+        "en": "Germs need water to grow, and honey barely has any."
+      }
+    },
+    {
+      "type": "list",
+      "title": {
+        "en": "Two more *shields*"
+      },
+      "sync": true,
+      "items": [
+        {
+          "visual": "emoji:🍊",
+          "text": {
+            "en": "*acidic* – about like orange juice"
+          }
+        },
+        {
+          "visual": "emoji:🐝",
+          "text": {
+            "en": "bee enzyme → a little *hydrogen peroxide*"
+          }
+        }
+      ],
+      "say": {
+        "en": "It's also acidic. And a bee enzyme makes hydrogen peroxide."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "emoji:🍯",
+      "title": {
+        "en": "Oldest food in *your* kitchen?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "say": {
+        "en": "What's the oldest food in your kitchen? Follow for new facts every day."
+      }
+    }
+  ]
+}

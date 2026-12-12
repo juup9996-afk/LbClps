@@ -201,7 +201,8 @@ Arbeite die Schritte der Reihe nach ab. Sprache in Commits/Notizen: Deutsch.
 - Kurz: 4–6 Szenen, ≈ 70–90 gesprochene Wörter, max. ~2 Sätze pro Szene. Kurze Sätze (gut für TTS und Untertitel).
   Wortzahl an `pauses` anpassen (gemessen 09.12. mit Tempo 1.2): `short` ≈ 80 Wörter → 31 s; `medium` ≈ 80 Wörter → 34 s,
   also kurz ≈ 70–75 und lang ≈ 150–165 Wörter; `long` ≈ 80 Wörter → 38 s, also kurz ≈ 65 und lang ≈ 140–150 Wörter.
-  Die Länge prüft der Schnellcheck (`!! AUSSERHALB`).
+  Die Länge prüft der Schnellcheck (`!! AUSSERHALB`). Gesprochene Zahlen („seventeen percent“, „450 million“) und lange Sätze
+  ohne Komma brauchen spürbar länger (gemessen 11./12.12.: bis ≈ +40 %) – dann weniger Wörter einplanen, Sätze teilen.
 - **Lange Videos** (`production.length` = `long`, bzw. `mix` im Abend-Slot): **62–80 s**, 8–11 Szenen, ≈ 150–185 Wörter.
   Die Länge kommt aus **mehr Inhalt**, nie aus langsamerem Sprechen, Pausen oder Füllsätzen. Aufbau:
   Hook (1–2 s) → Kern-Fakt erklären (2–3 Szenen) → **Re-Hook bei ≈ 25–30 s** („But it gets even stranger…“,
@@ -276,6 +277,9 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   `shark` (Hai von der Seite, `blue`/`grey`/`ancient` (türkis = Ur-Hai); schwimmt mit `from`/`moves`, Schwanzflosse schlägt von selbst,
   mit `motion: "float"` + `shadow: false` im Wasser), `tree` (`fern` = einer der ersten Bäume, Farnbaum ~385 Mio. J.; `leafy` = runder
   Laubbaum; wachsen lassen mit kleinem `scale` + `moves: [{at, scale}]`) – Beispiel `content/2026-12-12-1`.
+  `bee` (Honigbiene von der Seite, `honey`/`teal`; schwebt mit `motion: "float"` + `shadow: false`, `flapSpeed` 30–45 = Summen,
+  `from`/`moves` zum Hereinfliegen, sitzt mit `flap: 0`), `honey` (Honigglas mit blauem Deckel und Waben-Etikett, `highlight` = leuchtet),
+  `comb` (Honigwabe, offene + verdeckelte Zellen; Tropfen/Dampf mit `fx particles`) – Beispiel `content/2026-12-12-2`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),
   `scale`, `face: "left"`, `from: "left"|"right"` + `enter` + `walk` (Sekunden) = läuft herein,

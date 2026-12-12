@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T14:29:21Z",
+  "updatedAt": "2026-12-12T05:55:42Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -463,7 +463,7 @@
       "id": "2026-12-12-2",
       "date": "2026-12-12",
       "slot": 1,
-      "time": "07:00",
+      "time": "06:55",
       "category": {
         "de": "Essen",
         "en": "Food"
@@ -472,12 +472,17 @@
         "de": "Honig verdirbt (fast) nie",
         "en": "Honey (almost) never spoils"
       },
-      "facts": "Wenig Wasser, sauer, Wasserstoffperoxid; essbarer Honig in altägyptischen Gräbern",
-      "visualIdea": "Liste der 3 Gründe, Zähler 3.000 Jahre",
+      "facts": "Bienen fächeln Nektar trocken → ~17 % Wasser; Keime finden kein freies Wasser; sauer (pH ≈ 3,2–4,5); Glukoseoxidase → etwas Wasserstoffperoxid; mit Wasser kann er gären. Die Geschichte vom essbaren 3.000 Jahre alten Grab-Honig ist nicht belegt (nur Rückstände) – darum nicht im Video.",
+      "visualIdea": "Neue Figuren Biene, Honigglas, Wabe: Biene fliegt zum Glas, Bienen fächeln über der Wabe (Tropfen steigen), Keime fliegen zum Glas und schrumpfen; Liste 2 weitere Schutzschilde",
       "sources": [
-        "https://www.smithsonianmag.com/science-nature/the-science-behind-honeys-eternal-shelf-life-1218690/"
+        "https://www.smithsonianmag.com/science-nature/the-science-behind-honeys-eternal-shelf-life-1218690/",
+        "https://www.livescience.com/chemistry/does-honey-ever-go-bad",
+        "https://www.fao.org/4/y5110e/y5110e05.htm",
+        "https://fieldreport.caes.uga.edu/news/how-honey-bees-stay-clean/",
+        "https://pubmed.ncbi.nlm.nih.gov/32688187/",
+        "https://www.sussex.ac.uk/lasi/documents/pamphlet-howbeesmakeshoney-a4-1page-2011.pdf"
       ],
-      "status": "planned"
+      "status": "produced"
     },
     {
       "id": "2026-12-12-2b",
@@ -777,6 +782,24 @@
       "sources": [],
       "status": "planned",
       "time": "07:00"
+    },
+    {
+      "id": "2026-12-20-2",
+      "category": {
+        "de": "Erde/Geografie",
+        "en": "Earth/Geography"
+      },
+      "topic": {
+        "de": "Russland ist größer als die Oberfläche von Pluto",
+        "en": "Russia is bigger than Pluto's surface"
+      },
+      "facts": "Russland ≈ 17,1 Mio. km², Plutos gesamte Oberfläche ≈ 16,7 Mio. km² (vor dem Video mit NASA + 2. Quelle prüfen)",
+      "visualIdea": "Bühne: Pluto (Planet-Figur) wird zur Karte ‚ausgerollt' und neben Russland gelegt; Scale-Vergleich",
+      "sources": [],
+      "status": "planned",
+      "date": "2026-12-20",
+      "slot": 2,
+      "time": "15:30"
     }
   ],
   "ideas": [
