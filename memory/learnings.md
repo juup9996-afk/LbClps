@@ -41,3 +41,7 @@ Neue Regeln unten anhängen: `- (Datum) Regel – Anlass`.
 - (09.12.2026) Feedback „slow“ beim Rentier-Video (Pausen „lang“, 77 s): **zügig bleiben** – kurze Sätze, alle 5–7 s ein
   neuer Szenen- oder Bewegungswechsel, schon im Einstieg Bewegung (Figur läuft ins Bild). Der Besitzer hat die Pausen danach auf
   „mittel“ gestellt; lange Videos eher Richtung 62–68 s statt 75–80 s.
+- (13.12.2026) **Stimme = Bella** (`af_bella`). Vom 11.12. 12:14 bis 13.12. stand in den Einstellungen „Nicole“ – offenbar
+  ungewollt (im Reiter „Test-Video“ speichert schon das Antippen einer Stimme). Feedback zum Honig-Video: „falsche stimme“.
+  Darum bei jedem Lauf `voices.en` prüfen: weicht die Stimme von Bella ab oder hat sie sich seit dem letzten Lauf geändert,
+  im Abschluss **deutlich melden**, statt still damit zu rendern.
