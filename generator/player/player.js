@@ -519,6 +519,19 @@
             }
           }
           if (A.parts.melt) { const km = a.melt ? clamp(prog(t, T(a.melt.at ?? a.melt), 0.8)) * (a.melt.until != null ? 1 - clamp(prog(t, T(a.melt.until), 0.6)) : 1) : 0; A.parts.melt.style.opacity = km.toFixed(3); A.parts.melt.firstElementChild?.setAttribute('stroke-dashoffset', (-t * 60).toFixed(1)); }
+          // rocket / lander: engine flame – `fire: <time> | {at, until} | [...]`, flickers while burning
+          if (A.parts.flame) {
+            const on = list(a.fire).reduce((m, c) => { const c0 = T(c.at ?? c) ?? 0, c1 = c.until != null ? T(c.until) : 1e9; return Math.max(m, ease.out(prog(t, c0, 0.35)) * (1 - prog(t, c1, 0.3))); }, 0);
+            const fl = 1 + 0.12 * Math.sin(t * 31 + A.ph) + 0.07 * Math.sin(t * 17.3), [fx0, fy0] = P.flame || [0, 0];
+            A.parts.flame.style.opacity = on.toFixed(3);
+            A.parts.flame.setAttribute('transform', `translate(${fx0} ${fy0}) scale(${(0.92 + 0.08 * fl).toFixed(3)} ${Math.max(0.001, on * fl).toFixed(3)}) translate(${-fx0} ${-fy0})`);
+          }
+          // lander: warning lamp blinks + small shake – `alarm: {at, until}`
+          if (A.parts.alarm) {
+            const al = list(a.alarm).some(c => { const c0 = T(c.at ?? c) ?? 0, c1 = c.until != null ? T(c.until) : 1e9; return t >= c0 && t < c1; });
+            A.parts.alarm.style.display = al && (t * 2.6) % 1 < 0.6 ? '' : 'none';
+            if (al) { x += Math.sin(t * 38 + A.ph) * 3; deg += Math.sin(t * 29 + A.ph) * 1.6; }
+          }
           if (A.def.waddle && moving > 0) deg += Math.sin(ph) * 8 * moving;
           if (A.parts.rays) rot(A.parts.rays, t * (a.raySpeed ?? 10), P.rays);
           if (A.parts.trail) A.parts.trail.setAttribute('stroke-dashoffset', (1 - (a.trail ? ease.inOut(prog(t, T(a.trail.at ?? a.trail), a.trail.dur || 2.5)) : 0)).toFixed(4));

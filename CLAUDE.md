@@ -163,7 +163,8 @@ Arbeite die Schritte der Reihe nach ab. Sprache in Commits/Notizen: Deutsch.
      verteilt die offenen Einträge der Reihe nach auf die nächsten Slots, übernimmt Reihenfolge/Entfernungen von der
      Webseite und gibt eine Übersicht aus (`!! gleiche Kategorie` = zwei gleiche hintereinander → umstellen, außer der
      Besitzer hat es selbst so sortiert). Daten/Slots nie von Hand „nachziehen“ – immer das Skript.
-   - Immer mindestens **7 Tage (14 Slots)** im Voraus geplant halten (neue Einträge ans Ende, ohne `id`, danach erneut
+   - Immer mindestens **7 Tage (14 Slots)** im Voraus geplant halten (neue Einträge ans Ende, ohne `id`, aber mit `date`/`slot`
+     **hinter** dem letzten Eintrag – ohne Datum sortiert `replan.py` sie ganz nach vorn –, danach erneut
      `replan.py`); Abwechslung bei Kategorien
      (Tiere, Weltall, Körper, Geschichte, Physik, Natur, Technik, Essen, Mathe, Psychologie, Erde/Geografie).
      Nicht zwei gleiche Kategorien direkt hintereinander. `topic`/`category` immer mit `de` + `en`
@@ -290,6 +291,11 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   Haut = Muskeln ziehen sich zusammen, Haare stellen sich auf, Gänsehaut-Hügel wachsen; Katze = plustert sich auf (Fell-Stacheln,
   buschiger Schwanz, Halskrause, große Pupillen) – Beispiel `content/2026-12-13-1b`. Neue Figuren können `bristle` nutzen: in der
   Figur `bristle: [{part, pivot, rot: [von, bis], scale: [[sx, sy], [sx, sy]], shift: [[dx, dy], [dx, dy]], op: [von, bis]}]` angeben.
+  `rocket` (Mondrakete, weiß mit dunklen Bändern; **`fire: <Zeit> | {at, until}`** = Triebwerksflamme, abheben mit `moves: [{at, y, dur}]`,
+  `shadow: false`), `phone` (Smartphone von vorn, Mitte-Anker, leuchtender Rahmen + Blitz), `lander` (Mondfähre, goldene Abstiegsstufe;
+  `fire` wie die Rakete, **`alarm: {at, until}`** = rotes Warnlicht blinkt + Fähre wackelt; landet mit `moves` auf `land: true`) und
+  `rope` (Seilspeicher-Schema, Mitte-Anker, 800 × 300: Kupferdraht **durch** Ring 1 + 3, **um** Ring 2 herum; `trail: {at, dur}` zeichnet
+  den Draht) – Beispiel `content/2026-12-13-2b`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),
   `scale`, `face: "left"`, `from: "left"|"right"` + `enter` + `walk` (Sekunden) = läuft herein,

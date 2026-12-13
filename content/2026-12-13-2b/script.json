@@ -1,0 +1,455 @@
+{
+  "id": "2026-12-13-2b",
+  "date": "2026-12-13",
+  "slot": 2,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Dein Handy rechnet über 100.000-mal schneller als der Computer der Mondlandung",
+    "en": "Your phone computes over 100,000 times faster than the Moon landing computer"
+  },
+  "category": {
+    "de": "Technik",
+    "en": "Tech"
+  },
+  "summary": {
+    "de": "Der Apollo Guidance Computer (ab 1969 bei jeder Mondlandung) wog ≈ 32 kg, schaffte grob 40.000 einfache Rechnungen pro Sekunde und hatte ≈ 4 KB Arbeitsspeicher – ein Handy rechnet über 100.000-mal schneller. Twist: Seine Programme waren von Hand in Kupferdraht gewebt (Seilspeicher: Draht durch den Ring = 1, außen herum = 0). Bei der ersten Landung kamen 1202-Alarme – der Computer war überlastet, ließ unwichtige Aufgaben fallen und steuerte weiter; die Landung gelang.",
+    "en": "The Apollo Guidance Computer (on every Moon landing from 1969) weighed ≈ 32 kg, did roughly 40,000 simple calculations per second and had ≈ 4 KB of working memory – a phone computes over 100,000 times faster. Twist: its programs were woven by hand into copper wire (core rope: wire through a ring = 1, around it = 0). During the first landing, 1202 alarms went off – the computer was overloaded, dropped less important jobs and kept flying; the landing succeeded."
+  },
+  "sources": [
+    {
+      "title": "The Conversation – Would your mobile phone be powerful enough to get you to the moon?",
+      "url": "https://theconversation.com/would-your-mobile-phone-be-powerful-enough-to-get-you-to-the-moon-115933"
+    },
+    {
+      "title": "Wikipedia – Apollo Guidance Computer",
+      "url": "https://en.wikipedia.org/wiki/Apollo_Guidance_Computer"
+    },
+    {
+      "title": "NASA – Apollo 11 Lunar Surface Journal: Program Alarms",
+      "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.1201-pa.html"
+    },
+    {
+      "title": "IEEE Spectrum – Software as Hardware: Apollo's Rope Memory",
+      "url": "https://spectrum.ieee.org/software-as-hardware-apollos-rope-memory"
+    },
+    {
+      "title": "Ken Shirriff – Software woven into wire: Core rope and the Apollo Guidance Computer",
+      "url": "https://www.righto.com/2019/07/software-woven-into-wire-core-rope-and.html"
+    },
+    {
+      "title": "Wikimedia Commons – Agc rope.jpg (Public domain)",
+      "url": "https://commons.wikimedia.org/wiki/File:Agc_rope.jpg"
+    }
+  ],
+  "coverAt": 2.2,
+  "post": {
+    "en": {
+      "title": "Your phone vs. the computer that landed on the Moon 🚀",
+      "caption": "Your phone is over 100,000× faster than the Apollo computer – whose programs were woven by hand 🚀🧵 Could you have landed with 4 KB?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#apollo11",
+        "#space",
+        "#technology",
+        "#learnontiktok"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "Your phone vs. the *Moon* computer"
+      },
+      "titleSize": "sm",
+      "height": 780,
+      "ground": 0.86,
+      "land": "earth",
+      "actors": [
+        {
+          "actor": "phone",
+          "x": 0.28,
+          "y": 0.46,
+          "scale": 1.05,
+          "motion": "float",
+          "z": 4
+        },
+        {
+          "actor": "rocket",
+          "x": 0.72,
+          "y": 0.86,
+          "scale": 0.9,
+          "shadow": false,
+          "fire": 0.3,
+          "moves": [
+            {
+              "at": 0.6,
+              "y": 0.68,
+              "dur": 3.4
+            }
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "visual": "emoji:☁️",
+          "x": 0.67,
+          "y": 0.84,
+          "at": 0.4,
+          "until": 2.6,
+          "every": 0.12,
+          "life": 1.6,
+          "spread": 140,
+          "size": 0.7,
+          "rise": 90
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.28,
+          "y": 0.94,
+          "text": {
+            "en": "*100,000×* faster"
+          },
+          "at": 1.6
+        }
+      ],
+      "say": {
+        "en": "Did you know your phone is over {100,000|a hundred thousand} times faster than the computer that landed on the Moon?"
+      }
+    },
+    {
+      "type": "split",
+      "title": {
+        "en": "Meet the Apollo *computer*"
+      },
+      "left": {
+        "visual": "cpu",
+        "title": {
+          "en": "*32 kg*"
+        },
+        "sub": {
+          "en": "Apollo Guidance Computer, 1969"
+        }
+      },
+      "right": {
+        "visual": "smartphone",
+        "title": {
+          "en": "*≈ 0.2 kg*"
+        },
+        "sub": {
+          "en": "your phone"
+        }
+      },
+      "say": {
+        "en": "Meet the Apollo Guidance Computer. It flew on every Moon landing and weighed about 32 kilograms."
+      }
+    },
+    {
+      "type": "counter",
+      "value": 40000,
+      "from": 0,
+      "suffix": "",
+      "visual": "cpu",
+      "label": {
+        "en": "calculations per second"
+      },
+      "sub": {
+        "en": "your phone: *billions*"
+      },
+      "say": {
+        "en": "It managed about {40,000|forty thousand} simple calculations per second. Your phone does billions."
+      }
+    },
+    {
+      "type": "split",
+      "title": {
+        "en": "Working *memory*"
+      },
+      "left": {
+        "visual": "memory-stick",
+        "title": {
+          "en": "*4 KB*"
+        },
+        "sub": {
+          "en": "all of Apollo's working memory"
+        }
+      },
+      "right": {
+        "visual": "image",
+        "title": {
+          "en": "*≈ 4 MB*"
+        },
+        "sub": {
+          "en": "one photo on your phone"
+        }
+      },
+      "say": {
+        "en": "Its working memory held just 4 kilobytes. One photo on your phone is about a thousand times bigger."
+      }
+    },
+    {
+      "type": "photo",
+      "image": "img/rope.jpg",
+      "height": 600,
+      "credit": "Photo: NASA via Wikimedia Commons · Public domain",
+      "title": {
+        "en": "Programs *woven* by hand"
+      },
+      "focus": {
+        "x": 0.5,
+        "y": 0.42,
+        "r": 150,
+        "sentence": 1,
+        "label": {
+          "en": "copper wire + tiny *magnetic rings*"
+        }
+      },
+      "say": {
+        "en": "Here's the twist: its programs were woven by hand. Women threaded copper wire through tiny magnetic rings."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Software made of *wire*"
+      },
+      "titleSize": "sm",
+      "height": 620,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "rope",
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 1.1,
+          "trail": {
+            "at": 0.2,
+            "dur": 3.4
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.27,
+          "y": 0.08,
+          "text": {
+            "en": "through = *1*"
+          },
+          "at": 0.9
+        },
+        {
+          "x": 0.5,
+          "y": 0.92,
+          "text": {
+            "en": "around = *0*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.2
+          }
+        },
+        {
+          "x": 0.73,
+          "y": 0.08,
+          "text": {
+            "en": "*1*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.9
+          }
+        }
+      ],
+      "minDuration": 4.6,
+      "say": {
+        "en": "A wire through a ring meant one. Around it meant zero."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "First Moon landing, *1969*"
+      },
+      "titleSize": "sm",
+      "height": 760,
+      "ground": 0.9,
+      "land": true,
+      "actors": [
+        {
+          "actor": "planet",
+          "variant": "earth",
+          "x": 0.84,
+          "y": 0.2,
+          "scale": 0.3,
+          "rotate": 6
+        },
+        {
+          "actor": "lander",
+          "x": 0.42,
+          "y": 0.42,
+          "scale": 0.95,
+          "shadow": false,
+          "fire": 0,
+          "alarm": {
+            "at": {
+              "sentence": 0,
+              "plus": 1.6
+            }
+          },
+          "moves": [
+            {
+              "at": 0,
+              "y": 0.62,
+              "dur": 6
+            }
+          ]
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.42,
+          "y": 0.06,
+          "text": {
+            "en": "⚠ *1202* alarm"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.6
+          }
+        },
+        {
+          "x": 0.5,
+          "y": 0.95,
+          "text": {
+            "en": "computer *overloaded*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.2
+          }
+        }
+      ],
+      "say": {
+        "en": "During the first Moon landing, alarms went off. The computer was overloaded."
+      }
+    },
+    {
+      "type": "list",
+      "title": {
+        "en": "Overloaded? Keep the *important* jobs"
+      },
+      "sync": true,
+      "items": [
+        {
+          "visual": "circle-check",
+          "text": {
+            "en": "steer the lander"
+          }
+        },
+        {
+          "visual": "circle-check",
+          "text": {
+            "en": "keep the engine firing"
+          }
+        },
+        {
+          "visual": "circle-x",
+          "text": {
+            "en": "drop *less important* jobs"
+          }
+        }
+      ],
+      "say": {
+        "en": "But it was built for this. It dropped less important jobs and kept flying."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "*Touchdown*"
+      },
+      "titleSize": "sm",
+      "height": 760,
+      "ground": 0.9,
+      "land": true,
+      "actors": [
+        {
+          "actor": "planet",
+          "variant": "earth",
+          "x": 0.84,
+          "y": 0.2,
+          "scale": 0.3,
+          "rotate": 6
+        },
+        {
+          "actor": "lander",
+          "x": 0.42,
+          "y": 0.66,
+          "scale": 0.95,
+          "fire": {
+            "at": 0,
+            "until": 1.5
+          },
+          "moves": [
+            {
+              "at": 0,
+              "y": 0.9,
+              "dur": 1.6
+            }
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "visual": "emoji:☁️",
+          "x": 0.36,
+          "y": 0.88,
+          "at": 1.2,
+          "until": 2.4,
+          "every": 0.1,
+          "life": 1.4,
+          "spread": 220,
+          "size": 0.6,
+          "rise": 60
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.06,
+          "text": {
+            "en": "tiny · slow · *hand-woven*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.2
+          }
+        }
+      ],
+      "say": {
+        "en": "Minutes later, they touched down. Tiny, slow, hand-woven, and it still landed humans on the Moon."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "rocket",
+      "title": {
+        "en": "Could your phone fly to the *Moon*?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "say": {
+        "en": "Could your phone fly a spaceship? Follow for new facts every day."
+      }
+    }
+  ]
+}

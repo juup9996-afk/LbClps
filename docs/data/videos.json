@@ -1931,7 +1931,73 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-13-2b",
+      "date": "2026-12-13",
+      "slot": 2,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-13T14:29:04+00:00",
+      "topic": {
+        "de": "Dein Handy rechnet über 100.000-mal schneller als der Computer der Mondlandung",
+        "en": "Your phone computes over 100,000 times faster than the Moon landing computer"
+      },
+      "category": {
+        "de": "Technik",
+        "en": "Tech"
+      },
+      "summary": {
+        "de": "Der Apollo Guidance Computer (ab 1969 bei jeder Mondlandung) wog ≈ 32 kg, schaffte grob 40.000 einfache Rechnungen pro Sekunde und hatte ≈ 4 KB Arbeitsspeicher – ein Handy rechnet über 100.000-mal schneller. Twist: Seine Programme waren von Hand in Kupferdraht gewebt (Seilspeicher: Draht durch den Ring = 1, außen herum = 0). Bei der ersten Landung kamen 1202-Alarme – der Computer war überlastet, ließ unwichtige Aufgaben fallen und steuerte weiter; die Landung gelang.",
+        "en": "The Apollo Guidance Computer (on every Moon landing from 1969) weighed ≈ 32 kg, did roughly 40,000 simple calculations per second and had ≈ 4 KB of working memory – a phone computes over 100,000 times faster. Twist: its programs were woven by hand into copper wire (core rope: wire through a ring = 1, around it = 0). During the first landing, 1202 alarms went off – the computer was overloaded, dropped less important jobs and kept flying; the landing succeeded."
+      },
+      "sources": [
+        {
+          "title": "The Conversation – Would your mobile phone be powerful enough to get you to the moon?",
+          "url": "https://theconversation.com/would-your-mobile-phone-be-powerful-enough-to-get-you-to-the-moon-115933"
+        },
+        {
+          "title": "Wikipedia – Apollo Guidance Computer",
+          "url": "https://en.wikipedia.org/wiki/Apollo_Guidance_Computer"
+        },
+        {
+          "title": "NASA – Apollo 11 Lunar Surface Journal: Program Alarms",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.1201-pa.html"
+        },
+        {
+          "title": "IEEE Spectrum – Software as Hardware: Apollo's Rope Memory",
+          "url": "https://spectrum.ieee.org/software-as-hardware-apollos-rope-memory"
+        },
+        {
+          "title": "Ken Shirriff – Software woven into wire: Core rope and the Apollo Guidance Computer",
+          "url": "https://www.righto.com/2019/07/software-woven-into-wire-core-rope-and.html"
+        },
+        {
+          "title": "Wikimedia Commons – Agc rope.jpg (Public domain)",
+          "url": "https://commons.wikimedia.org/wiki/File:Agc_rope.jpg"
+        }
+      ],
+      "coverMs": 2200,
+      "script": "content/2026-12-13-2b/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-13-2b/en.mp4",
+          "cover": "media/2026-12-13-2b/cover-en.jpg",
+          "duration": 68.611,
+          "sizeBytes": 9054000,
+          "title": "Your phone vs. the computer that landed on the Moon 🚀",
+          "caption": "Your phone is over 100,000× faster than the Apollo computer – whose programs were woven by hand 🚀🧵 Could you have landed with 4 KB?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#apollo11",
+            "#space",
+            "#technology",
+            "#learnontiktok"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-13T11:07:35+00:00"
+  "updatedAt": "2026-12-13T14:29:04+00:00"
 }

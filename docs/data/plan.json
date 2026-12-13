@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T05:56:43Z",
+  "updatedAt": "2026-12-13T14:29:44Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -548,10 +548,17 @@
       },
       "facts": "Apollo Guidance Computer: ~2 MHz Takt, ~4 KB RAM / 72 KB Festspeicher, grob 40.000–85.000 Befehle/s; heutige Smartphones: Milliarden Operationen pro Sekunde",
       "visualIdea": "Bühne: Rakete startet, daneben Handy; Zähler, wie oft das Handy schneller ist",
-      "sources": [],
-      "status": "planned",
+      "sources": [
+        "https://theconversation.com/would-your-mobile-phone-be-powerful-enough-to-get-you-to-the-moon-115933",
+        "https://en.wikipedia.org/wiki/Apollo_Guidance_Computer",
+        "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.1201-pa.html",
+        "https://spectrum.ieee.org/software-as-hardware-apollos-rope-memory",
+        "https://www.righto.com/2019/07/software-woven-into-wire-core-rope-and.html",
+        "https://commons.wikimedia.org/wiki/File:Agc_rope.jpg"
+      ],
+      "status": "produced",
       "requestAt": "2026-12-09T16:55:52.578Z",
-      "time": "15:30"
+      "time": "15:29"
     },
     {
       "id": "2026-12-13-1",
@@ -812,6 +819,24 @@
       "date": "2026-12-20",
       "slot": 2,
       "time": "15:30"
+    },
+    {
+      "id": "2026-12-21-1",
+      "category": {
+        "de": "Körper",
+        "en": "Body"
+      },
+      "topic": {
+        "de": "Morgens bist du rund 1 cm größer als abends",
+        "en": "You're about 1 cm taller in the morning than at night"
+      },
+      "facts": "Bandscheiben werden tagsüber durch das Körpergewicht zusammengedrückt und saugen sich nachts wieder voll – Unterschied ≈ 1 cm (bis ~1,5–2 cm); Astronauten werden im All bis zu ≈ 3 % größer (vor dem Video mit 2 Quellen prüfen)",
+      "visualIdea": "Bühne: Person steht morgens an der Messlatte, wird über den Tag ‚gestaucht' (Bandscheiben als Kissen), nachts wieder größer; Re-Hook: Astronaut im All",
+      "sources": [],
+      "status": "planned",
+      "date": "2026-12-21",
+      "slot": 1,
+      "time": "07:00"
     }
   ],
   "ideas": [

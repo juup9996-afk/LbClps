@@ -781,5 +781,116 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat };
+
+  /* ---------- rocket: tall generic Moon rocket (bottom anchor), white with dark bands, blue fins, escape tower.
+     `fire: <time> | {at, until}` lights the engine flame (part `flame`, flickers); lift off with `moves: [{at, y: -0.6, dur}]`. ---------- */
+  function rocket() {
+    const S = `stroke="${O}" stroke-width="5" stroke-linejoin="round"`;
+    return {
+      w: 150, h: 500, pivots: { flame: [75, 492] },
+      svg: `<svg viewBox="0 0 150 500" width="150" height="500" overflow="visible">
+        <g data-part="flame">
+          <path d="M42 488 C 36 540, 60 572, 75 604 C 90 572, 114 540, 108 488 Z" fill="#ff9a3c" opacity=".92"/>
+          <path d="M54 488 C 52 530, 66 556, 75 580 C 84 556, 98 530, 96 488 Z" fill="#ffd257"/>
+          <path d="M65 488 C 65 514, 71 532, 75 548 C 79 532, 85 514, 85 488 Z" fill="#fff3b0"/>
+        </g>
+        <path d="M30 396 L 4 466 L 4 494 L 32 480 Z" fill="#3b82f6" ${S}/>
+        <path d="M120 396 L 146 466 L 146 494 L 118 480 Z" fill="#3b82f6" ${S}/>
+        <path d="M46 470 L 40 494 L 72 494 L 66 470 Z" fill="#33415e" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M84 470 L 78 494 L 110 494 L 104 470 Z" fill="#33415e" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="28" y="250" width="94" height="224" rx="6" fill="#f2f7ff"/>
+        <rect x="28" y="296" width="94" height="26" fill="#13213f"/>
+        <rect x="28" y="428" width="47" height="34" fill="#13213f"/>
+        <rect x="56" y="340" width="38" height="70" rx="6" fill="#dbe6f7"/>
+        <rect x="28" y="250" width="94" height="224" rx="6" fill="none" stroke="${O}" stroke-width="5"/>
+        <path d="M44 210 L 28 250 L 122 250 L 106 210 Z" fill="#dbe6f7" ${S}/>
+        <rect x="44" y="110" width="62" height="102" rx="4" fill="#f2f7ff"/>
+        <rect x="44" y="150" width="62" height="14" fill="#3b82f6"/>
+        <rect x="44" y="110" width="62" height="102" rx="4" fill="none" stroke="${O}" stroke-width="5"/>
+        <path d="M50 112 L 75 56 L 100 112 Z" fill="#cbd8ee" ${S}/>
+        <circle cx="75" cy="94" r="7" fill="#4fb3ff" stroke="${O}" stroke-width="3"/>
+        <path d="M75 58 L 75 22" stroke="${O}" stroke-width="6"/>
+        <path d="M68 34 L 75 6 L 82 34 Z" fill="#ff7a59" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+      </svg>`,
+    };
+  }
+
+  /* ---------- phone: generic smartphone, front view (centre anchor). Glowing frame (part `halo`), lightning bolt on
+     the screen, app tiles. No logos. ---------- */
+  function phone() {
+    const id = 'phn' + (++n);
+    const tiles = [0, 1].map(r => [0, 1, 2].map(c => `<rect x="${44 + c * 46}" y="${262 + r * 46}" width="34" height="34" rx="9" fill="${['#9fd0ff', '#5eead4', '#7aa8ff', '#fde68a'][(r * 3 + c) % 4]}" opacity=".88"/>`).join('')).join('');
+    return {
+      w: 210, h: 410, anchor: 'center', pivots: {},
+      svg: `<svg viewBox="0 0 210 410" width="210" height="410" overflow="visible">
+        <defs><linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#0e7490"/></linearGradient></defs>
+        <rect data-part="halo" x="-6" y="-6" width="222" height="422" rx="40" fill="none" stroke="#4fb3ff" stroke-width="12" opacity=".6"/>
+        <rect x="8" y="8" width="194" height="394" rx="34" fill="#13213f" stroke="${O}" stroke-width="6"/>
+        <rect x="20" y="22" width="170" height="366" rx="24" fill="url(#${id}g)"/>
+        <rect x="84" y="32" width="42" height="12" rx="6" fill="${O}"/>
+        <circle cx="105" cy="150" r="70" fill="#4fb3ff" opacity=".22"/>
+        <path d="M118 86 L 76 160 L 104 160 L 92 214 L 138 136 L 108 136 Z" fill="#ffc94d" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+        ${tiles}
+        <rect x="80" y="366" width="50" height="6" rx="3" fill="#cfe3ff" opacity=".7"/>
+      </svg>`,
+    };
+  }
+
+  /* ---------- lander: generic Moon lander (bottom anchor = footpads): gold descent stage with 2 legs, silver crew cabin,
+     antenna. `fire: <time> | {at, until}` = descent engine flame; `alarm: {at, until}` = red warning lamp blinks
+     and the lander shakes a little. ---------- */
+  function lander() {
+    const S = `stroke="${O}" stroke-width="5" stroke-linejoin="round"`;
+    return {
+      w: 360, h: 326, pivots: { flame: [180, 282] },
+      svg: `<svg viewBox="0 0 360 326" width="360" height="326" overflow="visible">
+        <g data-part="flame">
+          <path d="M156 282 C 150 330, 168 370, 180 410 C 192 370, 210 330, 204 282 Z" fill="#ff9a3c" opacity=".9"/>
+          <path d="M166 282 C 164 318, 174 346, 180 370 C 186 346, 196 318, 194 282 Z" fill="#ffd257"/>
+        </g>
+        <path d="M96 196 L 34 300 M 116 248 L 46 300 M 264 196 L 326 300 M 244 248 L 314 300" stroke="${O}" stroke-width="12" stroke-linecap="round"/>
+        <path d="M96 196 L 34 300 M 116 248 L 46 300 M 264 196 L 326 300 M 244 248 L 314 300" stroke="#cbd8ee" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="34" cy="312" rx="28" ry="9" fill="#cbd8ee" ${S}/>
+        <ellipse cx="326" cy="312" rx="28" ry="9" fill="#cbd8ee" ${S}/>
+        <path d="M160 250 L 150 284 L 210 284 L 200 250 Z" fill="#33415e" ${S}/>
+        <path d="M92 152 L 268 152 L 286 176 L 286 228 L 268 252 L 92 252 L 74 228 L 74 176 Z" fill="#f5b942" ${S}/>
+        <path d="M108 168 l 22 30 l -14 30 M 160 160 l -10 40 l 22 36 M 214 166 l 20 26 l -8 40 M 252 170 l -14 34 l 18 26" fill="none" stroke="#c98417" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+        <path d="M112 152 L 112 98 L 140 64 L 220 64 L 248 98 L 248 152 Z" fill="#dfe7f3" ${S}/>
+        <path d="M112 120 L 248 120" stroke="${O}" stroke-width="3" opacity=".35"/>
+        <path d="M146 98 L 162 78 L 178 98 Z" fill="#4fb3ff" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M182 98 L 198 78 L 214 98 Z" fill="#4fb3ff" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="166" y="48" width="28" height="18" rx="4" fill="#cbd8ee" ${S}/>
+        <rect x="96" y="104" width="16" height="22" rx="3" fill="#94a3b8" stroke="${O}" stroke-width="4"/>
+        <rect x="248" y="104" width="16" height="22" rx="3" fill="#94a3b8" stroke="${O}" stroke-width="4"/>
+        <path d="M234 70 L 258 40" stroke="${O}" stroke-width="5"/>
+        <path d="M246 30 a 16 16 0 0 0 26 18 z" fill="#cbd8ee" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+        <g data-part="alarm" style="display:none">
+          <circle cx="140" cy="52" r="26" fill="#ff5b5b" opacity=".35"/>
+          <circle cx="140" cy="52" r="11" fill="#ff5b5b" stroke="${O}" stroke-width="4"/>
+        </g>
+      </svg>`,
+    };
+  }
+
+  /* ---------- rope: core rope memory diagram (centre anchor) – three magnetic rings, a copper wire threads THROUGH
+     ring 1 and 3 (= 1) and goes AROUND ring 2 (= 0). `trail: {at, dur}` draws the wire. Labels 1/0/1 via stage labels
+     at x ≈ .5 ± .29 of the actor width. ---------- */
+  function rope() {
+    const ring = (cx, half) => {
+      const d = `M${cx} 78 A 30 72 0 0 ${half === 'front' ? 0 : 1} ${cx} 222`;
+      return `<path d="${d}" fill="none" stroke="${O}" stroke-width="32" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#6b7a99" stroke-width="20" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#a9b8d6" stroke-width="5" stroke-linecap="round" opacity=".7" transform="translate(${half === 'front' ? -4 : 4} 0)"/>`;
+    };
+    const wire = 'M10 150 L 300 150 C 340 150, 330 272, 400 272 C 470 272, 460 150, 500 150 L 790 150';
+    return {
+      w: 800, h: 300, anchor: 'center', pivots: {},
+      svg: `<svg viewBox="0 0 800 300" width="800" height="300" overflow="visible">
+        ${ring(170, 'back')}${ring(630, 'back')}${ring(400, 'back')}${ring(400, 'front')}
+        <path d="${wire}" fill="none" stroke="${O}" stroke-width="16" stroke-linecap="round" opacity=".25"/>
+        <path data-part="trail" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="${wire}" fill="none" stroke="#f59e0b" stroke-width="10" stroke-linecap="round"/>
+        ${ring(170, 'front')}${ring(630, 'front')}
+      </svg>`,
+    };
+  }
+
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope };
 })();

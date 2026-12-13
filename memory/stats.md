@@ -4,7 +4,7 @@ Pflegt die Tagesroutine (Schritt 2b) aus `app-state:stats.json`. Nur Videos verg
 
 ## Top / Flop
 
-Stand `stats.at` 2026-12-12T15:32Z. Alter in Klammern; „Aufrufe 7 T“ ab 16.12. aus `history`.
+Stand `stats.at` 2026-12-13T10:48Z. Alter in Klammern; „Aufrufe 7 T“ ab 16.12. aus `history`.
 
 | Video | Thema | Kategorie | Länge | Gepostet (Berlin) | Aufrufe (Alter) | Like-Rate | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -28,6 +28,10 @@ Ausgeschlossen: Oktopus + Venus (05.12.) – privat gepostet, 0–1 Aufrufe.
 
 ## Beobachtungen
 
+- (13.12.2026, abends) `stats.at` 10:48Z: alle älteren Videos unverändert. Everest (10.12-2b) wurde 11:46 Berlin aus dem
+  Posteingang fertiggestellt (beim Abruf 2 Min. alt, 0 Aufrufe) – erster Vergleichswert für ein Mittags-Posting folgt.
+  Neues Video (Handy vs. Apollo, Wunsch) lang mit 4 Bühnen (Rakete, Seilspeicher, Alarm, Landung) und echtem Foto,
+  DYK-Hook mit Riesenzahl („100,000 times“) – wie die starken „Alltagsding + Zahl“-Videos (Schach).
 - (13.12.2026, morgens) Stand unverändert (einzige Änderung: Nerven 60 → 61). `stats.json` wird nur bei Posting-Läufen
   aktualisiert (GitHubs 15-Min.-Zeitplan feuert kaum: letzter Lauf 12.12. 16:00Z). Neues Video (Gänsehaut, Wunsch) wieder als
   „Alltagsding + Überraschung“ mit DYK-Hook und 4 Bühnen gebaut.
