@@ -1455,6 +1455,72 @@
       }
     },
     {
+      "id": "2026-12-12-1-r2",
+      "date": "2026-12-11",
+      "slot": 2,
+      "version": 2,
+      "revisionOf": "2026-12-12-1",
+      "createdAt": "2026-12-13T10:57:53+00:00",
+      "topic": {
+        "de": "Haie sind älter als Bäume",
+        "en": "Sharks are older than trees"
+      },
+      "category": {
+        "de": "Evolution",
+        "en": "Evolution"
+      },
+      "summary": {
+        "de": "Die ersten haiartigen Fische tauchen vor etwa 450 Mio. Jahren auf (belegt vor allem durch winzige Hautschuppen), die ersten echten Bäume (Wattieza, Gilboa/New York) erst vor rund 385 Mio. Jahren – gut 8 m hohe Farnbäume. Damals gab es an Land nur winzige moosartige Pflanzen. Weil Hai-Skelette aus Knorpel sind und selten versteinern, kennen wir ihre Geschichte vor allem aus Zähnen und Schuppen; manche Haie verlieren im Leben rund 30.000 Zähne. Haie haben mindestens vier Massenaussterben überlebt, auch das der Dinosaurier.",
+        "en": "The first shark-like fish appear about 450 million years ago (known mostly from tiny skin scales); the first true trees (Wattieza, Gilboa, New York) only about 385 million years ago – fern-like trees about 8 m tall. Back then land only had tiny moss-like plants. Shark skeletons are cartilage and rarely fossilize, so their story comes mostly from teeth and scales; some sharks go through about 30,000 teeth in a lifetime. Sharks survived at least four mass extinctions, including the one that ended the dinosaurs."
+      },
+      "sources": [
+        {
+          "title": "Live Science – Are sharks really older than trees?",
+          "url": "https://www.livescience.com/animals/sharks/are-sharks-really-older-than-trees"
+        },
+        {
+          "title": "Australian Museum – Ancient survivors (sharks)",
+          "url": "https://australian.museum/publications/sharks/ancient-ones/"
+        },
+        {
+          "title": "Natural History Museum – What can shark teeth tell us?",
+          "url": "https://www.nhm.ac.uk/discover/what-can-shark-teeth-tell-us.html"
+        },
+        {
+          "title": "National Geographic – Sharks and the dinosaur-killing asteroid",
+          "url": "https://www.nationalgeographic.com/science/article/news-shark-dinosaur-asteroid-extinction"
+        },
+        {
+          "title": "Live Science – World's first tree reconstructed (Wattieza, Stein et al., Nature 2007)",
+          "url": "https://www.livescience.com/1439-world-tree-reconstructed.html"
+        },
+        {
+          "title": "Smithsonian Magazine – Respect: Sharks are older than trees",
+          "url": "https://www.smithsonianmag.com/smart-news/respect-sharks-are-older-than-trees-3818/"
+        }
+      ],
+      "coverMs": 2900,
+      "script": "content/2026-12-12-1-r2/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-12-1-r2/en.mp4",
+          "cover": "media/2026-12-12-1-r2/cover-en.jpg",
+          "duration": 69.221,
+          "sizeBytes": 6927223,
+          "title": "Sharks are older than trees 🦈🌳",
+          "caption": "Shark-like fish were swimming about 65 million years before the first tree grew 🦈🌳 Which ancient animal amazes you most?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#sharks",
+            "#evolution",
+            "#science",
+            "#learnontiktok"
+          ]
+        }
+      }
+    },
+    {
       "id": "2026-12-12-2",
       "date": "2026-12-12",
       "slot": 1,
@@ -1649,8 +1715,8 @@
         "en": {
           "video": "media/2026-12-12-2b/en.mp4",
           "cover": "media/2026-12-12-2b/cover-en.jpg",
-          "duration": 68.208,
-          "sizeBytes": 6556689,
+          "duration": 67.514,
+          "sizeBytes": 6733800,
           "title": "Earth is closest to the Sun in January 🌍",
           "caption": "Earth is closest to the Sun in early January – it's the tilt that makes it winter up north 🌍❄️ Is it winter or summer where you are?",
           "hashtags": [
@@ -1711,8 +1777,8 @@
         "en": {
           "video": "media/2026-12-13-1b/en.mp4",
           "cover": "media/2026-12-13-1b/cover-en.jpg",
-          "duration": 33.564,
-          "sizeBytes": 3911679,
+          "duration": 26.797,
+          "sizeBytes": 3304225,
           "title": "Goosebumps are left over from our furry ancestors 🐈",
           "caption": "Goosebumps are a fur trick our bodies never unlearned 🐈❄️ What gives you goosebumps?",
           "hashtags": [
@@ -1727,5 +1793,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-13T10:50:31+00:00"
+  "updatedAt": "2026-12-13T11:02:16+00:00"
 }
