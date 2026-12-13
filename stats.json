@@ -1,11 +1,32 @@
 {
-  "at": "2026-12-13T06:21:09+00:00",
+  "at": "2026-12-13T10:48:26+00:00",
   "account": {
     "followers": 1,
     "likes": 65,
-    "videos": 16
+    "videos": 17
   },
   "videos": [
+    {
+      "tiktokId": "7718738254954073383",
+      "id": "2026-12-10-2b",
+      "postedAt": "2026-12-13T10:46:47+00:00",
+      "duration": 65,
+      "title": "Everest gets about 2 mm taller every year – and its summit used to be the bottom of a sea 🏔️🐚 How tall do you think it will get? #didyouknow #facts #e",
+      "url": "https://www.tiktok.com/@didyouknowfactdrop/video/7718738254954073383?utm_campaign=tt4d_open_api&utm_source=sbawe1uxou2ha3we2e",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "history": [
+        {
+          "d": "2026-12-13",
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "shares": 0
+        }
+      ]
+    },
     {
       "tiktokId": "7718094284783652135",
       "id": "2026-12-11-2",
@@ -744,6 +765,7 @@
     "7717592684646386977": "2026-12-11-1",
     "7717719067653672225": "2026-12-09-2b",
     "7717977476529491239": "2026-12-09-2c-r2",
-    "7718094284783652135": "2026-12-11-2"
+    "7718094284783652135": "2026-12-11-2",
+    "7718738254954073383": "2026-12-10-2b"
   }
 }
