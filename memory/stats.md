@@ -4,7 +4,7 @@ Pflegt die Tagesroutine (Schritt 2b) aus `app-state:stats.json`. Nur Videos verg
 
 ## Top / Flop
 
-Stand `stats.at` 2026-12-12T07:10Z. Alter in Klammern; „Aufrufe 7 T“ ab 16.12. aus `history`.
+Stand `stats.at` 2026-12-12T15:32Z. Alter in Klammern; „Aufrufe 7 T“ ab 16.12. aus `history`.
 
 | Video | Thema | Kategorie | Länge | Gepostet (Berlin) | Aufrufe (Alter) | Like-Rate | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -18,15 +18,19 @@ Stand `stats.at` 2026-12-12T07:10Z. Alter in Klammern; „Aufrufe 7 T“ ab 16.1
 | 2026-12-08-2 | Merkur: Tag länger als Jahr | Weltall | kurz | 08.12. 16:30 | 74 (88 h) | 4,1 % | Bühne (Planet kreist), DYK |
 | 2026-12-09-2 | Tripelpunkt (kochen + gefrieren) | Physik | kurz | 09.12. 08:45 | 66 (71 h) | 3,0 % | Bühne (Glasglocke), DYK |
 | 2026-12-10-2 | Flugsaurier keine Dinos | Tiere | lang 71 s | 09.12. 18:31 | 63 (62 h) | 6,3 % | Bühne (Flugsaurier) |
+| 2026-12-11-1 | Sonnenlicht über 8 Min. alt | Weltall | kurz 31 s | 10.12. 09:41 | 60 (55 h) | 10,0 % | Bühne, DYK |
 
-Noch nicht vergleichbar (< 48 h): Sonnenlicht 60 / 10 % (46 h, 09:41), Erd-Video (09.12-2b) 69 / 1,4 % (38 h, 17:51),
-Rentier-Revision 77 / 7,8 % (22 h, 10:34), Nerven (11.12-2) 60 / 1,7 % (14 h, 18:07). Everest (10.12-2b) hängt seit 12.12. 08:01
-bei TikTok in „processing“ – noch nicht im Posteingang angekommen. Gepostet-Zeit = wann der Besitzer den
+Noch nicht vergleichbar (< 48 h): Erd-Video (09.12-2b) 69 / 1,4 % (47 h, 17:51),
+Rentier-Revision 77 / 7,8 % (30 h, 10:34), Nerven (11.12-2) 61 / 1,6 % (22 h, 18:07). Everest (10.12-2b) und Pinguin (11.12-1b)
+liegen seit 12.12. 16:31 im TikTok-Posteingang (noch nicht fertiggestellt). Gepostet-Zeit = wann der Besitzer den
 Entwurf im Posteingang fertigstellt (Upload „inbox“), nicht die Upload-Zeit.
 Ausgeschlossen: Oktopus + Venus (05.12.) – privat gepostet, 0–1 Aufrufe.
 
 ## Beobachtungen
 
+- (13.12.2026, morgens) Stand unverändert (einzige Änderung: Nerven 60 → 61). `stats.json` wird nur bei Posting-Läufen
+  aktualisiert (GitHubs 15-Min.-Zeitplan feuert kaum: letzter Lauf 12.12. 16:00Z). Neues Video (Gänsehaut, Wunsch) wieder als
+  „Alltagsding + Überraschung“ mit DYK-Hook und 4 Bühnen gebaut.
 - (12.12.2026, abends) Seit 01:23Z hat sich **keine einzige Zahl** verändert – bestätigt: nach dem ersten Tag kommt nichts
   mehr dazu. Neues Video (Perihel, Wunsch) lang mit 3 Bühnen, Hook ohne „Did you know“ (die letzten 3 hatten DYK).
 - (12.12.2026, morgens) Jetzt **9 Videos in Folge bei 60–85 Aufrufen** (Tripelpunkt 66 und Flugsaurier 63 sind inzwischen

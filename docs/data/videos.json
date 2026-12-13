@@ -1597,7 +1597,69 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-13-1b",
+      "date": "2026-12-13",
+      "slot": 1,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-13T05:56:29+00:00",
+      "topic": {
+        "de": "Warum wir Gänsehaut bekommen",
+        "en": "Why we get goosebumps"
+      },
+      "category": {
+        "de": "Körper",
+        "en": "Body"
+      },
+      "summary": {
+        "de": "An jedem Haar sitzt ein winziger Muskel (Arrector pili). Bei Kälte, Angst oder starken Gefühlen schickt das sympathische Nervensystem ein Signal: Der Muskel zieht sich zusammen, das Haar stellt sich auf, die Haut drumherum wölbt sich zur Gänsehaut. Bei Tieren mit Fell plustert das Fell auf – es hält warme Luft fest oder lässt das Tier größer wirken. Wir haben das Fell verloren, den Reflex aber behalten – darum kann auch Musik Gänsehaut machen.",
+        "en": "Every hair has a tiny muscle (arrector pili). With cold, fear or strong emotions, the sympathetic nervous system sends a signal: the muscle contracts, the hair stands up and the skin around it bulges into a goosebump. In furry animals this fluffs up the fur – trapping warm air or making the animal look bigger. We lost the fur but kept the reflex – that's why even music can give you goosebumps."
+      },
+      "sources": [
+        {
+          "title": "NIH Research Matters – What goosebumps are for",
+          "url": "https://www.nih.gov/news-events/nih-research-matters/what-goosebumps-are"
+        },
+        {
+          "title": "Harvard Stem Cell & Regenerative Biology – The real reason behind goosebumps",
+          "url": "https://hscrb.harvard.edu/news/the-real-reason-behind-goosebumps"
+        },
+        {
+          "title": "Harvard Health – Wondering about goosebumps? Of course you are",
+          "url": "https://www.health.harvard.edu/blog/wondering-about-goosebumps-of-course-you-are-2020080320688"
+        },
+        {
+          "title": "Live Science – Why do we get goosebumps?",
+          "url": "https://www.livescience.com/32349-what-causes-goose-bumps.html"
+        },
+        {
+          "title": "Shwartz et al. (2020), Cell – Cell types promoting goosebumps form a niche to regulate hair follicle stem cells (PubMed)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32679029/"
+        }
+      ],
+      "coverMs": 2300,
+      "script": "content/2026-12-13-1b/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-13-1b/en.mp4",
+          "cover": "media/2026-12-13-1b/cover-en.jpg",
+          "duration": 33.564,
+          "sizeBytes": 3911679,
+          "title": "Goosebumps are left over from our furry ancestors 🐈",
+          "caption": "Goosebumps are a fur trick our bodies never unlearned 🐈❄️ What gives you goosebumps?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#goosebumps",
+            "#humanbody",
+            "#science",
+            "#learnontiktok"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-12T14:27:42+00:00"
+  "updatedAt": "2026-12-13T05:56:29+00:00"
 }

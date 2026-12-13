@@ -283,6 +283,11 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   `comb` (Honigwabe, offene + verdeckelte Zellen; Tropfen/Dampf mit `fx particles`) – Beispiel `content/2026-12-12-2`.
   `globe` (Erde von der Seite mit **geneigter Achse** (23,4°, oben nach rechts), Äquator und goldenem „N“ am Nordpol; Variante =
   Schattenseite `nightright`/`nightleft`/`day` – rechts der Sonne `nightright` = Nordwinter, links `nightleft` = Nordsommer) – Beispiel `content/2026-12-12-2b`.
+  `skin` (Haut-Querschnitt, Mitte-Anker: 3 Haare mit Haarwurzel, winzigem Haarmuskel (koralle) und goldenen Nerven) und
+  `cat` (Katze von der Seite wie die Kuh, `orange`/`grey`, läuft mit `from`/`moves`) – beide mit **`bristle: <Zeit> | {at, dur, until}`**:
+  Haut = Muskeln ziehen sich zusammen, Haare stellen sich auf, Gänsehaut-Hügel wachsen; Katze = plustert sich auf (Fell-Stacheln,
+  buschiger Schwanz, Halskrause, große Pupillen) – Beispiel `content/2026-12-13-1b`. Neue Figuren können `bristle` nutzen: in der
+  Figur `bristle: [{part, pivot, rot: [von, bis], scale: [[sx, sy], [sx, sy]], shift: [[dx, dy], [dx, dy]], op: [von, bis]}]` angeben.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),
   `scale`, `face: "left"`, `from: "left"|"right"` + `enter` + `walk` (Sekunden) = läuft herein,

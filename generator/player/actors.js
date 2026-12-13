@@ -649,5 +649,137 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb };
+  /* ---------- skin: cross-section of human skin (goosebumps), centre anchor. Three hairs, each with its follicle,
+     a tiny arrector-pili muscle (coral) and a gold nerve. `bristle: <time> | {at, dur, until}` = the muscles tighten,
+     the follicles tilt up, the hairs stand on end and a goosebump rises around each hair (parts in `bristle`) ---------- */
+  function skin() {
+    const c = { epi: '#f8d9c4', derm: '#efb39b', fib: '#e39a82', fol: '#d98670', bulb: '#c4644f', hair: '#f6cf6e', mus: '#ff5d73', musHi: '#ffa0ad', nerve: '#ffc94d', cell: '#f1c4a8' };
+    const id = 'skin' + (++n), W = 580, top = 132, epiB = 170, bot = 340, d2r = Math.PI / 180;
+    const L = 150, att = 95, th0 = 35, th1 = 14, bristle = [];
+    let nerves = '', mus = '', fol = '', bumps = '', hairs = '';
+    [130, 300, 470].forEach((x, i) => {
+      const fx = x - L * Math.sin(th0 * d2r), fy = top + L * Math.cos(th0 * d2r);
+      fol += `<g data-part="fol${i}"><line x1="${x}" y1="${top - 20}" x2="${fx.toFixed(1)}" y2="${fy.toFixed(1)}" stroke="${O}" stroke-width="34" stroke-linecap="round"/>
+        <line x1="${x}" y1="${top - 20}" x2="${fx.toFixed(1)}" y2="${fy.toFixed(1)}" stroke="${c.fol}" stroke-width="24" stroke-linecap="round"/>
+        <circle cx="${fx.toFixed(1)}" cy="${fy.toFixed(1)}" r="21" fill="${c.bulb}" stroke="${O}" stroke-width="5"/>
+        <line x1="${x}" y1="${top - 20}" x2="${(fx + 4 * Math.sin(th0 * d2r)).toFixed(1)}" y2="${(fy - 14).toFixed(1)}" stroke="${O}" stroke-width="11" stroke-linecap="round"/>
+        <line x1="${x}" y1="${top - 20}" x2="${(fx + 4 * Math.sin(th0 * d2r)).toFixed(1)}" y2="${(fy - 14).toFixed(1)}" stroke="${c.hair}" stroke-width="5" stroke-linecap="round"/></g>`;
+      bristle.push({ part: 'fol' + i, pivot: [x, top], rot: [0, th0 - th1 > 0 ? -(th0 - th1) : 0] });
+      const F = th => [x - att * Math.sin(th * d2r), top + att * Math.cos(th * d2r)], A = [x + 50, epiB + 8];
+      const [f0x, f0y] = F(th0), [f1x, f1y] = F(th1);
+      const L0 = Math.hypot(f0x - A[0], f0y - A[1]), L1 = Math.hypot(f1x - A[0], f1y - A[1]);
+      const a0 = Math.atan2(f0y - A[1], f0x - A[0]) / d2r, a1 = Math.atan2(f1y - A[1], f1x - A[0]) / d2r;
+      mus += `<g transform="translate(${A[0]} ${A[1]}) rotate(${a0.toFixed(2)})"><g data-part="mus${i}">
+        <path d="M0 0 C ${(L0 * 0.3).toFixed(1)} -12, ${(L0 * 0.7).toFixed(1)} -12, ${L0.toFixed(1)} 0 C ${(L0 * 0.7).toFixed(1)} 12, ${(L0 * 0.3).toFixed(1)} 12, 0 0 Z" fill="${c.mus}" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M${(L0 * 0.25).toFixed(1)} -3 C ${(L0 * 0.45).toFixed(1)} -6, ${(L0 * 0.6).toFixed(1)} -6, ${(L0 * 0.75).toFixed(1)} -3" fill="none" stroke="${c.musHi}" stroke-width="3" stroke-linecap="round"/></g></g>`;
+      bristle.push({ part: 'mus' + i, pivot: [0, 0], rot: [0, a1 - a0], scale: [[1, 1], [L1 / L0, 1.55]] });
+      const mx = (A[0] + f0x) / 2, my = (A[1] + f0y) / 2;
+      nerves += `<path d="M${x + 95} ${bot} C ${x + 90} ${bot - 50}, ${(mx + 40).toFixed(1)} ${(my + 60).toFixed(1)}, ${mx.toFixed(1)} ${(my + 4).toFixed(1)}" fill="none" stroke="${c.nerve}" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="${mx.toFixed(1)}" cy="${(my + 4).toFixed(1)}" r="5" fill="${c.nerve}"/>`;
+      bumps += `<g data-part="bump${i}"><path d="M${x - 50} ${top + 3} C ${x - 32} ${top - 32}, ${x + 46} ${top - 32}, ${x + 64} ${top + 3} Z" fill="${c.epi}"/>
+        <path d="M${x - 50} ${top} C ${x - 32} ${top - 35}, ${x + 46} ${top - 35}, ${x + 64} ${top}" fill="none" stroke="${O}" stroke-width="5" stroke-linecap="round"/></g>`;
+      bristle.push({ part: 'bump' + i, pivot: [x + 7, top + 3], scale: [[1, 0.03], [1, 1]], op: [0, 1] });
+      hairs += `<g data-part="hair${i}"><line x1="${x}" y1="${top + 2}" x2="${x}" y2="${top - 104}" stroke="${O}" stroke-width="12" stroke-linecap="round"/>
+        <line x1="${x}" y1="${top + 2}" x2="${x}" y2="${top - 104}" stroke="${c.hair}" stroke-width="6" stroke-linecap="round"/></g>`;
+      bristle.push({ part: 'hair' + i, pivot: [x, top], rot: [66, 6], shift: [[0, 0], [0, -21]] });
+    });
+    bristle.push({ part: 'nerve', op: [0.35, 1] });
+    let cells = '';
+    for (let k = 0; k < 13; k++) cells += `<ellipse cx="${32 + k * 42 + (k % 2) * 8}" cy="${top + 12 + (k % 3) * 9}" rx="11" ry="6" fill="${c.cell}"/>`;
+    let fib = '';
+    for (let k = 0; k < 5; k++) fib += `<path d="M10 ${205 + k * 27} C 140 ${190 + k * 27}, 260 ${222 + k * 27}, 380 ${203 + k * 27} S 520 ${214 + k * 27}, 580 ${200 + k * 27}" fill="none" stroke="${c.fib}" stroke-width="3" opacity=".45"/>`;
+    return {
+      w: W, h: 350, anchor: 'center', bristle,
+      pivots: {},
+      svg: `<svg viewBox="0 0 ${W} 350" width="${W}" height="350" overflow="visible">
+        <defs><clipPath id="${id}c"><rect x="10" y="${top}" width="${W - 20}" height="${bot - top}" rx="26"/></clipPath>
+          <clipPath id="${id}f"><rect x="0" y="${top}" width="${W}" height="${bot - top + 40}"/></clipPath></defs>
+        <rect x="10" y="${top}" width="${W - 20}" height="${bot - top}" rx="26" fill="${c.derm}"/>
+        <g clip-path="url(#${id}c)">
+          ${fib}
+          <rect x="0" y="${top}" width="${W}" height="${epiB - top}" fill="${c.epi}"/>${cells}
+          <path d="M0 ${epiB} C 60 ${epiB + 8}, 120 ${epiB - 6}, 190 ${epiB + 4} S 330 ${epiB - 6}, 400 ${epiB + 5} S 520 ${epiB - 4}, 580 ${epiB + 2}" fill="none" stroke="${c.fib}" stroke-width="4"/>
+          <g data-part="nerve">${nerves}</g>
+          ${mus}
+        </g>
+        <g clip-path="url(#${id}f)">${fol}</g>
+        <rect x="10" y="${top}" width="${W - 20}" height="${bot - top}" rx="26" fill="none" stroke="${O}" stroke-width="6"/>
+        ${bumps}${hairs}
+      </svg>`,
+    };
+  }
+
+  /* ---------- cat: friendly cat from the side (like the cow), `orange` / `grey`; bottom anchor, walks in with `from`.
+     `bristle: <time> | {at, dur, until}` = puffs up: fur stands on end along the back, ruff around the head,
+     bushy tail, wide pupils ---------- */
+  const CAT = {
+    orange: { fur: '#f2a35e', far: '#cf8240', stripe: '#c0662a', belly: '#fff1dc', nose: '#ff8fab', eye: '#9be15d', inner: '#ffb3c6' },
+    grey: { fur: '#9fb2d6', far: '#7d91b8', stripe: '#647aa3', belly: '#e6eef9', nose: '#ff8fab', eye: '#ffd34d', inner: '#ffb3c6' },
+  };
+  function cat(variant) {
+    const c = CAT[variant] || CAT.orange;
+    const leg = (part, x, fill) => `<g data-part="${part}"><rect x="${x}" y="178" width="24" height="78" rx="11" fill="${fill}" stroke="${O}" stroke-width="5"/>
+        <ellipse cx="${x + 14}" cy="${254}" rx="17" ry="9" fill="${fill}" stroke="${O}" stroke-width="5"/></g>`;
+    const spiky = (cx, cy, rx, ry, a0, a1, k, out, inn) => {
+      let d = '';
+      for (let i = 0; i <= k * 2; i++) {
+        const a = (a0 + (a1 - a0) * i / (k * 2)) * Math.PI / 180, r = i % 2 ? inn : out;
+        d += (i ? ' L ' : 'M ') + (cx + rx * r * Math.cos(a)).toFixed(1) + ' ' + (cy + ry * r * Math.sin(a)).toFixed(1);
+      }
+      return d + ` L ${cx} ${cy} Z`;
+    };
+    const tailPts = [[78, 140], [60, 128], [48, 108], [44, 84], [50, 60], [58, 44]];
+    const tailPuff = tailPts.map(([x, y], i) => `<path d="${spiky(x, y, 1, 1, 0, 360, 7, 24 - i, 15 - i * 0.6)}" fill="${c.fur}" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>`).join('')
+      + tailPts.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${15 - i * 0.6}" fill="${c.fur}"/>`).join('');
+    const tail = 'M84 142 C 52 134, 38 100, 54 50';
+    return {
+      w: 380, h: 266,
+      pivots: { legFB: [112, 182], legFF: [236, 182], legNB: [130, 182], legNF: [254, 182], tail: [84, 142], head: [270, 128], ear: [318, 58], lid: [0, 0], body: [180, 200] },
+      bristle: [
+        { part: 'fluff', pivot: [182, 172], scale: [[0.86, 0.8], [1, 1]], op: [0, 1] },
+        { part: 'ruff', pivot: [298, 112], scale: [[0.8, 0.8], [1, 1]], op: [0, 1] },
+        { part: 'tailPuff', pivot: [84, 142], scale: [[0.55, 0.55], [1, 1]], op: [0, 1] },
+        { part: 'pupL', pivot: [292, 100], scale: [[1, 1], [2.6, 1.05]] },
+        { part: 'pupR', pivot: [322, 100], scale: [[1, 1], [2.6, 1.05]] },
+      ],
+      svg: `<svg viewBox="0 0 380 266" width="380" height="266" overflow="visible">
+        ${leg('legFB', 100, c.far)}${leg('legFF', 224, c.far)}
+        <g data-part="tail">
+          <g data-part="tailPuff" style="opacity:0">${tailPuff}</g>
+          <path d="${tail}" fill="none" stroke="${O}" stroke-width="22" stroke-linecap="round"/>
+          <path d="${tail}" fill="none" stroke="${c.fur}" stroke-width="12" stroke-linecap="round"/>
+          <path d="M42 86 l 22 -6 M44 66 l 20 -2" stroke="${c.stripe}" stroke-width="6" stroke-linecap="round"/>
+        </g>
+        <g data-part="body">
+          <g data-part="fluff" style="opacity:0"><path d="${spiky(182, 172, 122, 74, 160, 380, 15, 1, 0.84)}" fill="${c.fur}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/></g>
+          <rect x="78" y="118" width="208" height="84" rx="42" fill="${c.fur}" stroke="${O}" stroke-width="5"/>
+          <ellipse cx="196" cy="190" rx="74" ry="11" fill="${c.belly}"/>
+          <path d="M140 120 v 22 M172 119 v 26 M204 119 v 24" stroke="${c.stripe}" stroke-width="7" stroke-linecap="round"/>
+        </g>
+        ${leg('legNB', 118, c.fur)}${leg('legNF', 242, c.fur)}
+        <g data-part="head">
+          <g data-part="ruff" style="opacity:0"><path d="${spiky(298, 112, 66, 64, 0, 360, 13, 1, 0.84)}" fill="${c.fur}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/></g>
+          <path d="M262 82 L 266 30 L 300 64 Z" fill="${c.fur}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M270 70 L 272 44 L 289 62 Z" fill="${c.inner}"/>
+          <g data-part="ear"><path d="M312 62 L 344 28 L 346 80 Z" fill="${c.fur}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M322 62 L 338 44 L 338 70 Z" fill="${c.inner}"/></g>
+          <circle cx="304" cy="106" r="50" fill="${c.fur}" stroke="${O}" stroke-width="5"/>
+          <path d="M268 84 l 12 6 M266 100 l 12 2" stroke="${c.stripe}" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="292" cy="100" rx="10" ry="12" fill="${c.eye}" stroke="${O}" stroke-width="3"/>
+          <ellipse cx="322" cy="100" rx="10" ry="12" fill="${c.eye}" stroke="${O}" stroke-width="3"/>
+          <g data-part="pupL"><ellipse cx="292" cy="100" rx="3" ry="9" fill="${O}"/></g>
+          <g data-part="pupR"><ellipse cx="322" cy="100" rx="3" ry="9" fill="${O}"/></g>
+          <circle cx="295" cy="95" r="2.4" fill="#fff"/><circle cx="325" cy="95" r="2.4" fill="#fff"/>
+          <g data-part="lid" style="display:none"><ellipse cx="292" cy="100" rx="11" ry="13" fill="${c.fur}"/><ellipse cx="322" cy="100" rx="11" ry="13" fill="${c.fur}"/>
+            <path d="M282 101 h 20 M312 101 h 20" stroke="${O}" stroke-width="3" stroke-linecap="round"/></g>
+          <path d="M330 116 l 12 0 l -6 8 z" fill="${c.nose}" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M336 124 q -4 8 -12 6 M336 124 q 4 8 12 6" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round"/>
+          <path d="M346 118 l 30 -8 M348 126 l 30 2" stroke="#eaf2ff" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+          <circle cx="318" cy="126" r="7" fill="#ff8fab" opacity=".35"/>
+        </g>
+      </svg>`,
+    };
+  }
+
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat };
 })();

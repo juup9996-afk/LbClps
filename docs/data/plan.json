@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T14:27:54Z",
+  "updatedAt": "2026-12-13T05:56:43Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -521,12 +521,18 @@
         "de": "Warum wir Gänsehaut bekommen",
         "en": "Why we get goosebumps"
       },
-      "facts": "Winzige Muskeln an den Haarwurzeln (Arrector pili) ziehen sich zusammen – gesteuert vom Sympathikus bei Kälte, Angst oder Gänsehaut-Musik; bei Fell-Tieren plustert das Fell auf (wärmt/macht größer), bei uns ein Überbleibsel",
-      "visualIdea": "Bühne: Person friert, Härchen stellen sich auf; Katze plustert sich auf",
-      "sources": [],
-      "status": "planned",
+      "facts": "Winziger Muskel an jedem Haar (Arrector pili), gesteuert vom Sympathikus: Kälte, Angst, starke Gefühle (auch Musik) → Muskel zieht sich zusammen, Haar stellt sich auf, Haut wölbt sich. Bei Fell-Tieren: Fell plustert auf – hält warme Luft fest bzw. wirkt größer. Bei uns ein Überbleibsel (laut Harvard-Studie 2020 an Mäusen steuern dieselben Nerven auch das Haarwachstum)",
+      "visualIdea": "Bühne: frierende Person + Katze plustert sich auf; Haut-Querschnitt (neue Figur `skin`): Muskeln ziehen, Haare stellen sich auf, Gänsehaut-Hügel; Katze mit warmer Luft / wirkt größer, Hund läuft weg; Musik-Noten",
+      "sources": [
+        "https://www.nih.gov/news-events/nih-research-matters/what-goosebumps-are",
+        "https://hscrb.harvard.edu/news/the-real-reason-behind-goosebumps",
+        "https://www.health.harvard.edu/blog/wondering-about-goosebumps-of-course-you-are-2020080320688",
+        "https://www.livescience.com/32349-what-causes-goose-bumps.html",
+        "https://pubmed.ncbi.nlm.nih.gov/32679029/"
+      ],
+      "status": "produced",
       "requestAt": "2026-12-09T16:26:19.326Z",
-      "time": "07:00"
+      "time": "06:56"
     },
     {
       "id": "2026-12-13-2b",

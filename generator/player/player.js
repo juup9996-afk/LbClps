@@ -536,6 +536,21 @@
               c.setAttribute('opacity', (Math.min(1, k * 5, (1 - k) * 4)).toFixed(2));
             });
           }
+          // bristle (goosebumps / fur on end – skin, cat): `bristle: <time> | {at, dur, until}` drives the parts in def.bristle
+          //   ({part, pivot, rot: [from, to], scale: [[sx, sy], [sx, sy]], shift: [[dx, dy], [dx, dy]], op: [from, to]})
+          if (A.def.bristle) {
+            const bz = a.bristle; let kb = 0;
+            if (bz != null) { kb = ease.inOut(prog(t, T(bz.at ?? bz), bz.dur || 0.8)); if (bz.until != null) kb *= 1 - ease.inOut(prog(t, T(bz.until), bz.dur || 0.8)); }
+            for (const d of A.def.bristle) {
+              const g = A.parts[d.part]; if (!g) continue;
+              const [px, py] = d.pivot || [0, 0], L2 = (u, i) => lerp(u[0][i], u[1][i], kb); let tr = '';
+              if (d.shift) tr += `translate(${L2(d.shift, 0).toFixed(2)} ${L2(d.shift, 1).toFixed(2)}) `;
+              if (d.rot) tr += `rotate(${lerp(d.rot[0], d.rot[1], kb).toFixed(2)} ${px} ${py}) `;
+              if (d.scale) tr += `translate(${px} ${py}) scale(${L2(d.scale, 0).toFixed(4)} ${L2(d.scale, 1).toFixed(4)}) translate(${-px} ${-py})`;
+              if (tr) g.setAttribute('transform', tr.trim());
+              if (d.op) g.style.opacity = lerp(d.op[0], d.op[1], kb).toFixed(3);
+            }
+          }
           if (A.parts.halo) A.parts.halo.style.opacity = 0.75 + 0.25 * Math.sin(t * 2.4);
           if (A.parts.surface && A.def.surfaceW && a.rotate) {
             const turn = Math.max(0, t - (T(a.rotateAt) ?? t0)) / a.rotate;  // a.rotate = seconds per full turn
