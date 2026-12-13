@@ -185,11 +185,30 @@
       "error": null,
       "at": "2026-12-12T15:32:07+00:00",
       "publishId": "v_inbox_file~v2.7718440603939620886"
+    },
+    "2026-12-12-1": {
+      "status": "processing",
+      "lang": "en",
+      "mode": "inbox",
+      "error": null,
+      "auto": true,
+      "slot": "2026-12-13 08:00",
+      "ownTime": null,
+      "post": {
+        "lang": "en",
+        "text": "Shark-like fish were swimming about 65 million years before the first tree grew 🦈🌳 Which ancient animal amazes you most?\n\n#didyouknow #facts #sharks #evolution #science #learnontiktok",
+        "privacy": "PUBLIC_TO_EVERYONE",
+        "mode": "inbox",
+        "coverMs": 2900
+      },
+      "at": "2026-12-13T07:01:56+00:00",
+      "publishId": "v_inbox_file~v2.7718680245833975830"
     }
   },
-  "updatedAt": "2026-12-12T15:32:07+00:00",
+  "updatedAt": "2026-12-13T07:01:56+00:00",
   "slots": {
     "2026-12-06 16:30": "2026-12-08-1-r2",
-    "2026-12-09 08:00": "2026-12-09-2"
+    "2026-12-09 08:00": "2026-12-09-2",
+    "2026-12-13 08:00": "2026-12-12-1"
   }
 }
