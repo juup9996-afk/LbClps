@@ -1715,6 +1715,84 @@
         "en": {
           "video": "media/2026-12-12-2b/en.mp4",
           "cover": "media/2026-12-12-2b/cover-en.jpg",
+          "duration": 68.208,
+          "sizeBytes": 6556689,
+          "title": "Earth is closest to the Sun in January 🌍",
+          "caption": "Earth is closest to the Sun in early January – it's the tilt that makes it winter up north 🌍❄️ Is it winter or summer where you are?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#space",
+            "#earth",
+            "#astronomy",
+            "#learnontiktok"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-12-2b-r2",
+      "date": "2026-12-12",
+      "slot": 2,
+      "version": 2,
+      "revisionOf": "2026-12-12-2b",
+      "createdAt": "2026-12-13T11:06:06+00:00",
+      "topic": {
+        "de": "Die Erde ist Anfang Januar der Sonne am nächsten – und trotzdem ist bei uns Winter",
+        "en": "Earth is closest to the Sun in early January – yet it's winter here"
+      },
+      "category": {
+        "de": "Weltall",
+        "en": "Space"
+      },
+      "summary": {
+        "de": "Am 3. Januar ist die Erde der Sonne am nächsten (≈ 147 Mio. km, rund 5 Mio. km näher als im Juli). Die Jahreszeiten kommen aber von der Achsneigung (≈ 23,4°): Im Januar ist die Nordhalbkugel von der Sonne weggeneigt, die Sonne steht tief, das Licht fällt flach ein – in Australien ist Sommer. Zweiter Fakt: Nahe der Sonne ist die Erde schneller, darum ist der Nordwinter mit ≈ 89 Tagen die kürzeste Jahreszeit, der Sommer fast 5 Tage länger.",
+        "en": "On January 3, Earth is closest to the Sun (≈ 147 million km, about 5 million km closer than in July). Seasons come from the axial tilt (≈ 23.4°): in January the north leans away, the Sun stays low and its light comes in flat – while it's summer in Australia. Second fact: near the Sun Earth moves faster, so northern winter is the shortest season at ≈ 89 days, summer almost 5 days longer."
+      },
+      "sources": [
+        {
+          "title": "NASA Space Place – What Causes the Seasons?",
+          "url": "https://spaceplace.nasa.gov/seasons/en/"
+        },
+        {
+          "title": "NOAA NESDIS – Why Does Earth Have Seasons?",
+          "url": "https://www.nesdis.noaa.gov/about/k-12-education/understanding-our-planet/why-does-earth-have-seasons"
+        },
+        {
+          "title": "U.S. Naval Observatory – The Seasons and the Earth's Orbit",
+          "url": "https://aa.usno.navy.mil/faq/seasons_orbit"
+        },
+        {
+          "title": "EarthSky – Earth comes closest to the Sun every year in early January",
+          "url": "https://earthsky.org/tonight/earth-comes-closest-to-sun-every-year-in-early-january/"
+        },
+        {
+          "title": "EarthSky – The year's shortest season starts with the December solstice",
+          "url": "https://earthsky.org/tonight/years-shortest-season-starts-with-december-solstice/"
+        },
+        {
+          "title": "NOAA NCEI – Meteorological versus astronomical seasons",
+          "url": "https://www.ncei.noaa.gov/news/meteorological-versus-astronomical-seasons"
+        },
+        {
+          "title": "Ohio State University – Astronomy 161: The Four Seasons",
+          "url": "https://www.astronomy.ohio-state.edu/thompson.1847/161/seasons.html"
+        },
+        {
+          "title": "Scientific American – Earth's Aphelion Isn't the Reason for the Seasons",
+          "url": "https://www.scientificamerican.com/article/earths-aphelion-isnt-the-reason-for-the-seasons/"
+        },
+        {
+          "title": "Universe Today – Earth's Orbit Around the Sun",
+          "url": "https://www.universetoday.com/articles/earths-orbit-around-the-sun"
+        }
+      ],
+      "coverMs": 2400,
+      "script": "content/2026-12-12-2b-r2/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-12-2b-r2/en.mp4",
+          "cover": "media/2026-12-12-2b-r2/cover-en.jpg",
           "duration": 67.514,
           "sizeBytes": 6733800,
           "title": "Earth is closest to the Sun in January 🌍",
@@ -1777,6 +1855,68 @@
         "en": {
           "video": "media/2026-12-13-1b/en.mp4",
           "cover": "media/2026-12-13-1b/cover-en.jpg",
+          "duration": 33.564,
+          "sizeBytes": 3911679,
+          "title": "Goosebumps are left over from our furry ancestors 🐈",
+          "caption": "Goosebumps are a fur trick our bodies never unlearned 🐈❄️ What gives you goosebumps?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#goosebumps",
+            "#humanbody",
+            "#science",
+            "#learnontiktok"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-13-1b-r2",
+      "date": "2026-12-13",
+      "slot": 1,
+      "version": 2,
+      "revisionOf": "2026-12-13-1b",
+      "createdAt": "2026-12-13T11:07:35+00:00",
+      "topic": {
+        "de": "Warum wir Gänsehaut bekommen",
+        "en": "Why we get goosebumps"
+      },
+      "category": {
+        "de": "Körper",
+        "en": "Body"
+      },
+      "summary": {
+        "de": "An jedem Haar sitzt ein winziger Muskel (Arrector pili). Bei Kälte, Angst oder starken Gefühlen schickt das sympathische Nervensystem ein Signal: Der Muskel zieht sich zusammen, das Haar stellt sich auf, die Haut drumherum wölbt sich zur Gänsehaut. Bei Tieren mit Fell plustert das Fell auf – es hält warme Luft fest oder lässt das Tier größer wirken. Wir haben das Fell verloren, den Reflex aber behalten – darum kann auch Musik Gänsehaut machen.",
+        "en": "Every hair has a tiny muscle (arrector pili). With cold, fear or strong emotions, the sympathetic nervous system sends a signal: the muscle contracts, the hair stands up and the skin around it bulges into a goosebump. In furry animals this fluffs up the fur – trapping warm air or making the animal look bigger. We lost the fur but kept the reflex – that's why even music can give you goosebumps."
+      },
+      "sources": [
+        {
+          "title": "NIH Research Matters – What goosebumps are for",
+          "url": "https://www.nih.gov/news-events/nih-research-matters/what-goosebumps-are"
+        },
+        {
+          "title": "Harvard Stem Cell & Regenerative Biology – The real reason behind goosebumps",
+          "url": "https://hscrb.harvard.edu/news/the-real-reason-behind-goosebumps"
+        },
+        {
+          "title": "Harvard Health – Wondering about goosebumps? Of course you are",
+          "url": "https://www.health.harvard.edu/blog/wondering-about-goosebumps-of-course-you-are-2020080320688"
+        },
+        {
+          "title": "Live Science – Why do we get goosebumps?",
+          "url": "https://www.livescience.com/32349-what-causes-goose-bumps.html"
+        },
+        {
+          "title": "Shwartz et al. (2020), Cell – Cell types promoting goosebumps form a niche to regulate hair follicle stem cells (PubMed)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32679029/"
+        }
+      ],
+      "coverMs": 2300,
+      "script": "content/2026-12-13-1b-r2/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-13-1b-r2/en.mp4",
+          "cover": "media/2026-12-13-1b-r2/cover-en.jpg",
           "duration": 26.797,
           "sizeBytes": 3304225,
           "title": "Goosebumps are left over from our furry ancestors 🐈",
@@ -1793,5 +1933,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-13T11:02:16+00:00"
+  "updatedAt": "2026-12-13T11:07:35+00:00"
 }

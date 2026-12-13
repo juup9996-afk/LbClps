@@ -171,7 +171,7 @@
         }
       ],
       "say": {
-        "en": "In early January, we're five million kilometers closer than in July. That's only about three percent."
+        "en": "In early January, we're five million kilometers closer than in July."
       }
     },
     {
@@ -275,25 +275,11 @@
           "at": {
             "sentence": 2,
             "plus": 0.2
-          },
-          "until": {
-            "sentence": 3
-          }
-        },
-        {
-          "x": 0.5,
-          "y": 0.12,
-          "text": {
-            "en": "July: north leans *toward*"
-          },
-          "at": {
-            "sentence": 3,
-            "plus": 0.2
           }
         }
       ],
       "say": {
-        "en": "It's the tilt. Earth's axis leans about 23 degrees. In January, the north leans away. In July, it leans toward the Sun."
+        "en": "It's the tilt. Earth's axis leans about 23 degrees. In January, the north leans away."
       }
     },
     {
@@ -319,9 +305,7 @@
               "dur": 1.4
             },
             {
-              "at": {
-                "sentence": 2
-              },
+              "at": 3.6,
               "y": 0.95,
               "dur": 1.6
             }
@@ -368,23 +352,7 @@
             "en": "light comes in *flat*"
           },
           "at": 1.2,
-          "until": {
-            "sentence": 2
-          }
-        },
-        {
-          "x": 0.5,
-          "y": 0.26,
-          "text": {
-            "en": "spread out = *less warmth*"
-          },
-          "at": {
-            "sentence": 1,
-            "plus": 0.2
-          },
-          "until": {
-            "sentence": 2
-          }
+          "until": 3.6
         },
         {
           "x": 0.5,
@@ -392,14 +360,11 @@
           "text": {
             "en": "*short* days"
           },
-          "at": {
-            "sentence": 2,
-            "plus": 0.2
-          }
+          "at": 3.9
         }
       ],
       "say": {
-        "en": "So the Sun stays low and its light comes in flat. The same sunlight spreads over a bigger area, so it warms less. And the days are short."
+        "en": "So the Sun stays low, its light comes in flat, and the days are short."
       }
     },
     {
@@ -424,7 +389,7 @@
         }
       },
       "say": {
-        "en": "Meanwhile, it's summer in Australia. There, the south leans toward the Sun."
+        "en": "Meanwhile, it's summer in Australia."
       }
     },
     {
@@ -504,7 +469,7 @@
         }
       ],
       "say": {
-        "en": "Near the Sun, Earth also moves faster. In January, it's about one kilometer per second faster than in July."
+        "en": "Near the Sun, Earth also moves faster."
       },
       "minDuration": 5.4
     },
