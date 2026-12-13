@@ -577,37 +577,6 @@
         "text": "",
         "at": "2026-12-13T10:47:59.575Z"
       }
-    },
-    "2026-12-12-1": {
-      "status": "queued",
-      "decidedAt": "2026-12-13T10:48:22.189Z",
-      "updatedAt": "2026-12-13T10:48:22.189Z",
-      "post": {
-        "lang": "en",
-        "description": "Shark-like fish were swimming about 65 million years before the first tree grew 🦈🌳 Which ancient animal amazes you most?",
-        "hashtags": [
-          "#didyouknow",
-          "#facts",
-          "#sharks",
-          "#evolution",
-          "#science",
-          "#learnontiktok"
-        ],
-        "privacy": "PUBLIC_TO_EVERYONE",
-        "allowComments": true,
-        "allowDuet": true,
-        "allowStitch": true,
-        "aigc": true,
-        "disclose": false,
-        "yourBrand": false,
-        "branded": false,
-        "coverMs": 2900,
-        "mode": "inbox",
-        "scheduleAt": null,
-        "text": "Shark-like fish were swimming about 65 million years before the first tree grew 🦈🌳 Which ancient animal amazes you most?\n\n#didyouknow #facts #sharks #evolution #science #learnontiktok"
-      },
-      "queuedAt": "2026-12-13T10:48:22.189Z",
-      "retryAt": "2026-12-13T10:48:22.189Z"
     }
   },
   "settings": {
@@ -718,7 +687,7 @@
       "at": "2026-12-09T16:56:09.477Z"
     }
   ],
-  "updatedAt": "2026-12-13T10:48:22.504Z",
+  "updatedAt": "2026-12-13T10:48:28.348Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
