@@ -201,10 +201,12 @@ Arbeite die Schritte der Reihe nach ab. Sprache in Commits/Notizen: Deutsch.
 - Kurz: 4–6 Szenen, ≈ 70–90 gesprochene Wörter, max. ~2 Sätze pro Szene. Kurze Sätze (gut für TTS und Untertitel).
   Wortzahl an `pauses` anpassen (gemessen 09.12. mit Tempo 1.2): `short` ≈ 80 Wörter → 31 s; `medium` ≈ 80 Wörter → 34 s,
   also kurz ≈ 70–75 und lang ≈ 150–165 Wörter; `long` ≈ 80 Wörter → 38 s, also kurz ≈ 65 und lang ≈ 140–150 Wörter.
-  **Aktuell (Tempo 1.1 + `medium`, gemessen 12.12.): kurz ≈ 55–62 Wörter → 30–33 s, lang ≈ 105–115 Wörter → 65–70 s**
-  (155 Wörter ergaben 90 s). Die Länge prüft der Schnellcheck (`!! AUSSERHALB`). Gesprochene Zahlen („seventeen percent“, „450 million“) und lange Sätze
+  **Aktuell (Bella, Tempo 1.1 + `medium`, gemessen 13.12.): kurz ≈ 65–75 Wörter → 29–32 s, lang ≈ 140–150 Wörter → 66–69 s**
+  (55 Wörter → 26 s, 109 Wörter → 54 s). Die Werte hängen an der Stimme: Nicole spricht ≈ 25 % langsamer als Bella
+  (mit Nicole gaben 110 Wörter 70 s) – bei einer anderen Stimme neu messen. Die Länge prüft der Schnellcheck (`!! AUSSERHALB`).
+  Gesprochene Zahlen („seventeen percent“, „450 million“) und lange Sätze
   ohne Komma brauchen spürbar länger (gemessen 11./12.12.: bis ≈ +40 %) – dann weniger Wörter einplanen, Sätze teilen.
-- **Lange Videos** (`production.length` = `long`, bzw. `mix` im Abend-Slot): **62–80 s**, 8–11 Szenen, ≈ 150–185 Wörter (bei Tempo 1.1 + `medium` nur ≈ 105–115 – siehe oben).
+- **Lange Videos** (`production.length` = `long`, bzw. `mix` im Abend-Slot): **62–80 s**, 8–11 Szenen, ≈ 150–185 Wörter (bei Bella, Tempo 1.1 + `medium` ≈ 140–150 – siehe oben).
   Die Länge kommt aus **mehr Inhalt**, nie aus langsamerem Sprechen, Pausen oder Füllsätzen. Aufbau:
   Hook (1–2 s) → Kern-Fakt erklären (2–3 Szenen) → **Re-Hook bei ≈ 25–30 s** („But it gets even stranger…“,
   „Here's the twist…“) → zweiter, verwandter Aha-Fakt oder „Wie hat man das herausgefunden?“ (2–3 Szenen) →
