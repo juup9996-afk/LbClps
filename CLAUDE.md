@@ -296,6 +296,10 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   `fire` wie die Rakete, **`alarm: {at, until}`** = rotes Warnlicht blinkt + Fähre wackelt; landet mit `moves` auf `land: true`) und
   `rope` (Seilspeicher-Schema, Mitte-Anker, 800 × 300: Kupferdraht **durch** Ring 1 + 3, **um** Ring 2 herum; `trail: {at, dur}` zeichnet
   den Draht) – Beispiel `content/2026-12-13-2b`.
+  `wombat` (Wombat von der Seite wie Kuh/Katze, `brown`/`grey`, läuft mit `from`/`moves`), `scat` (Kot-Würfel, 70 × 70, erscheint mit
+  `enter` – in Reihe oder gestapelt), `rock` (Fels mit flacher Oberseite, 280 × 140; bei `scale` 1.5 liegt die Oberseite ≈ 0.23 über `ground`)
+  und `gut` (Darm-Querschnitt, Mitte-Anker, 420 × 420: 2 steife (blau, links/rechts) + 2 dehnbare (türkis, oben/unten) Wandstücke um einen
+  Kot-Klumpen; **`squeeze: {at, dur}`** = Wand drückt in Pulsen, Klumpen wird von rund zu eckig) – Beispiel `content/2026-12-13-1`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),
   `scale`, `face: "left"`, `from: "left"|"right"` + `enter` + `walk` (Sekunden) = läuft herein,

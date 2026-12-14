@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T14:29:44Z",
+  "updatedAt": "2026-12-14T05:54:50Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -564,7 +564,7 @@
       "id": "2026-12-13-1",
       "date": "2026-12-14",
       "slot": 1,
-      "time": "07:00",
+      "time": "06:54",
       "category": {
         "de": "Tiere",
         "en": "Animals"
@@ -576,9 +576,13 @@
       "facts": "Form entsteht im letzten Darmabschnitt durch steife/flexible Darmwand-Zonen (Georgia Tech, 2018)",
       "visualIdea": "Würfel-Icons, Darm als Linie mit steifen/flexiblen Zonen",
       "sources": [
-        "https://www.pbs.org/wgbh/nova/article/wombats-poop-cubes"
+        "https://pubs.rsc.org/en/Content/ArticleLanding/2021/SM/D0SM01230K",
+        "https://www.utas.edu.au/news/2021/1/28/1109-scientists-get-to-the-bottom-of-wombat-cubed-poo-mystery/",
+        "https://www.smithsonianmag.com/smart-news/scientists-have-solved-mystery-how-wombats-poop-cubes-180976898/",
+        "https://theconversation.com/why-do-wombats-do-cube-shaped-poo-55975",
+        "https://www.nationalgeographic.com/animals/article/wombat-poop-cube-why-is-it-square-shaped"
       ],
-      "status": "planned"
+      "status": "produced"
     },
     {
       "id": "2026-12-13-2",
@@ -837,6 +841,24 @@
       "date": "2026-12-21",
       "slot": 1,
       "time": "07:00"
+    },
+    {
+      "id": "2026-12-21-2",
+      "category": {
+        "de": "Natur",
+        "en": "Nature"
+      },
+      "topic": {
+        "de": "Eine Schäfchenwolke wiegt so viel wie rund 100 Elefanten",
+        "en": "A fluffy cloud weighs as much as about 100 elephants"
+      },
+      "facts": "Eine typische Cumulus-Wolke (~1 km³) enthält ≈ 0,5 g Wasser pro m³ → ≈ 500 t ≈ 100 Elefanten; sie schwebt, weil die Tröpfchen winzig sind und die Luft darunter noch schwerer ist (vor dem Video mit USGS/NCAR + 2. Quelle prüfen)",
+      "visualIdea": "Bühne: Wolke über einer Wiese, Elefanten-Icons stapeln sich auf einer Waage gegenüber; Tröpfchen-Zoom: winzig + verteilt",
+      "sources": [],
+      "status": "planned",
+      "date": "2026-12-21",
+      "slot": 2,
+      "time": "15:30"
     }
   ],
   "ideas": [
@@ -895,8 +917,7 @@
     "Die kürzeste Kriegsdauer der Geschichte (Anglo-Sansibar-Krieg, ~38 Min.)",
     "Ameisen gesamt vs. Menschen gesamt (Biomasse)",
     "Erdnüsse sind gar keine Nüsse – sondern Hülsenfrüchte wie Erbsen",
-    "Seeotter halten sich beim Schlafen an den Pfoten, damit sie nicht wegtreiben",
-    "Eine Schäfchenwolke wiegt so viel wie rund 100 Elefanten"
+    "Seeotter halten sich beim Schlafen an den Pfoten, damit sie nicht wegtreiben"
   ],
   "trendsAt": "2026-12-06T09:42:52.050Z",
   "ideasDoneAt": "2026-12-09T16:37:38.362Z"

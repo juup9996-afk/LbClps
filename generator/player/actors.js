@@ -892,5 +892,93 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope };
+  /* ---------- wombat: stout side-view wombat like the cow/cat (bottom anchor), `brown`/`grey`; walks with from/moves.
+     scat: one cube of wombat poo (bottom anchor, 70 × 70) – pops in with `enter`, stack/line them up on the ground or a rock.
+     rock: grey boulder with a flat top (bottom anchor, 280 × 140). ---------- */
+  const WOMBAT = {
+    brown: { fur: '#9c7656', far: '#7a5a40', belly: '#c9a786', stripe: '#6e5039', nose: '#2a1d16', inner: '#e9a6a0' },
+    grey: { fur: '#8e93a3', far: '#6d7283', belly: '#b8bdcb', stripe: '#5f6475', nose: '#1d2233', inner: '#e9a6b8' },
+  };
+  function wombat(variant) {
+    const c = WOMBAT[variant] || WOMBAT.brown;
+    const leg = (part, x, fill) => `<g data-part="${part}"><rect x="${x}" y="176" width="30" height="56" rx="13" fill="${fill}" stroke="${O}" stroke-width="5"/>
+        <ellipse cx="${x + 17}" cy="230" rx="19" ry="9" fill="${fill}" stroke="${O}" stroke-width="5"/>
+        <path d="M${x + 24} 232 l 8 4 M${x + 30} 228 l 8 3" stroke="#f3e6d3" stroke-width="3" stroke-linecap="round"/></g>`;
+    return {
+      w: 370, h: 240,
+      pivots: { legFB: [99, 180], legFF: [241, 180], legNB: [119, 180], legNF: [261, 180], tail: [48, 150], head: [270, 150], ear: [312, 86], lid: [0, 0], body: [174, 210] },
+      svg: `<svg viewBox="0 0 370 240" width="370" height="240" overflow="visible">
+        ${leg('legFB', 84, c.far)}${leg('legFF', 226, c.far)}
+        <g data-part="tail"><ellipse cx="44" cy="150" rx="13" ry="10" fill="${c.fur}" stroke="${O}" stroke-width="5"/></g>
+        <g data-part="body">
+          <rect x="40" y="76" width="268" height="136" rx="66" fill="${c.fur}" stroke="${O}" stroke-width="5"/>
+          <path d="M74 96 C 130 74, 226 72, 286 98" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".13"/>
+          <ellipse cx="182" cy="198" rx="98" ry="10" fill="${c.belly}"/>
+          <path d="M112 104 l 9 -11 M152 96 l 9 -11 M192 95 l 9 -11 M232 98 l 9 -11 M96 140 l 9 -10 M136 132 l 9 -10" stroke="${c.stripe}" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+        </g>
+        ${leg('legNB', 104, c.fur)}${leg('legNF', 246, c.fur)}
+        <g data-part="head">
+          <path d="M262 96 C 248 72, 260 52, 278 62 C 286 68, 286 84, 280 94 Z" fill="${c.far}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+          <ellipse cx="304" cy="132" rx="62" ry="56" fill="${c.fur}" stroke="${O}" stroke-width="5"/>
+          <g data-part="ear"><path d="M298 84 C 292 60, 310 46, 324 58 C 330 68, 324 82, 314 90 Z" fill="${c.fur}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M304 80 C 302 66, 312 58, 318 64 C 321 70, 318 78, 312 82 Z" fill="${c.inner}"/></g>
+          <circle cx="318" cy="118" r="6.5" fill="${O}"/><circle cx="345" cy="116" r="6" fill="${O}"/>
+          <circle cx="320" cy="115.5" r="2" fill="#fff"/><circle cx="347" cy="113.5" r="1.8" fill="#fff"/>
+          <g data-part="lid" style="display:none"><circle cx="318" cy="118" r="8" fill="${c.fur}"/><circle cx="345" cy="116" r="7.5" fill="${c.fur}"/>
+            <path d="M311 119 h 14 M338 117 h 14" stroke="${O}" stroke-width="3" stroke-linecap="round"/></g>
+          <rect x="336" y="126" width="34" height="28" rx="12" fill="${c.nose}" stroke="${O}" stroke-width="4"/>
+          <path d="M346 134 q 4 -3 8 0" stroke="#5b4a40" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+          <path d="M354 158 q -8 9 -20 5" fill="none" stroke="${O}" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="322" cy="148" r="8" fill="#ff8fab" opacity=".3"/>
+        </g>
+      </svg>`,
+    };
+  }
+
+  function scat() {
+    return {
+      w: 70, h: 70, pivots: {},
+      svg: `<svg viewBox="0 0 70 70" width="70" height="70" overflow="visible">
+        <path d="M6 24 L 22 8 L 64 8 L 48 24 Z" fill="#a0714a" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M48 24 L 64 8 L 64 50 L 48 66 Z" fill="#5e3f26" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="6" y="24" width="42" height="42" rx="3" fill="#7e5534" stroke="${O}" stroke-width="4"/>
+        <path d="M14 36 l 6 2 M30 50 l 7 -2 M18 56 l 4 -4 M34 32 l 5 3" stroke="#5e3f26" stroke-width="3" stroke-linecap="round"/>
+      </svg>`,
+    };
+  }
+
+  function rock() {
+    return {
+      w: 280, h: 140, pivots: {},
+      svg: `<svg viewBox="0 0 280 140" width="280" height="140" overflow="visible">
+        <path d="M12 138 C 4 100, 22 60, 62 46 L 96 32 L 196 30 L 232 44 C 262 58, 278 100, 270 138 Z" fill="#5f6e8c" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M70 48 L 98 36 L 194 34 L 226 48 C 200 56, 110 58, 70 48 Z" fill="#8494b4"/>
+        <path d="M196 62 l -10 22 l 8 18 l -6 20" fill="none" stroke="${O}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/>
+        <path d="M40 118 C 60 108, 84 112, 100 104" fill="none" stroke="#4a5875" stroke-width="5" stroke-linecap="round"/>
+      </svg>`,
+    };
+  }
+
+  /* ---------- gut: cross-section of the wombat's intestine (centre anchor, 420 × 420) – two STIFF wall patches (blue, left/right)
+     and two STRETCHY patches (teal, top/bottom) around a round lump of poo. `squeeze: {at, dur}` = the walls squeeze in pulses
+     (stiff ones harder) and the lump turns from round into a cube (rounded square). Label the patches with stage labels. ---------- */
+  function gut() {
+    const C = 210, R = 190, r = 128;
+    const pt = (a, rad) => `${(C + rad * Math.cos(a * Math.PI / 180)).toFixed(1)} ${(C + rad * Math.sin(a * Math.PI / 180)).toFixed(1)}`;
+    const sector = (a0, a1, fill) => `<path d="M${pt(a0, R)} A ${R} ${R} 0 0 1 ${pt(a1, R)} L ${pt(a1, r)} A ${r} ${r} 0 0 0 ${pt(a0, r)} Z" fill="${fill}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>`;
+    const ribs = (a0, a1, col, step) => { let d = ''; for (let a = a0 + step / 2; a < a1; a += step) d += `M${pt(a, r + 10)} L ${pt(a, R - 10)} `; return `<path d="${d}" stroke="${col}" stroke-width="7" stroke-linecap="round"/>`; };
+    const waves = (a0, a1) => { let s = ''; for (const rad of [r + 20, (r + R) / 2, R - 20]) { let d = ''; for (let a = a0 + 4; a <= a1 - 4; a += 3) d += (d ? ' L ' : 'M') + pt(a, rad + 5 * Math.sin(a * 0.35)); s += `<path d="${d}" fill="none" stroke="#2bb3a3" stroke-width="4" stroke-linecap="round"/>`; } return s; };
+    return {
+      w: 420, h: 420, anchor: 'center', pivots: {}, blob: [90, 22], center: [C, C],
+      svg: `<svg viewBox="0 0 420 420" width="420" height="420" overflow="visible">
+        <circle cx="${C}" cy="${C}" r="${r + 2}" fill="#0b1530"/>
+        <rect data-part="blob" x="${C - 90}" y="${C - 90}" width="180" height="180" rx="90" ry="90" fill="#8a5c38" stroke="${O}" stroke-width="5"/>
+        <g opacity=".7"><circle cx="${C - 30}" cy="${C - 22}" r="7" fill="#6b4529"/><circle cx="${C + 28}" cy="${C + 12}" r="6" fill="#6b4529"/><circle cx="${C - 8}" cy="${C + 34}" r="5" fill="#6b4529"/><circle cx="${C + 22}" cy="${C - 34}" r="4" fill="#a87a52"/></g>
+        <g data-part="soft">${sector(45, 135, '#7fe3d3')}${sector(225, 315, '#7fe3d3')}${waves(45, 135)}${waves(225, 315)}</g>
+        <g data-part="stiff">${sector(-45, 45, '#3f6fd6')}${sector(135, 225, '#3f6fd6')}${ribs(-45, 45, '#1e3a8a', 15)}${ribs(135, 225, '#1e3a8a', 15)}</g>
+      </svg>`,
+    };
+  }
+
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut };
 })();

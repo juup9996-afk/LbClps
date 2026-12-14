@@ -4,7 +4,7 @@ Pflegt die Tagesroutine (Schritt 2b) aus `app-state:stats.json`. Nur Videos verg
 
 ## Top / Flop
 
-Stand `stats.at` 2026-12-13T10:48Z. Alter in Klammern; „Aufrufe 7 T“ ab 16.12. aus `history`.
+Stand `stats.at` 2026-12-13T21:57Z. Alter in Klammern; „Aufrufe 7 T“ ab 16.12. aus `history`.
 
 | Video | Thema | Kategorie | Länge | Gepostet (Berlin) | Aufrufe (Alter) | Like-Rate | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -18,15 +18,22 @@ Stand `stats.at` 2026-12-13T10:48Z. Alter in Klammern; „Aufrufe 7 T“ ab 16.1
 | 2026-12-08-2 | Merkur: Tag länger als Jahr | Weltall | kurz | 08.12. 16:30 | 74 (88 h) | 4,1 % | Bühne (Planet kreist), DYK |
 | 2026-12-09-2 | Tripelpunkt (kochen + gefrieren) | Physik | kurz | 09.12. 08:45 | 66 (71 h) | 3,0 % | Bühne (Glasglocke), DYK |
 | 2026-12-10-2 | Flugsaurier keine Dinos | Tiere | lang 71 s | 09.12. 18:31 | 63 (62 h) | 6,3 % | Bühne (Flugsaurier) |
-| 2026-12-11-1 | Sonnenlicht über 8 Min. alt | Weltall | kurz 31 s | 10.12. 09:41 | 60 (55 h) | 10,0 % | Bühne, DYK |
+| 2026-12-11-1 | Sonnenlicht über 8 Min. alt | Weltall | kurz 31 s | 10.12. 09:41 | 62 (85 h) | 9,7 % | Bühne, DYK |
+| 2026-12-09-2c-r2 | Rentiere: blaue Augen im Winter (Rev.) | Tiere | lang | 11.12. 10:34 | 77 (60 h) | 7,8 % | Bühne, Wunsch |
+| 2026-12-09-2b | Teelöffel Erde: mehr Lebewesen als Menschen | Natur | kurz | 10.12. 17:51 | 69 (77 h) | 1,4 % | Bühne |
+| 2026-12-11-2 | Nerven schneller als ein Rennwagen | Körper | kurz | 11.12. 18:07 | 61 (53 h) | 3,3 % | Bühne |
 
-Noch nicht vergleichbar (< 48 h): Erd-Video (09.12-2b) 69 / 1,4 % (47 h, 17:51),
-Rentier-Revision 77 / 7,8 % (30 h, 10:34), Nerven (11.12-2) 61 / 1,6 % (22 h, 18:07). Everest (10.12-2b) und Pinguin (11.12-1b)
-liegen seit 12.12. 16:31 im TikTok-Posteingang (noch nicht fertiggestellt). Gepostet-Zeit = wann der Besitzer den
+Noch nicht vergleichbar (< 48 h): Everest (10.12-2b), aus dem Posteingang 13.12. 11:46 Berlin fertiggestellt: 84 / 9,5 % nach 10 h.
+Pinguin (11.12-1b) und Hai-Revision (12.12-1-r2) liegen noch im TikTok-Posteingang. Gepostet-Zeit = wann der Besitzer den
 Entwurf im Posteingang fertigstellt (Upload „inbox“), nicht die Upload-Zeit.
 Ausgeschlossen: Oktopus + Venus (05.12.) – privat gepostet, 0–1 Aufrufe.
 
 ## Beobachtungen
+
+- (14.12.2026, morgens) `stats.at` 13.12. 21:57Z. Everest (erstes **Mittags-Posting**, 11:46) liegt nach 10 h bei 84 Aufrufen,
+  aber mit der höchsten Like-Rate bisher (9,5 %) – also wieder im 60–85-Band: jetzt **10 Videos in Folge**, egal ob morgens,
+  mittags oder nachmittags. Spät abends (21–22 Uhr) ist weiterhin ungetestet – Vorschlag bleibt. Konto: 1 Follower, 74 Likes.
+  Neues Video (Wombat-Würfel) kurz, DYK-Hook, 3 Bühnen mit neuen Figuren (Wombat, Darm-Querschnitt, Fels).
 
 - (13.12.2026, abends) `stats.at` 10:48Z: alle älteren Videos unverändert. Everest (10.12-2b) wurde 11:46 Berlin aus dem
   Posteingang fertiggestellt (beim Abruf 2 Min. alt, 0 Aufrufe) – erster Vergleichswert für ein Mittags-Posting folgt.

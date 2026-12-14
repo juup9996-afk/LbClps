@@ -1997,7 +1997,68 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-13-1",
+      "date": "2026-12-14",
+      "slot": 1,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-14T05:54:23+00:00",
+      "topic": {
+        "de": "Wombats machen würfelförmigen Kot",
+        "en": "Wombats poop cubes"
+      },
+      "category": {
+        "de": "Tiere",
+        "en": "Animals"
+      },
+      "summary": {
+        "de": "Nacktnasenwombats setzen kleine Kot-Würfel mit flachen Seiten ab – bis zu etwa 100 am Tag. Die Form entsteht im letzten Stück des Darms (letzte ~17 %): Die Darmwand hat zwei steifere und zwei dehnbarere Bereiche; beim Trocknen und über zehntausende Kontraktionen drücken sie den Kot in Ecken und flache Seiten. Wombats legen die Würfel auf Steine und Baumstämme, um ihr Revier zu markieren – flache Seiten rollen vermutlich nicht so leicht weg. Für die Forschung dazu gab es 2019 den Ig-Nobelpreis (Physik).",
+        "en": "Bare-nosed wombats drop small cubes of poo with flat sides – up to about 100 a day. The shape forms in the last part of the intestine (final ~17%): the gut wall has two stiffer and two stretchier regions; as the poo dries, tens of thousands of contractions press it into corners and flat faces. Wombats leave the cubes on rocks and logs to mark their territory – flat sides probably don't roll away as easily. The research won the 2019 Ig Nobel Prize in Physics."
+      },
+      "sources": [
+        {
+          "title": "Soft Matter (RSC, 2021) – Intestines of non-uniform stiffness mold the corners of wombat feces",
+          "url": "https://pubs.rsc.org/en/Content/ArticleLanding/2021/SM/D0SM01230K"
+        },
+        {
+          "title": "University of Tasmania – Scientists get to the bottom of wombat cubed poo mystery",
+          "url": "https://www.utas.edu.au/news/2021/1/28/1109-scientists-get-to-the-bottom-of-wombat-cubed-poo-mystery/"
+        },
+        {
+          "title": "Smithsonian Magazine – Scientists have solved the mystery of how wombats poop cubes",
+          "url": "https://www.smithsonianmag.com/smart-news/scientists-have-solved-mystery-how-wombats-poop-cubes-180976898/"
+        },
+        {
+          "title": "The Conversation – Why do wombats do cube-shaped poo?",
+          "url": "https://theconversation.com/why-do-wombats-do-cube-shaped-poo-55975"
+        },
+        {
+          "title": "National Geographic – Why wombats poop cubes",
+          "url": "https://www.nationalgeographic.com/animals/article/wombat-poop-cube-why-is-it-square-shaped"
+        }
+      ],
+      "coverMs": 2200,
+      "script": "content/2026-12-13-1/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-13-1/en.mp4",
+          "cover": "media/2026-12-13-1/cover-en.jpg",
+          "duration": 32.682,
+          "sizeBytes": 3098764,
+          "title": "Wombats poop cubes",
+          "caption": "Nature's strangest shape trick: wombats poop little cubes 🧊🐾 Which animal fact blows your mind?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#wombat",
+            "#animals",
+            "#learnontiktok"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-13T14:29:04+00:00"
+  "updatedAt": "2026-12-14T05:54:23+00:00"
 }

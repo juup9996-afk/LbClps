@@ -532,6 +532,14 @@
             A.parts.alarm.style.display = al && (t * 2.6) % 1 < 0.6 ? '' : 'none';
             if (al) { x += Math.sin(t * 38 + A.ph) * 3; deg += Math.sin(t * 29 + A.ph) * 1.6; }
           }
+          // gut: walls squeeze in pulses (stiff patches harder), the lump turns from round into a cube – `squeeze: {at, dur}`
+          if (A.parts.blob && A.def.blob) {
+            const sq = a.squeeze, s0 = sq ? (T(sq.at ?? sq) ?? 0) : 1e9, sd = (sq && sq.dur) || 3, [r0, r1] = A.def.blob, [gcx, gcy] = A.def.center;
+            const rr = lerp(r0, r1, sq ? ease.inOut(prog(t, s0, sd)) : 0).toFixed(2);
+            A.parts.blob.setAttribute('rx', rr); A.parts.blob.setAttribute('ry', rr);
+            const pu = clamp(prog(t, s0, 0.3)) * (1 - prog(t, s0 + sd, 0.4)) * (0.5 + 0.5 * Math.sin(t * 8 + A.ph));
+            for (const [nm, amp] of [['stiff', 0.07], ['soft', 0.025]]) A.parts[nm]?.setAttribute('transform', `translate(${gcx} ${gcy}) scale(${(1 - amp * pu).toFixed(4)}) translate(${-gcx} ${-gcy})`);
+          }
           if (A.def.waddle && moving > 0) deg += Math.sin(ph) * 8 * moving;
           if (A.parts.rays) rot(A.parts.rays, t * (a.raySpeed ?? 10), P.rays);
           if (A.parts.trail) A.parts.trail.setAttribute('stroke-dashoffset', (1 - (a.trail ? ease.inOut(prog(t, T(a.trail.at ?? a.trail), a.trail.dur || 2.5)) : 0)).toFixed(4));
