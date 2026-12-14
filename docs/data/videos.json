@@ -2058,7 +2058,68 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-13-2",
+      "date": "2026-12-14",
+      "slot": 2,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-14T14:30:50+00:00",
+      "topic": {
+        "de": "Der Eiffelturm verändert seine Größe",
+        "en": "The Eiffel Tower changes size"
+      },
+      "category": {
+        "de": "Physik",
+        "en": "Physics"
+      },
+      "summary": {
+        "de": "Der Eiffelturm besteht aus rund 7.300 Tonnen Eisen. Wärme lässt Metall sich ausdehnen: Im Sommer wird der Turm etwas höher, im Winter schrumpft er wieder (wie viel genau, ist umstritten – die offizielle Seite spricht von wenigen Millimetern, Physiker schätzen mehrere Zentimeter). Die oft genannten „15 cm“ beschreiben laut offizieller Seite eine andere Bewegung: Die Sonne erwärmt immer nur eine Seite, die dehnt sich stärker aus, und der Turm neigt sich leicht von der Sonne weg – über einen sonnigen Tag beschreibt die Spitze eine Kurve von etwa 15 cm Durchmesser. Wirklich gewachsen ist er durch Antennen: von 312 m (1889) auf 330 m heute.",
+        "en": "The Eiffel Tower is made of about 7,300 tonnes of iron. Heat makes metal expand: in summer the tower gets a little taller, in winter it shrinks back (how much is debated – the official site says a few millimetres, physicists estimate several centimetres). The often-quoted '15 cm' describes a different movement, according to the official site: the sun only warms one side, that side expands more and the tower leans slightly away from the sun – over a sunny day its top traces a curve about 15 cm across. It really did grow thanks to antennas: from 312 m (1889) to 330 m today."
+      },
+      "sources": [
+        {
+          "title": "La Tour Eiffel (official site) – Why does the Eiffel Tower change size?",
+          "url": "https://www.toureiffel.paris/en/news/history-and-culture/why-does-eiffel-tower-change-size"
+        },
+        {
+          "title": "Snopes – The Eiffel Tower grows during summers, shrinks in winters",
+          "url": "https://www.snopes.com/fact-check/eiffel-tower-grows-summer-shrinks-winter/"
+        },
+        {
+          "title": "The Conversation (via Yahoo News) – The Eiffel Tower gets taller every summer. Here's how",
+          "url": "https://www.yahoo.com/news/articles/eiffel-tower-gets-taller-every-091906912.html"
+        },
+        {
+          "title": "Sortir à Paris – The Eiffel Tower changes size with the weather",
+          "url": "https://www.sortiraparis.com/en/what-to-visit-in-paris/history-heritage/articles/331658-anecdote-did-you-know-the-eiffel-tower-changes-size-with-the-weather-heat-season"
+        },
+        {
+          "title": "Wikimedia Commons – Tour Eiffel Wikimedia Commons.jpg (Benh LIEU SONG, public domain)",
+          "url": "https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons.jpg"
+        }
+      ],
+      "coverMs": 2600,
+      "script": "content/2026-12-13-2/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-13-2/en.mp4",
+          "cover": "media/2026-12-13-2/cover-en.jpg",
+          "duration": 67.84,
+          "sizeBytes": 7314518,
+          "title": "The Eiffel Tower changes size",
+          "caption": "Heat, sun and antennas – the Eiffel Tower is never quite the same size ☀️🗼 Which building should we explore next?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#eiffeltower",
+            "#physics",
+            "#learnontiktok"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-14T05:54:23+00:00"
+  "updatedAt": "2026-12-14T14:30:50+00:00"
 }

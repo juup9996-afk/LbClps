@@ -4,7 +4,7 @@ Pflegt die Tagesroutine (Schritt 2b) aus `app-state:stats.json`. Nur Videos verg
 
 ## Top / Flop
 
-Stand `stats.at` 2026-12-13T21:57Z. Alter in Klammern; „Aufrufe 7 T“ ab 16.12. aus `history`.
+Stand `stats.at` 2026-12-14T09:57Z. Alter in Klammern; „Aufrufe 7 T“ ab 16.12. aus `history`.
 
 | Video | Thema | Kategorie | Länge | Gepostet (Berlin) | Aufrufe (Alter) | Like-Rate | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -23,12 +23,21 @@ Stand `stats.at` 2026-12-13T21:57Z. Alter in Klammern; „Aufrufe 7 T“ ab 16.1
 | 2026-12-09-2b | Teelöffel Erde: mehr Lebewesen als Menschen | Natur | kurz | 10.12. 17:51 | 69 (77 h) | 1,4 % | Bühne |
 | 2026-12-11-2 | Nerven schneller als ein Rennwagen | Körper | kurz | 11.12. 18:07 | 61 (53 h) | 3,3 % | Bühne |
 
-Noch nicht vergleichbar (< 48 h): Everest (10.12-2b), aus dem Posteingang 13.12. 11:46 Berlin fertiggestellt: 84 / 9,5 % nach 10 h.
-Pinguin (11.12-1b) und Hai-Revision (12.12-1-r2) liegen noch im TikTok-Posteingang. Gepostet-Zeit = wann der Besitzer den
+Noch nicht vergleichbar (< 48 h): Everest (10.12-2b), 13.12. 11:46 Berlin (mittags): 84 / 9,5 % nach 23 h (seit 10 h unverändert).
+Hai-Revision (12.12-1-r2), 13.12. **23:43** Berlin (erstes Spät-Posting): 82 / 9,8 % nach 11 h. Pinguin (11.12-1b) liegt noch im Posteingang.
+Gepostet-Zeit = wann der Besitzer den
 Entwurf im Posteingang fertigstellt (Upload „inbox“), nicht die Upload-Zeit.
 Ausgeschlossen: Oktopus + Venus (05.12.) – privat gepostet, 0–1 Aufrufe.
 
 ## Beobachtungen
+
+- (14.12.2026, abends) `stats.at` 14.12. 09:57Z. Die Hai-Revision wurde **23:43 Berlin** fertiggestellt – damit ist auch
+  „spät abends“ getestet: 82 Aufrufe nach 11 h, also wieder im 60–85-Band (**11 Videos in Folge**). Die Uhrzeit (morgens,
+  mittags, nachmittags, spät) macht bei uns bisher keinen Unterschied → Posting-Zeit-Vorschlag erledigt, nicht weiter verfolgen.
+  Everest steht nach 23 h weiter bei 84 (kein zweiter Schub). Like-Raten der letzten Videos hoch (7,8–9,8 %), Reichweite gedeckelt.
+  Die beiden Ausreißer (Bananen 616, Schach 585) waren die ersten Posts des Kontos und Alltagsding + Überraschung → weiter
+  Alltags-/Bekanntes-Ding-Themen mit Überraschung. Konto: 1 Follower, 82 Likes. Neues Video (Eiffelturm) lang, DYK-Hook,
+  bekanntes Bauwerk + Mythos-Twist („15 cm“), 4 Bühnen mit neuer Turm-Figur + echtes Foto.
 
 - (14.12.2026, morgens) `stats.at` 13.12. 21:57Z. Everest (erstes **Mittags-Posting**, 11:46) liegt nach 10 h bei 84 Aufrufen,
   aber mit der höchsten Like-Rate bisher (9,5 %) – also wieder im 60–85-Band: jetzt **10 Videos in Folge**, egal ob morgens,

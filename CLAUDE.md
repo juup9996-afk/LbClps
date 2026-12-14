@@ -300,6 +300,10 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   `enter` – in Reihe oder gestapelt), `rock` (Fels mit flacher Oberseite, 280 × 140; bei `scale` 1.5 liegt die Oberseite ≈ 0.23 über `ground`)
   und `gut` (Darm-Querschnitt, Mitte-Anker, 420 × 420: 2 steife (blau, links/rechts) + 2 dehnbare (türkis, oben/unten) Wandstücke um einen
   Kot-Klumpen; **`squeeze: {at, dur}`** = Wand drückt in Pulsen, Klumpen wird von rund zu eckig) – Beispiel `content/2026-12-13-1`.
+  `tower` (Gitterturm wie der Eiffelturm, `iron` = Eisen-braun / `blue`, 300 × 640, `shadow: false`): **`heat: {at, dur, until, side}`**
+  (auch als Liste; `side` `"left"`/`"right"`, ohne = ganz) = Eisen glüht warm, **`grow: [{at, k, dur}]`** = streckt sich nach oben
+  (k 1.07 = 7 % – übertreiben und „(exaggerated)“ dazuschreiben), **`lean: [{at, deg, dur}]`** = neigt sich um den Fuß (+ = nach rechts),
+  `antenna: false | {at, dur}` = Antenne weg bzw. wächst – Beispiel `content/2026-12-13-2`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),
   `scale`, `face: "left"`, `from: "left"|"right"` + `enter` + `walk` (Sekunden) = läuft herein,

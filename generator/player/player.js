@@ -540,6 +540,25 @@
             const pu = clamp(prog(t, s0, 0.3)) * (1 - prog(t, s0 + sd, 0.4)) * (0.5 + 0.5 * Math.sin(t * 8 + A.ph));
             for (const [nm, amp] of [['stiff', 0.07], ['soft', 0.025]]) A.parts[nm]?.setAttribute('transform', `translate(${gcx} ${gcy}) scale(${(1 - amp * pu).toFixed(4)}) translate(${-gcx} ${-gcy})`);
           }
+          // tower: lean around the base, stretch upwards, warm glow per side, antenna grows – `lean`/`grow` lists, `heat`, `antenna`
+          if (A.def.tower && A.parts.frame) {
+            let ld = 0, gk = 1;
+            for (const m of list(a.lean)) ld = lerp(ld, m.deg ?? 0, ease.inOut(prog(t, T(m.at) ?? 0, m.dur ?? 1.5)));
+            for (const m of list(a.grow)) gk = lerp(gk, m.k ?? 1, ease.inOut(prog(t, T(m.at) ?? 0, m.dur ?? 1.5)));
+            const [fx0, fy0] = P.frame;
+            A.parts.frame.setAttribute('transform', `rotate(${ld.toFixed(3)} ${fx0} ${fy0}) translate(${fx0} ${fy0}) scale(1 ${gk.toFixed(4)}) translate(${-fx0} ${-fy0})`);
+            const hs = { L: 0, R: 0 };
+            for (const hh of list(a.heat)) {
+              const h0 = T(hh.at ?? hh) ?? 0, hd = hh.dur || 1.2, k = ease.inOut(prog(t, h0, hd)) * (hh.until != null ? 1 - ease.inOut(prog(t, T(hh.until), hd)) : 1);
+              for (const sd of hh.side === 'left' ? ['L'] : hh.side === 'right' ? ['R'] : ['L', 'R']) hs[sd] = Math.max(hs[sd], k);
+            }
+            for (const sd of ['L', 'R']) if (A.parts['hot' + sd]) A.parts['hot' + sd].style.opacity = (0.75 * hs[sd]).toFixed(3);
+            if (A.parts.antenna) {
+              const an = a.antenna, ka = an === false ? 0 : an && an.at != null ? ease.out(prog(t, T(an.at), an.dur || 1.5)) : 1, [ax, ay] = P.antenna;
+              A.parts.antenna.style.display = ka < 0.001 ? 'none' : '';
+              A.parts.antenna.setAttribute('transform', `translate(${ax} ${ay}) scale(1 ${Math.max(0.001, ka).toFixed(4)}) translate(${-ax} ${-ay})`);
+            }
+          }
           if (A.def.waddle && moving > 0) deg += Math.sin(ph) * 8 * moving;
           if (A.parts.rays) rot(A.parts.rays, t * (a.raySpeed ?? 10), P.rays);
           if (A.parts.trail) A.parts.trail.setAttribute('stroke-dashoffset', (1 - (a.trail ? ease.inOut(prog(t, T(a.trail.at ?? a.trail), a.trail.dur || 2.5)) : 0)).toFixed(4));

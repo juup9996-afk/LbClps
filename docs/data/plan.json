@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T05:54:50Z",
+  "updatedAt": "2026-12-14T14:30:56Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -594,13 +594,19 @@
         "en": "Physics"
       },
       "topic": {
-        "de": "Der Eiffelturm wächst im Sommer",
-        "en": "The Eiffel Tower grows in summer"
+        "de": "Der Eiffelturm verändert seine Größe",
+        "en": "The Eiffel Tower changes size"
       },
-      "facts": "Wärmeausdehnung von Stahl: bis zu ~15 cm (wird bei Produktion verifiziert)",
+      "facts": "Wärmeausdehnung: im Sommer etwas höher (wie viel ist umstritten: offiziell wenige mm, Physiker-Schätzung bis 12–15 cm); die offiziellen ~15 cm = Kurve der Spitze an sonnigen Tagen (neigt sich von der Sonne weg); durch Antennen 312 m (1889) → 330 m",
       "visualIdea": "Zähler in cm, Thermometer, Turm-Icon",
-      "sources": [],
-      "status": "planned"
+      "sources": [
+        "https://www.toureiffel.paris/en/news/history-and-culture/why-does-eiffel-tower-change-size",
+        "https://www.snopes.com/fact-check/eiffel-tower-grows-summer-shrinks-winter/",
+        "https://www.yahoo.com/news/articles/eiffel-tower-gets-taller-every-091906912.html",
+        "https://www.sortiraparis.com/en/what-to-visit-in-paris/history-heritage/articles/331658-anecdote-did-you-know-the-eiffel-tower-changes-size-with-the-weather-heat-season",
+        "https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons.jpg"
+      ],
+      "status": "produced"
     },
     {
       "id": "2026-12-14-1",
@@ -859,6 +865,24 @@
       "date": "2026-12-21",
       "slot": 2,
       "time": "15:30"
+    },
+    {
+      "id": "2026-12-22-1",
+      "date": "2026-12-22",
+      "slot": 1,
+      "category": {
+        "de": "Essen",
+        "en": "Food"
+      },
+      "topic": {
+        "de": "Erdnüsse sind gar keine Nüsse – sondern Hülsenfrüchte",
+        "en": "Peanuts aren't nuts – they're legumes"
+      },
+      "facts": "Erdnuss = Hülsenfrucht (Fabaceae) wie Erbsen/Bohnen; Blüte senkt sich nach der Befruchtung in die Erde, Hülse reift unterirdisch (bei Produktion mit 2 Quellen prüfen)",
+      "visualIdea": "Bühne: Erdnusspflanze, Blütenstiel bohrt sich in den Boden, Hülse wächst unter der Erde; Vergleich Erbse/Bohne",
+      "sources": [],
+      "status": "planned",
+      "time": "07:00"
     }
   ],
   "ideas": [
@@ -916,7 +940,6 @@
     "Wie viele Bakterien in deinem Körper leben",
     "Die kürzeste Kriegsdauer der Geschichte (Anglo-Sansibar-Krieg, ~38 Min.)",
     "Ameisen gesamt vs. Menschen gesamt (Biomasse)",
-    "Erdnüsse sind gar keine Nüsse – sondern Hülsenfrüchte wie Erbsen",
     "Seeotter halten sich beim Schlafen an den Pfoten, damit sie nicht wegtreiben"
   ],
   "trendsAt": "2026-12-06T09:42:52.050Z",

@@ -1,10 +1,17 @@
 {
-  "updatedAt": "2026-12-14T06:00:00Z",
+  "updatedAt": "2026-12-14T15:00:00Z",
   "summary": {
-    "de": "Vorn liegen weiter „Bananen sind Beeren“ (616) und „Schachpartien“ (585). Inzwischen landen 10 Videos in Folge bei 60–85 Aufrufen – auch das erste Mittags-Posting (Everest, 84). Die Inhalte kommen an (Everest: 9,5 % Like-Rate), es fehlt Reichweite.",
-    "en": "“Bananas are berries” (616) and “chess games” (585) still lead. Ten videos in a row now land at 60–85 views – including the first midday post (Everest, 84). The content lands (Everest: 9.5% like rate); reach is what's missing."
+    "de": "Vorn liegen weiter „Bananen sind Beeren“ (616) und „Schachpartien“ (585). Inzwischen landen 11 Videos in Folge bei 60–85 Aufrufen – egal ob morgens, mittags, nachmittags oder spät abends (Hai, 23:43 Uhr: 82). Die Inhalte kommen an (Like-Raten bis 9,8 %), es fehlt Reichweite.",
+    "en": "“Bananas are berries” (616) and “chess games” (585) still lead. Eleven videos in a row now land at 60–85 views – morning, midday, afternoon or late evening (Shark, 23:43: 82). The content lands (like rates up to 9.8%); reach is what's missing."
   },
   "insights": [
+    {
+      "at": "2026-12-14",
+      "text": {
+        "de": "Spät-Test erledigt: Die Hai-Überarbeitung ging um 23:43 Uhr online und hat nach 11 Stunden 82 Aufrufe (9,8 % Likes) – genauso viel wie zu jeder anderen Uhrzeit. Die Uhrzeit ist also nicht der Grund für die Deckelung; die Posting-Zeiten bleiben, wie sie sind. Everest bleibt nach einem Tag bei 84.",
+        "en": "Late test done: the shark revision went live at 23:43 and has 82 views after 11 hours (9.8% likes) – the same as at any other time. So the time of day isn't why reach is capped; posting times stay as they are. Everest stays at 84 after a day."
+      }
+    },
     {
       "at": "2026-12-14",
       "text": {
@@ -78,12 +85,12 @@
   ],
   "next": [
     {
-      "de": "Vorschlag: eine Posting-Zeit testweise auf ≈ 21–22 Uhr legen (⚙️ → Posten) – dann sehen wir, ob die Uhrzeit der Grund ist.",
-      "en": "Suggestion: move one posting time to ≈ 21:00–22:00 as a test (⚙️ → Posting) – then we'll see whether the time of day is the reason."
+      "de": "Die Überraschung schon in der ersten Sekunde zeigen, nicht nur sagen (heute: der Eiffelturm wächst sichtbar im Bild) – bekannte Dinge und Orte mit Twist.",
+      "en": "Show the surprise in the very first second, don't just say it (today: the Eiffel Tower visibly grows) – well-known things and places with a twist."
     },
     {
-      "de": "Mehr Alltags-Fakten mit Überraschung (heute: Honig verdirbt fast nie) – ohne die Themen-Abwechslung aufzugeben.",
-      "en": "More everyday facts with a twist (today: honey almost never spoils) – without giving up topic variety."
+      "de": "Idee für dich beim Fertigstellen im TikTok-Posteingang: einen gerade beliebten, ruhigen Sound leise dazunehmen – Videos mit aktuellen Sounds werden oft weiter verteilt.",
+      "en": "Idea for you when finishing drafts in the TikTok inbox: add a currently popular, calm sound at low volume – videos with current sounds often get wider reach."
     },
     {
       "de": "Abends weiter lange Videos mit Animation (höchste Like-Rate), zügig geschnitten; ab 16.12. Aufrufe nach 2 und 7 Tagen fair vergleichen.",

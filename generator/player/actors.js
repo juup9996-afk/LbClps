@@ -980,5 +980,42 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut };
+  /* ---------- tower: lattice iron tower like the Eiffel Tower, side view (bottom anchor, 300 × 640), `iron` (brown) / `blue`.
+     Everything sits in `frame`: `lean: [{at, deg, dur}]` = tilts around the base (+ = right), `grow: [{at, k, dur}]` = stretches
+     upwards (k = 1.05 → 5 % taller, exaggerate and say so), `heat: {at, dur, until, side: "all"|"left"|"right"}` (or a list) = the
+     iron glows warm on that side, `antenna: false` hides the antenna on top, `antenna: {at, dur}` lets it grow. ---------- */
+  const TOWER = { iron: { fill: '#a8754c', dark: '#6f4a2c', deck: '#c99566' }, blue: { fill: '#4f8ff7', dark: '#2f5fb8', deck: '#8fb8ff' } };
+  function tower(variant) {
+    const c = TOWER[variant] || TOWER.iron, id = 'twr' + (++n);
+    const base = 'M8 640 C 38 566, 66 506, 90 458 L 210 458 C 234 506, 262 566, 292 640 L 236 640 C 220 598, 188 566, 150 560 C 112 566, 80 598, 64 640 Z';
+    const mid = 'M98 444 L 202 444 L 184 334 L 116 334 Z';
+    const top = 'M122 322 L 178 322 L 160 104 L 140 104 Z';
+    const cap = 'M137 104 L 163 104 L 159 82 L 141 82 Z';
+    const shapes = [base, mid, top, cap];
+    const decks = `<rect x="78" y="444" width="144" height="16" rx="3" fill="${c.deck}" stroke="${O}" stroke-width="5"/>
+        <rect x="106" y="322" width="88" height="13" rx="3" fill="${c.deck}" stroke="${O}" stroke-width="5"/>
+        <rect x="132" y="96" width="36" height="10" rx="3" fill="${c.deck}" stroke="${O}" stroke-width="4"/>`;
+    const fills = (fill, extra = '') => shapes.map(d => `<path d="${d}" fill="${fill}" ${extra}/>`).join('');
+    const hot = side => `<g data-part="hot${side}" style="opacity:0" clip-path="url(#${id}${side})">${fills('#ff8a3d')}${fills(`url(#${id}h)`)}</g>`;
+    return {
+      w: 300, h: 640, pivots: { frame: [150, 640], antenna: [150, 84] }, tower: true,
+      svg: `<svg viewBox="0 0 300 640" width="300" height="640" overflow="visible">
+        <defs><pattern id="${id}p" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 0 L20 20 M20 0 L0 20" stroke="${c.dark}" stroke-width="2.6"/></pattern>
+          <pattern id="${id}h" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 0 L20 20 M20 0 L0 20" stroke="#c4521c" stroke-width="2.6"/></pattern>
+          <clipPath id="${id}L"><rect x="-40" y="-40" width="190" height="720"/></clipPath><clipPath id="${id}R"><rect x="150" y="-40" width="190" height="720"/></clipPath>
+          <clipPath id="${id}all"><rect x="-40" y="-40" width="380" height="720"/></clipPath></defs>
+        <g data-part="frame">
+          <g data-part="antenna"><line x1="150" y1="84" x2="150" y2="14" stroke="${O}" stroke-width="7" stroke-linecap="round"/>
+            <line x1="150" y1="84" x2="150" y2="16" stroke="#dfe8f7" stroke-width="3" stroke-linecap="round"/>
+            <rect x="143" y="40" width="14" height="16" rx="3" fill="#dfe8f7" stroke="${O}" stroke-width="3.5"/></g>
+          ${fills(c.fill)}${fills(`url(#${id}p)`, 'opacity=".75"')}
+          ${hot('L')}${hot('R')}
+          ${shapes.map(d => `<path d="${d}" fill="none" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>`).join('')}
+          ${decks}
+        </g>
+      </svg>`,
+    };
+  }
+
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower };
 })();

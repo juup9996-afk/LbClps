@@ -1,0 +1,541 @@
+{
+  "id": "2026-12-13-2",
+  "date": "2026-12-14",
+  "slot": 2,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Der Eiffelturm verändert seine Größe",
+    "en": "The Eiffel Tower changes size"
+  },
+  "category": {
+    "de": "Physik",
+    "en": "Physics"
+  },
+  "summary": {
+    "de": "Der Eiffelturm besteht aus rund 7.300 Tonnen Eisen. Wärme lässt Metall sich ausdehnen: Im Sommer wird der Turm etwas höher, im Winter schrumpft er wieder (wie viel genau, ist umstritten – die offizielle Seite spricht von wenigen Millimetern, Physiker schätzen mehrere Zentimeter). Die oft genannten „15 cm“ beschreiben laut offizieller Seite eine andere Bewegung: Die Sonne erwärmt immer nur eine Seite, die dehnt sich stärker aus, und der Turm neigt sich leicht von der Sonne weg – über einen sonnigen Tag beschreibt die Spitze eine Kurve von etwa 15 cm Durchmesser. Wirklich gewachsen ist er durch Antennen: von 312 m (1889) auf 330 m heute.",
+    "en": "The Eiffel Tower is made of about 7,300 tonnes of iron. Heat makes metal expand: in summer the tower gets a little taller, in winter it shrinks back (how much is debated – the official site says a few millimetres, physicists estimate several centimetres). The often-quoted '15 cm' describes a different movement, according to the official site: the sun only warms one side, that side expands more and the tower leans slightly away from the sun – over a sunny day its top traces a curve about 15 cm across. It really did grow thanks to antennas: from 312 m (1889) to 330 m today."
+  },
+  "sources": [
+    {
+      "title": "La Tour Eiffel (official site) – Why does the Eiffel Tower change size?",
+      "url": "https://www.toureiffel.paris/en/news/history-and-culture/why-does-eiffel-tower-change-size"
+    },
+    {
+      "title": "Snopes – The Eiffel Tower grows during summers, shrinks in winters",
+      "url": "https://www.snopes.com/fact-check/eiffel-tower-grows-summer-shrinks-winter/"
+    },
+    {
+      "title": "The Conversation (via Yahoo News) – The Eiffel Tower gets taller every summer. Here's how",
+      "url": "https://www.yahoo.com/news/articles/eiffel-tower-gets-taller-every-091906912.html"
+    },
+    {
+      "title": "Sortir à Paris – The Eiffel Tower changes size with the weather",
+      "url": "https://www.sortiraparis.com/en/what-to-visit-in-paris/history-heritage/articles/331658-anecdote-did-you-know-the-eiffel-tower-changes-size-with-the-weather-heat-season"
+    },
+    {
+      "title": "Wikimedia Commons – Tour Eiffel Wikimedia Commons.jpg (Benh LIEU SONG, public domain)",
+      "url": "https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons.jpg"
+    }
+  ],
+  "coverAt": 2.6,
+  "post": {
+    "en": {
+      "title": "The Eiffel Tower changes size",
+      "caption": "Heat, sun and antennas – the Eiffel Tower is never quite the same size ☀️🗼 Which building should we explore next?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#eiffeltower",
+        "#physics",
+        "#learnontiktok"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "The Eiffel Tower *changes size*"
+      },
+      "height": 800,
+      "ground": 0.9,
+      "land": "earth",
+      "actors": [
+        {
+          "actor": "tower",
+          "x": 0.5,
+          "scale": 1.0,
+          "enter": 0,
+          "shadow": false,
+          "heat": {
+            "at": 0.9,
+            "dur": 1.0
+          },
+          "grow": [
+            {
+              "at": 1.1,
+              "k": 1.07,
+              "dur": 1.4
+            }
+          ]
+        },
+        {
+          "actor": "sun",
+          "x": 0.17,
+          "y": 0.2,
+          "scale": 0.5,
+          "enter": 0.5
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.82,
+          "y": 0.2,
+          "text": {
+            "en": "(exaggerated)"
+          },
+          "at": 1.6
+        }
+      ],
+      "minDuration": 3.6,
+      "say": {
+        "en": "Did you know that the Eiffel Tower changes size with the weather?"
+      }
+    },
+    {
+      "type": "photo",
+      "image": "img/eiffel.jpg",
+      "height": 640,
+      "credit": "Photo: Benh LIEU SONG · Public domain",
+      "title": {
+        "en": "over *7,000 tonnes* of iron"
+      },
+      "focus": {
+        "x": 0.5,
+        "y": 0.55,
+        "r": 150,
+        "sentence": 0,
+        "label": {
+          "en": "riveted iron *lattice*"
+        },
+        "labelAbove": true
+      },
+      "say": {
+        "en": "It's built from over seven thousand tonnes of iron."
+      }
+    },
+    {
+      "type": "text",
+      "visual": "thermometer-sun",
+      "text": {
+        "en": "Heat makes iron atoms *jiggle*"
+      },
+      "sub": {
+        "en": "…and spread a little further apart"
+      },
+      "say": {
+        "en": "Heat makes its atoms jiggle and spread apart a little."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Summer vs. *winter*"
+      },
+      "height": 760,
+      "ground": 0.86,
+      "land": "earth",
+      "actors": [
+        {
+          "actor": "tower",
+          "x": 0.29,
+          "scale": 0.82,
+          "enter": 0,
+          "shadow": false,
+          "grow": [
+            {
+              "at": {
+                "sentence": 1,
+                "plus": 0.2
+              },
+              "k": 0.95,
+              "dur": 1.4
+            }
+          ]
+        },
+        {
+          "actor": "tower",
+          "x": 0.71,
+          "scale": 0.82,
+          "enter": 0.1,
+          "shadow": false,
+          "heat": {
+            "at": {
+              "sentence": 0,
+              "plus": 0.3
+            },
+            "dur": 1.0
+          },
+          "grow": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 0.5
+              },
+              "k": 1.08,
+              "dur": 1.4
+            }
+          ]
+        },
+        {
+          "actor": "sun",
+          "x": 0.9,
+          "y": 0.13,
+          "scale": 0.36,
+          "enter": {
+            "sentence": 0,
+            "plus": 0.1
+          }
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "visual": "snowflake",
+          "x": 0.29,
+          "y": 0.04,
+          "at": {
+            "sentence": 1
+          },
+          "every": 0.22,
+          "life": 2.6,
+          "spread": 380,
+          "size": 0.5,
+          "fall": true
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.71,
+          "y": 0.94,
+          "text": {
+            "en": "summer: a bit *taller*"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 0.6
+          }
+        },
+        {
+          "x": 0.29,
+          "y": 0.94,
+          "text": {
+            "en": "winter: *shorter*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.3
+          }
+        }
+      ],
+      "say": {
+        "en": "So on hot summer days, the tower gets a little taller. In winter, it shrinks back."
+      }
+    },
+    {
+      "type": "text",
+      "visual": "ruler",
+      "text": {
+        "en": "“It grows *15 cm*!”"
+      },
+      "sub": {
+        "en": "Here's the twist…"
+      },
+      "say": {
+        "en": "You may have heard that it grows fifteen centimetres. Here's the twist: officially, those fifteen centimetres describe a different movement."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "It leans *away* from the sun"
+      },
+      "height": 800,
+      "ground": 0.9,
+      "land": "earth",
+      "actors": [
+        {
+          "actor": "tower",
+          "x": 0.5,
+          "scale": 1.0,
+          "enter": 0,
+          "shadow": false,
+          "heat": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 0.3
+              },
+              "side": "left",
+              "until": {
+                "sentence": 1,
+                "plus": 2.6
+              }
+            },
+            {
+              "at": {
+                "sentence": 1,
+                "plus": 3.4
+              },
+              "side": "right"
+            }
+          ],
+          "lean": [
+            {
+              "at": {
+                "sentence": 1,
+                "plus": 0.2
+              },
+              "deg": 4,
+              "dur": 1.5
+            },
+            {
+              "at": {
+                "sentence": 1,
+                "plus": 3.2
+              },
+              "deg": -4,
+              "dur": 2.2
+            }
+          ]
+        },
+        {
+          "actor": "sun",
+          "x": 0.13,
+          "y": 0.3,
+          "scale": 0.45,
+          "enter": 0,
+          "moves": [
+            {
+              "at": {
+                "sentence": 1,
+                "plus": 2.2
+              },
+              "x": 0.5,
+              "y": 0.1,
+              "dur": 1.3
+            },
+            {
+              "at": {
+                "sentence": 1,
+                "plus": 3.5
+              },
+              "x": 0.87,
+              "y": 0.3,
+              "dur": 1.3
+            }
+          ]
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.2,
+          "y": 0.62,
+          "text": {
+            "en": "warm side"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 0.5
+          },
+          "until": {
+            "sentence": 1,
+            "plus": 2.4
+          }
+        },
+        {
+          "x": 0.8,
+          "y": 0.62,
+          "text": {
+            "en": "(exaggerated)"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.6
+          },
+          "until": {
+            "sentence": 1,
+            "plus": 2.4
+          }
+        }
+      ],
+      "minDuration": 8.4,
+      "say": {
+        "en": "The sun only warms one side. That side expands more, so the tower leans away from the sun."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "The top, seen from *above*"
+      },
+      "height": 760,
+      "groundLine": false,
+      "actors": [
+        {
+          "visual": "circle-dot",
+          "size": 96,
+          "x": 0.5,
+          "y": 0.5,
+          "enter": 0,
+          "highlight": 0.6,
+          "orbit": {
+            "cx": 0.5,
+            "cy": 0.5,
+            "r": 190,
+            "period": 13,
+            "start": 180,
+            "dir": 1,
+            "at": 0.3
+          }
+        },
+        {
+          "actor": "sun",
+          "scale": 0.42,
+          "x": 0.5,
+          "y": 0.5,
+          "enter": 0,
+          "orbit": {
+            "cx": 0.5,
+            "cy": 0.5,
+            "r": 430,
+            "ry": 320,
+            "period": 13,
+            "start": 0,
+            "dir": 1,
+            "at": 0.3
+          }
+        }
+      ],
+      "fx": [
+        {
+          "type": "ring",
+          "cx": 0.5,
+          "cy": 0.5,
+          "r": 190,
+          "at": 0.2
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.5,
+          "text": {
+            "en": "≈ *15 cm*"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.6
+          }
+        }
+      ],
+      "minDuration": 6.5,
+      "say": {
+        "en": "Over a sunny day, its top traces a curve about fifteen centimetres wide. A sunflower – in reverse."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "But it *really* grew"
+      },
+      "height": 800,
+      "ground": 0.9,
+      "land": "earth",
+      "actors": [
+        {
+          "actor": "tower",
+          "x": 0.36,
+          "scale": 1.0,
+          "enter": 0,
+          "shadow": false,
+          "antenna": {
+            "at": {
+              "sentence": 0,
+              "plus": 3.4
+            },
+            "dur": 1.6
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.77,
+          "y": 0.5,
+          "text": {
+            "en": "1889: *312 m*"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.0
+          }
+        },
+        {
+          "x": 0.77,
+          "y": 0.2,
+          "text": {
+            "en": "today: *330 m*"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 3.8
+          }
+        },
+        {
+          "x": 0.77,
+          "y": 0.3,
+          "text": {
+            "en": "+ antennas"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 4.6
+          }
+        }
+      ],
+      "say": {
+        "en": "But it really did grow: from {312|three hundred and twelve} metres in {1889|eighteen eighty-nine} to {330|three hundred and thirty} metres today – thanks to antennas."
+      }
+    },
+    {
+      "type": "text",
+      "visual": "sun",
+      "text": {
+        "en": "Heat, sun & *antennas*"
+      },
+      "sub": {
+        "en": "never quite the same size"
+      },
+      "say": {
+        "en": "Heat, sunshine and antennas – the Eiffel Tower is never quite the same size."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "building-2",
+      "title": {
+        "en": "Which *building* should be next?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "say": {
+        "en": "Which famous building should we explore next? Follow for new facts every day."
+      }
+    }
+  ]
+}
