@@ -239,14 +239,33 @@
       },
       "at": "2026-12-14T09:57:47+00:00",
       "publishId": "v_inbox_file~v2.7719051351157884950"
+    },
+    "2026-12-12-2b-r2": {
+      "status": "inbox",
+      "lang": "en",
+      "mode": "inbox",
+      "error": null,
+      "auto": true,
+      "slot": "2026-12-14 16:30",
+      "ownTime": null,
+      "post": {
+        "lang": "en",
+        "text": "Earth is closest to the Sun in early January – it's the tilt that makes it winter up north 🌍❄️ Is it winter or summer where you are?\n\n#didyouknow #facts #space #earth #astronomy #learnontiktok",
+        "privacy": "PUBLIC_TO_EVERYONE",
+        "mode": "inbox",
+        "coverMs": 2400
+      },
+      "at": "2026-12-14T15:32:17+00:00",
+      "publishId": "v_inbox_file~v2.7719182333366437910"
     }
   },
-  "updatedAt": "2026-12-14T09:57:47+00:00",
+  "updatedAt": "2026-12-14T15:32:17+00:00",
   "slots": {
     "2026-12-06 16:30": "2026-12-08-1-r2",
     "2026-12-09 08:00": "2026-12-09-2",
     "2026-12-13 08:00": "2026-12-12-1",
     "2026-12-13 16:30": "2026-12-12-1-r2",
-    "2026-12-14 08:00": "2026-12-12-2-r2"
+    "2026-12-14 08:00": "2026-12-12-2-r2",
+    "2026-12-14 16:30": "2026-12-12-2b-r2"
   }
 }
