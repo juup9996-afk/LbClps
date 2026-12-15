@@ -665,6 +665,36 @@
         "text": "One sugar cube of neutron star weighs about as much as a whole mountain 🌌⚖️ Which space fact should we do next?\n\n#didyouknow #facts #space #neutronstar #astronomy #learnontiktok"
       },
       "queuedAt": "2026-12-15T15:49:36.208Z"
+    },
+    "2026-12-15-2c": {
+      "status": "queued",
+      "decidedAt": "2026-12-15T15:49:41.533Z",
+      "updatedAt": "2026-12-15T15:49:41.533Z",
+      "post": {
+        "lang": "en",
+        "description": "The mistletoe we kiss under is a parasite that drinks from trees 🌿💋 Would you still kiss under it?",
+        "hashtags": [
+          "#didyouknow",
+          "#facts",
+          "#mistletoe",
+          "#nature",
+          "#christmas",
+          "#learnontiktok"
+        ],
+        "privacy": "PUBLIC_TO_EVERYONE",
+        "allowComments": true,
+        "allowDuet": true,
+        "allowStitch": true,
+        "aigc": true,
+        "disclose": false,
+        "yourBrand": false,
+        "branded": false,
+        "coverMs": 2200,
+        "mode": "inbox",
+        "scheduleAt": "2026-12-17T15:30:00.000Z",
+        "text": "The mistletoe we kiss under is a parasite that drinks from trees 🌿💋 Would you still kiss under it?\n\n#didyouknow #facts #mistletoe #nature #christmas #learnontiktok"
+      },
+      "queuedAt": "2026-12-15T15:49:41.533Z"
     }
   },
   "settings": {
@@ -775,7 +805,7 @@
       "at": "2026-12-09T16:56:09.477Z"
     }
   ],
-  "updatedAt": "2026-12-15T15:49:36.481Z",
+  "updatedAt": "2026-12-15T15:49:41.927Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
