@@ -304,6 +304,10 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   (auch als Liste; `side` `"left"`/`"right"`, ohne = ganz) = Eisen glüht warm, **`grow: [{at, k, dur}]`** = streckt sich nach oben
   (k 1.07 = 7 % – übertreiben und „(exaggerated)“ dazuschreiben), **`lean: [{at, deg, dur}]`** = neigt sich um den Fuß (+ = nach rechts),
   `antenna: false | {at, dur}` = Antenne weg bzw. wächst – Beispiel `content/2026-12-13-2`.
+  `balance` (Balkenwaage, `blue`/`teal`, 720 × 440, `shadow: false`): **`tilt: [{at, deg, dur}]`** kippt den Balken (+ = rechts runter),
+  `tiltFrom` = Startwinkel; die Schalen hängen immer waagerecht. Das Gewogene sind eigene Figuren auf den Schalen, die mit `moves`
+  (gleiches `at`/`dur` wie `tilt`) mitfahren: Schalenoberfläche = 170·scale px über `ground`, Schalen-Mitte = x ± 270·scale px,
+  ein Ende hebt/senkt sich um 270·scale·sin(deg) px – Beispiel `content/2026-12-14-1` (Zuckerwürfel ↔ Berg, Sonne ↔ Neutronenstern).
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),
   `scale`, `face: "left"`, `from: "left"|"right"` + `enter` + `walk` (Sekunden) = läuft herein,
@@ -342,7 +346,7 @@ oder Emoji als `"emoji:🐙"` (wird automatisch blau eingefärbt).
 |---|---|---|
 | `hook` | `visual`, `title`, `subtitle?`, `titleSize?` (`md`/`sm`) | Einstieg mit großem Icon im Ring |
 | `text` | `text`, `visual?`, `sub?`, `size?` | Aussage-Karte |
-| `counter` | `value`, `from?`, `decimals?`, `prefix?`, `suffix?`, `label`, `visual?`, `sub?` | hochzählende Zahl |
+| `counter` | `value`, `from?`, `decimals?`, `prefix?`, `suffix?`, `label`, `visual?`, `sub?`, `numSize?` (px) | hochzählende Zahl (lange Zahlen wie 1,000,000,000 werden automatisch kleiner) |
 | `icons` | `visual`/`visuals[]`, `count`, `cols?` (Icons pro Reihe), `steps:[{highlight:[i], label, sentence?}]` | Icon-Raster, Schritt für Schritt hervorheben |
 | `compare` | `title?`, `items:[{label, value, visual?, unit?, display?, dim?}]`, `sync?` | Balkenvergleich |
 | `scale` | `title?`, `items:[{label, value, visual?, sub?}]`, `mode?` (`area`/`diameter`) | Größenvergleich mit Kreisen |

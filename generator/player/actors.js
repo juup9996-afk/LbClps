@@ -1017,5 +1017,39 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower };
+  /* balance: a big beam balance (720 × 440, bottom anchor). `tilt: [{at, deg, dur}]` tips the beam (+ = right side down),
+     `tiltFrom` = start angle. The pans hang level from the beam ends; put the things being weighed on them as separate actors
+     (pan surface = 170 px above the bottom; one end moves ±270·sin(deg) px – see CLAUDE.md). */
+  const BAL = {
+    blue: { beam: '#8fb8ff', post: '#4f8ff7', base: '#2f5fb8', pan: '#cfe0ff', cap: '#ffc94d' },
+    teal: { beam: '#7fe0d0', post: '#2fb3a0', base: '#1d7f73', pan: '#d2f5ef', cap: '#ffc94d' },
+  };
+  function balance(variant) {
+    const c = BAL[variant] || BAL.blue;
+    const pan = (part, cx) => `<g data-part="${part}">
+        <line x1="${cx}" y1="112" x2="${cx - 84}" y2="272" stroke="${O}" stroke-width="7" stroke-linecap="round"/>
+        <line x1="${cx}" y1="112" x2="${cx + 84}" y2="272" stroke="${O}" stroke-width="7" stroke-linecap="round"/>
+        <line x1="${cx}" y1="112" x2="${cx - 84}" y2="272" stroke="${c.pan}" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="${cx}" y1="112" x2="${cx + 84}" y2="272" stroke="${c.pan}" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M${cx - 96} 270 L ${cx + 96} 270 Q ${cx + 86} 318, ${cx} 320 Q ${cx - 86} 318, ${cx - 96} 270 Z" fill="${c.pan}" stroke="${O}" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M${cx - 70} 286 Q ${cx} 300, ${cx + 70} 286" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".55"/></g>`;
+    return {
+      w: 720, h: 440, pivots: { beam: [360, 112] }, balance: true, arm: 270,
+      svg: `<svg viewBox="0 0 720 440" width="720" height="440" overflow="visible">
+        <rect x="345" y="112" width="30" height="306" rx="8" fill="${c.post}" stroke="${O}" stroke-width="6"/>
+        <path d="M270 440 L 296 404 L 424 404 L 450 440 Z" fill="${c.base}" stroke="${O}" stroke-width="6" stroke-linejoin="round"/>
+        ${pan('panL', 90)}${pan('panR', 630)}
+        <g data-part="beam">
+          <rect x="78" y="101" width="564" height="22" rx="11" fill="${c.beam}" stroke="${O}" stroke-width="6"/>
+          <circle cx="90" cy="112" r="12" fill="${c.cap}" stroke="${O}" stroke-width="5"/>
+          <circle cx="630" cy="112" r="12" fill="${c.cap}" stroke="${O}" stroke-width="5"/>
+          <path d="M360 101 L 360 62" stroke="${O}" stroke-width="7" stroke-linecap="round"/>
+          <path d="M360 101 L 360 64" stroke="${c.cap}" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <circle cx="360" cy="112" r="19" fill="${c.cap}" stroke="${O}" stroke-width="6"/>
+      </svg>`,
+    };
+  }
+
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance };
 })();

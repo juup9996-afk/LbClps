@@ -4,7 +4,7 @@ Pflegt die Tagesroutine (Schritt 2b) aus `app-state:stats.json`. Nur Videos verg
 
 ## Top / Flop
 
-Stand `stats.at` 2026-12-14T09:57Z. Alter in Klammern; „Aufrufe 7 T“ ab 16.12. aus `history`.
+Stand `stats.at` 2026-12-14T15:32Z. Alter in Klammern; „Aufrufe 7 T“ ab 16.12. aus `history`.
 
 | Video | Thema | Kategorie | Länge | Gepostet (Berlin) | Aufrufe (Alter) | Like-Rate | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -22,14 +22,19 @@ Stand `stats.at` 2026-12-14T09:57Z. Alter in Klammern; „Aufrufe 7 T“ ab 16.1
 | 2026-12-09-2c-r2 | Rentiere: blaue Augen im Winter (Rev.) | Tiere | lang | 11.12. 10:34 | 77 (60 h) | 7,8 % | Bühne, Wunsch |
 | 2026-12-09-2b | Teelöffel Erde: mehr Lebewesen als Menschen | Natur | kurz | 10.12. 17:51 | 69 (77 h) | 1,4 % | Bühne |
 | 2026-12-11-2 | Nerven schneller als ein Rennwagen | Körper | kurz | 11.12. 18:07 | 61 (53 h) | 3,3 % | Bühne |
+| 2026-12-10-2b | Everest wächst | Erde | lang | 13.12. 11:46 | 84 (29 h) | 9,5 % | Bühne (Platten), DYK, mittags |
 
-Noch nicht vergleichbar (< 48 h): Everest (10.12-2b), 13.12. 11:46 Berlin (mittags): 84 / 9,5 % nach 23 h (seit 10 h unverändert).
-Hai-Revision (12.12-1-r2), 13.12. **23:43** Berlin (erstes Spät-Posting): 82 / 9,8 % nach 11 h. Pinguin (11.12-1b) liegt noch im Posteingang.
+Noch nicht vergleichbar (< 48 h): Hai-Revision (12.12-1-r2), 13.12. **23:43** Berlin (erstes Spät-Posting): 82 / 9,8 % nach 17 h
+(seit dem ersten Abruf unverändert). Everest steht in der Tabelle, obwohl erst 29 h alt – seine Zahl hat sich seit 19 h nicht bewegt. Pinguin (11.12-1b) liegt noch im Posteingang.
 Gepostet-Zeit = wann der Besitzer den
 Entwurf im Posteingang fertigstellt (Upload „inbox“), nicht die Upload-Zeit.
 Ausgeschlossen: Oktopus + Venus (05.12.) – privat gepostet, 0–1 Aufrufe.
 
 ## Beobachtungen
+
+- (15.12.2026, morgens) `stats.at` 14.12. 15:32Z: keine Zahl hat sich bewegt (Everest 84, Hai 82). Muster unverändert,
+  nichts Neues für den Reiter „Analyse“. Neues Video (Neutronenstern-Zuckerwürfel) kurz, Weltall, Riesenzahl im Einstieg
+  wie das Schach-Video („1 billion tonnes“ in einem Zuckerwürfel = Alltagsding + Riesenzahl).
 
 - (14.12.2026, abends) `stats.at` 14.12. 09:57Z. Die Hai-Revision wurde **23:43 Berlin** fertiggestellt – damit ist auch
   „spät abends“ getestet: 82 Aufrufe nach 11 h, also wieder im 60–85-Band (**11 Videos in Folge**). Die Uhrzeit (morgens,

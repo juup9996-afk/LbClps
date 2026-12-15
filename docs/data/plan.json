@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T14:30:56Z",
+  "updatedAt": "2026-12-15T05:55:24Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -612,19 +612,24 @@
       "id": "2026-12-14-1",
       "date": "2026-12-15",
       "slot": 1,
-      "time": "07:00",
+      "time": "06:55",
       "category": {
         "de": "Weltall",
         "en": "Space"
       },
       "topic": {
-        "de": "Ein Zuckerwürfel Neutronenstern wiegt 1 Mrd. Tonnen",
-        "en": "A sugar cube of neutron star weighs a billion tons"
+        "de": "Ein Zuckerwürfel Neutronenstern wiegt so viel wie ein Berg",
+        "en": "A sugar cube of neutron star weighs as much as a mountain"
       },
-      "facts": "Extreme Dichte (NASA)",
-      "visualIdea": "Würfel-Icon, Zähler, Vergleich mit Mount Everest?",
-      "sources": [],
-      "status": "planned"
+      "facts": "NASA: Zuckerwürfel Neutronenstern-Materie ≈ 1 Billion kg (≈ 1 Mrd. t) – so viel wie ein Berg (andere Schätzungen 100 Mio. t). Kollabierter Kern eines explodierten Riesensterns, mehr Masse als die Sonne in ≈ 20 km Kugel.",
+      "visualIdea": "Balkenwaage: Zuckerwürfel wiegt einen Berg auf; Riesenstern fällt zusammen; winziger Neutronenstern drückt die Sonne hoch",
+      "sources": [
+        "https://science.nasa.gov/universe/neutron-stars-are-weird/",
+        "https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html",
+        "https://www.sciencenews.org/article/neutron-star-stuff-just-neutrons-no-quarks",
+        "https://www.space.com/22180-neutron-stars.html"
+      ],
+      "status": "produced"
     },
     {
       "id": "2026-12-15-2c",
@@ -883,6 +888,24 @@
       "sources": [],
       "status": "planned",
       "time": "07:00"
+    },
+    {
+      "id": "2026-12-22-2",
+      "date": "2026-12-22",
+      "slot": 2,
+      "category": {
+        "de": "Physik",
+        "en": "Physics"
+      },
+      "topic": {
+        "de": "Schnee ist eigentlich gar nicht weiß – sondern durchsichtig",
+        "en": "Snow isn't actually white – it's clear"
+      },
+      "facts": "Eiskristalle sind durchsichtig; die vielen Kristallflächen streuen alles Licht kreuz und quer zurück → wirkt weiß (bei der Produktion mit 2 Quellen prüfen)",
+      "visualIdea": "Schneeflocke unter der Lupe: klares Eis, Lichtstrahlen prallen an vielen Flächen ab; Alltagsding + Überraschung",
+      "sources": [],
+      "status": "planned",
+      "time": "15:30"
     }
   ],
   "ideas": [
@@ -894,16 +917,6 @@
         "en": "Grammy nominations and music awards are trending – everyone knows the song that won't leave your head."
       },
       "src": "trend",
-      "at": "2026-12-09T16:38:34.000Z"
-    },
-    {
-      "de": "Schnee ist eigentlich gar nicht weiß – sondern durchsichtig",
-      "en": "Snow isn't actually white – it's translucent",
-      "why": {
-        "de": "Der erste Schnee kommt – ein Alltagsding mit Überraschung, wie bei unseren stärksten Videos.",
-        "en": "The first snow is coming – an everyday thing with a twist, like our strongest videos."
-      },
-      "src": "season",
       "at": "2026-12-09T16:38:34.000Z"
     },
     {

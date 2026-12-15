@@ -2119,7 +2119,65 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-14-1",
+      "date": "2026-12-15",
+      "slot": 1,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-15T05:55:12+00:00",
+      "topic": {
+        "de": "Ein Zuckerwürfel Neutronenstern wiegt so viel wie ein Berg",
+        "en": "A sugar cube of neutron star weighs as much as a mountain"
+      },
+      "category": {
+        "de": "Weltall",
+        "en": "Space"
+      },
+      "summary": {
+        "de": "Ein Zuckerwürfel Neutronenstern-Materie wiegt laut NASA rund 1 Mrd. Tonnen – so viel wie ein Berg. Neutronensterne sind der kollabierte Kern explodierter Riesensterne: mehr Masse als die Sonne in einer Kugel von ≈ 20 km.",
+        "en": "NASA estimates a sugar cube of neutron star matter weighs about a billion tons – as much as a mountain. Neutron stars are the collapsed cores of exploded giant stars: more mass than the Sun in a ball about 20 km wide."
+      },
+      "sources": [
+        {
+          "title": "NASA Science – Neutron Stars Are Weird!",
+          "url": "https://science.nasa.gov/universe/neutron-stars-are-weird/"
+        },
+        {
+          "title": "NASA Imagine the Universe – Neutron Stars",
+          "url": "https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html"
+        },
+        {
+          "title": "Science News – Neutron star stuff",
+          "url": "https://www.sciencenews.org/article/neutron-star-stuff-just-neutrons-no-quarks"
+        },
+        {
+          "title": "Space.com – What are neutron stars?",
+          "url": "https://www.space.com/22180-neutron-stars.html"
+        }
+      ],
+      "coverMs": 2400,
+      "script": "content/2026-12-14-1/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-14-1/en.mp4",
+          "cover": "media/2026-12-14-1/cover-en.jpg",
+          "duration": 32.879,
+          "sizeBytes": 3360556,
+          "title": "A sugar cube that weighs as much as a mountain",
+          "caption": "One sugar cube of neutron star weighs about as much as a whole mountain 🌌⚖️ Which space fact should we do next?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#space",
+            "#neutronstar",
+            "#astronomy",
+            "#learnontiktok"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-14T14:30:50+00:00"
+  "updatedAt": "2026-12-15T05:55:12+00:00"
 }

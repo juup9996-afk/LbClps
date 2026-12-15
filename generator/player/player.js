@@ -67,6 +67,9 @@
       const sub = p.sub ? h('div', 'sub', fmt(p.sub)) : null;
       if (v) root.append(v); root.append(num); if (label) root.append(label); if (sub) root.append(sub);
       const from = p.from ?? 0, to = p.value, dec = p.decimals ?? 0;
+      // long numbers (e.g. 1,000,000,000) shrink to fit the 1080 px frame; `numSize` (px) overrides
+      const nLen = numberFmt(to, dec, TL.lang).length + 0.55 * ((p.prefix || '').length + (p.suffix || '').length);
+      if (p.numSize || nLen > 8) { const fs = p.numSize || Math.max(96, Math.round(230 * 7.5 / nLen)); num.style.fontSize = fs + 'px'; num.style.letterSpacing = (-6 * fs / 230).toFixed(1) + 'px'; }
       const countDur = Math.min(2.4, Math.max(1.0, d * 0.45));
       return { root, update(t) {
         if (v) pop(v, prog(t, 0, 0.6));
@@ -541,6 +544,15 @@
             for (const [nm, amp] of [['stiff', 0.07], ['soft', 0.025]]) A.parts[nm]?.setAttribute('transform', `translate(${gcx} ${gcy}) scale(${(1 - amp * pu).toFixed(4)}) translate(${-gcx} ${-gcy})`);
           }
           // tower: lean around the base, stretch upwards, warm glow per side, antenna grows – `lean`/`grow` lists, `heat`, `antenna`
+          // balance: `tilt: [{at, deg, dur}]` tips the beam (+ = right side down) from `tiltFrom`; pans stay level at the beam ends
+          if (A.def.balance && A.parts.beam) {
+            let td = a.tiltFrom ?? 0;
+            for (const m of list(a.tilt)) td = lerp(td, m.deg ?? 0, ease.inOut(prog(t, T(m.at) ?? 0, m.dur ?? 1.2)));
+            const [bx, by] = P.beam, L = A.def.arm, r = td * Math.PI / 180, ddx = L * (1 - Math.cos(r)), ddy = L * Math.sin(r);
+            A.parts.beam.setAttribute('transform', `rotate(${td.toFixed(3)} ${bx} ${by})`);
+            if (A.parts.panL) A.parts.panL.setAttribute('transform', `translate(${ddx.toFixed(2)} ${(-ddy).toFixed(2)})`);
+            if (A.parts.panR) A.parts.panR.setAttribute('transform', `translate(${(-ddx).toFixed(2)} ${ddy.toFixed(2)})`);
+          }
           if (A.def.tower && A.parts.frame) {
             let ld = 0, gk = 1;
             for (const m of list(a.lean)) ld = lerp(ld, m.deg ?? 0, ease.inOut(prog(t, T(m.at) ?? 0, m.dur ?? 1.5)));
