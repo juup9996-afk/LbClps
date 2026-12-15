@@ -1,0 +1,786 @@
+{
+  "id": "2026-12-15-2c",
+  "date": "2026-12-15",
+  "slot": 2,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Der Mistelzweig ist ein Schmarotzer – er zapft Bäumen das Wasser ab",
+    "en": "Mistletoe is a parasite – it taps trees for their water"
+  },
+  "category": {
+    "de": "Natur",
+    "en": "Nature"
+  },
+  "summary": {
+    "de": "Misteln sind Halbschmarotzer: Mit einem Senker zapfen sie das Wasser des Baums an, Vögel verbreiten die klebrigen Samen – und trotzdem sind sie gut für den Wald (Australien-Experiment: ohne Misteln ≈ 1/5 weniger Vogelarten).",
+    "en": "Mistletoe is a half-parasite that taps a tree's water with a sinker; birds spread its sticky seeds – yet it is good for the forest (removal experiment in Australia: about a fifth fewer bird species)."
+  },
+  "sources": [
+    {
+      "title": "Smithsonian – Five things you didn't know about mistletoe",
+      "url": "https://www.smithsonianmag.com/blogs/national-museum-of-natural-history/2021/12/21/five-things-you-didnt-know-about-mistletoe/"
+    },
+    {
+      "title": "USDA Forest Service – Mistletoe physiology (Treesearch)",
+      "url": "https://research.fs.usda.gov/treesearch/34006"
+    },
+    {
+      "title": "Australian National Botanic Gardens – Mistletoe dispersal by birds",
+      "url": "https://anbg.gov.au/mistletoe/dispersal-germination.html"
+    },
+    {
+      "title": "Watson & Herring 2012 – Mistletoe as a keystone resource (Proc. R. Soc. B)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3415901"
+    },
+    {
+      "title": "NPR – Birds hang around mistletoe for more than a kiss",
+      "url": "https://www.npr.org/2012/12/27/168147882/birds-hang-around-mistletoe-for-more-than-a-kiss"
+    },
+    {
+      "title": "NPR – From bird droppings to holiday kisses (name)",
+      "url": "https://npr.org/2025/12/17/nx-s1-5641015/mistletoe-dung-manure-etymology"
+    }
+  ],
+  "coverAt": 2.2,
+  "post": {
+    "en": {
+      "title": "Mistletoe is a parasite",
+      "caption": "The mistletoe we kiss under is a parasite that drinks from trees 🌿💋 Would you still kiss under it?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#mistletoe",
+        "#nature",
+        "#christmas",
+        "#learnontiktok"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "Mistletoe is a *parasite*"
+      },
+      "groundLine": false,
+      "land": "snow",
+      "actors": [
+        {
+          "actor": "tree",
+          "variant": "bare",
+          "x": 0.5,
+          "scale": 1.05,
+          "shadow": false,
+          "z": 2
+        },
+        {
+          "actor": "mistletoe",
+          "x": 0.4055,
+          "y": 0.4192,
+          "scale": 0.62,
+          "enter": 0.1,
+          "z": 4,
+          "motion": "pulse"
+        },
+        {
+          "actor": "mistletoe",
+          "x": 0.5966,
+          "y": 0.4137,
+          "scale": 0.5,
+          "enter": 0.3,
+          "z": 4
+        },
+        {
+          "actor": "mistletoe",
+          "x": 0.5063,
+          "y": 0.2921,
+          "scale": 0.42,
+          "enter": 0.5,
+          "z": 4
+        },
+        {
+          "actor": "person",
+          "variant": "a",
+          "x": 0.4,
+          "scale": 0.56,
+          "z": 5
+        },
+        {
+          "actor": "person",
+          "variant": "c",
+          "x": 0.6,
+          "scale": 0.56,
+          "face": "left",
+          "z": 5
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.17,
+          "y": 0.41,
+          "text": {
+            "en": "mistletoe"
+          },
+          "at": 1.3
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "visual": "snowflake",
+          "x": 0.05,
+          "y": 0.0,
+          "spread": 900,
+          "every": 0.22,
+          "life": 3.2,
+          "fall": true,
+          "rise": -760,
+          "size": 0.38,
+          "at": 0
+        },
+        {
+          "type": "hearts",
+          "x": 0.47,
+          "y": 0.6,
+          "at": 1.2,
+          "every": 0.55,
+          "spread": 60,
+          "rise": 170,
+          "size": 0.55
+        }
+      ],
+      "minDuration": 4.0,
+      "say": {
+        "en": "Did you know that the mistletoe people kiss under at Christmas is a parasite?"
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "It drinks from the *tree*"
+      },
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "branch",
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 1.0,
+          "shadow": false,
+          "sink": {
+            "at": 0.4,
+            "dur": 1.6
+          },
+          "flow": {
+            "at": {
+              "sentence": 1,
+              "plus": 0.2
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.8,
+          "y": 0.2,
+          "text": {
+            "en": "mistletoe"
+          },
+          "at": 0.3
+        },
+        {
+          "x": 0.5,
+          "y": 0.87,
+          "text": {
+            "en": "sinker"
+          },
+          "at": 1.4
+        },
+        {
+          "x": 0.17,
+          "y": 0.87,
+          "text": {
+            "en": "water pipes"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.6
+          }
+        }
+      ],
+      "minDuration": 5.0,
+      "say": {
+        "en": "It has no roots in the soil. Instead, it pushes a sinker into a branch and drinks the tree's water."
+      }
+    },
+    {
+      "type": "split",
+      "left": {
+        "visual": "sun",
+        "title": {
+          "en": "Sugar"
+        },
+        "sub": {
+          "en": "makes its own"
+        }
+      },
+      "right": {
+        "visual": "droplet",
+        "title": {
+          "en": "Water"
+        },
+        "sub": {
+          "en": "taken from the tree"
+        }
+      },
+      "say": {
+        "en": "Its green leaves still make sugar from sunlight – so it's only a half-parasite."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Birds love the *berries*"
+      },
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "mistletoe",
+          "x": 0.37,
+          "y": 0.47,
+          "scale": 1.6,
+          "enter": 0.1
+        },
+        {
+          "actor": "bird",
+          "variant": "teal",
+          "x": 1.18,
+          "y": 0.53,
+          "scale": 0.9,
+          "face": "left",
+          "motion": "float",
+          "shadow": false,
+          "flapSpeed": 10,
+          "moves": [
+            {
+              "at": 0.3,
+              "x": 0.75,
+              "y": 0.53,
+              "dur": 1.4,
+              "walk": false
+            }
+          ],
+          "z": 5
+        },
+        {
+          "actor": "berry",
+          "x": 0.54,
+          "y": 0.46,
+          "scale": 1.1,
+          "enter": {
+            "sentence": 1,
+            "plus": 0.2
+          },
+          "z": 6,
+          "moves": [
+            {
+              "at": {
+                "sentence": 1,
+                "plus": 0.8
+              },
+              "x": 0.655,
+              "y": 0.415,
+              "dur": 0.6
+            }
+          ],
+          "exit": {
+            "sentence": 1,
+            "plus": 1.6
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.37,
+          "y": 0.86,
+          "text": {
+            "en": "white berries"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.0
+          }
+        }
+      ],
+      "minDuration": 4.6,
+      "say": {
+        "en": "But how does it get up into the tree? Birds love its white berries."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Super-sticky *seeds*"
+      },
+      "groundLine": false,
+      "land": "snow",
+      "actors": [
+        {
+          "actor": "tree",
+          "variant": "bare",
+          "x": 0.5,
+          "scale": 1.0,
+          "shadow": false,
+          "z": 2
+        },
+        {
+          "actor": "mistletoe",
+          "x": 0.41,
+          "y": 0.4421,
+          "scale": 0.6,
+          "z": 4
+        },
+        {
+          "actor": "bird",
+          "variant": "teal",
+          "x": -0.15,
+          "y": 0.18,
+          "scale": 0.8,
+          "motion": "float",
+          "shadow": false,
+          "z": 6,
+          "moves": [
+            {
+              "at": 0.2,
+              "x": 0.685,
+              "y": 0.2566,
+              "dur": 1.5,
+              "walk": false
+            },
+            {
+              "at": {
+                "sentence": 1,
+                "plus": 1.0
+              },
+              "x": 1.2,
+              "y": 0.08,
+              "dur": 1.6,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "berry",
+          "variant": "seed",
+          "x": 0.655,
+          "y": 0.2666,
+          "scale": 1.4,
+          "enter": 1.2,
+          "z": 7,
+          "moves": [
+            {
+              "at": {
+                "sentence": 1,
+                "plus": 0.3
+              },
+              "y": 0.3716,
+              "dur": 0.6
+            }
+          ],
+          "exit": {
+            "sentence": 1,
+            "plus": 1.5
+          }
+        },
+        {
+          "actor": "mistletoe",
+          "x": 0.65,
+          "y": 0.3816,
+          "scale": 0.12,
+          "enter": {
+            "sentence": 1,
+            "plus": 1.3
+          },
+          "z": 4,
+          "moves": [
+            {
+              "at": {
+                "sentence": 1,
+                "plus": 1.6
+              },
+              "scale": 3.2,
+              "dur": 1.6
+            }
+          ]
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.84,
+          "y": 0.58,
+          "text": {
+            "en": "sticky glue"
+          },
+          "at": 1.5,
+          "until": {
+            "sentence": 1,
+            "plus": 1.4
+          }
+        },
+        {
+          "x": 0.84,
+          "y": 0.58,
+          "text": {
+            "en": "new mistletoe"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 2.2
+          }
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "visual": "snowflake",
+          "x": 0.05,
+          "y": 0.0,
+          "spread": 900,
+          "every": 0.3,
+          "life": 3.2,
+          "fall": true,
+          "rise": -760,
+          "size": 0.38,
+          "at": 0
+        }
+      ],
+      "minDuration": 5.6,
+      "say": {
+        "en": "The seeds are wrapped in super-sticky glue. Birds drop them on other branches – and there they stick."
+      }
+    },
+    {
+      "type": "text",
+      "visual": "emoji:💩",
+      "text": {
+        "en": "“*Dung* on a twig”?"
+      },
+      "sub": {
+        "en": "one theory for the Old English name “mistiltān”"
+      },
+      "say": {
+        "en": "Its old name may even mean {‘dung on a twig’|dung on a twig}."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "But it *helps* the forest"
+      },
+      "groundLine": false,
+      "land": "snow",
+      "actors": [
+        {
+          "actor": "tree",
+          "variant": "bare",
+          "x": 0.5,
+          "scale": 1.05,
+          "shadow": false,
+          "z": 2
+        },
+        {
+          "actor": "mistletoe",
+          "x": 0.4055,
+          "y": 0.4192,
+          "scale": 0.62,
+          "enter": 0.1,
+          "z": 4
+        },
+        {
+          "actor": "mistletoe",
+          "x": 0.5966,
+          "y": 0.4137,
+          "scale": 0.5,
+          "enter": 0.2,
+          "z": 4
+        },
+        {
+          "actor": "mistletoe",
+          "x": 0.5063,
+          "y": 0.2921,
+          "scale": 0.42,
+          "enter": 0.3,
+          "z": 4
+        },
+        {
+          "actor": "bird",
+          "variant": "blue",
+          "x": -0.15,
+          "y": 0.36,
+          "scale": 0.6,
+          "motion": "float",
+          "shadow": false,
+          "z": 6,
+          "moves": [
+            {
+              "at": 0.3,
+              "x": 0.2,
+              "y": 0.36,
+              "dur": 1.4,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "bird",
+          "variant": "red",
+          "x": 1.15,
+          "y": 0.3,
+          "scale": 0.55,
+          "face": "left",
+          "motion": "float",
+          "shadow": false,
+          "z": 6,
+          "moves": [
+            {
+              "at": 0.7,
+              "x": 0.82,
+              "y": 0.3,
+              "dur": 1.4,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "bird",
+          "variant": "teal",
+          "x": -0.15,
+          "y": 0.62,
+          "scale": 0.5,
+          "motion": "float",
+          "shadow": false,
+          "z": 6,
+          "moves": [
+            {
+              "at": 1.1,
+              "x": 0.14,
+              "y": 0.66,
+              "dur": 1.4,
+              "walk": false
+            }
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "type": "hearts",
+          "x": 0.5,
+          "y": 0.45,
+          "at": 1.4,
+          "every": 0.6,
+          "spread": 200,
+          "rise": 160,
+          "size": 0.45
+        }
+      ],
+      "minDuration": 4.4,
+      "say": {
+        "en": "But here's the twist: this freeloader is good for the forest."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Test: remove *all mistletoe*"
+      },
+      "groundLine": false,
+      "land": "snow",
+      "actors": [
+        {
+          "actor": "tree",
+          "variant": "bare",
+          "x": 0.56,
+          "scale": 1.05,
+          "shadow": false,
+          "z": 2
+        },
+        {
+          "actor": "mistletoe",
+          "x": 0.4655,
+          "y": 0.4192,
+          "scale": 0.62,
+          "enter": 0,
+          "z": 4,
+          "exit": {
+            "sentence": 0,
+            "plus": 1.0
+          }
+        },
+        {
+          "actor": "mistletoe",
+          "x": 0.6566,
+          "y": 0.4137,
+          "scale": 0.5,
+          "enter": 0,
+          "z": 4,
+          "exit": {
+            "sentence": 0,
+            "plus": 1.4
+          }
+        },
+        {
+          "actor": "mistletoe",
+          "x": 0.5663,
+          "y": 0.2921,
+          "scale": 0.42,
+          "enter": 0,
+          "z": 4,
+          "exit": {
+            "sentence": 0,
+            "plus": 1.8
+          }
+        },
+        {
+          "actor": "person",
+          "variant": "b",
+          "x": 0.15,
+          "scale": 0.58,
+          "point": {
+            "at": 0.5,
+            "side": "right",
+            "dur": 2.5
+          },
+          "z": 5
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.18,
+          "y": 0.2,
+          "text": {
+            "en": "Australia"
+          },
+          "at": 0.4
+        }
+      ],
+      "minDuration": 3.8,
+      "say": {
+        "en": "Scientists in Australia removed all mistletoe from woodlands."
+      }
+    },
+    {
+      "type": "icons",
+      "visual": "bird",
+      "count": 5,
+      "cols": 5,
+      "steps": [
+        {
+          "highlight": [
+            4
+          ],
+          "label": {
+            "en": "≈ 1 in 5 bird species gone"
+          },
+          "sentence": 0
+        }
+      ],
+      "say": {
+        "en": "Three years later, about a fifth of the bird species were gone."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Its leaves feed the *forest*"
+      },
+      "groundLine": true,
+      "actors": [
+        {
+          "actor": "mistletoe",
+          "x": 0.5,
+          "y": 0.24,
+          "scale": 1.0,
+          "enter": 0.1
+        },
+        {
+          "visual": "bug",
+          "size": 70,
+          "x": 0.3,
+          "y": 0.85,
+          "enter": 0.9,
+          "motion": "hop"
+        },
+        {
+          "visual": "bug",
+          "size": 60,
+          "x": 0.44,
+          "y": 0.86,
+          "enter": 1.2,
+          "motion": "hop",
+          "phase": 1.3
+        },
+        {
+          "actor": "bird",
+          "variant": "blue",
+          "x": 1.15,
+          "scale": 0.65,
+          "face": "left",
+          "flap": 0,
+          "moves": [
+            {
+              "at": 1.4,
+              "x": 0.76,
+              "dur": 1.2
+            }
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "visual": "leaf",
+          "x": 0.4,
+          "y": 0.32,
+          "spread": 200,
+          "every": 0.35,
+          "life": 2.6,
+          "fall": true,
+          "rise": -400,
+          "size": 0.55,
+          "at": 0.3
+        }
+      ],
+      "minDuration": 4.6,
+      "say": {
+        "en": "Its falling leaves feed the insects on the ground – and many birds eat those insects."
+      }
+    },
+    {
+      "type": "text",
+      "visual": "trees",
+      "text": {
+        "en": "Bad for one branch – *good for the forest*"
+      },
+      "say": {
+        "en": "Bad news for one branch – good news for the whole forest."
+      }
+    },
+    {
+      "type": "outro",
+      "title": {
+        "en": "Would you still kiss *under it*?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "visual": "heart",
+      "say": {
+        "en": "Would you still kiss under it? Follow for new facts every day."
+      }
+    }
+  ]
+}

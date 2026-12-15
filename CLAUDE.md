@@ -308,6 +308,13 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   `tiltFrom` = Startwinkel; die Schalen hängen immer waagerecht. Das Gewogene sind eigene Figuren auf den Schalen, die mit `moves`
   (gleiches `at`/`dur` wie `tilt`) mitfahren: Schalenoberfläche = 170·scale px über `ground`, Schalen-Mitte = x ± 270·scale px,
   ein Ende hebt/senkt sich um 270·scale·sin(deg) px – Beispiel `content/2026-12-14-1` (Zuckerwürfel ↔ Berg, Sonne ↔ Neutronenstern).
+  `tree` Variante `bare` (Winterbaum ohne Laub, 520 × 600) + `mistletoe` (Mistelkugel mit weißen Beeren, 240 × 240, Mitte-Anker):
+  Astgabeln des Winterbaums in SVG-Koordinaten (Fuß-Mitte = 260/600): A 170/252, B 352/248, C 264/210, D 122/220, E 410/206, F 266/160 –
+  Bühnen-Position bei Baum `x`, `scale` s: x·1000 + (fx − 260)·s px bzw. Boden − (600 − fy)·s px. `berry` (weiße Beere, 60 × 60, Mitte-Anker;
+  `seed` = klebriger Samen mit goldenen Leimfäden, mit `moves` fallen lassen). `branch` (aufgeschnittener Ast mit Mistel, 860 × 440,
+  Mitte-Anker: Rinde, Holz mit 3 Wasserleitungen; **`sink: {at, dur}`** = Senker wächst ins Holz, **`flow: {at, until?, speed?}`** =
+  Wassertropfen laufen durch die Leitungen und den Senker hoch in die Mistel) – Beispiel `content/2026-12-15-2c`.
+  `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),
   `scale`, `face: "left"`, `from: "left"|"right"` + `enter` + `walk` (Sekunden) = läuft herein,

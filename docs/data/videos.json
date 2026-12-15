@@ -2177,7 +2177,73 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-15-2c",
+      "date": "2026-12-15",
+      "slot": 2,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-15T14:28:23+00:00",
+      "topic": {
+        "de": "Der Mistelzweig ist ein Schmarotzer – er zapft Bäumen das Wasser ab",
+        "en": "Mistletoe is a parasite – it taps trees for their water"
+      },
+      "category": {
+        "de": "Natur",
+        "en": "Nature"
+      },
+      "summary": {
+        "de": "Misteln sind Halbschmarotzer: Mit einem Senker zapfen sie das Wasser des Baums an, Vögel verbreiten die klebrigen Samen – und trotzdem sind sie gut für den Wald (Australien-Experiment: ohne Misteln ≈ 1/5 weniger Vogelarten).",
+        "en": "Mistletoe is a half-parasite that taps a tree's water with a sinker; birds spread its sticky seeds – yet it is good for the forest (removal experiment in Australia: about a fifth fewer bird species)."
+      },
+      "sources": [
+        {
+          "title": "Smithsonian – Five things you didn't know about mistletoe",
+          "url": "https://www.smithsonianmag.com/blogs/national-museum-of-natural-history/2021/12/21/five-things-you-didnt-know-about-mistletoe/"
+        },
+        {
+          "title": "USDA Forest Service – Mistletoe physiology (Treesearch)",
+          "url": "https://research.fs.usda.gov/treesearch/34006"
+        },
+        {
+          "title": "Australian National Botanic Gardens – Mistletoe dispersal by birds",
+          "url": "https://anbg.gov.au/mistletoe/dispersal-germination.html"
+        },
+        {
+          "title": "Watson & Herring 2012 – Mistletoe as a keystone resource (Proc. R. Soc. B)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3415901"
+        },
+        {
+          "title": "NPR – Birds hang around mistletoe for more than a kiss",
+          "url": "https://www.npr.org/2012/12/27/168147882/birds-hang-around-mistletoe-for-more-than-a-kiss"
+        },
+        {
+          "title": "NPR – From bird droppings to holiday kisses (name)",
+          "url": "https://npr.org/2025/12/17/nx-s1-5641015/mistletoe-dung-manure-etymology"
+        }
+      ],
+      "coverMs": 2200,
+      "script": "content/2026-12-15-2c/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-15-2c/en.mp4",
+          "cover": "media/2026-12-15-2c/cover-en.jpg",
+          "duration": 66.276,
+          "sizeBytes": 7074707,
+          "title": "Mistletoe is a parasite",
+          "caption": "The mistletoe we kiss under is a parasite that drinks from trees 🌿💋 Would you still kiss under it?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#mistletoe",
+            "#nature",
+            "#christmas",
+            "#learnontiktok"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-15T05:55:12+00:00"
+  "updatedAt": "2026-12-15T14:28:23+00:00"
 }

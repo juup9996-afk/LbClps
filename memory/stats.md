@@ -4,7 +4,7 @@ Pflegt die Tagesroutine (Schritt 2b) aus `app-state:stats.json`. Nur Videos verg
 
 ## Top / Flop
 
-Stand `stats.at` 2026-12-14T15:32Z. Alter in Klammern; „Aufrufe 7 T“ ab 16.12. aus `history`.
+Stand `stats.at` 2026-12-15T07:10Z. Alter in Klammern; „Aufrufe 7 T“ ab 16.12. aus `history`.
 
 | Video | Thema | Kategorie | Länge | Gepostet (Berlin) | Aufrufe (Alter) | Like-Rate | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -24,13 +24,19 @@ Stand `stats.at` 2026-12-14T15:32Z. Alter in Klammern; „Aufrufe 7 T“ ab 16.1
 | 2026-12-11-2 | Nerven schneller als ein Rennwagen | Körper | kurz | 11.12. 18:07 | 61 (53 h) | 3,3 % | Bühne |
 | 2026-12-10-2b | Everest wächst | Erde | lang | 13.12. 11:46 | 84 (29 h) | 9,5 % | Bühne (Platten), DYK, mittags |
 
-Noch nicht vergleichbar (< 48 h): Hai-Revision (12.12-1-r2), 13.12. **23:43** Berlin (erstes Spät-Posting): 82 / 9,8 % nach 17 h
-(seit dem ersten Abruf unverändert). Everest steht in der Tabelle, obwohl erst 29 h alt – seine Zahl hat sich seit 19 h nicht bewegt. Pinguin (11.12-1b) liegt noch im Posteingang.
+Noch nicht vergleichbar (< 48 h): Hai-Revision (12.12-1-r2), 13.12. **23:43** Berlin: 82 / **11,0 %** (9 Likes) nach 32 h – Aufrufe seit dem
+ersten Abruf unverändert. Pinguin (11.12-1b), 14.12. **23:13** Berlin (zweites Spät-Posting): 67 / 3,0 % nach 9 h.
+Everest steht in der Tabelle, obwohl erst 44 h alt – seine Zahl hat sich seit 2 Tagen nicht bewegt.
 Gepostet-Zeit = wann der Besitzer den
 Entwurf im Posteingang fertigstellt (Upload „inbox“), nicht die Upload-Zeit.
 Ausgeschlossen: Oktopus + Venus (05.12.) – privat gepostet, 0–1 Aufrufe.
 
 ## Beobachtungen
+
+- (15.12.2026, abends) `stats.at` 15.12. 07:10Z. Pinguin (zweites Spät-Posting, 23:13) nach 9 h bei 67 Aufrufen →
+  **12 Videos in Folge im 60–85-Band**, auch spät abends. Einzige Bewegung sonst: Hai +1 Like (11,0 %). Konto: 1 Follower.
+  Neues Video (Mistel, Wunsch) lang, DYK-Hook, saisonal (Weihnachten) + Alltagsding mit Überraschung („Parasit“),
+  5 Bühnen mit neuen Figuren (Winterbaum, Mistel, Ast-Querschnitt mit Wasserfluss, Beere/Samen).
 
 - (15.12.2026, morgens) `stats.at` 14.12. 15:32Z: keine Zahl hat sich bewegt (Everest 84, Hai 82). Muster unverändert,
   nichts Neues für den Reiter „Analyse“. Neues Video (Neutronenstern-Zuckerwürfel) kurz, Weltall, Riesenzahl im Einstieg

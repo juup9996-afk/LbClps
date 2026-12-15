@@ -480,6 +480,7 @@ window.ACTORS = (() => {
      branches, no leaves), `leafy` = a modern round tree. The crown (part head) sways gently. Grow it with
      `scale` small + `moves: [{at, scale}]` (it stands on its base). ---------- */
   function tree(variant) {
+    if (variant === 'bare') return bareTree();
     const fern = variant !== 'leafy';
     let crown = '';
     if (fern) {
@@ -507,6 +508,97 @@ window.ACTORS = (() => {
       w: 240, h: 420,
       pivots: { head: [120, 116] },
       svg: `<svg viewBox="0 0 240 420" width="240" height="420" overflow="visible">${trunk}<g data-part="head">${crown}</g></svg>`,
+    };
+  }
+
+  /* ---------- bare tree (tree variant `bare`): winter tree without leaves, 520 × 600, stands on its base. Forks for
+     mistletoe balls (SVG coords, base centre = 260/600): A 170/252, B 352/248, C 264/210, D 122/220, E 410/206, F 266/160.
+     Stage position of a fork with tree at x, scale s: x·1000 + (fx − 260)·s px, ground − (600 − fy)·s px. ---------- */
+  function bareTree() {
+    const big = ['M252 350 C 226 300, 190 262, 120 218', 'M268 350 C 296 296, 342 256, 410 206', 'M260 345 C 258 280, 262 200, 268 110'];
+    const mid = ['M170 252 C 150 210, 132 170, 120 120', 'M122 220 C 96 206, 70 200, 36 196', 'M352 248 C 368 210, 380 170, 384 112',
+      'M410 206 C 440 190, 466 186, 494 178', 'M264 210 C 240 180, 214 150, 196 104', 'M266 160 C 290 128, 316 100, 340 64'];
+    const twig = ['M120 120 L 104 84', 'M120 120 L 140 86', 'M36 196 L 14 178', 'M384 112 L 372 76', 'M384 112 L 410 84', 'M494 178 L 512 156',
+      'M196 104 L 184 70', 'M340 64 L 336 34', 'M340 64 L 366 48', 'M268 110 L 262 60', 'M268 110 L 286 70', 'M120 218 L 100 246', 'M410 206 L 432 236'];
+    const set = [[big, 22], [mid, 13], [twig, 6]];
+    const line = (d, w, c) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+    const outl = set.map(([ds, w]) => ds.map(d => line(d, w + 9, O)).join('')).join('');
+    const fill = set.map(([ds, w]) => ds.map(d => line(d, w, '#6f5a48')).join('')).join('');
+    return {
+      w: 520, h: 600, pivots: {},
+      svg: `<svg viewBox="0 0 520 600" width="520" height="600" overflow="visible">${outl}
+        <path d="M222 600 C 234 520, 240 430, 244 340 L 276 340 C 280 430, 286 520, 298 600 Z" fill="#6f5a48" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+        ${fill}<path d="M252 420 L 262 432 M254 500 L 266 514" stroke="${O}" stroke-width="3" opacity=".35" stroke-linecap="round"/></svg>`,
+    };
+  }
+
+  /* ---------- mistletoe: evergreen ball of forked twigs with paired leaves and white berries, 240 × 240, anchor centre.
+     Put it on a fork of tree `bare` (see there). Parts: body (breathes), berries. ---------- */
+  function mistletoe() {
+    const cx = 120, cy = 120, f = v => v.toFixed(1);
+    const at = (a, r, x, y) => [x + Math.cos(a) * r, y + Math.sin(a) * r];
+    let stems = '', leaves = '', berries = '';
+    for (let k = 0; k < 9; k++) {
+      const a = (k * 40 + (k % 2 ? 12 : -6)) * Math.PI / 180, [fx, fy] = at(a, 40, cx, cy);
+      stems += `M${cx} ${cy} L${f(fx)} ${f(fy)} `;
+      for (const sg of [-0.45, 0.45]) {
+        const b = a + sg, [tx, ty] = at(b, 30, fx, fy);
+        stems += `M${f(fx)} ${f(fy)} L${f(tx)} ${f(ty)} `;
+        for (const l of [-0.5, 0.5]) {
+          const c = b + l, [lx, ly] = at(c, 18, tx, ty);
+          leaves += `<ellipse cx="${f(lx)}" cy="${f(ly)}" rx="19" ry="8" transform="rotate(${f(c * 180 / Math.PI)} ${f(lx)} ${f(ly)})" fill="${(k + (l > 0)) % 2 ? '#3cc0a8' : '#2a9c88'}" stroke="${O}" stroke-width="4"/>`;
+        }
+      }
+      for (const j of [-1, 1]) { const [bx, by] = at(a + j * 0.9, 8, fx, fy); berries += `<circle cx="${f(bx)}" cy="${f(by)}" r="7.5" fill="#f4f8ff" stroke="${O}" stroke-width="3"/>`; }
+    }
+    return {
+      w: 240, h: 240, anchor: 'center', pivots: { body: [120, 120] },
+      svg: `<svg viewBox="0 0 240 240" width="240" height="240" overflow="visible"><g data-part="body">
+        <path d="${stems}" fill="none" stroke="${O}" stroke-width="9" stroke-linecap="round"/><path d="${stems}" fill="none" stroke="#8fdcae" stroke-width="4" stroke-linecap="round"/>
+        ${leaves}<g data-part="berries">${berries}</g></g></svg>`,
+    };
+  }
+
+  /* ---------- berry: white mistletoe berry (60 × 60, anchor centre); variant `seed` = sticky seed with golden glue threads
+     (viscin). Let it fall from a bird's beak onto a branch with `moves`. ---------- */
+  function berry(variant) {
+    const seed = variant === 'seed';
+    return {
+      w: 60, h: 60, anchor: 'center', pivots: {},
+      svg: `<svg viewBox="0 0 60 60" width="60" height="60" overflow="visible">
+        ${seed ? '<path d="M14 36 C 6 44, 8 52, 3 60 M46 36 C 54 44, 51 52, 57 60 M30 50 C 31 55, 28 58, 30 64" fill="none" stroke="#ffd76a" stroke-width="3.5" opacity=".9" stroke-linecap="round"/>' : ''}
+        <circle cx="30" cy="30" r="20" fill="${seed ? '#e9f7d4' : '#f4f8ff'}" stroke="${O}" stroke-width="4"/>
+        <ellipse cx="23" cy="22" rx="6" ry="4" fill="#fff" opacity=".9"/>
+        ${seed ? `<ellipse cx="31" cy="32" rx="9" ry="6" fill="#3cc0a8" stroke="${O}" stroke-width="2.5"/>` : `<circle cx="37" cy="37" r="2.6" fill="${O}" opacity=".6"/>`}</svg>`,
+    };
+  }
+
+  /* ---------- branch: cut-open branch with mistletoe on top, 860 × 440, anchor centre. Bark outside, wood with 3 water
+     pipes (xylem, y 250/292/334). Parts: sinker (the mistletoe's root wedge, grows down with `sink: {at, dur}`),
+     flow (water drops run along the pipes and up through the sinker into the plant with `flow: {at, until?, speed?}`),
+     plant (mistletoe sprig above the bark, x 430, y 60–196). ---------- */
+  function branch() {
+    const pipes = [250, 292, 334];
+    const tips = [[392, 84, -128], [470, 82, -52], [384, 140, -165], [478, 132, -15], [430, 108, -90]];
+    let leaves = '';
+    for (const [x, y, d] of tips) for (const o of [-28, 28]) {
+      const c = (d + o) * Math.PI / 180, lx = x + Math.cos(c) * 22, ly = y + Math.sin(c) * 22;
+      leaves += `<ellipse cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" rx="24" ry="10" transform="rotate(${d + o} ${lx.toFixed(1)} ${ly.toFixed(1)})" fill="${o > 0 ? '#3cc0a8' : '#2a9c88'}" stroke="${O}" stroke-width="4"/>`;
+    }
+    const stem = 'M430 196 L430 108 M430 132 L392 84 M430 132 L470 82 M430 164 L384 140 M430 158 L478 132';
+    const berries = [[419, 124], [441, 124], [430, 116], [421, 156], [439, 152]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="#f4f8ff" stroke="${O}" stroke-width="3"/>`).join('');
+    const drop = 'fill="none" stroke="#8fd3ff" stroke-width="9" stroke-linecap="round" stroke-dasharray="10 34"';
+    return {
+      w: 860, h: 440, anchor: 'center', pivots: { sinker: [430, 196], plant: [430, 196] },
+      svg: `<svg viewBox="0 0 860 440" width="860" height="440" overflow="visible">
+        <rect x="20" y="190" width="820" height="200" rx="34" fill="#6f5a48" stroke="${O}" stroke-width="6"/>
+        <path d="M70 204 q 40 -6 80 0 M220 378 q 50 6 100 0 M600 205 q 50 -6 90 0 M700 377 q 40 6 80 0" stroke="${O}" stroke-width="3" opacity=".35" fill="none"/>
+        <rect x="48" y="222" width="764" height="140" rx="14" fill="#b98a5e" stroke="${O}" stroke-width="4"/>
+        ${pipes.map(y => `<rect x="56" y="${y - 12}" width="748" height="24" rx="12" fill="#244a80" stroke="${O}" stroke-width="3"/>`).join('')}
+        <g data-part="sinker"><path d="M394 192 L 466 192 L 452 328 Q 430 356 408 328 Z" fill="#3cc0a8" stroke="${O}" stroke-width="5" stroke-linejoin="round"/></g>
+        <g data-part="plant"><path d="${stem}" fill="none" stroke="${O}" stroke-width="13" stroke-linecap="round"/><path d="${stem}" fill="none" stroke="#8fdcae" stroke-width="6" stroke-linecap="round"/>${leaves}${berries}</g>
+        <g data-part="flow" style="opacity:0">${pipes.map(y => `<path d="M60 ${y} H 800" ${drop}/>`).join('')}<path d="M430 336 V 112" ${drop}/></g>
+      </svg>`,
     };
   }
 
@@ -1051,5 +1143,5 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance };
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch };
 })();

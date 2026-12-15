@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T05:55:24Z",
+  "updatedAt": "2026-12-15T15:30:00Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -643,12 +643,19 @@
         "de": "Der Mistelzweig ist ein Schmarotzer – er zapft Bäumen das Wasser ab",
         "en": "Mistletoe is a parasite – it taps trees for their water"
       },
-      "facts": "Misteln sind Halbschmarotzer: grüne Blätter (eigene Photosynthese), aber Wasser und Mineralien zapfen sie mit einem Senker (Haustorium) aus dem Holz des Wirtsbaums; Samen verbreiten Vögel (Misteldrossel)",
-      "visualIdea": "Bühne: Baum mit Mistelkugel, Wassertropfen fließen vom Ast in die Mistel; Vogel bringt Samen",
-      "sources": [],
-      "status": "planned",
+      "facts": "Misteln sind Halbschmarotzer: grüne Blätter (eigene Photosynthese), Wasser und Mineralien zapfen sie mit einem Senker aus den Wasserleitungen des Asts; Vögel verbreiten die klebrigen Samen (Viscin); Name evtl. „Mist am Zweig“ (Theorie); Experiment in Australien (Watson & Herring 2012): ohne Misteln nach 3 Jahren ≈ 21 % weniger Vogelarten – das Laub düngt den Waldboden",
+      "visualIdea": "Winterbaum mit Mistelkugeln + Paar darunter, aufgeschnittener Ast mit Senker und Wasserfluss, Vogel frisst Beere, klebriger Samen fällt auf einen Ast und wächst, Misteln verschwinden (Experiment), Laub fällt auf Insekten",
+      "sources": [
+        "https://www.smithsonianmag.com/blogs/national-museum-of-natural-history/2021/12/21/five-things-you-didnt-know-about-mistletoe/",
+        "https://research.fs.usda.gov/treesearch/34006",
+        "https://anbg.gov.au/mistletoe/dispersal-germination.html",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3415901",
+        "https://www.npr.org/2012/12/27/168147882/birds-hang-around-mistletoe-for-more-than-a-kiss",
+        "https://npr.org/2025/12/17/nx-s1-5641015/mistletoe-dung-manure-etymology"
+      ],
+      "status": "produced",
       "requestAt": "2026-12-09T16:55:58.904Z",
-      "time": "15:30"
+      "time": "15:28"
     },
     {
       "id": "2026-12-14-2",
@@ -906,6 +913,24 @@
       "sources": [],
       "status": "planned",
       "time": "15:30"
+    },
+    {
+      "id": "2026-12-23-1",
+      "date": "2026-12-23",
+      "slot": 1,
+      "category": {
+        "de": "Tiere",
+        "en": "Animals"
+      },
+      "topic": {
+        "de": "Seeotter halten sich beim Schlafen an den Pfoten, damit sie nicht wegtreiben",
+        "en": "Sea otters hold hands while sleeping so they don't drift apart"
+      },
+      "facts": "Seeotter schlafen auf dem Rücken im Wasser; Gruppen („Rafts“) halten sich teils an den Pfoten oder wickeln sich in Seetang, um nicht abzutreiben (bei Produktion mit 2 Quellen prüfen – wie häufig das Pfotenhalten wirklich ist)",
+      "visualIdea": "Bühne mit Wasser: zwei Otter treiben auf dem Rücken, Pfoten greifen ineinander, Strömungspfeile; Seetang-Variante",
+      "sources": [],
+      "status": "planned",
+      "time": "07:00"
     }
   ],
   "ideas": [
@@ -952,8 +977,7 @@
     "Warum ist der Himmel blau? (Rayleigh-Streuung)",
     "Wie viele Bakterien in deinem Körper leben",
     "Die kürzeste Kriegsdauer der Geschichte (Anglo-Sansibar-Krieg, ~38 Min.)",
-    "Ameisen gesamt vs. Menschen gesamt (Biomasse)",
-    "Seeotter halten sich beim Schlafen an den Pfoten, damit sie nicht wegtreiben"
+    "Ameisen gesamt vs. Menschen gesamt (Biomasse)"
   ],
   "trendsAt": "2026-12-06T09:42:52.050Z",
   "ideasDoneAt": "2026-12-09T16:37:38.362Z"

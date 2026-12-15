@@ -545,6 +545,17 @@
           }
           // tower: lean around the base, stretch upwards, warm glow per side, antenna grows – `lean`/`grow` lists, `heat`, `antenna`
           // balance: `tilt: [{at, deg, dur}]` tips the beam (+ = right side down) from `tiltFrom`; pans stay level at the beam ends
+          // flow: `flow: {at, until?, speed?}` = dashes run along every path of part `flow` (water in pipes …); `sink: {at, dur}` = part `sinker` grows down from its pivot
+          if (A.parts.flow) {
+            const fl = a.flow, f0 = fl ? (T(fl.at ?? fl) ?? 0) : 1e9;
+            A.parts.flow.style.opacity = fl ? (clamp(prog(t, f0, 0.5)) * (fl.until != null ? 1 - prog(t, T(fl.until), 0.5) : 1)).toFixed(3) : 0;
+            const off = (-Math.max(0, t - f0) * ((fl && fl.speed) || 90)).toFixed(1);
+            for (const pth of A.parts.flow.querySelectorAll('path')) pth.setAttribute('stroke-dashoffset', off);
+          }
+          if (A.parts.sinker && P.sinker) {
+            const k = a.sink ? ease.out(prog(t, T(a.sink.at ?? a.sink), a.sink.dur || 1.2)) : 1, [sx, sy] = P.sinker;
+            A.parts.sinker.setAttribute('transform', `translate(${sx} ${sy}) scale(1 ${Math.max(0.001, k).toFixed(4)}) translate(${-sx} ${-sy})`);
+          }
           if (A.def.balance && A.parts.beam) {
             let td = a.tiltFrom ?? 0;
             for (const m of list(a.tilt)) td = lerp(td, m.deg ?? 0, ease.inOut(prog(t, T(m.at) ?? 0, m.dur ?? 1.2)));
