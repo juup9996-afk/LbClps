@@ -257,15 +257,34 @@
       },
       "at": "2026-12-14T15:32:17+00:00",
       "publishId": "v_inbox_file~v2.7719182333366437910"
+    },
+    "2026-12-13-1b-r2": {
+      "status": "processing",
+      "lang": "en",
+      "mode": "inbox",
+      "error": null,
+      "auto": true,
+      "slot": "2026-12-15 08:00",
+      "ownTime": null,
+      "post": {
+        "lang": "en",
+        "text": "Goosebumps are a fur trick our bodies never unlearned 🐈❄️ What gives you goosebumps?\n\n#didyouknow #facts #goosebumps #humanbody #science #learnontiktok",
+        "privacy": "PUBLIC_TO_EVERYONE",
+        "mode": "inbox",
+        "coverMs": 2300
+      },
+      "at": "2026-12-15T07:01:58+00:00",
+      "publishId": "v_inbox_file~v2.7719422482298554390"
     }
   },
-  "updatedAt": "2026-12-14T15:32:17+00:00",
+  "updatedAt": "2026-12-15T07:01:58+00:00",
   "slots": {
     "2026-12-06 16:30": "2026-12-08-1-r2",
     "2026-12-09 08:00": "2026-12-09-2",
     "2026-12-13 08:00": "2026-12-12-1",
     "2026-12-13 16:30": "2026-12-12-1-r2",
     "2026-12-14 08:00": "2026-12-12-2-r2",
-    "2026-12-14 16:30": "2026-12-12-2b-r2"
+    "2026-12-14 16:30": "2026-12-12-2b-r2",
+    "2026-12-15 08:00": "2026-12-13-1b-r2"
   }
 }
