@@ -606,6 +606,35 @@
         "text": "Nature's strangest shape trick: wombats poop little cubes 🧊🐾 Which animal fact blows your mind?\n\n#didyouknow #facts #wombat #animals #learnontiktok"
       },
       "queuedAt": "2026-12-15T15:49:31.692Z"
+    },
+    "2026-12-13-2": {
+      "status": "queued",
+      "decidedAt": "2026-12-15T15:49:33.924Z",
+      "updatedAt": "2026-12-15T15:49:33.924Z",
+      "post": {
+        "lang": "en",
+        "description": "Heat, sun and antennas – the Eiffel Tower is never quite the same size ☀️🗼 Which building should we explore next?",
+        "hashtags": [
+          "#didyouknow",
+          "#facts",
+          "#eiffeltower",
+          "#physics",
+          "#learnontiktok"
+        ],
+        "privacy": "PUBLIC_TO_EVERYONE",
+        "allowComments": true,
+        "allowDuet": true,
+        "allowStitch": true,
+        "aigc": true,
+        "disclose": false,
+        "yourBrand": false,
+        "branded": false,
+        "coverMs": 2600,
+        "mode": "inbox",
+        "scheduleAt": "2026-12-16T15:30:00.000Z",
+        "text": "Heat, sun and antennas – the Eiffel Tower is never quite the same size ☀️🗼 Which building should we explore next?\n\n#didyouknow #facts #eiffeltower #physics #learnontiktok"
+      },
+      "queuedAt": "2026-12-15T15:49:33.924Z"
     }
   },
   "settings": {
@@ -716,7 +745,7 @@
       "at": "2026-12-09T16:56:09.477Z"
     }
   ],
-  "updatedAt": "2026-12-15T15:49:31.961Z",
+  "updatedAt": "2026-12-15T15:49:34.212Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
