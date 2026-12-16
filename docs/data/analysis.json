@@ -1,10 +1,17 @@
 {
-  "updatedAt": "2026-12-15T15:00:00Z",
+  "updatedAt": "2026-12-16T06:30:00Z",
   "summary": {
-    "de": "Vorn liegen weiter „Bananen sind Beeren“ (616) und „Schachpartien“ (585). Inzwischen landen 12 Videos in Folge bei 60–85 Aufrufen – egal zu welcher Uhrzeit, auch spät abends (Hai 82, Pinguin 67). Die Inhalte kommen an (Hai jetzt 11 % Likes), es fehlt Reichweite.",
-    "en": "“Bananas are berries” (616) and “chess games” (585) still lead. Twelve videos in a row now land at 60–85 views – at any time of day, late evening included (Shark 82, Penguin 67). The content lands (Shark now at 11% likes); reach is what's missing."
+    "de": "Vorn liegen weiter „Bananen sind Beeren“ (616) und „Schachpartien“ (585). Inzwischen landen 14 Videos in Folge bei 60–85 Aufrufen – egal zu welcher Uhrzeit. Die Inhalte kommen an (Hai 11 % Likes, Perihel 8 %), es fehlt Reichweite.",
+    "en": "“Bananas are berries” (616) and “chess games” (585) still lead. Fourteen videos in a row now land at 60–85 views – at any time of day. The content lands (Shark 11% likes, Perihelion 8%); reach is what's missing."
   },
   "insights": [
+    {
+      "at": "2026-12-16",
+      "text": {
+        "de": "Erste 7-Tage-Werte: Merkur, Hunger Games und Tripelpunkt haben nach einer Woche praktisch genauso viele Aufrufe wie nach dem ersten Tag (höchstens +1). Später kommt nichts mehr dazu – ob ein Video läuft, entscheiden die ersten Stunden und damit die ersten 2 Sekunden. Das heutige Blitz-Video zeigt den Blitz deshalb schon in der ersten Sekunde.",
+        "en": "First 7-day numbers: Mercury, Hunger Games and Triple point have practically the same views after a week as after day one (+1 at most). Nothing comes later – the first hours, and so the first 2 seconds, decide everything. That's why today's lightning video shows the strike in the very first second."
+      }
+    },
     {
       "at": "2026-12-15",
       "text": {
@@ -81,13 +88,6 @@
         "de": "Dein Feedback zeigt: Videos aus reinen Zahlen und Balken wirken langweilig (GTA, BMW). Animierte Szenen mit Figuren und ein starker Vergleich am Anfang kommen besser an.",
         "en": "Your feedback shows: videos made only of numbers and bars feel boring (GTA, BMW). Animated scenes with figures and a strong comparison at the start work better."
       }
-    },
-    {
-      "at": "2026-12-06",
-      "text": {
-        "de": "Einstieg mit „Did you know …?“ ist jetzt Standard (≈ 3 von 4 Videos). Sobald Zahlen da sind, vergleiche ich ihn mit anderen Einstiegen.",
-        "en": "Opening with “Did you know …?” is now the default (≈ 3 of 4 videos). Once numbers arrive I compare it with other openings."
-      }
     }
   ],
   "next": [
@@ -100,8 +100,8 @@
       "en": "Idea for you when finishing drafts in the TikTok inbox: add a currently popular, calm sound at low volume – videos with current sounds often get wider reach."
     },
     {
-      "de": "Abends weiter lange Videos mit Animation (höchste Like-Rate), zügig geschnitten; ab 16.12. Aufrufe nach 2 und 7 Tagen fair vergleichen.",
-      "en": "Keep long animated videos in the evening (highest like rate), cut briskly; from Dec 16 compare views after 2 and 7 days fairly."
+      "de": "Abends weiter lange Videos mit Animation (höchste Like-Rate), zügig geschnitten. Da nur der erste Tag zählt: den stärksten Moment immer in die erste Sekunde.",
+      "en": "Keep long animated videos in the evening (highest like rate), cut briskly. Since only day one counts: always put the strongest moment in the very first second."
     }
   ]
 }

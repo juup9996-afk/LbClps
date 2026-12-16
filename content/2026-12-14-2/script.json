@@ -1,0 +1,318 @@
+{
+  "id": "2026-12-14-2",
+  "date": "2026-12-16",
+  "slot": 1,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Ein Blitz ist heißer als die Sonnenoberfläche",
+    "en": "Lightning is hotter than the Sun's surface"
+  },
+  "category": {
+    "de": "Physik",
+    "en": "Physics"
+  },
+  "summary": {
+    "de": "Ein Blitz heizt die Luft in seinem nur 2–3 cm breiten Kanal auf rund 30.000 °C auf – etwa fünfmal heißer als die Sonnenoberfläche (≈ 5.500 °C). Weil das in einem Sekundenbruchteil passiert, dehnt sich die Luft explosionsartig aus: das ist der Donner.",
+    "en": "A lightning bolt heats the air in its channel – only 2–3 cm wide – to about 30,000 °C, roughly five times hotter than the Sun's surface (≈ 5,500 °C). Because it happens in a split second, the air expands explosively: that's thunder."
+  },
+  "sources": [
+    {
+      "title": "NOAA / National Weather Service – How hot is lightning?",
+      "url": "https://www.weather.gov/safety/lightning-temperature"
+    },
+    {
+      "title": "NOAA SciJinks – What is lightning?",
+      "url": "https://scijinks.gov/lightning/"
+    },
+    {
+      "title": "Met Office – Thunder and lightning",
+      "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/thunder-and-lightning"
+    },
+    {
+      "title": "NOAA / National Weather Service – Thunder",
+      "url": "https://www.weather.gov/safety/lightning-science-thunder"
+    }
+  ],
+  "coverAt": 1.3,
+  "post": {
+    "en": {
+      "title": "Lightning is hotter than the Sun",
+      "caption": "A lightning bolt heats the air to about 30,000 °C – five times hotter than the Sun's surface ⚡☀️ Did you know that?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#lightning",
+        "#science",
+        "#weather",
+        "#learnontiktok"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "Lightning: *5×* hotter than the Sun"
+      },
+      "height": 760,
+      "ground": 0.9,
+      "land": "earth",
+      "actors": [
+        {
+          "actor": "sun",
+          "x": 0.17,
+          "y": 0.2,
+          "scale": 0.48,
+          "motion": "pulse"
+        },
+        {
+          "actor": "storm",
+          "x": 0.64,
+          "scale": 0.78,
+          "shadow": false,
+          "strike": [
+            0.35,
+            1.25,
+            2.6,
+            3.8
+          ]
+        },
+        {
+          "actor": "person",
+          "variant": "a",
+          "x": 0.27,
+          "scale": 0.5,
+          "point": {
+            "at": 1.3,
+            "side": "right"
+          }
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "visual": "droplet",
+          "x": 0.64,
+          "y": 0.26,
+          "spread": 190,
+          "every": 0.12,
+          "life": 1.1,
+          "fall": true,
+          "rise": -520,
+          "size": 0.22,
+          "at": 0
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.17,
+          "y": 0.4,
+          "text": {
+            "en": "≈ 5,500 °C"
+          },
+          "at": 1.6
+        },
+        {
+          "x": 0.88,
+          "y": 0.5,
+          "text": {
+            "en": "≈ 30,000 °C"
+          },
+          "at": 1.0
+        }
+      ],
+      "minDuration": 4.4,
+      "say": {
+        "en": "Did you know that lightning is about five times hotter than the surface of the Sun?"
+      }
+    },
+    {
+      "type": "compare",
+      "title": {
+        "en": "How *hot*?"
+      },
+      "sync": true,
+      "items": [
+        {
+          "label": {
+            "en": "Sun's surface"
+          },
+          "value": 5500,
+          "visual": "sun",
+          "unit": {
+            "en": "°C"
+          }
+        },
+        {
+          "label": {
+            "en": "Lightning"
+          },
+          "value": 30000,
+          "visual": "zap",
+          "unit": {
+            "en": "°C"
+          }
+        }
+      ],
+      "say": {
+        "en": "The Sun's surface is about {5,500|five thousand five hundred} degrees Celsius. Lightning heats the air to about {30,000|thirty thousand}."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Packed into *2–3 cm*"
+      },
+      "height": 760,
+      "ground": 0.9,
+      "land": "earth",
+      "actors": [
+        {
+          "actor": "storm",
+          "x": 0.5,
+          "scale": 0.78,
+          "shadow": false,
+          "strike": [
+            0.3,
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 1.0
+              },
+              "hold": 2.6
+            }
+          ],
+          "boom": false
+        },
+        {
+          "actor": "tree",
+          "variant": "leafy",
+          "x": 0.18,
+          "scale": 0.42
+        },
+        {
+          "actor": "tree",
+          "variant": "leafy",
+          "x": 0.84,
+          "scale": 0.36
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.78,
+          "y": 0.52,
+          "text": {
+            "en": "channel ≈ thumb-wide"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.4
+          }
+        }
+      ],
+      "minDuration": 3.6,
+      "say": {
+        "en": "And all that heat is packed into a channel just two to three centimeters wide."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "The air *explodes*"
+      },
+      "height": 760,
+      "ground": 0.9,
+      "land": "earth",
+      "actors": [
+        {
+          "actor": "storm",
+          "x": 0.64,
+          "scale": 0.78,
+          "shadow": false,
+          "strike": [
+            {
+              "sentence": 0,
+              "plus": 0.3
+            },
+            {
+              "sentence": 0,
+              "plus": 2.4
+            }
+          ]
+        },
+        {
+          "actor": "person",
+          "variant": "b",
+          "x": 0.14,
+          "scale": 0.5,
+          "face": "left",
+          "wave": {
+            "at": {
+              "sentence": 0,
+              "plus": 0.6
+            },
+            "dur": 1.4
+          }
+        },
+        {
+          "actor": "person",
+          "variant": "c",
+          "x": 0.28,
+          "scale": 0.5,
+          "wave": {
+            "at": {
+              "sentence": 0,
+              "plus": 0.7
+            },
+            "dur": 1.4
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.86,
+          "y": 0.2,
+          "text": {
+            "en": "BOOM!"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 0.5
+          }
+        },
+        {
+          "x": 0.21,
+          "y": 0.42,
+          "text": {
+            "en": "= thunder"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.6
+          }
+        }
+      ],
+      "minDuration": 4.0,
+      "say": {
+        "en": "In a split second, the air explodes outward – that's the boom of thunder."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "zap",
+      "title": {
+        "en": "Hotter than the *Sun* – surprised?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "say": {
+        "en": "Did that surprise you? Follow for new facts every day."
+      }
+    }
+  ]
+}

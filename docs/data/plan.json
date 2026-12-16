@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T15:30:00Z",
+  "updatedAt": "2026-12-16T05:57:08Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -661,7 +661,7 @@
       "id": "2026-12-14-2",
       "date": "2026-12-16",
       "slot": 1,
-      "time": "07:00",
+      "time": "06:56",
       "category": {
         "de": "Physik",
         "en": "Physics"
@@ -670,12 +670,15 @@
         "de": "Ein Blitz ist heißer als die Sonnenoberfläche",
         "en": "Lightning is hotter than the Sun's surface"
       },
-      "facts": "Blitzkanal ~30.000 °C vs. Sonnenoberfläche ~5.500 °C (≈5×)",
-      "visualIdea": "Balkenvergleich Temperaturen, Zähler",
+      "facts": "Blitzkanal ≈ 30.000 °C (NOAA: bis ~50.000 °F) vs. Sonnenoberfläche ≈ 5.500 °C → ≈ 5×; Kanal nur 2–3 cm breit (Met Office); schlagartige Ausdehnung der Luft = Donner (NWS)",
+      "visualIdea": "Neue Figur Gewitterwolke mit Blitz (strike/hold/boom): Hook Blitz neben Sonne, Balkenvergleich, Kanal leuchtet, Druckwellen-Ringe = Donner",
       "sources": [
-        "https://www.weather.gov/safety/lightning-science-overview"
+        "https://www.weather.gov/safety/lightning-temperature",
+        "https://scijinks.gov/lightning/",
+        "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/thunder-and-lightning",
+        "https://www.weather.gov/safety/lightning-science-thunder"
       ],
-      "status": "planned"
+      "status": "produced"
     },
     {
       "id": "2026-12-15-1",
@@ -931,6 +934,24 @@
       "sources": [],
       "status": "planned",
       "time": "07:00"
+    },
+    {
+      "id": "2026-12-23-2",
+      "date": "2026-12-23",
+      "slot": 2,
+      "category": {
+        "de": "Weltall",
+        "en": "Space"
+      },
+      "topic": {
+        "de": "Der Mond entfernt sich jedes Jahr rund 3,8 cm von der Erde",
+        "en": "The Moon drifts about 3.8 cm farther from Earth every year"
+      },
+      "facts": "Messung per Laser auf die Apollo-Spiegel (Lunar Laser Ranging) seit 1969: ≈ 3,8 cm/Jahr (etwa so schnell, wie Fingernägel wachsen); Ursache: Gezeitenreibung – die Erde bremst, der Mond gewinnt Bahnenergie; Tage werden dadurch minimal länger (bei Produktion mit 2 Quellen prüfen)",
+      "visualIdea": "Bühne: Erde + Mond (planet earth/moon), Laserstrahl (beam) zur Mondoberfläche und zurück, Mond rückt sichtbar ab (übertrieben, Label); Re-Hook: Fingernagel-Vergleich; Zeitstrahl Tag früher kürzer",
+      "sources": [],
+      "status": "planned",
+      "time": "15:30"
     }
   ],
   "ideas": [

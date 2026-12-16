@@ -314,6 +314,9 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   `seed` = klebriger Samen mit goldenen Leimfäden, mit `moves` fallen lassen). `branch` (aufgeschnittener Ast mit Mistel, 860 × 440,
   Mitte-Anker: Rinde, Holz mit 3 Wasserleitungen; **`sink: {at, dur}`** = Senker wächst ins Holz, **`flow: {at, until?, speed?}`** =
   Wassertropfen laufen durch die Leitungen und den Senker hoch in die Mistel) – Beispiel `content/2026-12-15-2c`.
+  `storm` (Gewitterwolke mit Blitz, 560 × 820, Fuß = Blitzspitze auf `ground`; bei `scale` 0.78 passt sie auf die Standard-Bühne):
+  **`strike: <Zeit> | {at, hold} | [...]`** = Blitz zuckt (≈ 0,45 s, `hold` = bleibt so lange an), Wolke leuchtet auf, danach laufen
+  gestrichelte Druckwellen-Ringe nach außen (Donner; `boom: false` = ohne Ringe) – Beispiel `content/2026-12-14-2`.
   `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),

@@ -907,6 +907,43 @@ window.ACTORS = (() => {
     };
   }
 
+  /* ---------- storm: thunder cloud with a lightning bolt (bottom anchor = tip of the bolt, 560 × 820). Parts: `glow`
+     (cloud lights up), `bolt` (zigzag, flashes with `strike`), `boom` (shock rings round the channel = thunder). ---------- */
+  function storm() {
+    const id = 'storm' + (++n);
+    const puffs = [[140, 128, 88], [250, 92, 104], [372, 100, 94], [452, 150, 70], [92, 170, 56]];
+    const outl = puffs.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${O}" stroke="${O}" stroke-width="10"/>`).join('')
+      + `<rect x="80" y="130" width="410" height="96" rx="46" fill="${O}" stroke="${O}" stroke-width="10"/>`;
+    const fill = puffs.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#3a4a6e"/>`).join('')
+      + `<rect x="80" y="130" width="410" height="96" rx="46" fill="#3a4a6e"/>`;
+    const path = 'M330 196 L 290 334 L 348 354 L 278 520 L 332 540 L 266 700 L 302 712 L 280 820';
+    const br1 = 'M290 334 L 226 428 L 236 470', br2 = 'M278 520 L 352 604 L 344 640';
+    return {
+      w: 560, h: 820, pivots: { boom: [296, 500] },
+      svg: `<svg viewBox="0 0 560 820" width="560" height="820" overflow="visible">
+        <defs><radialGradient id="${id}g" r="50%"><stop offset="0" stop-color="#fff3b0" stop-opacity=".95"/><stop offset=".6" stop-color="#ffd257" stop-opacity=".45"/><stop offset="1" stop-color="#ffd257" stop-opacity="0"/></radialGradient></defs>
+        <g data-part="boom" opacity="0">
+          <ellipse cx="296" cy="500" rx="120" ry="210" fill="none" stroke="#8fd3ff" stroke-width="10" stroke-dasharray="26 18"/>
+          <ellipse cx="296" cy="500" rx="175" ry="265" fill="none" stroke="#8fd3ff" stroke-width="8" stroke-dasharray="22 22" opacity=".7"/>
+          <ellipse cx="296" cy="500" rx="230" ry="315" fill="none" stroke="#8fd3ff" stroke-width="6" stroke-dasharray="18 26" opacity=".45"/>
+        </g>
+        <g data-part="bolt" opacity="0">
+          <path d="${path}" fill="none" stroke="#ffd257" stroke-width="46" stroke-linejoin="round" stroke-linecap="round" opacity=".5"/>
+          <path d="${br1}" fill="none" stroke="#ffd257" stroke-width="20" stroke-linejoin="round" stroke-linecap="round" opacity=".45"/>
+          <path d="${br2}" fill="none" stroke="#ffd257" stroke-width="20" stroke-linejoin="round" stroke-linecap="round" opacity=".45"/>
+          <path d="${br1}" fill="none" stroke="#fff6c8" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="${br2}" fill="none" stroke="#fff6c8" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="${path}" fill="none" stroke="#fffbe6" stroke-width="17" stroke-linejoin="round" stroke-linecap="round"/>
+        </g>
+        <g data-part="body">${outl}${fill}
+          <ellipse cx="290" cy="206" rx="196" ry="22" fill="#2b3856"/>
+          <path d="M150 74 C 176 40, 222 30, 250 40" fill="none" stroke="#56688f" stroke-width="8" stroke-linecap="round"/>
+        </g>
+        <ellipse data-part="glow" cx="280" cy="140" rx="230" ry="120" fill="url(#${id}g)" opacity="0"/>
+      </svg>`,
+    };
+  }
+
   /* ---------- phone: generic smartphone, front view (centre anchor). Glowing frame (part `halo`), lightning bolt on
      the screen, app tiles. No logos. ---------- */
   function phone() {
@@ -1143,5 +1180,5 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch };
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm };
 })();

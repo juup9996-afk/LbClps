@@ -4,7 +4,7 @@ Pflegt die Tagesroutine (Schritt 2b) aus `app-state:stats.json`. Nur Videos verg
 
 ## Top / Flop
 
-Stand `stats.at` 2026-12-15T07:10Z. Alter in Klammern; „Aufrufe 7 T“ ab 16.12. aus `history`.
+Stand `stats.at` 2026-12-16T03:06Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
 
 | Video | Thema | Kategorie | Länge | Gepostet (Berlin) | Aufrufe (Alter) | Like-Rate | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -22,16 +22,21 @@ Stand `stats.at` 2026-12-15T07:10Z. Alter in Klammern; „Aufrufe 7 T“ ab 16.1
 | 2026-12-09-2c-r2 | Rentiere: blaue Augen im Winter (Rev.) | Tiere | lang | 11.12. 10:34 | 77 (60 h) | 7,8 % | Bühne, Wunsch |
 | 2026-12-09-2b | Teelöffel Erde: mehr Lebewesen als Menschen | Natur | kurz | 10.12. 17:51 | 69 (77 h) | 1,4 % | Bühne |
 | 2026-12-11-2 | Nerven schneller als ein Rennwagen | Körper | kurz | 11.12. 18:07 | 61 (53 h) | 3,3 % | Bühne |
-| 2026-12-10-2b | Everest wächst | Erde | lang | 13.12. 11:46 | 84 (29 h) | 9,5 % | Bühne (Platten), DYK, mittags |
+| 2026-12-10-2b | Everest wächst | Erde | lang | 13.12. 11:46 | 84 (64 h) | 9,5 % | Bühne (Platten), DYK, mittags |
+| 2026-12-12-1-r2 | Hai älter als Bäume (Rev.) | Tiere | lang | 13.12. 23:43 | 82 (52 h) | **11,0 %** | Bühne (Hai, Farnbaum), spät abends |
 
-Noch nicht vergleichbar (< 48 h): Hai-Revision (12.12-1-r2), 13.12. **23:43** Berlin: 82 / **11,0 %** (9 Likes) nach 32 h – Aufrufe seit dem
-ersten Abruf unverändert. Pinguin (11.12-1b), 14.12. **23:13** Berlin (zweites Spät-Posting): 67 / 3,0 % nach 9 h.
-Everest steht in der Tabelle, obwohl erst 44 h alt – seine Zahl hat sich seit 2 Tagen nicht bewegt.
+Noch nicht vergleichbar (< 48 h): Pinguin (11.12-1b), 14.12. 23:13 Berlin: 67 / 4,5 % nach 29 h. Honig-Revision (12.12-2-r2),
+15.12. 08:13 Berlin: 74 / 5,4 % nach 20 h. Perihel-Revision (12.12-2b-r2), 15.12. 16:50 Berlin: 72 / 8,3 % nach 11 h.
 Gepostet-Zeit = wann der Besitzer den
 Entwurf im Posteingang fertigstellt (Upload „inbox“), nicht die Upload-Zeit.
 Ausgeschlossen: Oktopus + Venus (05.12.) – privat gepostet, 0–1 Aufrufe.
 
 ## Beobachtungen
+
+- (16.12.2026, morgens) `stats.at` 16.12. 03:06Z. Honig-Revision 74, Perihel-Revision 72 → **14 Videos in Folge im 60–85-Band**.
+  Erste echte 7-Tage-Werte (Merkur, Hunger Games, Tripelpunkt): **praktisch gleich dem Wert nach 1 Tag** (74 → 74, 85 → 85, 65 → 66) – kein Video bekommt später
+  noch Aufrufe. Der erste Tag (und damit Hook + erste 2 s) entscheidet alles. Like-Raten weiter hoch (Perihel 8,3 %, Hai 11 %).
+  Neues Video (Blitz) kurz, DYK-Hook, Alltagsding + Riesenvergleich („5× heißer als die Sonne“), 3 Bühnen mit neuer Gewitter-Figur.
 
 - (15.12.2026, abends) `stats.at` 15.12. 07:10Z. Pinguin (zweites Spät-Posting, 23:13) nach 9 h bei 67 Aufrufen →
   **12 Videos in Folge im 60–85-Band**, auch spät abends. Einzige Bewegung sonst: Hai +1 Like (11,0 %). Konto: 1 Follower.

@@ -545,6 +545,27 @@
           }
           // tower: lean around the base, stretch upwards, warm glow per side, antenna grows – `lean`/`grow` lists, `heat`, `antenna`
           // balance: `tilt: [{at, deg, dur}]` tips the beam (+ = right side down) from `tiltFrom`; pans stay level at the beam ends
+          // storm: `strike: <time> | {at, hold} | [...]` = bolt flashes (≈ 0.45 s, `hold` = stays lit that long), cloud lights up, part `boom` = shock rings spread (thunder; `boom: false` = off)
+          if (A.parts.bolt) {
+            const ss = list(a.strike).map(c => T(c.at ?? c)).filter(v => v != null);
+            let bo = 0, gl = 0, db = 1e9;
+            const holds = list(a.strike).map(c => c.hold || 0);
+            ss.forEach((s0, i) => {
+              const d = t - s0, hd = holds[i]; if (d < 0) return;
+              if (hd && d < hd + 0.3) bo = Math.max(bo, d < 0.1 ? 1 : d < 0.16 ? 0.2 : d < hd ? 0.88 + 0.12 * Math.sin(t * 37) : 1 - (d - hd) / 0.3);
+              else if (d < 0.45) bo = Math.max(bo, d < 0.1 ? 1 : d < 0.16 ? 0.2 : d < 0.3 ? 1 : 1 - (d - 0.3) / 0.15);
+              if (d < 0.9) gl = Math.max(gl, 1 - d / 0.9);
+              if (hd && d < hd) gl = Math.max(gl, 0.55 + 0.1 * Math.sin(t * 23));
+              db = Math.min(db, d);
+            });
+            A.parts.bolt.style.opacity = bo.toFixed(3);
+            if (A.parts.glow) A.parts.glow.style.opacity = gl.toFixed(3);
+            if (A.parts.boom && P.boom && a.boom !== false) {
+              const kb = db < 1.5 ? db / 1.5 : 1, [bx, by] = P.boom, sb = lerp(0.35, 1.0, ease.out(kb));
+              A.parts.boom.style.opacity = (db < 1.5 ? (1 - kb) * 0.95 * clamp(db / 0.12) : 0).toFixed(3);
+              A.parts.boom.setAttribute('transform', `translate(${bx} ${by}) scale(${sb.toFixed(3)}) translate(${-bx} ${-by})`);
+            }
+          }
           // flow: `flow: {at, until?, speed?}` = dashes run along every path of part `flow` (water in pipes …); `sink: {at, dur}` = part `sinker` grows down from its pivot
           if (A.parts.flow) {
             const fl = a.flow, f0 = fl ? (T(fl.at ?? fl) ?? 0) : 1e9;
