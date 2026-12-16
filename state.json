@@ -581,7 +581,7 @@
     "2026-12-13-1": {
       "status": "queued",
       "decidedAt": "2026-12-15T15:49:31.692Z",
-      "updatedAt": "2026-12-15T15:49:31.692Z",
+      "updatedAt": "2026-12-16T10:57:28.848Z",
       "post": {
         "lang": "en",
         "description": "Nature's strangest shape trick: wombats poop little cubes 🧊🐾 Which animal fact blows your mind?",
@@ -605,7 +605,8 @@
         "scheduleAt": "2026-12-16T07:00:00.000Z",
         "text": "Nature's strangest shape trick: wombats poop little cubes 🧊🐾 Which animal fact blows your mind?\n\n#didyouknow #facts #wombat #animals #learnontiktok"
       },
-      "queuedAt": "2026-12-15T15:49:31.692Z"
+      "queuedAt": "2026-12-15T15:49:31.692Z",
+      "retryAt": "2026-12-16T10:57:28.848Z"
     },
     "2026-12-13-2": {
       "status": "queued",
@@ -836,7 +837,7 @@
       "at": "2026-12-09T16:56:09.477Z"
     }
   ],
-  "updatedAt": "2026-12-16T10:57:27.100Z",
+  "updatedAt": "2026-12-16T10:57:29.369Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
