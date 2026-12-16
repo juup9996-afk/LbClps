@@ -566,6 +566,15 @@
               A.parts.boom.setAttribute('transform', `translate(${bx} ${by}) scale(${sb.toFixed(3)}) translate(${-bx} ${-by})`);
             }
           }
+          // build: `build: {at, dur}` = parts b0, b1, … appear one after another from below (a building rises layer by layer)
+          if (A.parts.b0) {
+            const bd = a.build, nB = Object.keys(A.parts).filter(k => /^b\d+$/.test(k)).length, b0t = bd ? T(bd.at ?? bd) : null, bdur = (bd && bd.dur) || 2;
+            for (let i = 0; i < nB; i++) {
+              const k = bd ? prog(t, b0t + bdur * i / nB, bdur / nB * 1.3) : 1, el = A.parts['b' + i];
+              el.style.opacity = clamp(k * 1.6).toFixed(3);
+              el.setAttribute('transform', `translate(0 ${((1 - ease.out(k)) * 36).toFixed(1)})`);
+            }
+          }
           // flow: `flow: {at, until?, speed?}` = dashes run along every path of part `flow` (water in pipes …); `sink: {at, dur}` = part `sinker` grows down from its pivot
           if (A.parts.flow) {
             const fl = a.flow, f0 = fl ? (T(fl.at ?? fl) ?? 0) : 1e9;

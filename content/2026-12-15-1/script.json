@@ -1,0 +1,576 @@
+{
+  "id": "2026-12-15-1",
+  "date": "2026-12-16",
+  "slot": 2,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Die Uni Oxford ist älter als das Aztekenreich",
+    "en": "Oxford University is older than the Aztec Empire"
+  },
+  "category": {
+    "de": "Geschichte",
+    "en": "History"
+  },
+  "summary": {
+    "de": "In Oxford wurde spätestens 1096 gelehrt – die Azteken gründeten Tenochtitlan erst um 1325, ihr Reich (Dreibund) entstand 1428 und fiel 1521. Da war Oxford schon über 400 Jahre alt – und lehrt bis heute.",
+    "en": "Teaching in Oxford existed by 1096 – the Aztecs founded Tenochtitlan around 1325, their empire (Triple Alliance) formed in 1428 and fell in 1521. By then Oxford was over 400 years old – and it still teaches today."
+  },
+  "sources": [
+    {
+      "title": "University of Oxford – Introduction and history",
+      "url": "https://www.ox.ac.uk/about/organisation/history"
+    },
+    {
+      "title": "National Geographic Education – Tenochtitlan",
+      "url": "https://education.nationalgeographic.org/resource/tenochtitlan"
+    },
+    {
+      "title": "National Geographic Education – Aztec civilization",
+      "url": "https://education.nationalgeographic.org/resource/aztec-civilization"
+    },
+    {
+      "title": "Live Science – The Aztec civilization",
+      "url": "https://www.livescience.com/aztec-empire-mexico"
+    }
+  ],
+  "coverAt": 2.4,
+  "post": {
+    "en": {
+      "title": "Oxford is older than the Aztec Empire 🏛️",
+      "caption": "People were already teaching at Oxford more than 200 years before the Aztecs founded Tenochtitlan 🏛️🤯 Did you know that?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#history",
+        "#oxford",
+        "#aztec",
+        "#learnontiktok"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "Oxford is *older* than the Aztec Empire"
+      },
+      "groundLine": true,
+      "minDuration": 3.4,
+      "actors": [
+        {
+          "actor": "college",
+          "variant": "stone",
+          "x": 0.27,
+          "scale": 0.72,
+          "shadow": false
+        },
+        {
+          "actor": "temple",
+          "variant": "stone",
+          "x": 0.76,
+          "scale": 0.7,
+          "shadow": false,
+          "build": {
+            "at": 0.15,
+            "dur": 1.3
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.27,
+          "y": 0.33,
+          "text": {
+            "en": "Oxford · by 1096"
+          },
+          "at": 0.2
+        },
+        {
+          "x": 0.76,
+          "y": 0.38,
+          "text": {
+            "en": "Aztec Empire · 1428"
+          },
+          "at": 1.4
+        }
+      ],
+      "say": {
+        "en": "Oxford University is older than the Aztec Empire."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "No birthday – but *lessons* by 1096"
+      },
+      "groundLine": true,
+      "actors": [
+        {
+          "actor": "college",
+          "variant": "stone",
+          "x": 0.5,
+          "scale": 0.82,
+          "shadow": false,
+          "build": {
+            "at": 0.1,
+            "dur": 1.0
+          }
+        },
+        {
+          "actor": "person",
+          "variant": "a",
+          "x": 0.2,
+          "scale": 0.42,
+          "from": "left",
+          "enter": 0.6,
+          "walk": 1.4,
+          "z": 3
+        },
+        {
+          "actor": "person",
+          "variant": "d",
+          "x": 0.8,
+          "scale": 0.42,
+          "from": "right",
+          "enter": 1.0,
+          "walk": 1.4,
+          "face": "left",
+          "z": 3
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.2,
+          "text": {
+            "en": "teaching already by 1096"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 2.2
+          }
+        }
+      ],
+      "say": {
+        "en": "Nobody knows its exact birthday – but people were teaching there by {1096|ten ninety-six}."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "1167: banned from *Paris*"
+      },
+      "groundLine": true,
+      "actors": [
+        {
+          "actor": "college",
+          "variant": "stone",
+          "x": 0.74,
+          "scale": 0.55,
+          "shadow": false
+        },
+        {
+          "actor": "person",
+          "variant": "b",
+          "x": 0.42,
+          "scale": 0.4,
+          "from": "left",
+          "enter": 0.2,
+          "walk": 2.0,
+          "z": 3
+        },
+        {
+          "actor": "person",
+          "variant": "c",
+          "x": 0.3,
+          "scale": 0.4,
+          "from": "left",
+          "enter": 0.8,
+          "walk": 2.0,
+          "z": 3
+        },
+        {
+          "actor": "person",
+          "variant": "e",
+          "x": 0.18,
+          "scale": 0.4,
+          "from": "left",
+          "enter": 1.4,
+          "walk": 2.0,
+          "z": 3
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.2,
+          "y": 0.22,
+          "text": {
+            "en": "Paris 🚫"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.6
+          }
+        },
+        {
+          "x": 0.74,
+          "y": 0.22,
+          "text": {
+            "en": "→ Oxford"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 2.6
+          }
+        }
+      ],
+      "say": {
+        "en": "It boomed after {1167|eleven sixty-seven}, when King Henry the Second banned English students from Paris."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Tenochtitlan: a city on a *lake*"
+      },
+      "groundLine": false,
+      "water": {
+        "level": 0.62
+      },
+      "actors": [
+        {
+          "actor": "rock",
+          "x": 0.5,
+          "scale": 2.4,
+          "shadow": false,
+          "z": 1
+        },
+        {
+          "actor": "cactus",
+          "x": 0.39,
+          "y": 0.565,
+          "scale": 0.7,
+          "shadow": false,
+          "z": 3
+        },
+        {
+          "actor": "bird",
+          "variant": "eagle",
+          "x": 0.39,
+          "y": 0.333,
+          "scale": 0.8,
+          "flap": 0,
+          "shadow": false,
+          "enter": {
+            "sentence": 0,
+            "plus": 2.6
+          },
+          "z": 4
+        },
+        {
+          "actor": "temple",
+          "variant": "stone",
+          "x": 0.6,
+          "y": 0.565,
+          "scale": 0.45,
+          "shadow": false,
+          "build": {
+            "at": {
+              "sentence": 0,
+              "plus": 0.3
+            },
+            "dur": 1.6
+          },
+          "z": 3
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.8,
+          "y": 0.2,
+          "text": {
+            "en": "≈ 1325"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.2
+          }
+        },
+        {
+          "x": 0.17,
+          "y": 0.2,
+          "text": {
+            "en": "eagle on a cactus"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 3.4
+          }
+        }
+      ],
+      "say": {
+        "en": "The Aztecs founded their capital, {Tenochtitlan|Tenotch-teet-lahn}, around {1325|thirteen twenty-five} – on an island in a lake, where legend says an eagle sat on a cactus."
+      },
+      "land": "earth"
+    },
+    {
+      "type": "timeline",
+      "sync": true,
+      "title": {
+        "en": "Oxford came *first*"
+      },
+      "items": [
+        {
+          "label": "1096",
+          "sub": {
+            "en": "Oxford teaching"
+          },
+          "value": 1096
+        },
+        {
+          "label": "1325",
+          "sub": {
+            "en": "Tenochtitlan"
+          },
+          "value": 1325
+        }
+      ],
+      "spans": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": {
+            "en": "200+ years"
+          },
+          "sentence": 0
+        }
+      ],
+      "say": {
+        "en": "That's more than two hundred years after Oxford's first lessons."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "The empire came *even later*"
+      },
+      "groundLine": true,
+      "actors": [
+        {
+          "actor": "temple",
+          "variant": "teal",
+          "x": 0.18,
+          "scale": 0.42,
+          "shadow": false,
+          "build": {
+            "at": 0.3,
+            "dur": 1.0
+          }
+        },
+        {
+          "actor": "temple",
+          "variant": "stone",
+          "x": 0.5,
+          "scale": 0.5,
+          "shadow": false,
+          "build": {
+            "at": 0.7,
+            "dur": 1.0
+          }
+        },
+        {
+          "actor": "temple",
+          "variant": "teal",
+          "x": 0.82,
+          "scale": 0.42,
+          "shadow": false,
+          "build": {
+            "at": 1.1,
+            "dur": 1.0
+          }
+        }
+      ],
+      "fx": [
+        {
+          "type": "beam",
+          "x1": 0.3,
+          "y1": 0.6,
+          "x2": 0.36,
+          "y2": 0.6,
+          "at": {
+            "sentence": 0,
+            "plus": 3.4
+          },
+          "dur": 0.8,
+          "repeat": 1.2,
+          "tone": "sun"
+        },
+        {
+          "type": "beam",
+          "x1": 0.7,
+          "y1": 0.6,
+          "x2": 0.64,
+          "y2": 0.6,
+          "at": {
+            "sentence": 0,
+            "plus": 3.4
+          },
+          "dur": 0.8,
+          "repeat": 1.2,
+          "tone": "sun"
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.2,
+          "text": {
+            "en": "1428: three cities join"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 2.6
+          }
+        }
+      ],
+      "say": {
+        "en": "But here's the twist: the Aztec Empire only began in {1428|fourteen twenty-eight}, when three cities joined forces."
+      }
+    },
+    {
+      "type": "timeline",
+      "sync": true,
+      "title": {
+        "en": "Gone in under a *century*"
+      },
+      "items": [
+        {
+          "label": "1428",
+          "sub": {
+            "en": "empire begins"
+          },
+          "value": 1428
+        },
+        {
+          "label": "1521",
+          "sub": {
+            "en": "Tenochtitlan falls"
+          },
+          "value": 1521
+        }
+      ],
+      "spans": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": {
+            "en": "93 years"
+          },
+          "sentence": 0
+        }
+      ],
+      "say": {
+        "en": "It lasted less than a century. In {1521|fifteen twenty-one}, Spanish invaders and local allies captured the city."
+      }
+    },
+    {
+      "type": "counter",
+      "value": 425,
+      "suffix": " years",
+      "visual": "graduation-cap",
+      "label": {
+        "en": "Oxford's age in 1521"
+      },
+      "sub": {
+        "en": "counting from 1096"
+      },
+      "say": {
+        "en": "By then, Oxford had been teaching for over four hundred years."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Empires fall – Oxford *keeps teaching*"
+      },
+      "groundLine": true,
+      "actors": [
+        {
+          "actor": "temple",
+          "variant": "stone",
+          "x": 0.76,
+          "scale": 0.5,
+          "shadow": false,
+          "exit": {
+            "sentence": 0,
+            "plus": 1.2
+          }
+        },
+        {
+          "actor": "college",
+          "variant": "stone",
+          "x": 0.3,
+          "scale": 0.58,
+          "shadow": false,
+          "highlight": {
+            "sentence": 1,
+            "plus": 0.1
+          }
+        },
+        {
+          "actor": "person",
+          "variant": "c",
+          "x": 0.66,
+          "scale": 0.42,
+          "from": "right",
+          "enter": {
+            "sentence": 1,
+            "plus": 0.0
+          },
+          "walk": 1.4,
+          "face": "left",
+          "z": 3,
+          "wave": {
+            "at": {
+              "sentence": 1,
+              "plus": 1.6
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.3,
+          "y": 0.2,
+          "text": {
+            "en": "still open today"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.4
+          }
+        }
+      ],
+      "say": {
+        "en": "So the Aztec Empire rose and fell – while Oxford kept teaching. It still does today."
+      }
+    },
+    {
+      "type": "outro",
+      "title": {
+        "en": "Which date *surprised* you?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "visual": "landmark",
+      "say": {
+        "en": "Which date surprised you more? Follow for new facts every day."
+      }
+    }
+  ]
+}

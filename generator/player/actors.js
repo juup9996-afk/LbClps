@@ -206,6 +206,7 @@ window.ACTORS = (() => {
     blue: { body: '#3b82f6', belly: '#cfe6ff', wing: '#1e4fbf', far: '#183f99', tail: '#1e4fbf', beak: '#f59e0b', leg: '#f59e0b' },
     teal: { body: '#22c3a6', belly: '#d7fff6', wing: '#13897a', far: '#0f6e62', tail: '#13897a', beak: '#f59e0b', leg: '#f59e0b' },
     red: { body: '#ef4444', belly: '#ffd9cf', wing: '#b91c1c', far: '#8f1515', tail: '#b91c1c', beak: '#fbbf24', leg: '#fbbf24' },
+    eagle: { body: '#8a5c38', belly: '#e8c27a', wing: '#5e3d24', far: '#4a2f1b', tail: '#5e3d24', beak: '#ffc94d', leg: '#ffc94d' },
   };
   function bird(variant) {
     const c = BIRD[variant] || BIRD.blue;
@@ -1180,5 +1181,96 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm };
+  /* ---------- college: old university building like an Oxford college, front view (bottom anchor, 640 × 520), `stone` (honey-
+     coloured) / `blue`. Two wings with battlements, a gate tower with a pointed gate and a big tracery window, two slim corner
+     turrets and a small spired lantern on top; windows glow warm. Parts b0 (wings), b1 (gate tower), b2 (turrets + lantern) –
+     `build: {at, dur}` lets it rise layer by layer like the temple. ---------- */
+  const COLLEGE = {
+    stone: { wall: '#d9b77a', dark: '#a8844e', roof: '#3f5384', win: '#ffd257', door: '#2a1c10' },
+    blue: { wall: '#8fb8ff', dark: '#4f7fd6', roof: '#2f4a8a', win: '#ffd257', door: '#0d1a36' },
+  };
+  function college(variant) {
+    const c = COLLEGE[variant] || COLLEGE.stone;
+    const cren = (x0, x1, y) => { let r = ''; for (let x = x0; x <= x1 - 22; x += 36) r += `<rect x="${x}" y="${y - 22}" width="22" height="24" fill="${c.wall}" stroke="${O}" stroke-width="5"/>`; return r; };
+    const win = (cx, y, w, hh) => `<path d="M${cx - w / 2} ${y + hh} V ${y + w * 0.45} Q ${cx - w / 2} ${y}, ${cx} ${y - w * 0.4} Q ${cx + w / 2} ${y}, ${cx + w / 2} ${y + w * 0.45} V ${y + hh} Z" fill="${c.win}" stroke="${O}" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M${cx} ${y - w * 0.3} V ${y + hh}" stroke="${O}" stroke-width="3" opacity=".7"/>`;
+    const wing = x0 => `<rect x="${x0}" y="262" width="220" height="258" fill="${c.wall}" stroke="${O}" stroke-width="5"/>${cren(x0, x0 + 220, 262)}
+        <path d="M${x0} 362 H ${x0 + 220}" stroke="${c.dark}" stroke-width="6"/>
+        ${[50, 110, 170].map(dx => win(x0 + dx, 296, 34, 52) + win(x0 + dx, 400, 34, 64)).join('')}`;
+    const turret = x0 => `<rect x="${x0}" y="112" width="30" height="408" fill="${c.wall}" stroke="${O}" stroke-width="5"/>
+        <path d="M${x0 - 4} 114 L ${x0 + 15} 58 L ${x0 + 34} 114 Z" fill="${c.roof}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="${x0 + 15}" cy="54" r="6" fill="#ffc94d" stroke="${O}" stroke-width="3"/>`;
+    return {
+      w: 640, h: 520, pivots: {},
+      svg: `<svg viewBox="0 0 640 520" width="640" height="520" overflow="visible">
+        <g data-part="b0">${wing(16)}${wing(404)}</g>
+        <g data-part="b1"><rect x="236" y="150" width="168" height="370" fill="${c.wall}" stroke="${O}" stroke-width="5"/>${cren(242, 404, 150)}
+          <path d="M236 352 H 404" stroke="${c.dark}" stroke-width="6"/>
+          ${win(320, 214, 66, 104)}<circle cx="320" cy="226" r="12" fill="none" stroke="${O}" stroke-width="3.5" opacity=".7"/>
+          <path d="M278 520 V 430 Q 278 392, 320 376 Q 362 392, 362 430 V 520 Z" fill="${c.door}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M290 520 V 434 Q 290 404, 320 392 Q 350 404, 350 434 V 520" fill="none" stroke="#ffc94d" stroke-width="3" opacity=".7"/></g>
+        <g data-part="b2">${turret(222)}${turret(388)}
+          <rect x="292" y="92" width="56" height="58" fill="${c.wall}" stroke="${O}" stroke-width="5"/>
+          ${win(320, 110, 20, 30)}
+          <path d="M286 94 L 320 30 L 354 94 Z" fill="${c.roof}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+          <circle cx="320" cy="25" r="7" fill="#ffc94d" stroke="${O}" stroke-width="3"/></g>
+        <rect x="4" y="510" width="632" height="10" rx="3" fill="${c.dark}" stroke="${O}" stroke-width="4"/>
+      </svg>`,
+    };
+  }
+
+  /* ---------- temple: stepped pyramid with a double staircase and twin shrines on top (like the Aztec Templo Mayor), front view
+     (bottom anchor, 560 × 470), `stone` / `teal`. Left shrine blue-white, right shrine red. Parts b0–b3 (tiers, bottom to top) and
+     b4 (shrines): `build: {at, dur}` = the pyramid rises tier by tier. ---------- */
+  const TEMPLE = {
+    stone: { fill: '#c9b48a', band: '#a38d63', stair: '#e6d8b6', line: '#8f7a55' },
+    teal: { fill: '#7fd6c6', band: '#3fa696', stair: '#c9f2ea', line: '#2c7f73' },
+  };
+  function temple(variant) {
+    const c = TEMPLE[variant] || TEMPLE.stone;
+    const tier = (i, x0, x1, y0, y1) => {
+      let steps = ''; for (let y = y0 + 12; y < y1; y += 12) steps += `M210 ${y} H 274 M286 ${y} H 350 `;
+      return `<g data-part="b${i}"><path d="M${x0} ${y1} L ${x0 + 12} ${y0} L ${x1 - 12} ${y0} L ${x1} ${y1} Z" fill="${c.fill}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M${x0 + 10} ${y0 + 16} H ${x1 - 10}" stroke="${c.band}" stroke-width="7"/>
+        <rect x="204" y="${y0}" width="152" height="${y1 - y0}" fill="${c.stair}" stroke="${O}" stroke-width="4"/>
+        <path d="${steps}" stroke="${c.line}" stroke-width="3"/>
+        <rect x="274" y="${y0}" width="12" height="${y1 - y0}" fill="${c.band}" stroke="${O}" stroke-width="3"/></g>`;
+    };
+    const shrine = (x0, body, roof, dots) => `<rect x="${x0}" y="74" width="112" height="76" fill="${body}" stroke="${O}" stroke-width="5"/>
+        <rect x="${x0 + 38}" y="106" width="36" height="44" rx="4" fill="#1a1230" stroke="${O}" stroke-width="4"/>
+        <rect x="${x0 - 6}" y="44" width="124" height="32" fill="${roof}" stroke="${O}" stroke-width="5"/>
+        ${dots}`;
+    let stripes = ''; for (let x = 154; x < 274; x += 20) stripes += `<rect x="${x}" y="46" width="10" height="28" fill="#eaf2ff"/>`;
+    let skulls = ''; for (let x = 298; x < 412; x += 24) skulls += `<circle cx="${x}" cy="60" r="6" fill="#fff4e6" stroke="${O}" stroke-width="2.5"/>`;
+    return {
+      w: 560, h: 470, pivots: {},
+      svg: `<svg viewBox="0 0 560 470" width="560" height="470" overflow="visible">
+        ${tier(0, 16, 544, 384, 470)}${tier(1, 56, 504, 300, 384)}${tier(2, 96, 464, 222, 300)}${tier(3, 136, 424, 150, 222)}
+        <g data-part="b4">${shrine(154, '#4f8ff7', '#2f63c4', stripes)}${shrine(292, '#e0533d', '#a8321f', skulls)}
+          <rect x="${154 - 6}" y="44" width="124" height="32" fill="none" stroke="${O}" stroke-width="5"/>
+          <rect x="${292 - 6}" y="44" width="124" height="32" fill="none" stroke="${O}" stroke-width="5"/></g>
+      </svg>`,
+    };
+  }
+
+  /* ---------- cactus: prickly-pear cactus (nopal) with flat pads and pink fruits (bottom anchor, 240 × 300). The top of the
+     upper pad (≈ 262·scale px above the ground) is a perch – e.g. a `bird` variant `eagle` with `flap: 0`. ---------- */
+  function cactus() {
+    const pad = (cx, cy, rx, ry, rot = 0) => {
+      let sp = ''; for (const [dx, dy] of [[-0.45, -0.3], [0.4, -0.45], [-0.2, 0.25], [0.35, 0.2], [0, -0.7], [-0.5, 0.55], [0.45, 0.6]]) sp += `<circle cx="${(cx + dx * rx).toFixed(1)}" cy="${(cy + dy * ry).toFixed(1)}" r="3.2" fill="#d7fff0"/>`;
+      return `<g transform="rotate(${rot} ${cx} ${cy})"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#2fb37a" stroke="${O}" stroke-width="5"/>
+        <ellipse cx="${cx - rx * 0.3}" cy="${cy - ry * 0.2}" rx="${rx * 0.35}" ry="${ry * 0.55}" fill="#4fd093" opacity=".6"/>${sp}</g>`;
+    };
+    const fruit = (cx, cy, rot) => `<ellipse cx="${cx}" cy="${cy}" rx="10" ry="14" transform="rotate(${rot} ${cx} ${cy})" fill="#ff6b8a" stroke="${O}" stroke-width="4"/>`;
+    return {
+      w: 240, h: 300, pivots: {},
+      svg: `<svg viewBox="0 0 240 300" width="240" height="300" overflow="visible">
+        ${pad(120, 222, 56, 76)}${pad(64, 134, 38, 54, -28)}${pad(176, 134, 38, 54, 28)}
+        ${fruit(40, 86, -30)}${fruit(200, 86, 30)}
+        ${pad(120, 96, 40, 58)}
+      </svg>`,
+    };
+  }
+
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus };
 })();

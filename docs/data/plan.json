@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T05:57:08Z",
+  "updatedAt": "2026-12-16T14:28:10Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -684,7 +684,7 @@
       "id": "2026-12-15-1",
       "date": "2026-12-16",
       "slot": 2,
-      "time": "15:30",
+      "time": "15:27",
       "category": {
         "de": "Geschichte",
         "en": "History"
@@ -693,12 +693,15 @@
         "de": "Die Uni Oxford ist älter als das Aztekenreich",
         "en": "Oxford University is older than the Aztec Empire"
       },
-      "facts": "Lehre in Oxford ab 1096, Gründung Tenochtitlans 1325",
-      "visualIdea": "Zeitstrahl 1096 → 1325",
+      "facts": "Lehre in Oxford spätestens 1096 (Aufschwung ab 1167, Paris-Verbot Heinrichs II.); Tenochtitlan um 1325, Aztekenreich (Dreibund) 1428, Fall 1521 → Oxford da schon 425 Jahre alt",
+      "visualIdea": "College + Tempel, der sich Stufe für Stufe aufbaut; Insel im See mit Adler auf dem Kaktus; Zeitstrahlen 1096→1325 und 1428→1521",
       "sources": [
-        "https://www.ox.ac.uk/about/organisation/history"
+        "https://www.ox.ac.uk/about/organisation/history",
+        "https://education.nationalgeographic.org/resource/tenochtitlan",
+        "https://education.nationalgeographic.org/resource/aztec-civilization",
+        "https://www.livescience.com/aztec-empire-mexico"
       ],
-      "status": "planned"
+      "status": "produced"
     },
     {
       "id": "2026-12-17-1b",
@@ -952,6 +955,24 @@
       "sources": [],
       "status": "planned",
       "time": "15:30"
+    },
+    {
+      "id": "2026-12-24-1",
+      "date": "2026-12-24",
+      "slot": 1,
+      "category": {
+        "de": "Geschichte",
+        "en": "History"
+      },
+      "topic": {
+        "de": "Die erste elektrische Lichterkette am Christbaum leuchtete 1882",
+        "en": "The first electric Christmas tree lights glowed in 1882"
+      },
+      "facts": "Edward H. Johnson (Edisons Firma), New York 1882: 80 handverdrahtete rote, weiße und blaue Glühbirnen; vorher echte Kerzen am Baum (beim Produzieren prüfen)",
+      "visualIdea": "Baum mit flackernden Kerzen → Lichterkette schaltet sich ein, Glühbirnen leuchten nacheinander",
+      "sources": [],
+      "status": "planned",
+      "time": "07:00"
     }
   ],
   "ideas": [

@@ -4,7 +4,7 @@ Pflegt die Tagesroutine (Schritt 2b) aus `app-state:stats.json`. Nur Videos verg
 
 ## Top / Flop
 
-Stand `stats.at` 2026-12-16T03:06Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
+Stand `stats.at` 2026-12-16T11:15Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
 
 | Video | Thema | Kategorie | Länge | Gepostet (Berlin) | Aufrufe (Alter) | Like-Rate | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -18,20 +18,26 @@ Stand `stats.at` 2026-12-16T03:06Z. Alter in Klammern. 7-Tage-Werte aus `history
 | 2026-12-08-2 | Merkur: Tag länger als Jahr | Weltall | kurz | 08.12. 16:30 | 74 (88 h) | 4,1 % | Bühne (Planet kreist), DYK |
 | 2026-12-09-2 | Tripelpunkt (kochen + gefrieren) | Physik | kurz | 09.12. 08:45 | 66 (71 h) | 3,0 % | Bühne (Glasglocke), DYK |
 | 2026-12-10-2 | Flugsaurier keine Dinos | Tiere | lang 71 s | 09.12. 18:31 | 63 (62 h) | 6,3 % | Bühne (Flugsaurier) |
-| 2026-12-11-1 | Sonnenlicht über 8 Min. alt | Weltall | kurz 31 s | 10.12. 09:41 | 62 (85 h) | 9,7 % | Bühne, DYK |
+| 2026-12-11-1 | Sonnenlicht über 8 Min. alt | Weltall | kurz 31 s | 10.12. 09:41 | 65 (147 h) | 9,2 % | Bühne, DYK |
 | 2026-12-09-2c-r2 | Rentiere: blaue Augen im Winter (Rev.) | Tiere | lang | 11.12. 10:34 | 77 (60 h) | 7,8 % | Bühne, Wunsch |
 | 2026-12-09-2b | Teelöffel Erde: mehr Lebewesen als Menschen | Natur | kurz | 10.12. 17:51 | 69 (77 h) | 1,4 % | Bühne |
 | 2026-12-11-2 | Nerven schneller als ein Rennwagen | Körper | kurz | 11.12. 18:07 | 61 (53 h) | 3,3 % | Bühne |
 | 2026-12-10-2b | Everest wächst | Erde | lang | 13.12. 11:46 | 84 (64 h) | 9,5 % | Bühne (Platten), DYK, mittags |
 | 2026-12-12-1-r2 | Hai älter als Bäume (Rev.) | Tiere | lang | 13.12. 23:43 | 82 (52 h) | **11,0 %** | Bühne (Hai, Farnbaum), spät abends |
 
-Noch nicht vergleichbar (< 48 h): Pinguin (11.12-1b), 14.12. 23:13 Berlin: 67 / 4,5 % nach 29 h. Honig-Revision (12.12-2-r2),
-15.12. 08:13 Berlin: 74 / 5,4 % nach 20 h. Perihel-Revision (12.12-2b-r2), 15.12. 16:50 Berlin: 72 / 8,3 % nach 11 h.
+Noch nicht vergleichbar (< 48 h): Pinguin (11.12-1b), 14.12. 23:13 Berlin: 67 / 4,5 % nach 37 h. Honig-Revision (12.12-2-r2),
+15.12. 08:13 Berlin: 74 / 5,4 % nach 28 h. Perihel-Revision (12.12-2b-r2), 15.12. 16:50 Berlin: 72 / 8,3 % nach 19 h.
+Gänsehaut-Revision (13.12-1b-r2), 16.12. 11:56 Berlin: 29 / 10,3 % nach 18 Min.
 Gepostet-Zeit = wann der Besitzer den
 Entwurf im Posteingang fertigstellt (Upload „inbox“), nicht die Upload-Zeit.
 Ausgeschlossen: Oktopus + Venus (05.12.) – privat gepostet, 0–1 Aufrufe.
 
 ## Beobachtungen
+
+- (16.12.2026, abends) `stats.at` 16.12. 11:15Z. Kaum Bewegung: Sonnenlicht nach 6 Tagen 62 → 65 (einziger Nachzügler), sonst alles
+  wie nach Tag 1. Gänsehaut-Revision (mittags gepostet) nach 18 Min. schon 29 Aufrufe / 3 Likes – normaler Start. Muster unverändert
+  (60–85-Band, erster Tag entscheidet). Neues Video (Oxford ↔ Azteken) lang, **ohne DYK** (Aussage allein ist stark), bekannter Name +
+  überraschender Zeitvergleich wie Bananen/Schach, Bewegung ab Sekunde 0,2 (Tempel baut sich auf), 5 Bühnen mit neuen Figuren.
 
 - (16.12.2026, morgens) `stats.at` 16.12. 03:06Z. Honig-Revision 74, Perihel-Revision 72 → **14 Videos in Folge im 60–85-Band**.
   Erste echte 7-Tage-Werte (Merkur, Hunger Games, Tripelpunkt): **praktisch gleich dem Wert nach 1 Tag** (74 → 74, 85 → 85, 65 → 66) – kein Video bekommt später

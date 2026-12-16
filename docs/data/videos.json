@@ -2301,7 +2301,65 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-15-1",
+      "date": "2026-12-16",
+      "slot": 2,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-16T14:27:45+00:00",
+      "topic": {
+        "de": "Die Uni Oxford ist älter als das Aztekenreich",
+        "en": "Oxford University is older than the Aztec Empire"
+      },
+      "category": {
+        "de": "Geschichte",
+        "en": "History"
+      },
+      "summary": {
+        "de": "In Oxford wurde spätestens 1096 gelehrt – die Azteken gründeten Tenochtitlan erst um 1325, ihr Reich (Dreibund) entstand 1428 und fiel 1521. Da war Oxford schon über 400 Jahre alt – und lehrt bis heute.",
+        "en": "Teaching in Oxford existed by 1096 – the Aztecs founded Tenochtitlan around 1325, their empire (Triple Alliance) formed in 1428 and fell in 1521. By then Oxford was over 400 years old – and it still teaches today."
+      },
+      "sources": [
+        {
+          "title": "University of Oxford – Introduction and history",
+          "url": "https://www.ox.ac.uk/about/organisation/history"
+        },
+        {
+          "title": "National Geographic Education – Tenochtitlan",
+          "url": "https://education.nationalgeographic.org/resource/tenochtitlan"
+        },
+        {
+          "title": "National Geographic Education – Aztec civilization",
+          "url": "https://education.nationalgeographic.org/resource/aztec-civilization"
+        },
+        {
+          "title": "Live Science – The Aztec civilization",
+          "url": "https://www.livescience.com/aztec-empire-mexico"
+        }
+      ],
+      "coverMs": 2400,
+      "script": "content/2026-12-15-1/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-15-1/en.mp4",
+          "cover": "media/2026-12-15-1/cover-en.jpg",
+          "duration": 67.633,
+          "sizeBytes": 6544871,
+          "title": "Oxford is older than the Aztec Empire 🏛️",
+          "caption": "People were already teaching at Oxford more than 200 years before the Aztecs founded Tenochtitlan 🏛️🤯 Did you know that?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#history",
+            "#oxford",
+            "#aztec",
+            "#learnontiktok"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-16T05:56:42+00:00"
+  "updatedAt": "2026-12-16T14:27:45+00:00"
 }

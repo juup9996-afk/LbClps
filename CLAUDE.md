@@ -262,7 +262,7 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
 
 - **Figuren** (`generator/player/actors.js`): `cow` (`holstein`, `brown`), `person` (`a`–`e`, verschiedene Haut-/Haarfarben),
   `planet` (`mercury`, `moon`, `earth`, `mars`, `venus`, `jupiter`, `neptune`), `sun`,
-  `bird` (`blue`, `teal`, `red`; fliegt mit `motion: "float"` + `moves`, sitzt mit `flap: 0`, `flapSpeed` = Flügeltempo),
+  `bird` (`blue`, `teal`, `red`, `eagle`; fliegt mit `motion: "float"` + `moves`, sitzt mit `flap: 0`, `flapSpeed` = Flügeltempo),
   `maze` (Labyrinth von oben, Mitte frei für ein Icon wie `emoji:🐂`; `trail: {at, dur}` zeichnet einen goldenen Faden
   vom Eingang bis zur Mitte – Beispiel `content/2026-12-09-1`).
   `jar` (Vakuum-Glasglocke mit Wasserglas + Pumpe; `pump: {at, dur}` = Luftpunkte verschwinden, Zeiger fällt,
@@ -317,6 +317,12 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   `storm` (Gewitterwolke mit Blitz, 560 × 820, Fuß = Blitzspitze auf `ground`; bei `scale` 0.78 passt sie auf die Standard-Bühne):
   **`strike: <Zeit> | {at, hold} | [...]`** = Blitz zuckt (≈ 0,45 s, `hold` = bleibt so lange an), Wolke leuchtet auf, danach laufen
   gestrichelte Druckwellen-Ringe nach außen (Donner; `boom: false` = ohne Ringe) – Beispiel `content/2026-12-14-2`.
+  `college` (altes Uni-Gebäude wie ein Oxford-College, `stone` honigfarben / `blue`, 640 × 520: Flügel mit Zinnen, Torturm mit Spitzbogen-Tor,
+  Türmchen, leuchtende Fenster), `temple` (Stufenpyramide mit Doppeltreppe und zwei Schreinen oben wie der Templo Mayor der Azteken,
+  `stone`/`teal`, 560 × 470) – beide mit **`build: {at, dur}`** = entsteht Schicht für Schicht von unten (geht für jede Figur mit Teilen
+  `b0`, `b1`, …); `cactus` (Feigenkaktus, 240 × 300; Oberkante ≈ 262·scale px über dem Fuß = Sitzplatz) + `bird` Variante `eagle`
+  (braun, mit `flap: 0` sitzend). Insel im See: `land: "earth"` + `water` + `rock` mit `z: 1` (liegt dann hinter dem Wasser) –
+  Beispiel `content/2026-12-15-1`.
   `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),
