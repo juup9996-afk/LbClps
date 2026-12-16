@@ -695,6 +695,37 @@
         "text": "The mistletoe we kiss under is a parasite that drinks from trees 🌿💋 Would you still kiss under it?\n\n#didyouknow #facts #mistletoe #nature #christmas #learnontiktok"
       },
       "queuedAt": "2026-12-15T15:49:41.533Z"
+    },
+    "2026-12-13-2b": {
+      "status": "queued",
+      "decidedAt": "2026-12-16T10:57:26.847Z",
+      "updatedAt": "2026-12-16T10:57:26.847Z",
+      "post": {
+        "lang": "en",
+        "description": "Your phone is over 100,000× faster than the Apollo computer – whose programs were woven by hand 🚀🧵 Could you have landed with 4 KB?",
+        "hashtags": [
+          "#didyouknow",
+          "#facts",
+          "#apollo11",
+          "#space",
+          "#technology",
+          "#learnontiktok"
+        ],
+        "privacy": "PUBLIC_TO_EVERYONE",
+        "allowComments": true,
+        "allowDuet": true,
+        "allowStitch": true,
+        "aigc": true,
+        "disclose": false,
+        "yourBrand": false,
+        "branded": false,
+        "coverMs": 2200,
+        "mode": "inbox",
+        "scheduleAt": null,
+        "text": "Your phone is over 100,000× faster than the Apollo computer – whose programs were woven by hand 🚀🧵 Could you have landed with 4 KB?\n\n#didyouknow #facts #apollo11 #space #technology #learnontiktok"
+      },
+      "queuedAt": "2026-12-16T10:57:26.847Z",
+      "retryAt": "2026-12-16T10:57:26.847Z"
     }
   },
   "settings": {
@@ -805,7 +836,7 @@
       "at": "2026-12-09T16:56:09.477Z"
     }
   ],
-  "updatedAt": "2026-12-15T15:49:41.927Z",
+  "updatedAt": "2026-12-16T10:57:27.100Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
