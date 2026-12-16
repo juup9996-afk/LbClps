@@ -1,11 +1,32 @@
 {
-  "at": "2026-12-15T15:40:35+00:00",
+  "at": "2026-12-16T03:06:27+00:00",
   "account": {
     "followers": 1,
-    "likes": 89,
-    "videos": 20
+    "likes": 96,
+    "videos": 21
   },
   "videos": [
+    {
+      "tiktokId": "7719558648095083815",
+      "id": "2026-12-12-2b-r2",
+      "postedAt": "2026-12-15T15:50:25+00:00",
+      "duration": 67,
+      "title": "Earth is closest to the Sun in early January – it's the tilt that makes it winter up north 🌍❄️ Is it winter or summer where you are? #didyouknow #fact",
+      "url": "https://www.tiktok.com/@didyouknowfactdrop/video/7719558648095083815?utm_campaign=tt4d_open_api&utm_source=sbawe1uxou2ha3we2e",
+      "views": 72,
+      "likes": 6,
+      "comments": 0,
+      "shares": 0,
+      "history": [
+        {
+          "d": "2026-12-16",
+          "views": 72,
+          "likes": 6,
+          "comments": 0,
+          "shares": 0
+        }
+      ]
+    },
     {
       "tiktokId": "7719425360453995809",
       "id": "2026-12-12-2-r2",
@@ -14,7 +35,7 @@
       "title": "Bees dry their honey until germs can't grow in it 🍯🐝 What's the oldest food in your kitchen? #didyouknow #facts #honey #bees #foodscience ",
       "url": "https://www.tiktok.com/@didyouknowfactdrop/video/7719425360453995809?utm_campaign=tt4d_open_api&utm_source=sbawe1uxou2ha3we2e",
       "views": 74,
-      "likes": 3,
+      "likes": 4,
       "comments": 0,
       "shares": 0,
       "history": [
@@ -22,6 +43,13 @@
           "d": "2026-12-15",
           "views": 74,
           "likes": 3,
+          "comments": 0,
+          "shares": 0
+        },
+        {
+          "d": "2026-12-16",
+          "views": 74,
+          "likes": 4,
           "comments": 0,
           "shares": 0
         }
@@ -41,6 +69,13 @@
       "history": [
         {
           "d": "2026-12-15",
+          "views": 67,
+          "likes": 3,
+          "comments": 0,
+          "shares": 0
+        },
+        {
+          "d": "2026-12-16",
           "views": 67,
           "likes": 3,
           "comments": 0,
@@ -69,6 +104,13 @@
         },
         {
           "d": "2026-12-15",
+          "views": 82,
+          "likes": 9,
+          "comments": 0,
+          "shares": 0
+        },
+        {
+          "d": "2026-12-16",
           "views": 82,
           "likes": 9,
           "comments": 0,
@@ -104,6 +146,13 @@
         },
         {
           "d": "2026-12-15",
+          "views": 84,
+          "likes": 8,
+          "comments": 0,
+          "shares": 0
+        },
+        {
+          "d": "2026-12-16",
           "views": 84,
           "likes": 8,
           "comments": 0,
@@ -146,6 +195,13 @@
         },
         {
           "d": "2026-12-15",
+          "views": 61,
+          "likes": 2,
+          "comments": 0,
+          "shares": 0
+        },
+        {
+          "d": "2026-12-16",
           "views": 61,
           "likes": 2,
           "comments": 0,
@@ -199,6 +255,13 @@
           "likes": 6,
           "comments": 0,
           "shares": 0
+        },
+        {
+          "d": "2026-12-16",
+          "views": 77,
+          "likes": 6,
+          "comments": 0,
+          "shares": 0
         }
       ]
     },
@@ -244,6 +307,13 @@
         },
         {
           "d": "2026-12-15",
+          "views": 69,
+          "likes": 1,
+          "comments": 0,
+          "shares": 0
+        },
+        {
+          "d": "2026-12-16",
           "views": 69,
           "likes": 1,
           "comments": 0,
@@ -304,6 +374,13 @@
           "likes": 6,
           "comments": 0,
           "shares": 0
+        },
+        {
+          "d": "2026-12-16",
+          "views": 65,
+          "likes": 6,
+          "comments": 0,
+          "shares": 0
         }
       ]
     },
@@ -356,6 +433,13 @@
         },
         {
           "d": "2026-12-15",
+          "views": 63,
+          "likes": 4,
+          "comments": 0,
+          "shares": 0
+        },
+        {
+          "d": "2026-12-16",
           "views": 63,
           "likes": 4,
           "comments": 0,
@@ -423,6 +507,13 @@
           "likes": 2,
           "comments": 0,
           "shares": 0
+        },
+        {
+          "d": "2026-12-16",
+          "views": 66,
+          "likes": 2,
+          "comments": 0,
+          "shares": 0
         }
       ]
     },
@@ -482,6 +573,13 @@
         },
         {
           "d": "2026-12-15",
+          "views": 85,
+          "likes": 8,
+          "comments": 0,
+          "shares": 0
+        },
+        {
+          "d": "2026-12-16",
           "views": 85,
           "likes": 8,
           "comments": 0,
@@ -549,6 +647,13 @@
           "likes": 3,
           "comments": 0,
           "shares": 0
+        },
+        {
+          "d": "2026-12-16",
+          "views": 74,
+          "likes": 3,
+          "comments": 0,
+          "shares": 0
         }
       ]
     },
@@ -608,6 +713,13 @@
         },
         {
           "d": "2026-12-15",
+          "views": 159,
+          "likes": 1,
+          "comments": 0,
+          "shares": 0
+        },
+        {
+          "d": "2026-12-16",
           "views": 159,
           "likes": 1,
           "comments": 0,
@@ -675,6 +787,13 @@
           "likes": 4,
           "comments": 0,
           "shares": 0
+        },
+        {
+          "d": "2026-12-16",
+          "views": 151,
+          "likes": 4,
+          "comments": 0,
+          "shares": 0
         }
       ]
     },
@@ -734,6 +853,13 @@
         },
         {
           "d": "2026-12-15",
+          "views": 208,
+          "likes": 11,
+          "comments": 0,
+          "shares": 1
+        },
+        {
+          "d": "2026-12-16",
           "views": 208,
           "likes": 11,
           "comments": 0,
@@ -801,6 +927,13 @@
           "likes": 3,
           "comments": 0,
           "shares": 0
+        },
+        {
+          "d": "2026-12-16",
+          "views": 167,
+          "likes": 3,
+          "comments": 0,
+          "shares": 0
         }
       ]
     },
@@ -860,6 +993,13 @@
         },
         {
           "d": "2026-12-15",
+          "views": 616,
+          "likes": 6,
+          "comments": 0,
+          "shares": 1
+        },
+        {
+          "d": "2026-12-16",
           "views": 616,
           "likes": 6,
           "comments": 0,
@@ -927,6 +1067,13 @@
           "likes": 8,
           "comments": 0,
           "shares": 1
+        },
+        {
+          "d": "2026-12-16",
+          "views": 585,
+          "likes": 8,
+          "comments": 0,
+          "shares": 1
         }
       ]
     },
@@ -986,6 +1133,13 @@
         },
         {
           "d": "2026-12-15",
+          "views": 0,
+          "likes": 1,
+          "comments": 0,
+          "shares": 0
+        },
+        {
+          "d": "2026-12-16",
           "views": 0,
           "likes": 1,
           "comments": 0,
@@ -1053,6 +1207,13 @@
           "likes": 1,
           "comments": 0,
           "shares": 0
+        },
+        {
+          "d": "2026-12-16",
+          "views": 1,
+          "likes": 1,
+          "comments": 0,
+          "shares": 0
         }
       ]
     }
@@ -1077,6 +1238,7 @@
     "7718738254954073383": "2026-12-10-2b",
     "7718922875691978023": "2026-12-12-1-r2",
     "7719286326201240865": "2026-12-11-1b",
-    "7719425360453995809": "2026-12-12-2-r2"
+    "7719425360453995809": "2026-12-12-2-r2",
+    "7719558648095083815": "2026-12-12-2b-r2"
   }
 }
