@@ -726,7 +726,8 @@
         "text": "Your phone is over 100,000× faster than the Apollo computer – whose programs were woven by hand 🚀🧵 Could you have landed with 4 KB?\n\n#didyouknow #facts #apollo11 #space #technology #learnontiktok"
       },
       "queuedAt": "2026-12-16T10:57:26.847Z",
-      "retryAt": "2026-12-16T10:57:26.847Z"
+      "retryAt": "2026-12-16T10:57:26.847Z",
+      "arrivedAt": "2026-12-17T14:24:33.933Z"
     },
     "2026-12-14-2": {
       "status": "queued",
@@ -867,7 +868,7 @@
       "at": "2026-12-09T16:56:09.477Z"
     }
   ],
-  "updatedAt": "2026-12-17T13:19:46.785Z",
+  "updatedAt": "2026-12-17T14:24:34.228Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
