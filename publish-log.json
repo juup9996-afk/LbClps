@@ -277,7 +277,7 @@
       "publishId": "v_inbox_file~v2.7719422482298554390"
     },
     "2026-12-13-2b": {
-      "status": "processing",
+      "status": "inbox",
       "lang": "en",
       "mode": "inbox",
       "error": null,
@@ -291,39 +291,47 @@
         "mode": "inbox",
         "coverMs": 2200
       },
-      "at": "2026-12-17T13:21:33+00:00",
+      "at": "2026-12-17T13:26:02+00:00",
       "publishId": "v_inbox_file~v2.7720262410283616278",
-      "attempts": 2
+      "attempts": 2,
+      "unconfirmed": true,
+      "tiktokStatus": "PROCESSING_UPLOAD"
     },
     "2026-12-13-1": {
-      "status": "processing",
+      "status": "inbox",
       "lang": "en",
       "mode": "inbox",
       "error": null,
-      "at": "2026-12-17T13:21:26+00:00",
+      "at": "2026-12-17T13:26:02+00:00",
       "publishId": "v_inbox_file~v2.7720262410283517974",
-      "attempts": 2
+      "attempts": 2,
+      "unconfirmed": true,
+      "tiktokStatus": "PROCESSING_UPLOAD"
     },
     "2026-12-13-2": {
-      "status": "processing",
+      "status": "inbox",
       "lang": "en",
       "mode": "inbox",
       "error": null,
       "attempts": 2,
-      "at": "2026-12-17T13:21:29+00:00",
-      "publishId": "v_inbox_file~v2.7720262410283583510"
+      "at": "2026-12-17T13:26:03+00:00",
+      "publishId": "v_inbox_file~v2.7720262410283583510",
+      "unconfirmed": true,
+      "tiktokStatus": "PROCESSING_UPLOAD"
     },
     "2026-12-14-1": {
-      "status": "processing",
+      "status": "inbox",
       "lang": "en",
       "mode": "inbox",
       "error": null,
       "attempts": 2,
-      "at": "2026-12-17T13:21:31+00:00",
-      "publishId": "v_inbox_file~v2.7720262461684746262"
+      "at": "2026-12-17T13:26:03+00:00",
+      "publishId": "v_inbox_file~v2.7720262461684746262",
+      "unconfirmed": true,
+      "tiktokStatus": "PROCESSING_UPLOAD"
     }
   },
-  "updatedAt": "2026-12-17T13:21:33+00:00",
+  "updatedAt": "2026-12-17T13:26:03+00:00",
   "slots": {
     "2026-12-06 16:30": "2026-12-08-1-r2",
     "2026-12-09 08:00": "2026-12-09-2",
