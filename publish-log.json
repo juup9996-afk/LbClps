@@ -302,36 +302,39 @@
       "lang": "en",
       "mode": "inbox",
       "error": null,
-      "at": "2026-12-17T13:26:02+00:00",
-      "publishId": "v_inbox_file~v2.7720262410283517974",
-      "attempts": 2,
+      "at": "2026-12-17T14:29:49+00:00",
+      "publishId": "v_inbox_file~v2.7720278840433674262",
+      "attempts": 1,
       "unconfirmed": true,
-      "tiktokStatus": "PROCESSING_UPLOAD"
+      "tiktokStatus": "PROCESSING_UPLOAD",
+      "confirmedBy": null
     },
     "2026-12-13-2": {
       "status": "inbox",
       "lang": "en",
       "mode": "inbox",
       "error": null,
-      "attempts": 2,
-      "at": "2026-12-17T13:26:03+00:00",
-      "publishId": "v_inbox_file~v2.7720262410283583510",
+      "attempts": 1,
+      "at": "2026-12-17T14:29:49+00:00",
+      "publishId": "v_inbox_file~v2.7720278803142117398",
       "unconfirmed": true,
-      "tiktokStatus": "PROCESSING_UPLOAD"
+      "tiktokStatus": "PROCESSING_UPLOAD",
+      "confirmedBy": null
     },
     "2026-12-14-1": {
       "status": "inbox",
       "lang": "en",
       "mode": "inbox",
       "error": null,
-      "attempts": 2,
-      "at": "2026-12-17T13:26:03+00:00",
-      "publishId": "v_inbox_file~v2.7720262461684746262",
+      "attempts": 1,
+      "at": "2026-12-17T14:29:49+00:00",
+      "publishId": "v_inbox_file~v2.7720278803142182934",
       "unconfirmed": true,
-      "tiktokStatus": "PROCESSING_UPLOAD"
+      "tiktokStatus": "PROCESSING_UPLOAD",
+      "confirmedBy": null
     }
   },
-  "updatedAt": "2026-12-17T13:26:03+00:00",
+  "updatedAt": "2026-12-17T14:29:49+00:00",
   "slots": {
     "2026-12-06 16:30": "2026-12-08-1-r2",
     "2026-12-09 08:00": "2026-12-09-2",
