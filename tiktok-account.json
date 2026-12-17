@@ -1,10 +1,10 @@
 {
-  "connectedAt": "2026-12-09T14:17:51+00:00",
+  "connectedAt": "2026-12-17T08:43:21+00:00",
   "openId": "-000jl2qQjnhfV5ze0tPLQ1et3f8G4fEC7PQ",
-  "scope": "user.info.basic,user.info.stats,video.list,video.publish,video.upload",
+  "scope": "video.list,video.publish,video.upload,user.info.basic,user.info.stats",
   "nickname": "FactDrop",
   "username": "didyouknowfactdrop",
-  "avatarUrl": "https://p19-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/ad527f292bc88c6030d85d9a72a1bd86~tplv-tiktokx-cropcenter:168:168.webp?dr=10397&refresh_token=66d6c02d&x-expires=1797663600&x-signature=tAgzTzwuwGlKw1VwckdjEAQ1MPo%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=bbadf38d&idc=no1a",
+  "avatarUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/ad527f292bc88c6030d85d9a72a1bd86~tplv-tiktokx-cropcenter:168:168.webp?dr=10397&refresh_token=c5bc08c1&x-expires=1797667200&x-signature=0O7t4S95Wql7mmbJl7rT127ZQEw%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=bbadf38d&idc=no1a",
   "privacyOptions": [
     "PUBLIC_TO_EVERYONE",
     "MUTUAL_FOLLOW_FRIENDS",
@@ -14,5 +14,5 @@
   "duetDisabled": false,
   "stitchDisabled": false,
   "maxDurationSec": 3600,
-  "checkedAt": "2026-12-17T07:02:00+00:00"
+  "checkedAt": "2026-12-17T08:43:23+00:00"
 }
