@@ -291,11 +291,12 @@
         "mode": "inbox",
         "coverMs": 2200
       },
-      "at": "2026-12-17T13:26:02+00:00",
+      "at": "2026-12-17T19:55:10+00:00",
       "publishId": "v_inbox_file~v2.7720262410283616278",
       "attempts": 2,
-      "unconfirmed": true,
-      "tiktokStatus": "PROCESSING_UPLOAD"
+      "unconfirmed": false,
+      "tiktokStatus": "PROCESSING_UPLOAD",
+      "confirmedBy": "owner"
     },
     "2026-12-13-1": {
       "status": "inbox",
@@ -346,7 +347,7 @@
       "tiktokStatus": "PROCESSING_UPLOAD"
     }
   },
-  "updatedAt": "2026-12-17T15:35:59+00:00",
+  "updatedAt": "2026-12-17T19:55:10+00:00",
   "slots": {
     "2026-12-06 16:30": "2026-12-08-1-r2",
     "2026-12-09 08:00": "2026-12-09-2",
