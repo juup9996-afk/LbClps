@@ -727,6 +727,36 @@
       },
       "queuedAt": "2026-12-16T10:57:26.847Z",
       "retryAt": "2026-12-16T10:57:26.847Z"
+    },
+    "2026-12-14-2": {
+      "status": "queued",
+      "decidedAt": "2026-12-17T13:19:46.512Z",
+      "updatedAt": "2026-12-17T13:19:46.512Z",
+      "post": {
+        "lang": "en",
+        "description": "A lightning bolt heats the air to about 30,000 °C – five times hotter than the Sun's surface ⚡☀️ Did you know that?",
+        "hashtags": [
+          "#didyouknow",
+          "#facts",
+          "#lightning",
+          "#science",
+          "#weather",
+          "#learnontiktok"
+        ],
+        "privacy": "PUBLIC_TO_EVERYONE",
+        "allowComments": true,
+        "allowDuet": true,
+        "allowStitch": true,
+        "aigc": true,
+        "disclose": false,
+        "yourBrand": false,
+        "branded": false,
+        "coverMs": 1300,
+        "mode": "inbox",
+        "scheduleAt": "2026-12-18T07:00:00.000Z",
+        "text": "A lightning bolt heats the air to about 30,000 °C – five times hotter than the Sun's surface ⚡☀️ Did you know that?\n\n#didyouknow #facts #lightning #science #weather #learnontiktok"
+      },
+      "queuedAt": "2026-12-17T13:19:46.512Z"
     }
   },
   "settings": {
@@ -837,7 +867,7 @@
       "at": "2026-12-09T16:56:09.477Z"
     }
   ],
-  "updatedAt": "2026-12-16T14:44:23.564Z",
+  "updatedAt": "2026-12-17T13:19:46.785Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
