@@ -291,19 +291,30 @@
         "mode": "inbox",
         "coverMs": 2200
       },
-      "at": "2026-12-16T14:20:43+00:00",
-      "publishId": "v_inbox_file~v2.7719906382245890071"
+      "at": "2026-12-17T04:49:45+00:00",
+      "publishId": "v_inbox_file~v2.7720129707001415702",
+      "attempts": 2
     },
     "2026-12-13-1": {
       "status": "processing",
       "lang": "en",
       "mode": "inbox",
       "error": null,
-      "at": "2026-12-16T14:44:52+00:00",
-      "publishId": "v_inbox_file~v2.7719912610947090454"
+      "at": "2026-12-17T04:49:43+00:00",
+      "publishId": "v_inbox_file~v2.7720129476340090882",
+      "attempts": 2
+    },
+    "2026-12-13-2": {
+      "status": "processing",
+      "lang": "en",
+      "mode": "inbox",
+      "error": null,
+      "attempts": 1,
+      "at": "2026-12-17T04:49:41+00:00",
+      "publishId": "v_inbox_file~v2.7720129640870184982"
     }
   },
-  "updatedAt": "2026-12-16T14:44:52+00:00",
+  "updatedAt": "2026-12-17T04:49:45+00:00",
   "slots": {
     "2026-12-06 16:30": "2026-12-08-1-r2",
     "2026-12-09 08:00": "2026-12-09-2",
