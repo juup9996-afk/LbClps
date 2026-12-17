@@ -4,7 +4,7 @@ Pflegt die Tagesroutine (Schritt 2b) aus `app-state:stats.json`. Nur Videos verg
 
 ## Top / Flop
 
-Stand `stats.at` 2026-12-16T11:15Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
+Stand `stats.at` 2026-12-17T05:01Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
 
 | Video | Thema | Kategorie | Länge | Gepostet (Berlin) | Aufrufe (Alter) | Like-Rate | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -23,16 +23,24 @@ Stand `stats.at` 2026-12-16T11:15Z. Alter in Klammern. 7-Tage-Werte aus `history
 | 2026-12-09-2b | Teelöffel Erde: mehr Lebewesen als Menschen | Natur | kurz | 10.12. 17:51 | 69 (77 h) | 1,4 % | Bühne |
 | 2026-12-11-2 | Nerven schneller als ein Rennwagen | Körper | kurz | 11.12. 18:07 | 61 (53 h) | 3,3 % | Bühne |
 | 2026-12-10-2b | Everest wächst | Erde | lang | 13.12. 11:46 | 84 (64 h) | 9,5 % | Bühne (Platten), DYK, mittags |
-| 2026-12-12-1-r2 | Hai älter als Bäume (Rev.) | Tiere | lang | 13.12. 23:43 | 82 (52 h) | **11,0 %** | Bühne (Hai, Farnbaum), spät abends |
+| 2026-12-12-1-r2 | Hai älter als Bäume (Rev.) | Tiere | lang | 13.12. 23:43 | 82 (78 h) | **11,0 %** | Bühne (Hai, Farnbaum), spät abends |
+| 2026-12-11-1b | Pinguine stehlen Kieselsteine | Tiere | kurz | 14.12. 23:13 | 68 (55 h) | 4,4 % | Bühne (Pinguin, Nest), spät abends |
 
-Noch nicht vergleichbar (< 48 h): Pinguin (11.12-1b), 14.12. 23:13 Berlin: 67 / 4,5 % nach 37 h. Honig-Revision (12.12-2-r2),
-15.12. 08:13 Berlin: 74 / 5,4 % nach 28 h. Perihel-Revision (12.12-2b-r2), 15.12. 16:50 Berlin: 72 / 8,3 % nach 19 h.
-Gänsehaut-Revision (13.12-1b-r2), 16.12. 11:56 Berlin: 29 / 10,3 % nach 18 Min.
+Noch nicht vergleichbar (< 48 h): Honig-Revision (12.12-2-r2), 15.12. 08:13 Berlin: 75 / 5,3 % nach 46 h.
+Perihel-Revision (12.12-2b-r2), 15.12. 16:50 Berlin: 72 / 8,3 % nach 37 h. Gänsehaut-Revision (13.12-1b-r2), 16.12. 11:56 Berlin:
+73 / 6,8 % nach 18 h.
 Gepostet-Zeit = wann der Besitzer den
 Entwurf im Posteingang fertigstellt (Upload „inbox“), nicht die Upload-Zeit.
 Ausgeschlossen: Oktopus + Venus (05.12.) – privat gepostet, 0–1 Aufrufe.
 
 ## Beobachtungen
+
+- (17.12.2026, morgens) `stats.at` 17.12. 05:01Z. Pinguin jetzt vergleichbar: 68 nach 55 h, Gänsehaut-Revision 73 nach 18 h →
+  **16 Videos in Folge im 60–85-Band**. Wichtig: **seit 15.12. abends ist kein neuer Entwurf bei TikTok angekommen** – TikTok nimmt
+  die Uploads an, verarbeitet sie aber nicht (Status bleibt `PROCESSING_UPLOAD`); zusätzlich brachen die Posting-Läufe ab dem 16.12.
+  16:31 nach 20 Min. ab (behoben, Commit 6941ca4). Darum gibt es seit dem 16.12. keine neuen Videos online und keine neuen Zahlen.
+  Neues Video (Ananas, Wunsch) kurz, DYK-Hook, Alltagsding + Überraschung wie Bananen („2 Jahre für eine Frucht“, „200 Blüten in einer“),
+  Bewegung ab 0,15 s (Pflanze wächst im Zeitraffer), neue Ananas-Figur.
 
 - (16.12.2026, abends) `stats.at` 16.12. 11:15Z. Kaum Bewegung: Sonnenlicht nach 6 Tagen 62 → 65 (einziger Nachzügler), sonst alles
   wie nach Tag 1. Gänsehaut-Revision (mittags gepostet) nach 18 Min. schon 29 Aufrufe / 3 Likes – normaler Start. Muster unverändert

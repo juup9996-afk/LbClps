@@ -323,6 +323,10 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   `b0`, `b1`, …); `cactus` (Feigenkaktus, 240 × 300; Oberkante ≈ 262·scale px über dem Fuß = Sitzplatz) + `bird` Variante `eagle`
   (braun, mit `flap: 0` sitzend). Insel im See: `land: "earth"` + `water` + `rock` mit `z: 1` (liegt dann hinter dem Wasser) –
   Beispiel `content/2026-12-15-1`.
+  `pineapple` (Ananas-Pflanze, 360 × 420: Blattrosette `b0`/`b1`, Blütenstiel mit lila Blüten `b2`, reife Frucht mit Krone `b3` –
+  mit `build` wächst sie im Zeitraffer; **`build.upto: 3`** = nur bis zur Blüte, gilt für jede `build`-Figur), Varianten `fruit`
+  (Frucht-Nahaufnahme mit Rauten, 300 × 420) und `bloom` (dieselbe mit einer Blüte in jeder Raute – `bloom` über `fruit` legen und
+  mit `exit` ausblenden = die Blüten „verwachsen“) – Beispiel `content/2026-12-17-1b`.
   `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),

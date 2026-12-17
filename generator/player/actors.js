@@ -1272,5 +1272,56 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus };
+  /* ---------- pineapple: `plant` (default, bottom anchor, 360 × 420) = spiky leaf rosette b0/b1, flower stalk with purple
+     flowers b2, ripe golden fruit with crown b3 – with `build` the plant grows in that order (time-lapse);
+     `fruit` (bottom anchor, 300 × 420) = close-up of one fruit, every diamond ("eye") is a fused flower; `bloom` = the same
+     with a small purple flower in every diamond – put `bloom` on top of `fruit` and let it `exit`: the flowers "fuse". ---------- */
+  function pineapple(variant) {
+    const id = 'pine' + (++n);
+    const leaf = (ang, L, w, x = 180, y = 410, fill = '#2fb37a') => `<path transform="translate(${x} ${y}) rotate(${ang})"
+        d="M${-w / 2} 0 Q ${-w * 0.42} ${-L * 0.6} 0 ${-L} Q ${w * 0.42} ${-L * 0.6} ${w / 2} 0 Z" fill="${fill}" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>`;
+    const fruitBody = (cx, cy, rx, ry, cid, flowers) => {
+      let grid = '';
+      for (let k = -8; k <= 8; k++) grid += `M${cx + k * rx * 0.34 - ry * 1.2} ${cy - ry * 1.2} l ${ry * 2.4} ${ry * 2.4} M${cx + k * rx * 0.34 + ry * 1.2} ${cy - ry * 1.2} l ${-ry * 2.4} ${ry * 2.4} `;
+      let eyes = '', fl = '';
+      for (let iy = -4; iy <= 4; iy++) for (let ix = -4; ix <= 4; ix++) {
+        const ex = cx + (ix + (iy % 2 ? 0.5 : 0)) * rx * 0.34, ey = cy + iy * rx * 0.34;
+        if (((ex - cx) / (rx * 0.92)) ** 2 + ((ey - cy) / (ry * 0.92)) ** 2 > 1) continue;
+        eyes += `<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="${(rx * 0.045).toFixed(1)}" fill="#8a5a14"/>`;
+        fl += `<g transform="translate(${ex.toFixed(1)} ${ey.toFixed(1)})">${[0, 72, 144, 216, 288].map(a => `<ellipse cx="0" cy="${-rx * 0.06}" rx="${rx * 0.04}" ry="${rx * 0.065}" transform="rotate(${a})" fill="#c08bff" stroke="${O}" stroke-width="1.5"/>`).join('')}<circle r="${rx * 0.03}" fill="#ffe27a"/></g>`;
+      }
+      return { body: `<defs><clipPath id="${cid}"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/></clipPath></defs>
+        <ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#f5b83d"/>
+        <g clip-path="url(#${cid})"><ellipse cx="${cx - rx * 0.35}" cy="${cy - ry * 0.15}" rx="${rx * 0.4}" ry="${ry * 0.7}" fill="#ffd36b" opacity=".7"/>
+          <path d="${grid}" stroke="#c98a1e" stroke-width="${(rx * 0.05).toFixed(1)}"/>${eyes}</g>
+        <ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="${O}" stroke-width="5"/>`, flowers: fl };
+    };
+    if (variant === 'fruit' || variant === 'bloom') {
+      const f = fruitBody(150, 270, 110, 140, id + 'f');
+      let crown = ''; for (const [a, L] of [[-38, 120], [38, 120], [-20, 150], [20, 150], [0, 170]]) crown += leaf(a, L, 34, 150, 140);
+      return {
+        w: 300, h: 420, pivots: {},
+        svg: `<svg viewBox="0 0 300 420" width="300" height="420" overflow="visible">${crown}${f.body}
+          ${variant === 'bloom' ? `<g data-part="flowers">${f.flowers}</g>` : ''}</svg>`,
+      };
+    }
+    let low = '', high = '', crown = '';
+    for (const [a, L] of [[-74, 165], [74, 165], [-58, 190], [58, 190], [-44, 200], [44, 200]]) low += leaf(a, L, 30);
+    for (const [a, L] of [[-30, 215], [30, 215], [-16, 225], [16, 225], [-4, 205], [6, 210]]) high += leaf(a, L, 28, 180, 410, '#4fd093');
+    for (const [a, L] of [[-34, 62], [34, 62], [-16, 78], [16, 78], [0, 88]]) crown += leaf(a, L, 18, 180, 106);
+    let buds = ''; for (const [dx, dy] of [[-18, -26], [14, -30], [-24, 4], [22, 0], [-6, 26], [16, 30], [0, -2]]) buds += `<circle cx="${180 + dx}" cy="${196 + dy}" r="8" fill="#b36bff" stroke="${O}" stroke-width="2.5"/>`;
+    const f = fruitBody(180, 178, 58, 76, id + 'f');
+    return {
+      w: 360, h: 420, pivots: {},
+      svg: `<svg viewBox="0 0 360 420" width="360" height="420" overflow="visible">
+        <g data-part="b0">${low}</g>
+        <g data-part="b1">${high}</g>
+        <g data-part="b2"><rect x="172" y="230" width="16" height="170" rx="6" fill="#3aa36b" stroke="${O}" stroke-width="4"/>
+          <ellipse cx="180" cy="196" rx="34" ry="44" fill="#e8846a" stroke="${O}" stroke-width="4"/>${buds}</g>
+        <g data-part="b3">${crown}${f.body}</g>
+      </svg>`,
+    };
+  }
+
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple };
 })();

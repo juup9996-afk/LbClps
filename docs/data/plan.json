@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T14:28:10Z",
+  "updatedAt": "2026-12-17T05:54:28Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -715,12 +715,17 @@
         "de": "Eine Ananas-Pflanze braucht rund 2 Jahre – für eine einzige Ananas",
         "en": "A pineapple plant needs about 2 years – for a single pineapple"
       },
-      "facts": "Von der Pflanzung bis zur Ernte 18–24 Monate (UF/IFAS); pro Pflanze meist nur eine Frucht, eine zweite manchmal über einen Seitentrieb; die Ananas ist eine Sammelfrucht aus vielen Einzelbeeren",
-      "visualIdea": "Bühne: Ananas-Pflanze wächst im Zeitraffer, Sonne kreist; am Ende eine einzige Ananas",
-      "sources": [],
-      "status": "planned",
+      "facts": "18–24 Monate von der Pflanzung bis zur Ernte (UF/IFAS); meist nur eine Frucht pro Pflanze, eine zweite höchstens über einen Seitentrieb; die Frucht ist aus rund 100–200 (UF: 50 bis über 200) Blüten zusammengewachsen – jede Raute = eine Blüte",
+      "visualIdea": "Bühne: Ananas-Pflanze wächst im Zeitraffer (Monats-Labels), Blüte, Person zeigt auf die eine Frucht, Frucht-Nahaufnahme mit Blüten in den Rauten, die „verwachsen“",
+      "sources": [
+        "https://edis.ifas.ufl.edu/publication/MG055",
+        "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruit/pineapple",
+        "https://www.life.illinois.edu/help/digitalflowers/Fruits/48.htm",
+        "https://www.livescience.com/44499-how-do-pineapples-grow.html"
+      ],
+      "status": "produced",
       "requestAt": "2026-12-09T16:56:04.247Z",
-      "time": "07:00"
+      "time": "06:54"
     },
     {
       "id": "2026-12-15-2",
@@ -973,6 +978,24 @@
       "sources": [],
       "status": "planned",
       "time": "07:00"
+    },
+    {
+      "id": "2026-12-24-2",
+      "date": "2026-12-24",
+      "slot": 2,
+      "category": {
+        "de": "Natur",
+        "en": "Nature"
+      },
+      "topic": {
+        "de": "Ein 2 Meter hoher Weihnachtsbaum ist meist rund 8–10 Jahre alt",
+        "en": "A 2-metre Christmas tree is usually around 8–10 years old"
+      },
+      "facts": "Nordmanntanne/Fichte wachsen anfangs sehr langsam; bis zur typischen Verkaufsgröße (≈ 2 m) vergehen meist 8–12 Jahre – bei der Produktion mit Forst-/Uni-Quellen prüfen",
+      "visualIdea": "Bühne: kleiner Setzling wächst im Zeitraffer zum Weihnachtsbaum, Jahreszahlen-Labels, am Ende Lichterkette",
+      "sources": [],
+      "status": "planned",
+      "time": "15:30"
     }
   ],
   "ideas": [

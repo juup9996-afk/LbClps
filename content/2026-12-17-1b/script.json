@@ -1,0 +1,300 @@
+{
+  "id": "2026-12-17-1b",
+  "date": "2026-12-17",
+  "slot": 1,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Eine Ananas-Pflanze braucht rund 2 Jahre – für eine einzige Ananas",
+    "en": "A pineapple plant needs about 2 years – for a single pineapple"
+  },
+  "category": {
+    "de": "Essen",
+    "en": "Food"
+  },
+  "summary": {
+    "de": "Von der Pflanzung bis zur Ernte vergehen bei der Ananas 18–24 Monate. Erst wächst eine stachelige Blattrosette, dann schiebt sich aus der Mitte ein Blütenstand – und am Ende trägt die Pflanze meist nur eine einzige Frucht. Die Ananas selbst ist aus rund 100–200 Blüten zusammengewachsen: jede Raute auf der Schale war einmal eine Blüte.",
+    "en": "From planting to harvest, a pineapple takes 18–24 months. First a spiky rosette of leaves grows, then a flower stalk rises from the middle – and in the end the plant usually bears just one fruit. The pineapple itself is about 100–200 flowers fused together: every diamond on the skin was once a flower."
+  },
+  "sources": [
+    {
+      "title": "UF/IFAS – Pineapple Growing in the Florida Home Landscape (MG055)",
+      "url": "https://edis.ifas.ufl.edu/publication/MG055"
+    },
+    {
+      "title": "UF/IFAS Gardening Solutions – Pineapple",
+      "url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruit/pineapple"
+    },
+    {
+      "title": "University of Illinois – Digital Flowers: pineapple (multiple fruit)",
+      "url": "https://www.life.illinois.edu/help/digitalflowers/Fruits/48.htm"
+    },
+    {
+      "title": "Live Science – How do pineapples grow?",
+      "url": "https://www.livescience.com/44499-how-do-pineapples-grow.html"
+    }
+  ],
+  "coverAt": 3.7,
+  "post": {
+    "en": {
+      "title": "2 years for one pineapple",
+      "caption": "A pineapple plant grows for about two years – and usually gives you just one pineapple 🍍⏳ Did you know that?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#pineapple",
+        "#food",
+        "#plants",
+        "#learnontiktok"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "2 years for *one* pineapple"
+      },
+      "height": 760,
+      "ground": 0.9,
+      "land": "earth",
+      "actors": [
+        {
+          "actor": "sun",
+          "x": 0.14,
+          "y": 0.13,
+          "scale": 0.3,
+          "motion": "pulse"
+        },
+        {
+          "actor": "pineapple",
+          "x": 0.5,
+          "scale": 1.3,
+          "build": {
+            "at": 0.15,
+            "dur": 3.2
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.84,
+          "y": 0.2,
+          "text": {
+            "en": "month 6"
+          },
+          "at": 0.4,
+          "until": 1.2
+        },
+        {
+          "x": 0.84,
+          "y": 0.2,
+          "text": {
+            "en": "month 12"
+          },
+          "at": 1.2,
+          "until": 2.0
+        },
+        {
+          "x": 0.84,
+          "y": 0.2,
+          "text": {
+            "en": "month 18"
+          },
+          "at": 2.0,
+          "until": 2.8
+        },
+        {
+          "x": 0.84,
+          "y": 0.2,
+          "text": {
+            "en": "≈ month 24 🍍"
+          },
+          "at": 2.8
+        }
+      ],
+      "minDuration": 4.2,
+      "say": {
+        "en": "Did you know that a pineapple plant needs about two years – for just one pineapple?"
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Leaves first – then *flowers*"
+      },
+      "height": 760,
+      "ground": 0.9,
+      "land": "earth",
+      "actors": [
+        {
+          "actor": "pineapple",
+          "x": 0.58,
+          "scale": 1.25,
+          "build": {
+            "at": 0.2,
+            "dur": 3.6,
+            "upto": 3
+          }
+        },
+        {
+          "actor": "person",
+          "variant": "d",
+          "x": 0.16,
+          "scale": 0.5,
+          "from": "left",
+          "enter": 0,
+          "walk": 1.0,
+          "point": {
+            "at": {
+              "sentence": 1,
+              "plus": 0.3
+            },
+            "side": "right"
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.84,
+          "y": 0.42,
+          "text": {
+            "en": "spiky leaves"
+          },
+          "at": 0.6,
+          "until": {
+            "sentence": 1
+          }
+        },
+        {
+          "x": 0.84,
+          "y": 0.2,
+          "text": {
+            "en": "flower stalk 💜"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.4
+          }
+        }
+      ],
+      "say": {
+        "en": "First it grows a spiky rosette of leaves. Then a flower stalk rises from the middle."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "One plant → *one* pineapple"
+      },
+      "height": 760,
+      "ground": 0.9,
+      "land": "earth",
+      "actors": [
+        {
+          "actor": "pineapple",
+          "x": 0.62,
+          "scale": 1.2,
+          "highlight": 1.0
+        },
+        {
+          "actor": "person",
+          "variant": "a",
+          "x": 0.24,
+          "scale": 0.5,
+          "from": "left",
+          "enter": 0,
+          "walk": 1.0,
+          "point": {
+            "at": 1.1,
+            "side": "right"
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.62,
+          "y": 0.1,
+          "text": {
+            "en": "usually just 1 fruit"
+          },
+          "at": 1.2
+        }
+      ],
+      "say": {
+        "en": "And after all that waiting, most plants give you just one fruit."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "100–200 *flowers* in one"
+      },
+      "height": 760,
+      "ground": 0.9,
+      "actors": [
+        {
+          "actor": "pineapple",
+          "variant": "fruit",
+          "x": 0.5,
+          "scale": 1.3,
+          "shadow": false
+        },
+        {
+          "actor": "pineapple",
+          "variant": "bloom",
+          "x": 0.5,
+          "scale": 1.3,
+          "shadow": false,
+          "exit": {
+            "sentence": 0,
+            "plus": 3.8
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.06,
+          "text": {
+            "en": "≈ 100–200 flowers"
+          },
+          "at": 0.5,
+          "until": {
+            "sentence": 1
+          }
+        },
+        {
+          "x": 0.5,
+          "y": 0.06,
+          "text": {
+            "en": "1 diamond = 1 flower"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.2
+          }
+        }
+      ],
+      "say": {
+        "en": "The twist: each pineapple is about {100|a hundred} to {200|two hundred} flowers fused together. Every diamond on its skin was one flower."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "emoji:🍍",
+      "title": {
+        "en": "2 years for *one* – worth it?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "say": {
+        "en": "Worth the wait? Follow for new facts every day."
+      }
+    }
+  ]
+}

@@ -568,9 +568,9 @@
           }
           // build: `build: {at, dur}` = parts b0, b1, … appear one after another from below (a building rises layer by layer)
           if (A.parts.b0) {
-            const bd = a.build, nB = Object.keys(A.parts).filter(k => /^b\d+$/.test(k)).length, b0t = bd ? T(bd.at ?? bd) : null, bdur = (bd && bd.dur) || 2;
-            for (let i = 0; i < nB; i++) {
-              const k = bd ? prog(t, b0t + bdur * i / nB, bdur / nB * 1.3) : 1, el = A.parts['b' + i];
+            const bd = a.build, nAll = Object.keys(A.parts).filter(k => /^b\d+$/.test(k)).length, nB = Math.min(nAll, (bd && bd.upto) || nAll), b0t = bd ? T(bd.at ?? bd) : null, bdur = (bd && bd.dur) || 2;
+            for (let i = 0; i < nAll; i++) {  // build.upto = n: only b0 … b(n-1) appear, the rest stays hidden
+              const k = i >= nB ? 0 : bd ? prog(t, b0t + bdur * i / nB, bdur / nB * 1.3) : 1, el = A.parts['b' + i];
               el.style.opacity = clamp(k * 1.6).toFixed(3);
               el.setAttribute('transform', `translate(0 ${((1 - ease.out(k)) * 36).toFixed(1)})`);
             }

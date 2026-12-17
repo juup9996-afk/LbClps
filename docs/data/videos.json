@@ -2359,7 +2359,65 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-17-1b",
+      "date": "2026-12-17",
+      "slot": 1,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-17T05:54:15+00:00",
+      "topic": {
+        "de": "Eine Ananas-Pflanze braucht rund 2 Jahre – für eine einzige Ananas",
+        "en": "A pineapple plant needs about 2 years – for a single pineapple"
+      },
+      "category": {
+        "de": "Essen",
+        "en": "Food"
+      },
+      "summary": {
+        "de": "Von der Pflanzung bis zur Ernte vergehen bei der Ananas 18–24 Monate. Erst wächst eine stachelige Blattrosette, dann schiebt sich aus der Mitte ein Blütenstand – und am Ende trägt die Pflanze meist nur eine einzige Frucht. Die Ananas selbst ist aus rund 100–200 Blüten zusammengewachsen: jede Raute auf der Schale war einmal eine Blüte.",
+        "en": "From planting to harvest, a pineapple takes 18–24 months. First a spiky rosette of leaves grows, then a flower stalk rises from the middle – and in the end the plant usually bears just one fruit. The pineapple itself is about 100–200 flowers fused together: every diamond on the skin was once a flower."
+      },
+      "sources": [
+        {
+          "title": "UF/IFAS – Pineapple Growing in the Florida Home Landscape (MG055)",
+          "url": "https://edis.ifas.ufl.edu/publication/MG055"
+        },
+        {
+          "title": "UF/IFAS Gardening Solutions – Pineapple",
+          "url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruit/pineapple"
+        },
+        {
+          "title": "University of Illinois – Digital Flowers: pineapple (multiple fruit)",
+          "url": "https://www.life.illinois.edu/help/digitalflowers/Fruits/48.htm"
+        },
+        {
+          "title": "Live Science – How do pineapples grow?",
+          "url": "https://www.livescience.com/44499-how-do-pineapples-grow.html"
+        }
+      ],
+      "coverMs": 3700,
+      "script": "content/2026-12-17-1b/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-17-1b/en.mp4",
+          "cover": "media/2026-12-17-1b/cover-en.jpg",
+          "duration": 31.282,
+          "sizeBytes": 3273345,
+          "title": "2 years for one pineapple",
+          "caption": "A pineapple plant grows for about two years – and usually gives you just one pineapple 🍍⏳ Did you know that?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#pineapple",
+            "#food",
+            "#plants",
+            "#learnontiktok"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-16T14:27:45+00:00"
+  "updatedAt": "2026-12-17T05:54:15+00:00"
 }
