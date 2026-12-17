@@ -277,10 +277,10 @@
       "publishId": "v_inbox_file~v2.7719422482298554390"
     },
     "2026-12-13-2b": {
-      "status": "processing",
+      "status": "failed",
       "lang": "en",
       "mode": "inbox",
-      "error": null,
+      "error": "TikTok hat den Upload 2× angenommen, aber nie fertig verarbeitet (hängt bei PROCESSING_UPLOAD). Bitte in der TikTok-App unter Posteingang/Entwürfe nachsehen und alte Entwürfe löschen – dann auf der Webseite „Erneut posten“.",
       "auto": true,
       "slot": "2026-12-15 16:30",
       "ownTime": null,
@@ -291,16 +291,16 @@
         "mode": "inbox",
         "coverMs": 2200
       },
-      "at": "2026-12-17T04:49:45+00:00",
+      "at": "2026-12-17T07:02:04+00:00",
       "publishId": "v_inbox_file~v2.7720129707001415702",
       "attempts": 2
     },
     "2026-12-13-1": {
-      "status": "processing",
+      "status": "failed",
       "lang": "en",
       "mode": "inbox",
-      "error": null,
-      "at": "2026-12-17T04:49:43+00:00",
+      "error": "TikTok hat den Upload 2× angenommen, aber nie fertig verarbeitet (hängt bei PROCESSING_UPLOAD). Bitte in der TikTok-App unter Posteingang/Entwürfe nachsehen und alte Entwürfe löschen – dann auf der Webseite „Erneut posten“.",
+      "at": "2026-12-17T07:02:02+00:00",
       "publishId": "v_inbox_file~v2.7720129476340090882",
       "attempts": 2
     },
@@ -309,12 +309,21 @@
       "lang": "en",
       "mode": "inbox",
       "error": null,
+      "attempts": 2,
+      "at": "2026-12-17T07:02:04+00:00",
+      "publishId": "v_inbox_file~v2.7720164668064532502"
+    },
+    "2026-12-14-1": {
+      "status": "processing",
+      "lang": "en",
+      "mode": "inbox",
+      "error": null,
       "attempts": 1,
-      "at": "2026-12-17T04:49:41+00:00",
-      "publishId": "v_inbox_file~v2.7720129640870184982"
+      "at": "2026-12-17T07:02:02+00:00",
+      "publishId": "v_inbox_file~v2.7720164642802272278"
     }
   },
-  "updatedAt": "2026-12-17T04:49:45+00:00",
+  "updatedAt": "2026-12-17T07:02:04+00:00",
   "slots": {
     "2026-12-06 16:30": "2026-12-08-1-r2",
     "2026-12-09 08:00": "2026-12-09-2",
