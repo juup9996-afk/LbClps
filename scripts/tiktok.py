@@ -202,6 +202,8 @@ def upload(token: str, video: Path, post_info: dict | None, inbox: bool = False)
             "Content-Type": "video/mp4", "Content-Length": str(len(part)), "Content-Range": f"bytes {start}-{end}/{size}"})
         if r.status_code not in (200, 201, 206):
             raise TikTokError(f"Upload-Fehler Teil {i + 1}/{count}: HTTP {r.status_code} {r.text[:200]}")
+        # for diagnosis: 201 = TikTok has the whole file, 206 = it still waits for more bytes
+        print(f"  Teil {i + 1}/{count}: HTTP {r.status_code}, Range-Antwort {r.headers.get('Range') or r.headers.get('Content-Range') or '–'}")
     return pid
 
 
