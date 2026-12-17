@@ -30,6 +30,10 @@ AUTO_WINDOW_MIN = 90  # a posting time counts as due for this long (GitHub's 15-
 BUDGET_S = 12 * 60  # the whole run must finish well inside the workflow's step timeout – otherwise nothing gets saved
 MAX_ATTEMPTS = 2  # an upload TikTok never finishes is sent again once by itself; after that the owner decides (Erneut posten)
 STUCK_FAIL_H = 6  # an upload still "processing" after this long counts as failed
+# Drafts (inbox): since 15.12. TikTok's status check keeps saying PROCESSING_UPLOAD although the draft arrives in the app.
+# So an accepted draft upload counts as delivered ("inbox", unconfirmed) after this long – no duplicate re-uploads.
+INBOX_UNCONFIRMED_S = 4 * 60
+UNCONFIRMED_CHECK_H = 48  # keep asking TikTok about unconfirmed drafts this long (a later FAILED is still reported)
 CUSTOM_WINDOW_H = 12  # an own time per video (Plan tab) is still posted this long after it passed
 
 
@@ -56,10 +60,15 @@ def due_items(state: dict, log: dict, only: str | None, connected: str = "") -> 
         lg = log["items"].get(vid)
         if lg:
             retried = it.get("retryAt") and it["retryAt"] > lg.get("at", "")
-            if connected > lg.get("at", "") and (lg["status"] in RUNNING or "PROCESSING_UPLOAD" in (lg.get("error") or "")):
+            if arrived(it, lg):
+                continue  # owner tapped "Ist angekommen" on the website
+            hung_draft = lg["status"] == "processing" and lg.get("mode") == "inbox" and lg.get("publishId")
+            if connected > lg.get("at", "") and not hung_draft and (lg["status"] in RUNNING or "PROCESSING_UPLOAD" in (lg.get("error") or "")):
                 retried = True  # reconnected after it hung: try once more with the new connection
             if lg["status"] in FINAL and not retried:
                 continue
+            if hung_draft and not retried:
+                continue  # the draft usually arrives although TikTok says "processing" – the status check below settles it
             if lg["status"] in RUNNING and not retried:
                 # stuck for > 30 min? try again, otherwise leave it alone
                 started = dt.datetime.fromisoformat(lg["at"].replace("Z", "+00:00"))
@@ -69,6 +78,12 @@ def due_items(state: dict, log: dict, only: str | None, connected: str = "") -> 
                 continue
         out.append(vid)
     return out
+
+
+def arrived(it: dict, lg: dict) -> bool:
+    """Owner confirmed on the website that the draft is in the TikTok app (newer than the upload and than any "Erneut posten")."""
+    a = (it or {}).get("arrivedAt") or ""
+    return bool(a) and a > (lg or {}).get("at", "") and a >= (it.get("retryAt") or "")
 
 
 def parse_ts(x: str) -> dt.datetime:
@@ -193,6 +208,15 @@ def main():
     videos = {v["id"]: v for v in load(docs / "data" / "videos.json", {"videos": []})["videos"]}
 
     connected = (load(sd / "tiktok-account.json", {}) or {}).get("connectedAt") or ""
+    changed = False
+    for vid, lg in log["items"].items():  # "Ist angekommen" on the website -> draft is in the app
+        if lg.get("status") not in FINAL and arrived((state.get("items") or {}).get(vid), lg) and not a.dry_run:
+            log["items"][vid] = {**lg, "status": "inbox", "unconfirmed": False, "error": None, "confirmedBy": "owner", "at": now_iso()}
+            changed = True
+            print(f"✓ {vid}: laut Webseite in der TikTok-App angekommen")
+    if changed:
+        log["updatedAt"] = now_iso()
+        log_path.write_text(json.dumps(log, ensure_ascii=False, indent=2) + "\n")
     todo = [(vid, state["items"][vid]["post"]) for vid in due_items(state, log, a.only, connected)]
     if not a.only:
         now = dt.datetime.now(dt.timezone.utc)
@@ -201,7 +225,10 @@ def main():
     # fresh uploads first, re-tries of uploads TikTok left hanging last (they are the least likely to work)
     todo.sort(key=lambda x: (log["items"].get(x[0]) or {}).get("status") in RUNNING)
     ids = [vid for vid, _ in todo]
-    pending = [vid for vid, lg in log["items"].items() if lg.get("status") == "processing" and lg.get("publishId") and vid not in ids]
+    now0 = dt.datetime.now(dt.timezone.utc)
+    pending = [vid for vid, lg in log["items"].items() if lg.get("publishId") and vid not in ids and (
+        lg.get("status") == "processing" or (lg.get("status") == "inbox" and lg.get("unconfirmed")
+                                             and now0 - parse_ts(lg["at"]) < dt.timedelta(hours=UNCONFIRMED_CHECK_H)))]
     names = [vid + (f" (eigene Zeit {p['ownTime']})" if p.get("ownTime") else f" (automatisch {p['slot']})" if p.get("auto") else "")
              for vid, p in todo]
     print(f"{len(todo)} Video(s) zu posten: {names}" + (f" · {len(pending)} in Verarbeitung" if pending else ""))
@@ -234,20 +261,31 @@ def main():
     if a.dry_run:
         pending = []
 
-    # finish posts that TikTok was still processing during an earlier run
+    def unconfirmed(vid, st):
+        write(vid, status="inbox", unconfirmed=True, tiktokStatus=st, error=None)
+        print(f"  ✓ {vid}: Entwurf hochgeladen – TikTok meldet noch {st}, gilt als angekommen (nicht bestätigt)")
+
+    # finish posts that TikTok was still processing during an earlier run (+ drafts it never confirmed)
     for vid in pending:
+        lg = log["items"][vid]
         try:
-            s = tiktok.status(token, log["items"][vid]["publishId"])
-            print(f"Status {vid}: {s.get('status')} (fail_reason={s.get('fail_reason')}, uploaded_bytes={s.get('uploaded_bytes')}, downloaded_bytes={s.get('downloaded_bytes')})")
-            if s.get("status") == "PUBLISH_COMPLETE":
+            s = tiktok.status(token, lg["publishId"])
+            st = s.get("status")
+            print(f"Status {vid}: {st} (fail_reason={s.get('fail_reason')}, uploaded_bytes={s.get('uploaded_bytes')}, downloaded_bytes={s.get('downloaded_bytes')})")
+            if st == "PUBLISH_COMPLETE":
                 ids = s.get("publicaly_available_post_id") or []
-                write(vid, status="published", postId=str(ids[0]) if ids else None,
+                write(vid, status="published", postId=str(ids[0]) if ids else None, unconfirmed=False,
                       url=f"https://www.tiktok.com/@{info.get('username')}/video/{ids[0]}" if ids and info.get("username") else None)
-            elif s.get("status") == "SEND_TO_USER_INBOX":
-                write(vid, status="inbox")
-            elif s.get("status") == "FAILED":
-                write(vid, status="failed", error=f"TikTok meldet Fehler: {s.get('fail_reason')}")
-            elif dt.datetime.now(dt.timezone.utc) - parse_ts(log["items"][vid]["at"]) > dt.timedelta(hours=STUCK_FAIL_H):
+            elif st == "SEND_TO_USER_INBOX":
+                if lg["status"] != "inbox" or lg.get("unconfirmed"):
+                    write(vid, status="inbox", unconfirmed=False)
+            elif st == "FAILED":
+                write(vid, status="failed", error=f"TikTok meldet Fehler: {s.get('fail_reason')}", unconfirmed=False)
+            elif lg["status"] == "inbox":
+                pass  # still unconfirmed – leave it as it is
+            elif lg.get("mode") == "inbox" and dt.datetime.now(dt.timezone.utc) - parse_ts(lg["at"]) > dt.timedelta(seconds=INBOX_UNCONFIRMED_S):
+                unconfirmed(vid, st)
+            elif dt.datetime.now(dt.timezone.utc) - parse_ts(lg["at"]) > dt.timedelta(hours=STUCK_FAIL_H):
                 write(vid, status="failed", error=f"TikTok hat den Upload nach {STUCK_FAIL_H} Std. noch nicht verarbeitet "
                       f"({s.get('status')}). Bitte in der TikTok-App nachsehen – sonst auf der Webseite „Erneut posten“.")
                 print(f"  ✗ {vid}: seit über {STUCK_FAIL_H} Std. nicht verarbeitet – als fehlgeschlagen markiert")
@@ -325,12 +363,13 @@ def main():
             if a.dry_run:
                 print(json.dumps(post_info, ensure_ascii=False, indent=2))
                 continue
-            write(vid, status="uploading", lang=lang, mode="inbox" if inbox else "direct", error=None, attempts=attempt, **extra)
+            write(vid, status="uploading", lang=lang, mode="inbox" if inbox else "direct", error=None, attempts=attempt,
+                  unconfirmed=False, confirmedBy=None, **extra)
             t_up = time.monotonic()
             pid = tiktok.upload(token, file, post_info, inbox=inbox)
             write(vid, status="processing", publishId=pid)
             print(f"  hochgeladen in {time.monotonic() - t_up:.0f} s – publish_id {pid[:30]}…")
-            waiting.append((vid, pid))
+            waiting.append((vid, pid, time.monotonic(), inbox))
         except Exception as e:  # noqa: BLE001
             failures += 1
             msg = str(e)
@@ -345,7 +384,8 @@ def main():
     last = {}
     while waiting and time.monotonic() - t0 < BUDGET_S:
         time.sleep(max(8, 2.5 * len(waiting)))  # TikTok allows ~30 status calls per minute
-        for vid, pid in list(waiting):
+        for w in list(waiting):
+            vid, pid, t_up, inbox = w
             try:
                 s = tiktok.status(token, pid)
             except Exception as e:  # noqa: BLE001
@@ -361,12 +401,19 @@ def main():
             elif st == "FAILED":
                 failures += 1
                 write(vid, status="failed", error=f"TikTok meldet Fehler: {s.get('fail_reason')}")
+            elif inbox and time.monotonic() - t_up > INBOX_UNCONFIRMED_S:
+                unconfirmed(vid, st)
+                waiting.remove(w)
+                continue
             else:
                 continue
             print(f"  ✓ {vid}: {st}" if st != "FAILED" else f"  ✗ {vid}: TikTok meldet Fehler {s.get('fail_reason')}")
-            waiting.remove((vid, pid))
-    for vid, _ in waiting:
-        print(f"  … {vid}: TikTok verarbeitet noch ({last.get(vid)}) – Status wird beim nächsten Lauf geprüft")
+            waiting.remove(w)
+    for vid, _, _, inbox in waiting:
+        if inbox:
+            unconfirmed(vid, last.get(vid))
+        else:
+            print(f"  … {vid}: TikTok verarbeitet noch ({last.get(vid)}) – Status wird beim nächsten Lauf geprüft")
     print(f"Fertig nach {time.monotonic() - t0:.0f} s")
     return 1 if failures else 0
 

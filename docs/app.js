@@ -109,6 +109,8 @@ function rawUrl(path) { return S.store.owner && S.store.repo ? `https://raw.gith
 /** Combined status of a video: decision from state.json + upload status from publish-log.json */
 function statusOf(id) {
   const it = S.state.items?.[id]; const lg = S.log.items?.[id];
+  // owner tapped "Ist angekommen": the draft is in the TikTok app, whatever TikTok's status check says
+  if (lg && it?.arrivedAt && it.arrivedAt > (lg.at || '') && it.arrivedAt >= (it.retryAt || '') && !['published', 'inbox'].includes(lg.status)) return 'inbox';
   if (lg && (!it?.retryAt || (lg.at || '') > it.retryAt)) {
     if (lg.status === 'published') return 'published';
     if (lg.status === 'inbox') return 'inbox';
@@ -138,6 +140,7 @@ function applyOp(st, op) {
       break;
     case 'feedback': it.feedback = op.feedback; it.updatedAt = op.at; if (!it.status) it.status = 'rejected'; break;
     case 'status': it.status = op.status; it.updatedAt = op.at; if (op.retry) it.retryAt = op.at; break;
+    case 'arrived': it.arrivedAt = op.at; break;
     case 'clear': delete st.items[op.id]; break;
     case 'request':
       st.requests.push({ text: op.text, at: op.at, ...(op.place ? { place: op.place } : {}), ...(op.postAt ? { postAt: op.postAt } : {}) });
@@ -1126,7 +1129,12 @@ function renderPublished(view) {
     const s = statusOf(v.id); const it = S.state.items[v.id] || {}; const lg = S.log.items?.[v.id] || {}; const post = it.post || lg.post || {};
     const L = v.langs[post.lang || langOf(v)] || v.langs[langOf(v)];
     const scheduled = s === 'queued' && post.scheduleAt && new Date(post.scheduleAt) > new Date();
-    const since = s === 'publishing' && lg.at ? Math.round((Date.now() - new Date(lg.at)) / 60e3) : 0; const stuck = since >= 15;
+    const since = s === 'publishing' && lg.at ? Math.round((Date.now() - new Date(lg.at)) / 60e3) : 0;
+    const draft = (lg.mode || post.mode) === 'inbox';
+    const stuck = since >= (draft ? 5 : 15);
+    // TikTok often never confirms a draft (status stays "processing") although it is in the app
+    const unconfirmed = s === 'inbox' && lg.unconfirmed && !(it.arrivedAt && it.arrivedAt > (lg.at || ''));
+    const canArrive = draft && (stuck || s === 'failed' || unconfirmed);
     const chip = {
       queued: scheduled ? `<span class="status acc">${icon('clock', 14)}${t('stScheduled')} ${timeFmt(post.scheduleAt)}</span>` : `<span class="status warn">${icon('clock', 14)}${t('stQueued')}</span>`,
       publishing: `<span class="status warn">${icon('loader-circle', 14, 'spin')}${t('stPublishing')}${since >= 2 ? ' · ' + t('sinceMin').replace('{n}', since) : ''}</span>`,
@@ -1140,14 +1148,16 @@ function renderPublished(view) {
       <div class="line">${(post.lang || '').toUpperCase()} · ${esc(t('privacy.' + (post.privacy || 'PUBLIC_TO_EVERYONE')))}${post.mode === 'inbox' ? ' · ' + t('postDrafts') : ''}${lg.at ? ' · ' + timeFmt(lg.at) : ''}${lg.auto && !it.post ? ` · ${icon('timer', 13)} ${t('autoPosted')}` : ''}</div>
       ${statsLine(statsOf(v.id))}
       ${s === 'failed' && lg.error ? `<div class="line" style="color:var(--nope)">${esc(lg.error)}</div>` : ''}
-      ${stuck ? `<div class="line stuck-hint">${icon('circle-alert', 13)} ${t('stuckHint')}</div>` : ''}
+      ${stuck ? `<div class="line stuck-hint">${icon('circle-alert', 13)} ${t(draft ? 'stuckHintDraft' : 'stuckHint')}</div>` : ''}
+      ${unconfirmed ? `<div class="line stuck-hint">${icon('circle-alert', 13)} ${t('unconfirmedHint')}</div>` : ''}
       ${s === 'inbox' ? `<div class="line inbox-steps">${icon('inbox', 13)} ${t('inboxSteps')}</div>` : ''}
       ${s === 'inbox' && L.sound ? `<div class="line inbox-steps sound-step">${icon('music', 13)} ${t('soundStep').replace('{sound}', esc(soundName(L.sound))).replace('{vol}', L.sound.volume === 'leise' ? t('soundQuiet') : '0 %')}</div>` : ''}
       <div class="btns">
-        ${s === 'inbox' ? `<button class="btn sm primary" data-act="copy">${icon('copy', 15)}${t('copyCaption')}</button>` : ''}
+        ${s === 'inbox' || (draft && (s === 'publishing' || s === 'failed')) ? `<button class="btn sm primary" data-act="copy">${icon('copy', 15)}${t('copyCaption')}</button>` : ''}
+        ${canArrive ? `<button class="btn sm" data-act="arrived">${icon('check', 15)}${t('arrivedBtn')}</button>` : ''}
         <button class="btn sm" data-act="download" ${videoFile(v, post.lang || langOf(v)) ? '' : 'disabled'}>${icon('download', 15)}${t('download')}</button>
         ${s === 'published' && lg.url ? `<a class="btn sm" href="${esc(lg.url)}" target="_blank" rel="noopener">${icon('external-link', 15)}${t('openTikTok')}</a>` : ''}
-        ${s === 'failed' || stuck ? `<button class="btn sm primary" data-act="retry">${icon('refresh-cw', 15)}${t('retry')}</button>` : ''}
+        ${s === 'failed' || stuck || unconfirmed ? `<button class="btn sm${draft ? '' : ' primary'}" data-act="retry">${icon('refresh-cw', 15)}${t('retry')}</button>` : ''}
         ${s === 'queued' || s === 'failed' ? `<button class="btn sm" data-act="edit">${icon('pencil', 15)}${t('editFeedback').split(' ')[0] === 'Feedback' ? 'Bearbeiten' : 'Edit'}</button>${it.status ? `<button class="btn sm danger" data-act="withdraw">${icon('undo-2', 15)}${t('undoQueue')}</button>` : ''}` : ''}
       </div></div></div>`; }).join('')}</div>`;
   $$('.row-card[data-id]').forEach(row => {
@@ -1160,6 +1170,7 @@ function renderPublished(view) {
         else await commit({ type: 'decide', id: v.id, status: 'queued', post: { ...defaultPost(v, lg.post?.lang), ...(lg.post || {}), scheduleAt: null }, retry: true }, `Erneut posten: ${v.id}`);
         try { await S.store.triggerPublish(v.id); } catch (e) { console.warn(e); } schedulePoll();
       }
+      if (a === 'arrived') { await commit({ type: 'arrived', id: v.id }, `Angekommen: ${v.id}`); toast(t('arrivedToast')); }
       if (a === 'download') downloadVideo(v, (S.state.items[v.id]?.post || lg.post || {}).lang || langOf(v));
       if (a === 'copy') {
         const post = S.state.items[v.id]?.post || lg.post || {}; const L = v.langs[post.lang || langOf(v)] || v.langs[langOf(v)];
