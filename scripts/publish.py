@@ -210,7 +210,7 @@ def main():
     connected = (load(sd / "tiktok-account.json", {}) or {}).get("connectedAt") or ""
     changed = False
     for vid, lg in log["items"].items():  # "Ist angekommen" on the website -> draft is in the app
-        if lg.get("status") not in FINAL and arrived((state.get("items") or {}).get(vid), lg) and not a.dry_run:
+        if (lg.get("status") not in FINAL or lg.get("unconfirmed")) and arrived((state.get("items") or {}).get(vid), lg) and not a.dry_run:
             log["items"][vid] = {**lg, "status": "inbox", "unconfirmed": False, "error": None, "confirmedBy": "owner", "at": now_iso()}
             changed = True
             print(f"✓ {vid}: laut Webseite in der TikTok-App angekommen")
