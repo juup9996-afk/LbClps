@@ -611,7 +611,7 @@
     "2026-12-13-2": {
       "status": "queued",
       "decidedAt": "2026-12-15T15:49:33.924Z",
-      "updatedAt": "2026-12-15T15:49:33.924Z",
+      "updatedAt": "2026-12-17T14:25:07.597Z",
       "post": {
         "lang": "en",
         "description": "Heat, sun and antennas – the Eiffel Tower is never quite the same size ☀️🗼 Which building should we explore next?",
@@ -635,7 +635,8 @@
         "scheduleAt": "2026-12-16T15:30:00.000Z",
         "text": "Heat, sun and antennas – the Eiffel Tower is never quite the same size ☀️🗼 Which building should we explore next?\n\n#didyouknow #facts #eiffeltower #physics #learnontiktok"
       },
-      "queuedAt": "2026-12-15T15:49:33.924Z"
+      "queuedAt": "2026-12-15T15:49:33.924Z",
+      "retryAt": "2026-12-17T14:25:07.597Z"
     },
     "2026-12-14-1": {
       "status": "queued",
@@ -869,7 +870,7 @@
       "at": "2026-12-09T16:56:09.477Z"
     }
   ],
-  "updatedAt": "2026-12-17T14:25:06.564Z",
+  "updatedAt": "2026-12-17T14:25:09.035Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
