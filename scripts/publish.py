@@ -41,7 +41,8 @@ def load(p: Path, default):
     return json.loads(p.read_text()) if p.exists() else default
 
 
-def due_items(state: dict, log: dict, only: str | None) -> list[str]:
+def due_items(state: dict, log: dict, only: str | None, connected: str = "") -> list[str]:
+    """connected = when TikTok was (re)connected on the website: uploads that hung before that get a fresh try right away."""
     out = []
     now = dt.datetime.now(dt.timezone.utc)
     for vid, it in (state.get("items") or {}).items():
@@ -55,6 +56,8 @@ def due_items(state: dict, log: dict, only: str | None) -> list[str]:
         lg = log["items"].get(vid)
         if lg:
             retried = it.get("retryAt") and it["retryAt"] > lg.get("at", "")
+            if connected > lg.get("at", "") and (lg["status"] in RUNNING or "PROCESSING_UPLOAD" in (lg.get("error") or "")):
+                retried = True  # reconnected after it hung: try once more with the new connection
             if lg["status"] in FINAL and not retried:
                 continue
             if lg["status"] in RUNNING and not retried:
@@ -189,7 +192,8 @@ def main():
     log.setdefault("items", {})
     videos = {v["id"]: v for v in load(docs / "data" / "videos.json", {"videos": []})["videos"]}
 
-    todo = [(vid, state["items"][vid]["post"]) for vid in due_items(state, log, a.only)]
+    connected = (load(sd / "tiktok-account.json", {}) or {}).get("connectedAt") or ""
+    todo = [(vid, state["items"][vid]["post"]) for vid in due_items(state, log, a.only, connected)]
     if not a.only:
         now = dt.datetime.now(dt.timezone.utc)
         plan = load(docs / "data" / "plan.json", {"items": []}).get("items") or []
@@ -274,7 +278,7 @@ def main():
                 print(f"Früherer Upload {vid}: {s.get('status')} (Versuch {old.get('attempts', 1)})")
             except Exception as e:  # noqa: BLE001
                 print("Statusabfrage fehlgeschlagen:", vid, e)
-            attempt = 1 if by_owner else old.get("attempts", 1) + 1
+            attempt = 1 if by_owner or connected > old.get("at", "") else old.get("attempts", 1) + 1
             if attempt > MAX_ATTEMPTS:
                 failures += 1
                 msg = (f"TikTok hat den Upload {old.get('attempts', 1)}× angenommen, aber nie fertig verarbeitet "
