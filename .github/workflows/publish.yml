@@ -21,7 +21,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -51,23 +51,25 @@ jobs:
         if: steps.state.outputs.ok == 'true'
         id: post
         continue-on-error: true
+        timeout-minutes: 16   # publish.py stops itself after ~12 min; this is only the safety net
         env:
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_TOKEN_KEY: ${{ secrets.TIKTOK_TOKEN_KEY }}
-        run: python scripts/publish.py --state-dir state --docs docs
+        run: python -u scripts/publish.py --state-dir state --docs docs
 
       - name: Statistik holen (Aufrufe, Likes – höchstens 1× pro Stunde)
         if: steps.state.outputs.ok == 'true'
         continue-on-error: true
+        timeout-minutes: 4
         env:
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_TOKEN_KEY: ${{ secrets.TIKTOK_TOKEN_KEY }}
-        run: python scripts/stats.py --state-dir state --docs docs
+        run: python -u scripts/stats.py --state-dir state --docs docs
 
       - name: Ergebnis speichern
-        if: steps.state.outputs.ok == 'true'
+        if: always() && steps.state.outputs.ok == 'true'   # auch nach Abbruch: sonst geht der Upload-Stand verloren
         working-directory: state
         run: |
           git config user.name "github-actions[bot]"

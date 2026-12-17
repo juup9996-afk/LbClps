@@ -27,6 +27,9 @@ import tiktok  # noqa: E402
 FINAL = {"published", "inbox"}
 RUNNING = {"uploading", "processing"}
 AUTO_WINDOW_MIN = 90  # a posting time counts as due for this long (GitHub's 15-min cron is often late)
+BUDGET_S = 12 * 60  # the whole run must finish well inside the workflow's step timeout – otherwise nothing gets saved
+MAX_ATTEMPTS = 2  # an upload TikTok never finishes is sent again once by itself; after that the owner decides (Erneut posten)
+STUCK_FAIL_H = 6  # an upload still "processing" after this long counts as failed
 CUSTOM_WINDOW_H = 12  # an own time per video (Plan tab) is still posted this long after it passed
 
 
@@ -176,6 +179,7 @@ def main():
     ap.add_argument("--only")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
+    t0 = time.monotonic()
 
     sd, docs = Path(a.state_dir), Path(a.docs)
     tiktok.use_state_settings(sd)
@@ -190,6 +194,8 @@ def main():
         now = dt.datetime.now(dt.timezone.utc)
         plan = load(docs / "data" / "plan.json", {"items": []}).get("items") or []
         todo += custom_posts(state, log, videos, docs, now, plan) + auto_posts(state, log, videos, docs, now, plan)
+    # fresh uploads first, re-tries of uploads TikTok left hanging last (they are the least likely to work)
+    todo.sort(key=lambda x: (log["items"].get(x[0]) or {}).get("status") in RUNNING)
     ids = [vid for vid, _ in todo]
     pending = [vid for vid, lg in log["items"].items() if lg.get("status") == "processing" and lg.get("publishId") and vid not in ids]
     names = [vid + (f" (eigene Zeit {p['ownTime']})" if p.get("ownTime") else f" (automatisch {p['slot']})" if p.get("auto") else "")
@@ -237,13 +243,23 @@ def main():
                 write(vid, status="inbox")
             elif s.get("status") == "FAILED":
                 write(vid, status="failed", error=f"TikTok meldet Fehler: {s.get('fail_reason')}")
+            elif dt.datetime.now(dt.timezone.utc) - parse_ts(log["items"][vid]["at"]) > dt.timedelta(hours=STUCK_FAIL_H):
+                write(vid, status="failed", error=f"TikTok hat den Upload nach {STUCK_FAIL_H} Std. noch nicht verarbeitet "
+                      f"({s.get('status')}). Bitte in der TikTok-App nachsehen – sonst auf der Webseite „Erneut posten“.")
+                print(f"  ✗ {vid}: seit über {STUCK_FAIL_H} Std. nicht verarbeitet – als fehlgeschlagen markiert")
         except Exception as e:  # noqa: BLE001
             print("Statusabfrage fehlgeschlagen:", vid, e)
 
-    failures = 0
+    failures, waiting = 0, []  # waiting: uploads of this run whose TikTok status is checked together at the end
     for vid, post in todo:
+        if time.monotonic() - t0 > BUDGET_S - 120:
+            print(f"  ⏸ {vid}: keine Zeit mehr in diesem Lauf – kommt beim nächsten Lauf dran")
+            continue
         # a re-try of an upload that hung: ask TikTok about the old one first – it may have arrived after all
         old = log["items"].get(vid) or {}
+        it = (state.get("items") or {}).get(vid) or {}
+        by_owner = bool(it.get("retryAt") and it["retryAt"] > old.get("at", ""))
+        attempt = 1
         if not a.dry_run and old.get("status") in RUNNING and old.get("publishId"):
             try:
                 s = tiktok.status(token, old["publishId"])
@@ -255,9 +271,18 @@ def main():
                     write(vid, **done)
                     print(f"✓ {vid}: früherer Upload doch angekommen ({s['status']}) – kein neuer Upload")
                     continue
-                print(f"Früherer Upload {vid}: {s.get('status')} – lade neu hoch")
+                print(f"Früherer Upload {vid}: {s.get('status')} (Versuch {old.get('attempts', 1)})")
             except Exception as e:  # noqa: BLE001
                 print("Statusabfrage fehlgeschlagen:", vid, e)
+            attempt = 1 if by_owner else old.get("attempts", 1) + 1
+            if attempt > MAX_ATTEMPTS:
+                failures += 1
+                msg = (f"TikTok hat den Upload {old.get('attempts', 1)}× angenommen, aber nie fertig verarbeitet "
+                       "(hängt bei PROCESSING_UPLOAD). Bitte in der TikTok-App unter Posteingang/Entwürfe nachsehen "
+                       "und alte Entwürfe löschen – dann auf der Webseite „Erneut posten“.")
+                write(vid, status="failed", error=msg)
+                print("  ✗", vid, msg)
+                continue
         v = videos.get(vid)
         extra = {}
         if post.get("auto"):
@@ -292,40 +317,53 @@ def main():
                 "brand_organic_toggle": bool(post.get("disclose") and post.get("yourBrand")),
                 "is_aigc": bool(post.get("aigc", True)),
             }
-            print(f"→ {vid} [{lang}] {'Entwurf' if inbox else privacy}: {file} ({file.stat().st_size / 1e6:.1f} MB)")
+            print(f"→ {vid} [{lang}] {'Entwurf' if inbox else privacy}: {file} ({file.stat().st_size / 1e6:.1f} MB), Versuch {attempt}")
             if a.dry_run:
                 print(json.dumps(post_info, ensure_ascii=False, indent=2))
                 continue
-            write(vid, status="uploading", lang=lang, mode="inbox" if inbox else "direct", error=None, **extra)
+            write(vid, status="uploading", lang=lang, mode="inbox" if inbox else "direct", error=None, attempts=attempt, **extra)
+            t_up = time.monotonic()
             pid = tiktok.upload(token, file, post_info, inbox=inbox)
             write(vid, status="processing", publishId=pid)
-            final, st = None, None
-            for _ in range(96):  # up to ~8 minutes (TikTok sometimes needs a while)
-                time.sleep(5)
-                s = tiktok.status(token, pid)
-                st = s.get("status")
-                if st == "PUBLISH_COMPLETE":
-                    ids = s.get("publicaly_available_post_id") or s.get("publicly_available_post_id") or []
-                    url = f"https://www.tiktok.com/@{info.get('username')}/video/{ids[0]}" if ids and info.get("username") else None
-                    final = dict(status="published", postId=str(ids[0]) if ids else None, url=url)
-                    break
-                if st == "SEND_TO_USER_INBOX":
-                    final = dict(status="inbox")
-                    break
-                if st == "FAILED":
-                    raise tiktok.TikTokError(f"TikTok meldet Fehler: {s.get('fail_reason')}")
-            if final:
-                write(vid, **final)
-                print(f"  ✓ {final['status']}")
-            else:
-                print(f"  … TikTok verarbeitet noch ({st}) – Status wird beim nächsten Lauf geprüft, nach 30 Min. neu hochgeladen")
+            print(f"  hochgeladen in {time.monotonic() - t_up:.0f} s – publish_id {pid[:30]}…")
+            waiting.append((vid, pid))
         except Exception as e:  # noqa: BLE001
             failures += 1
             msg = str(e)
             if "unaudited_client" in msg:
                 msg += " – Deine TikTok-App ist noch nicht geprüft: Konto muss privat sein und Sichtbarkeit „Nur ich“ (siehe README)."
+            if "spam_risk" in msg or "too_many" in msg:
+                msg += " – TikTok lässt gerade keine weiteren Entwürfe zu (höchstens 5 offene in 24 Std.). Alte Entwürfe in der App posten oder löschen."
             write(vid, status="failed", error=msg, **extra)
             print("  ✗", msg)
+
+    # wait for TikTok to finish the uploads of this run – all together, within the time budget
+    last = {}
+    while waiting and time.monotonic() - t0 < BUDGET_S:
+        time.sleep(max(8, 2.5 * len(waiting)))  # TikTok allows ~30 status calls per minute
+        for vid, pid in list(waiting):
+            try:
+                s = tiktok.status(token, pid)
+            except Exception as e:  # noqa: BLE001
+                print("Statusabfrage fehlgeschlagen:", vid, e)
+                continue
+            st = last[vid] = s.get("status")
+            if st == "PUBLISH_COMPLETE":
+                ids = s.get("publicaly_available_post_id") or s.get("publicly_available_post_id") or []
+                url = f"https://www.tiktok.com/@{info.get('username')}/video/{ids[0]}" if ids and info.get("username") else None
+                write(vid, status="published", postId=str(ids[0]) if ids else None, url=url)
+            elif st == "SEND_TO_USER_INBOX":
+                write(vid, status="inbox")
+            elif st == "FAILED":
+                failures += 1
+                write(vid, status="failed", error=f"TikTok meldet Fehler: {s.get('fail_reason')}")
+            else:
+                continue
+            print(f"  ✓ {vid}: {st}" if st != "FAILED" else f"  ✗ {vid}: TikTok meldet Fehler {s.get('fail_reason')}")
+            waiting.remove((vid, pid))
+    for vid, _ in waiting:
+        print(f"  … {vid}: TikTok verarbeitet noch ({last.get(vid)}) – Status wird beim nächsten Lauf geprüft")
+    print(f"Fertig nach {time.monotonic() - t0:.0f} s")
     return 1 if failures else 0
 
 
