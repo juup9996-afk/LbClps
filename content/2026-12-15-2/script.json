@@ -1,0 +1,483 @@
+{
+  "id": "2026-12-15-2",
+  "date": "2026-12-17",
+  "slot": 2,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Mythos: Faultiere halten 40 Minuten die Luft an – ihr echter Atem-Trick",
+    "en": "Myth: sloths hold their breath for 40 minutes – their real breathing trick"
+  },
+  "category": {
+    "de": "Tiere",
+    "en": "Animals"
+  },
+  "summary": {
+    "de": "Dass Faultiere 40 Minuten die Luft anhalten, ist laut der Sloth Conservation Foundation ein Internet-Mythos – im Laborversuch schafften sie rund 15 Minuten. Wahr ist: Sie schwimmen etwa dreimal so schnell, wie sie klettern. Und ihr echter Atem-Trick: Weil sie fast immer kopfüber hängen, würden Magen und Leber auf die Lunge drücken – darum sind die Organe mit zähen Gewebebändern an den unteren Rippen festgemacht (Studie 2014). Ohne diese Anker kostete das Atmen kopfüber bis zu 13 % mehr Energie.",
+    "en": "Sloths holding their breath for 40 minutes is an internet myth, says the Sloth Conservation Foundation – in a lab study they managed about 15 minutes. What is true: they swim about three times faster than they move on land. And their real breathing trick: because they spend most of their time upside down, stomach and liver would press on the lungs – so the organs are tied to the lower ribs with tough bands of tissue (study from 2014). Without these anchors, breathing upside down would cost up to 13% more energy."
+  },
+  "sources": [
+    {
+      "title": "Sloth Conservation Foundation – Sloth Myths: 14 Things You Think You Know About Sloths",
+      "url": "https://slothconservation.org/myths-11-things-you-think-you-know-about-sloths/"
+    },
+    {
+      "title": "Sloth Conservation Foundation – Irving, Scholander & Grinnell (1942): Experimental studies of the respiration of sloths",
+      "url": "https://slothconservation.org/scientific-resource/experimental-studies-of-the-respiration-of-sloths"
+    },
+    {
+      "title": "Cliffe et al. (2014), Biology Letters – Mitigating the squash effect: sloths breathe easily upside down",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4013704"
+    },
+    {
+      "title": "National Geographic – To breathe upside down, sloths tape organs to their ribs",
+      "url": "https://www.nationalgeographic.com/science/article/to-breathe-upside-down-sloths-tape-organs-to-their-ribs"
+    },
+    {
+      "title": "Live Science – How Sloths Hang Upside Down Without Getting Tired",
+      "url": "https://www.livescience.com/45147-how-sloths-hang-upside-down.html"
+    },
+    {
+      "title": "National Geographic – Sloths (three times faster in water, Becky Cliffe)",
+      "url": "https://www.nationalgeographic.com/animals/article/animals-sloths-americas-books"
+    },
+    {
+      "title": "WWF – Why are sloths slow? And 6 other sloth facts",
+      "url": "https://www.worldwildlife.org/resources/facts/why-are-sloths-slow-and-6-other-sloth-facts/"
+    }
+  ],
+  "coverAt": 2.4,
+  "post": {
+    "en": {
+      "title": "The 40-minute sloth myth",
+      "caption": "Sloths can't really hold their breath for 40 minutes – but they strap their organs to their ribs 🦥🫁 Which animal myth did you believe?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#sloth",
+        "#animals",
+        "#mythbusting",
+        "#learnontiktok"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "40 minutes *without air*?"
+      },
+      "height": 760,
+      "ground": 0.9,
+      "land": "earth",
+      "water": {
+        "x0": 0,
+        "x1": 1,
+        "level": 0.1,
+        "bottom": 0.9
+      },
+      "actors": [
+        {
+          "actor": "sloth",
+          "variant": "swim",
+          "x": 0.42,
+          "y": 0.66,
+          "scale": 1.15,
+          "from": "left",
+          "walk": 1.3,
+          "motion": "float",
+          "shadow": false,
+          "flapSpeed": 4,
+          "z": 4
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "visual": "circle",
+          "x": 0.59,
+          "y": 0.44,
+          "at": 1.3,
+          "every": 0.5,
+          "life": 1.8,
+          "spread": 24,
+          "size": 0.28,
+          "rise": 170
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.2,
+          "text": {
+            "en": "⏱ 40 minutes?"
+          },
+          "at": 0.6
+        },
+        {
+          "x": 0.5,
+          "y": 0.76,
+          "text": {
+            "en": "❌ *Myth*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.4
+          }
+        }
+      ],
+      "say": {
+        "en": "Sloths can hold their breath for forty minutes – you've probably heard that one. Sloth experts call it a myth."
+      }
+    },
+    {
+      "type": "compare",
+      "title": {
+        "en": "The *real* number"
+      },
+      "items": [
+        {
+          "label": {
+            "en": "Internet claim"
+          },
+          "value": 40,
+          "display": "40 min",
+          "visual": "emoji:📱",
+          "dim": true
+        },
+        {
+          "label": {
+            "en": "Lab study"
+          },
+          "value": 15,
+          "display": "≈ 15 min",
+          "visual": "emoji:🔬"
+        }
+      ],
+      "say": {
+        "en": "In a lab study, they managed about fifteen minutes."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "But *great* swimmers"
+      },
+      "height": 760,
+      "ground": 0.9,
+      "land": "earth",
+      "water": {
+        "x0": 0,
+        "x1": 1,
+        "level": 0.5,
+        "bottom": 0.9
+      },
+      "actors": [
+        {
+          "actor": "sloth",
+          "variant": "swim",
+          "x": 0.3,
+          "y": 0.66,
+          "scale": 0.95,
+          "from": "left",
+          "walk": 1.0,
+          "motion": "float",
+          "shadow": false,
+          "flapSpeed": 6,
+          "moves": [
+            {
+              "at": 1.2,
+              "x": 0.66,
+              "dur": 4.5
+            }
+          ],
+          "z": 4
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.25,
+          "y": 0.2,
+          "text": {
+            "en": "🌳 on land: *slow*"
+          },
+          "at": 0.6
+        },
+        {
+          "x": 0.72,
+          "y": 0.32,
+          "text": {
+            "en": "🌊 in water: ≈ *3×* faster"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 2.4
+          }
+        }
+      ],
+      "say": {
+        "en": "What is true: sloths are great swimmers – about three times faster in water than on land."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "The real trick: *upside down*"
+      },
+      "height": 760,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "sloth",
+          "variant": "hang",
+          "x": 0.5,
+          "y": 0.4,
+          "scale": 1.3,
+          "enter": 0.2,
+          "motion": "sway"
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "visual": "leaf",
+          "x": 0.5,
+          "y": 0.12,
+          "at": 0.6,
+          "every": 1.1,
+          "life": 3.2,
+          "spread": 420,
+          "size": 0.3,
+          "fall": true
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.84,
+          "text": {
+            "en": "🙃 most of their *life*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.6
+          }
+        }
+      ],
+      "say": {
+        "en": "But their real breathing trick happens up in the trees. Sloths spend most of their lives hanging upside down."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Belly on the *lungs*?"
+      },
+      "height": 760,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "torso",
+          "variant": "loose",
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 1.4,
+          "enter": 0.1,
+          "bristle": {
+            "at": {
+              "sentence": 1,
+              "plus": 0.9
+            },
+            "dur": 1.3
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.16,
+          "y": 0.2,
+          "text": {
+            "en": "stomach + liver"
+          },
+          "at": 0.5
+        },
+        {
+          "x": 0.85,
+          "y": 0.86,
+          "text": {
+            "en": "lungs"
+          },
+          "at": 0.9
+        },
+        {
+          "x": 0.86,
+          "y": 0.2,
+          "text": {
+            "en": "⬇ gravity"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.3
+          }
+        }
+      ],
+      "say": {
+        "en": "That should be a problem. Hanging like this, their heavy belly would press on their lungs."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Organs *anchored* to the ribs"
+      },
+      "height": 760,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "torso",
+          "variant": "anchored",
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 1.4,
+          "enter": 0.1,
+          "bristle": {
+            "at": {
+              "sentence": 0,
+              "plus": 1.3
+            },
+            "dur": 0.9
+          },
+          "highlight": {
+            "sentence": 0,
+            "plus": 2.6
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.16,
+          "y": 0.2,
+          "text": {
+            "en": "stomach + liver"
+          },
+          "at": 0.4
+        },
+        {
+          "x": 0.86,
+          "y": 0.5,
+          "text": {
+            "en": "🔗 *anchors*"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 2.0
+          }
+        },
+        {
+          "x": 0.85,
+          "y": 0.86,
+          "text": {
+            "en": "lungs stay *free*"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 3.6
+          }
+        }
+      ],
+      "say": {
+        "en": "Instead, their liver and stomach are anchored to their lower ribs – with tough bands of tissue."
+      }
+    },
+    {
+      "type": "counter",
+      "value": 13,
+      "from": 0,
+      "prefix": "up to +",
+      "suffix": " %",
+      "visual": "wind",
+      "label": {
+        "en": "energy for breathing upside down – without anchors"
+      },
+      "sub": {
+        "en": "found by scientists in *2014*"
+      },
+      "say": {
+        "en": "Scientists found this in {2014|twenty fourteen}. Without these anchors, breathing upside down would cost up to thirteen percent more energy."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Every breath *counts*"
+      },
+      "height": 760,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "sloth",
+          "variant": "hang",
+          "x": 0.5,
+          "y": 0.44,
+          "scale": 1.15,
+          "enter": 0.1,
+          "motion": "sway",
+          "phase": 1.2
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "visual": "leaf",
+          "x": 0.5,
+          "y": 0.18,
+          "at": 0.3,
+          "every": 0.6,
+          "life": 2.6,
+          "spread": 380,
+          "size": 0.32,
+          "fall": true
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.84,
+          "text": {
+            "en": "🍃 leaves = *little* energy"
+          },
+          "at": 0.8
+        }
+      ],
+      "say": {
+        "en": "For an animal that lives on leaves, every bit of energy counts."
+      }
+    },
+    {
+      "type": "text",
+      "visual": "emoji:🦥",
+      "text": {
+        "en": "No *40-minute* dives – but built-in *straps*"
+      },
+      "say": {
+        "en": "No forty-minute dives – but built-in straps for breathing."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "emoji:🦥",
+      "title": {
+        "en": "Which *myth* did you believe?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "say": {
+        "en": "Which animal myth did you believe? Follow for new facts every day."
+      }
+    }
+  ]
+}

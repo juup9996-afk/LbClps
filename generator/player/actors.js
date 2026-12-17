@@ -1323,5 +1323,112 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple };
+  /* ---------- sloth (three-toed, friendly face mask): variant `swim` (side view facing right, 440 × 220 – front arm and back leg
+     paddle in turns via wingL/wingR; use `motion: "float"`, `shadow: false`, `flapSpeed` 3–5) and `hang` (hangs belly-up under its
+     own branch, 480 × 330, centre anchor: x/y = middle of the figure, the branch runs along the top). ---------- */
+  const SLOTH = { fur: '#a9875f', far: '#86684a', light: '#c9a97c', face: '#f1e2c4', mask: '#4a3524', nose: '#2b1d12', algae: '#7fae6a' };
+  function slothFace(cx, cy, r) {
+    const c = SLOTH;
+    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${c.fur}" stroke="${O}" stroke-width="5"/>
+      <path d="M${cx - r * 0.7} ${cy - r * 0.55} q ${r * 0.3} -${r * 0.25} ${r * 0.6} -${r * 0.1} M${cx + r * 0.1} ${cy - r * 0.65} q ${r * 0.3} -${r * 0.15} ${r * 0.55} ${r * 0.05}" stroke="${c.light}" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <ellipse cx="${cx}" cy="${cy + r * 0.1}" rx="${r * 0.82}" ry="${r * 0.68}" fill="${c.face}"/>
+      <path d="M${cx - r * 0.78} ${cy - r * 0.02} C ${cx - r * 0.6} ${cy - r * 0.3}, ${cx - r * 0.2} ${cy - r * 0.24}, ${cx - r * 0.12} ${cy + r * 0.02} C ${cx - r * 0.2} ${cy + r * 0.22}, ${cx - r * 0.6} ${cy + r * 0.22}, ${cx - r * 0.78} ${cy - r * 0.02} Z" fill="${c.mask}"/>
+      <path d="M${cx + r * 0.78} ${cy - r * 0.02} C ${cx + r * 0.6} ${cy - r * 0.3}, ${cx + r * 0.2} ${cy - r * 0.24}, ${cx + r * 0.12} ${cy + r * 0.02} C ${cx + r * 0.2} ${cy + r * 0.22}, ${cx + r * 0.6} ${cy + r * 0.22}, ${cx + r * 0.78} ${cy - r * 0.02} Z" fill="${c.mask}"/>
+      <circle cx="${cx - r * 0.36}" cy="${cy}" r="${r * 0.12}" fill="#0a0a12"/><circle cx="${cx + r * 0.36}" cy="${cy}" r="${r * 0.12}" fill="#0a0a12"/>
+      <circle cx="${cx - r * 0.32}" cy="${cy - r * 0.04}" r="${r * 0.04}" fill="#fff"/><circle cx="${cx + r * 0.4}" cy="${cy - r * 0.04}" r="${r * 0.04}" fill="#fff"/>
+      <g data-part="lid" style="display:none"><circle cx="${cx - r * 0.36}" cy="${cy}" r="${r * 0.15}" fill="${c.mask}"/><circle cx="${cx + r * 0.36}" cy="${cy}" r="${r * 0.15}" fill="${c.mask}"/></g>
+      <ellipse cx="${cx}" cy="${cy + r * 0.3}" rx="${r * 0.17}" ry="${r * 0.12}" fill="${c.nose}"/>
+      <path d="M${cx - r * 0.24} ${cy + r * 0.46} q ${r * 0.24} ${r * 0.2} ${r * 0.48} 0" fill="none" stroke="${O}" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="${cx - r * 0.58}" cy="${cy + r * 0.38}" r="${r * 0.12}" fill="#ff8fab" opacity=".35"/><circle cx="${cx + r * 0.58}" cy="${cy + r * 0.38}" r="${r * 0.12}" fill="#ff8fab" opacity=".35"/>`;
+  }
+  const claws = (x, y, dir = 1, col = '#efe3c8') => `<path d="M${x} ${y} q ${10 * dir} 4 ${14 * dir} 16 M${x - 7} ${y + 2} q ${8 * dir} 5 ${10 * dir} 17 M${x + 7} ${y - 2} q ${11 * dir} 3 ${16 * dir} 14" fill="none" stroke="${O}" stroke-width="8" stroke-linecap="round"/>
+      <path d="M${x} ${y} q ${10 * dir} 4 ${14 * dir} 16 M${x - 7} ${y + 2} q ${8 * dir} 5 ${10 * dir} 17 M${x + 7} ${y - 2} q ${11 * dir} 3 ${16 * dir} 14" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round"/>`;
+  function sloth(variant) {
+    const c = SLOTH;
+    const limb = (d, col) => `<path d="${d}" fill="none" stroke="${O}" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const furLines = (pts) => pts.map(([x, y]) => `<path d="M${x} ${y} q 6 10 2 20" fill="none" stroke="${c.far}" stroke-width="4" stroke-linecap="round" opacity=".6"/>`).join('');
+    if (variant === 'hang') {
+      return {
+        w: 480, h: 330, anchor: 'center',
+        pivots: { body: [236, 190], head: [372, 170] },
+        svg: `<svg viewBox="0 0 480 330" width="480" height="330" overflow="visible">
+          <rect x="-40" y="18" width="560" height="28" rx="14" fill="#7a5634" stroke="${O}" stroke-width="5"/>
+          <path d="M-20 26 h 120 M190 38 h 90 M360 26 h 130" stroke="#9c7350" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="40" cy="12" rx="26" ry="11" fill="#3fbf7f" stroke="${O}" stroke-width="4" transform="rotate(-20 40 12)"/>
+          <ellipse cx="452" cy="10" rx="24" ry="10" fill="#3fbf7f" stroke="${O}" stroke-width="4" transform="rotate(18 452 10)"/>
+          ${limb('M150 176 L 128 44', c.far)}${limb('M320 172 L 338 44', c.far)}
+          ${claws(128, 30, -1)}${claws(338, 30, 1)}
+          <g data-part="body">
+            <ellipse cx="236" cy="192" rx="160" ry="64" fill="${c.fur}" stroke="${O}" stroke-width="5"/>
+            <path d="M100 210 C 170 246, 300 248, 380 206" fill="none" stroke="${c.light}" stroke-width="8" stroke-linecap="round" opacity=".6"/>
+            <path d="M120 170 q 30 -14 60 -4 M210 160 q 26 -10 52 0 M150 200 q 20 -8 40 0" fill="none" stroke="${c.algae}" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+            ${furLines([[110, 222], [160, 240], [220, 248], [280, 244], [330, 232]])}
+          </g>
+          ${limb('M182 172 L 176 44', c.fur)}${limb('M292 168 L 290 44', c.fur)}
+          ${claws(176, 30, -1)}${claws(290, 30, 1)}
+          <g data-part="head">${slothFace(384, 214, 56)}</g>
+        </svg>`,
+      };
+    }
+    // swim: side view, head above the arms, facing right
+    return {
+      w: 440, h: 220, swim: true,
+      pivots: { body: [200, 120], head: [350, 110], wingL: [300, 132], wingR: [110, 126] },
+      svg: `<svg viewBox="0 0 440 220" width="440" height="220" overflow="visible">
+        <g data-part="wingR">${limb('M110 126 L 40 168', c.far)}${claws(36, 170, -1)}</g>
+        <g data-part="body">
+          <ellipse cx="200" cy="120" rx="140" ry="58" fill="${c.fur}" stroke="${O}" stroke-width="5"/>
+          <path d="M80 140 C 150 172, 260 174, 330 140" fill="none" stroke="${c.light}" stroke-width="8" stroke-linecap="round" opacity=".6"/>
+          <path d="M110 96 q 30 -14 60 -4 M200 86 q 26 -10 52 0" fill="none" stroke="${c.algae}" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+          ${furLines([[90, 150], [140, 166], [200, 172], [260, 168]])}
+        </g>
+        <g data-part="head">${slothFace(352, 96, 52)}</g>
+        <g data-part="wingL">${limb('M300 132 L 400 176', c.fur)}${claws(404, 178, 1)}</g>
+      </svg>`,
+    };
+  }
+
+  /* ---------- torso: schematic inside view of a body hanging head-down (centre anchor, 320 × 400): organs (liver, stomach) on top,
+     diaphragm, lungs below (they breathe; `breathe` = amplitude, default 0.05). Variant `loose` = no anchors: with
+     `bristle: <time>` the organs sag onto the lungs and squash them. Variant `anchored` = golden straps tie the organs to the lower
+     ribs: `bristle: <time>` makes the straps appear (before that they are hidden). ---------- */
+  function torso(variant) {
+    const loose = variant !== 'anchored';
+    const ribs = [250, 286, 322, 356].map((y, i) => `<path d="M${46 + i * 6} ${y} Q 160 ${y + 26} ${274 - i * 6} ${y}" fill="none" stroke="#dfe8ff" stroke-width="7" stroke-linecap="round" opacity=".55"/>`).join('');
+    return {
+      w: 320, h: 400, anchor: 'center', breathe: loose ? 0.025 : 0.06,
+      pivots: { lungs: [160, 300] },
+      bristle: loose ? [
+        { part: 'organs', shift: [[0, 0], [0, 52]] },
+        { part: 'dia', shift: [[0, 0], [0, 50]] },
+        { part: 'squash', pivot: [160, 372], scale: [[1, 1], [1.08, 0.66]] },
+        { part: 'warn', op: [0, 1] },
+      ] : [{ part: 'straps', op: [0, 1] }],
+      svg: `<svg viewBox="0 0 320 400" width="320" height="400" overflow="visible">
+        <path d="M60 18 C 20 60, 16 150, 22 230 C 26 320, 60 386, 160 390 C 260 386, 294 320, 298 230 C 304 150, 300 60, 260 18 Z" fill="#12234a" stroke="${O}" stroke-width="6"/>
+        <g data-part="squash"><g data-part="lungs">
+          <path d="M152 238 C 120 226, 62 240, 56 300 C 52 352, 104 372, 150 356 Z" fill="#7fd4f5" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M168 238 C 200 226, 258 240, 264 300 C 268 352, 216 372, 170 356 Z" fill="#7fd4f5" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M160 226 V 300 M160 270 l -40 30 M160 270 l 40 30" stroke="#3f8fd0" stroke-width="5" stroke-linecap="round" fill="none"/>
+        </g></g>
+        ${ribs}
+        <g data-part="dia"><path d="M34 226 Q 160 262 286 226" fill="none" stroke="#ff8fab" stroke-width="7" stroke-linecap="round"/></g>
+        <g data-part="organs">
+          <path d="M70 90 C 90 60, 230 56, 252 88 C 268 112, 250 130, 226 126 C 200 140, 120 140, 96 126 C 70 128, 56 110, 70 90 Z" fill="#e98c6a" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M96 100 q 20 -12 40 0 t 40 0 t 40 0" fill="none" stroke="#c4664a" stroke-width="5" stroke-linecap="round"/>
+          <path d="M44 196 C 40 150, 90 132, 150 146 C 172 152, 170 206, 150 214 C 110 226, 50 226, 44 196 Z" fill="#b8503d" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+          <ellipse cx="220" cy="178" rx="60" ry="44" fill="#f2b45f" stroke="${O}" stroke-width="5"/>
+          <path d="M196 170 q 24 -14 48 4" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".35"/>
+        </g>
+        ${loose ? `<g data-part="warn" style="opacity:0"><circle cx="160" cy="300" r="30" fill="#ff5c7a" opacity=".85" stroke="${O}" stroke-width="4"/><path d="M160 284 v 18 M160 312 v 2" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>`
+        : `<g data-part="straps">
+          <path d="M60 206 L 52 250 M110 220 L 96 258 M202 220 L 222 258 M262 196 L 268 250" stroke="${O}" stroke-width="13" stroke-linecap="round"/>
+          <path d="M60 206 L 52 250 M110 220 L 96 258 M202 220 L 222 258 M262 196 L 268 250" stroke="#ffc94d" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="52" cy="250" r="7" fill="#ffc94d" stroke="${O}" stroke-width="3"/><circle cx="96" cy="258" r="7" fill="#ffc94d" stroke="${O}" stroke-width="3"/>
+          <circle cx="222" cy="258" r="7" fill="#ffc94d" stroke="${O}" stroke-width="3"/><circle cx="268" cy="250" r="7" fill="#ffc94d" stroke="${O}" stroke-width="3"/></g>`}
+      </svg>`,
+    };
+  }
+
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso };
 })();

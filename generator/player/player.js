@@ -654,6 +654,8 @@
             const br = 1 + Math.sin(t * 2.1 + A.ph) * 0.014, [bx, by] = P.body;
             A.parts.body.setAttribute('transform', `translate(0 ${(-bob).toFixed(2)}) translate(${bx} ${by}) scale(1 ${br.toFixed(4)}) translate(${-bx} ${-by})`);
           }
+          // lungs (torso): breathe in and out – `breathe` = amplitude (figure default, e.g. 0.06)
+          if (P.lungs && A.parts.lungs) { const k = 1 + (a.breathe ?? A.def.breathe ?? 0.05) * Math.sin(t * 2.4 + A.ph), [lx, ly] = P.lungs; A.parts.lungs.setAttribute('transform', `translate(${lx} ${ly}) scale(${k.toFixed(4)}) translate(${-lx} ${-ly})`); }
           if (P.tail) A.parts.tail?.setAttribute('transform', `translate(0 ${(-bob).toFixed(2)}) rotate(${(A.def.swim ? 11 * Math.sin(t * (6 + 4 * moving) + A.ph) : 13 * Math.sin(t * 2.4 + A.ph) - 3).toFixed(2)} ${P.tail[0]} ${P.tail[1]})`);
           if (P.fin) rot(A.parts.fin, Math.sin(t * 2.2 + A.ph) * 6, P.fin);
           const nod = Math.sin(t * 1.4 + A.ph) * 3 + (a.restless ? Math.sin(t * 6.5 + A.ph) * 5 : 0) + nz * (a.nuzzle?.tilt ?? 12) + Math.sin(ph * 2) * 2 * moving;

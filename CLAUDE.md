@@ -327,6 +327,12 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   mit `build` wächst sie im Zeitraffer; **`build.upto: 3`** = nur bis zur Blüte, gilt für jede `build`-Figur), Varianten `fruit`
   (Frucht-Nahaufnahme mit Rauten, 300 × 420) und `bloom` (dieselbe mit einer Blüte in jeder Raute – `bloom` über `fruit` legen und
   mit `exit` ausblenden = die Blüten „verwachsen“) – Beispiel `content/2026-12-17-1b`.
+  `sloth` (Dreifinger-Faultier mit Gesichtsmaske): Variante `swim` (von der Seite, 440 × 220, Vorderarm + Hinterbein paddeln
+  abwechselnd – `motion: "float"`, `shadow: false`, `flapSpeed` 4–6; ganz unter Wasser mit `water.level` hoch oder an der
+  Oberfläche) und `hang` (hängt bäuchlings unter seinem eigenen Ast, 480 × 330, **Mitte-Anker**, gut mit `motion: "sway"`).
+  `torso` (Körper-Schema kopfüber, Mitte-Anker, 320 × 400: oben Magen + Leber, Zwerchfell, unten die Lunge, die atmet –
+  `breathe` = Stärke): Variante `loose` = mit **`bristle: <Zeit>`** sacken die Organe auf die Lunge und quetschen sie (Warnzeichen),
+  `anchored` = mit `bristle` erscheinen goldene Gewebebänder, die die Organe an den Rippen halten – Beispiel `content/2026-12-15-2`.
   `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),

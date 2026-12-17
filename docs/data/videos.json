@@ -2417,7 +2417,77 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-15-2",
+      "date": "2026-12-17",
+      "slot": 2,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-17T14:28:26+00:00",
+      "topic": {
+        "de": "Mythos: Faultiere halten 40 Minuten die Luft an – ihr echter Atem-Trick",
+        "en": "Myth: sloths hold their breath for 40 minutes – their real breathing trick"
+      },
+      "category": {
+        "de": "Tiere",
+        "en": "Animals"
+      },
+      "summary": {
+        "de": "Dass Faultiere 40 Minuten die Luft anhalten, ist laut der Sloth Conservation Foundation ein Internet-Mythos – im Laborversuch schafften sie rund 15 Minuten. Wahr ist: Sie schwimmen etwa dreimal so schnell, wie sie klettern. Und ihr echter Atem-Trick: Weil sie fast immer kopfüber hängen, würden Magen und Leber auf die Lunge drücken – darum sind die Organe mit zähen Gewebebändern an den unteren Rippen festgemacht (Studie 2014). Ohne diese Anker kostete das Atmen kopfüber bis zu 13 % mehr Energie.",
+        "en": "Sloths holding their breath for 40 minutes is an internet myth, says the Sloth Conservation Foundation – in a lab study they managed about 15 minutes. What is true: they swim about three times faster than they move on land. And their real breathing trick: because they spend most of their time upside down, stomach and liver would press on the lungs – so the organs are tied to the lower ribs with tough bands of tissue (study from 2014). Without these anchors, breathing upside down would cost up to 13% more energy."
+      },
+      "sources": [
+        {
+          "title": "Sloth Conservation Foundation – Sloth Myths: 14 Things You Think You Know About Sloths",
+          "url": "https://slothconservation.org/myths-11-things-you-think-you-know-about-sloths/"
+        },
+        {
+          "title": "Sloth Conservation Foundation – Irving, Scholander & Grinnell (1942): Experimental studies of the respiration of sloths",
+          "url": "https://slothconservation.org/scientific-resource/experimental-studies-of-the-respiration-of-sloths"
+        },
+        {
+          "title": "Cliffe et al. (2014), Biology Letters – Mitigating the squash effect: sloths breathe easily upside down",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4013704"
+        },
+        {
+          "title": "National Geographic – To breathe upside down, sloths tape organs to their ribs",
+          "url": "https://www.nationalgeographic.com/science/article/to-breathe-upside-down-sloths-tape-organs-to-their-ribs"
+        },
+        {
+          "title": "Live Science – How Sloths Hang Upside Down Without Getting Tired",
+          "url": "https://www.livescience.com/45147-how-sloths-hang-upside-down.html"
+        },
+        {
+          "title": "National Geographic – Sloths (three times faster in water, Becky Cliffe)",
+          "url": "https://www.nationalgeographic.com/animals/article/animals-sloths-americas-books"
+        },
+        {
+          "title": "WWF – Why are sloths slow? And 6 other sloth facts",
+          "url": "https://www.worldwildlife.org/resources/facts/why-are-sloths-slow-and-6-other-sloth-facts/"
+        }
+      ],
+      "coverMs": 2400,
+      "script": "content/2026-12-15-2/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-15-2/en.mp4",
+          "cover": "media/2026-12-15-2/cover-en.jpg",
+          "duration": 63.146,
+          "sizeBytes": 6482279,
+          "title": "The 40-minute sloth myth",
+          "caption": "Sloths can't really hold their breath for 40 minutes – but they strap their organs to their ribs 🦥🫁 Which animal myth did you believe?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#sloth",
+            "#animals",
+            "#mythbusting",
+            "#learnontiktok"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-17T05:54:15+00:00"
+  "updatedAt": "2026-12-17T14:28:26+00:00"
 }

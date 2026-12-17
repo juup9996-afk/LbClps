@@ -4,7 +4,7 @@ Pflegt die Tagesroutine (Schritt 2b) aus `app-state:stats.json`. Nur Videos verg
 
 ## Top / Flop
 
-Stand `stats.at` 2026-12-17T05:01Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
+Stand `stats.at` 2026-12-17T13:26Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
 
 | Video | Thema | Kategorie | Länge | Gepostet (Berlin) | Aufrufe (Alter) | Like-Rate | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -14,9 +14,9 @@ Stand `stats.at` 2026-12-17T05:01Z. Alter in Klammern. 7-Tage-Werte aus `history
 | 2026-12-07-2 | Kühe haben beste Freundinnen | Tiere | kurz 28 s | 06.12. 13:48 | 167 (138 h) | 1,8 % | Wunsch |
 | 2026-12-06-2b | James Bond / Vogelkundler | Geschichte | lang 71 s | 07.12. 18:19 | 159 (110 h) | 0,6 % | Bühne, Trend |
 | 2026-12-07-1-r2 | BMW-Motor mit 3D-Druck (Rev.) | Technik | kurz 34 s | 07.12. 13:59 | 151 (114 h) | 2,6 % | Fotos |
-| 2026-12-09-1 | Hunger Games: echtes Vorbild | Geschichte | lang | 08.12. 17:55 | 85 (86 h) | 9,4 % | Bühne (Labyrinth), Trend |
+| 2026-12-09-1 | Hunger Games: echtes Vorbild | Geschichte | lang | 08.12. 17:55 | 86 (213 h) | 9,3 % | Bühne (Labyrinth), Trend |
 | 2026-12-08-2 | Merkur: Tag länger als Jahr | Weltall | kurz | 08.12. 16:30 | 74 (88 h) | 4,1 % | Bühne (Planet kreist), DYK |
-| 2026-12-09-2 | Tripelpunkt (kochen + gefrieren) | Physik | kurz | 09.12. 08:45 | 66 (71 h) | 3,0 % | Bühne (Glasglocke), DYK |
+| 2026-12-09-2 | Tripelpunkt (kochen + gefrieren) | Physik | kurz | 09.12. 08:45 | 69 (198 h) | 2,9 % | Bühne (Glasglocke), DYK |
 | 2026-12-10-2 | Flugsaurier keine Dinos | Tiere | lang 71 s | 09.12. 18:31 | 63 (62 h) | 6,3 % | Bühne (Flugsaurier) |
 | 2026-12-11-1 | Sonnenlicht über 8 Min. alt | Weltall | kurz 31 s | 10.12. 09:41 | 65 (147 h) | 9,2 % | Bühne, DYK |
 | 2026-12-09-2c-r2 | Rentiere: blaue Augen im Winter (Rev.) | Tiere | lang | 11.12. 10:34 | 77 (60 h) | 7,8 % | Bühne, Wunsch |
@@ -24,16 +24,24 @@ Stand `stats.at` 2026-12-17T05:01Z. Alter in Klammern. 7-Tage-Werte aus `history
 | 2026-12-11-2 | Nerven schneller als ein Rennwagen | Körper | kurz | 11.12. 18:07 | 61 (53 h) | 3,3 % | Bühne |
 | 2026-12-10-2b | Everest wächst | Erde | lang | 13.12. 11:46 | 84 (64 h) | 9,5 % | Bühne (Platten), DYK, mittags |
 | 2026-12-12-1-r2 | Hai älter als Bäume (Rev.) | Tiere | lang | 13.12. 23:43 | 82 (78 h) | **11,0 %** | Bühne (Hai, Farnbaum), spät abends |
-| 2026-12-11-1b | Pinguine stehlen Kieselsteine | Tiere | kurz | 14.12. 23:13 | 68 (55 h) | 4,4 % | Bühne (Pinguin, Nest), spät abends |
+| 2026-12-11-1b | Pinguine stehlen Kieselsteine | Tiere | kurz | 14.12. 23:13 | 68 (63 h) | 4,4 % | Bühne (Pinguin, Nest), spät abends |
+| 2026-12-12-2-r2 | Honig verdirbt nie (Rev.) | Essen | kurz | 15.12. 08:13 | 76 (54 h) | 5,3 % | Bühne (Biene, Wabe), DYK |
 
-Noch nicht vergleichbar (< 48 h): Honig-Revision (12.12-2-r2), 15.12. 08:13 Berlin: 75 / 5,3 % nach 46 h.
-Perihel-Revision (12.12-2b-r2), 15.12. 16:50 Berlin: 72 / 8,3 % nach 37 h. Gänsehaut-Revision (13.12-1b-r2), 16.12. 11:56 Berlin:
-73 / 6,8 % nach 18 h.
+Noch nicht vergleichbar (< 48 h): Perihel-Revision (12.12-2b-r2), 15.12. 16:50 Berlin: 72 / 8,3 % nach 46 h.
+Gänsehaut-Revision (13.12-1b-r2), 16.12. 11:56 Berlin: 73 / 6,8 % nach 26 h.
 Gepostet-Zeit = wann der Besitzer den
 Entwurf im Posteingang fertigstellt (Upload „inbox“), nicht die Upload-Zeit.
 Ausgeschlossen: Oktopus + Venus (05.12.) – privat gepostet, 0–1 Aufrufe.
 
 ## Beobachtungen
+
+- (17.12.2026, abends) `stats.at` 17.12. 13:26Z. Honig-Revision jetzt vergleichbar: 76 nach 54 h → **17 Videos in Folge im 60–85-Band**;
+  Nachzügler nur minimal (Hunger Games 85 → 86, Tripelpunkt 66 → 69). Weiter keine neuen Videos online (22 auf dem Konto).
+  Ursache der „hängenden“ Uploads gefunden: TikTok meldet bei Entwürfen seit 15.12. dauerhaft `PROCESSING_UPLOAD`, obwohl der
+  Entwurf ankommt (Besitzer hat das Apollo-Video in der App) – Skript wertet das jetzt als angekommen (Commit 72e8464).
+  Neues Video (Faultier) lang, **Mythos-Hook ohne DYK** (40-Minuten-Fakt ist laut Sloth Conservation Foundation ein Mythos) –
+  erster Test, ob „Mythos entlarvt“ besser zieht als DYK; Tier-Thema + Körper-Überraschung (Organe an den Rippen festgemacht),
+  neue Figuren Faultier (schwimmt/hängt) + Körper-Schema.
 
 - (17.12.2026, morgens) `stats.at` 17.12. 05:01Z. Pinguin jetzt vergleichbar: 68 nach 55 h, Gänsehaut-Revision 73 nach 18 h →
   **16 Videos in Folge im 60–85-Band**. Wichtig: **seit 15.12. abends ist kein neuer Entwurf bei TikTok angekommen** – TikTok nimmt

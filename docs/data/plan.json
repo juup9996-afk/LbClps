@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T05:54:28Z",
+  "updatedAt": "2026-12-17T14:28:34Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -731,19 +731,27 @@
       "id": "2026-12-15-2",
       "date": "2026-12-17",
       "slot": 2,
-      "time": "15:30",
+      "time": "15:28",
       "category": {
         "de": "Tiere",
         "en": "Animals"
       },
       "topic": {
-        "de": "Faultiere können 40 Minuten die Luft anhalten",
-        "en": "Sloths can hold their breath for 40 minutes"
+        "de": "Mythos: Faultiere halten 40 Minuten die Luft an – ihr echter Atem-Trick",
+        "en": "Myth: sloths hold their breath for 40 minutes – their real breathing trick"
       },
-      "facts": "Herzschlag-Verlangsamung beim Tauchen (wird bei Produktion verifiziert)",
-      "visualIdea": "Zähler 40 Min. vs Mensch ~1 Min.",
-      "sources": [],
-      "status": "planned"
+      "facts": "40 Min. Luftanhalten ist laut Sloth Conservation Foundation ein Mythos (Laborversuch 1942: ≈ 15 Min.); im Wasser ≈ 3× schneller als an Land; Leber + Magen mit Gewebebändern an den unteren Rippen befestigt (Cliffe et al. 2014) – spart kopfüber bis zu 13 % Atem-Energie",
+      "visualIdea": "Faultier schwimmt unter Wasser (Mythos-Stempel), schwimmt über den Fluss, hängt am Ast; Körper-Schema: Organe sacken auf die Lunge vs. goldene Gewebebänder halten sie",
+      "sources": [
+        "https://slothconservation.org/myths-11-things-you-think-you-know-about-sloths/",
+        "https://slothconservation.org/scientific-resource/experimental-studies-of-the-respiration-of-sloths",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4013704",
+        "https://www.nationalgeographic.com/science/article/to-breathe-upside-down-sloths-tape-organs-to-their-ribs",
+        "https://www.livescience.com/45147-how-sloths-hang-upside-down.html",
+        "https://www.nationalgeographic.com/animals/article/animals-sloths-americas-books",
+        "https://www.worldwildlife.org/resources/facts/why-are-sloths-slow-and-6-other-sloth-facts/"
+      ],
+      "status": "produced"
     },
     {
       "id": "2026-12-15-1b",
@@ -996,6 +1004,24 @@
       "sources": [],
       "status": "planned",
       "time": "15:30"
+    },
+    {
+      "id": "2026-12-25-1",
+      "date": "2026-12-25",
+      "slot": 1,
+      "category": {
+        "de": "Tiere",
+        "en": "Animals"
+      },
+      "topic": {
+        "de": "Auf der Erde leben rund 20 Billiarden Ameisen – etwa 2,5 Millionen pro Mensch",
+        "en": "About 20 quadrillion ants live on Earth – roughly 2.5 million per person"
+      },
+      "facts": "Schultheiss et al. 2022 (PNAS): ≈ 20 × 10^15 Ameisen, Biomasse ≈ 12 Mt Kohlenstoff ≈ 20 % der Menschen-Biomasse (bei Produktion prüfen)",
+      "visualIdea": "Ameisen-Zähler läuft hoch, ein Mensch neben einem riesigen Ameisenhaufen; Waage Ameisen ↔ Menschen",
+      "sources": [],
+      "status": "planned",
+      "time": "07:00"
     }
   ],
   "ideas": [
@@ -1042,7 +1068,8 @@
     "Warum ist der Himmel blau? (Rayleigh-Streuung)",
     "Wie viele Bakterien in deinem Körper leben",
     "Die kürzeste Kriegsdauer der Geschichte (Anglo-Sansibar-Krieg, ~38 Min.)",
-    "Ameisen gesamt vs. Menschen gesamt (Biomasse)"
+    "Der Chimborazo ist vom Erdmittelpunkt aus höher als der Everest",
+    "Menschen leuchten ganz schwach im Dunkeln (zu schwach fürs Auge)"
   ],
   "trendsAt": "2026-12-06T09:42:52.050Z",
   "ideasDoneAt": "2026-12-09T16:37:38.362Z"
