@@ -303,12 +303,12 @@
       "lang": "en",
       "mode": "inbox",
       "error": null,
-      "at": "2026-12-17T14:29:49+00:00",
+      "at": "2026-12-18T14:58:34+00:00",
       "publishId": "v_inbox_file~v2.7720278840433674262",
       "attempts": 1,
-      "unconfirmed": true,
+      "unconfirmed": false,
       "tiktokStatus": "PROCESSING_UPLOAD",
-      "confirmedBy": null
+      "confirmedBy": "owner"
     },
     "2026-12-13-2": {
       "status": "inbox",
@@ -316,11 +316,11 @@
       "mode": "inbox",
       "error": null,
       "attempts": 1,
-      "at": "2026-12-17T14:29:49+00:00",
+      "at": "2026-12-18T14:58:34+00:00",
       "publishId": "v_inbox_file~v2.7720278803142117398",
-      "unconfirmed": true,
+      "unconfirmed": false,
       "tiktokStatus": "PROCESSING_UPLOAD",
-      "confirmedBy": null
+      "confirmedBy": "owner"
     },
     "2026-12-14-1": {
       "status": "inbox",
@@ -328,11 +328,11 @@
       "mode": "inbox",
       "error": null,
       "attempts": 1,
-      "at": "2026-12-17T14:29:49+00:00",
+      "at": "2026-12-18T14:58:34+00:00",
       "publishId": "v_inbox_file~v2.7720278803142182934",
-      "unconfirmed": true,
+      "unconfirmed": false,
       "tiktokStatus": "PROCESSING_UPLOAD",
-      "confirmedBy": null
+      "confirmedBy": "owner"
     },
     "2026-12-15-2c": {
       "status": "inbox",
@@ -340,10 +340,10 @@
       "mode": "inbox",
       "error": null,
       "attempts": 1,
-      "unconfirmed": true,
+      "unconfirmed": false,
       "confirmedBy": null,
-      "at": "2026-12-17T15:35:59+00:00",
-      "publishId": "v_inbox_file~v2.7720296046823360534",
+      "at": "2026-12-18T14:59:06+00:00",
+      "publishId": "v_inbox_file~v2.7720658133269547030",
       "tiktokStatus": "PROCESSING_UPLOAD"
     },
     "2026-12-14-2": {
@@ -352,14 +352,14 @@
       "mode": "inbox",
       "error": null,
       "attempts": 1,
-      "unconfirmed": true,
+      "unconfirmed": false,
       "confirmedBy": null,
-      "at": "2026-12-18T07:06:15+00:00",
-      "publishId": "v_inbox_file~v2.7720535799283877910",
+      "at": "2026-12-18T14:59:07+00:00",
+      "publishId": "v_inbox_file~v2.7720658226798282774",
       "tiktokStatus": "PROCESSING_UPLOAD"
     }
   },
-  "updatedAt": "2026-12-18T07:06:15+00:00",
+  "updatedAt": "2026-12-18T14:59:07+00:00",
   "slots": {
     "2026-12-06 16:30": "2026-12-08-1-r2",
     "2026-12-09 08:00": "2026-12-09-2",
