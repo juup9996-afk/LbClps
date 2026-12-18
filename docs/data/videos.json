@@ -2553,7 +2553,68 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-15-2b",
+      "date": "2026-12-18",
+      "slot": 2,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-18T14:24:49+00:00",
+      "topic": {
+        "de": "Bei 23 Leuten haben wahrscheinlich zwei am selben Tag Geburtstag",
+        "en": "In a group of 23 people, two probably share a birthday"
+      },
+      "category": {
+        "de": "Mathe",
+        "en": "Math"
+      },
+      "summary": {
+        "de": "Geburtstagsparadoxon: Schon bei 23 Personen liegt die Chance, dass zwei am selben Tag Geburtstag haben, bei gut 50 % (50,7 %, bei 365 gleich wahrscheinlichen Tagen). Der Trick: Man vergleicht nicht Personen, sondern Paare – 23 Leute bilden 253 Paare. Bei 57 Personen sind es 99 %, bei 70 schon 99,9 %. Der Twist: Dass jemand an *deinem* Geburtstag Geburtstag hat, ist viel seltener – dafür braucht es rund 253 Leute, denn nur 22 der Paare enthalten dich. Praxistest: Bei der Fußball-WM 2014 (23 Spieler pro Kader) hatte genau die Hälfte der 32 Teams ein Geburtstags-Paar. In einer Klasse mit 30 Leuten liegt die Chance bei etwa 70 %.",
+        "en": "The birthday paradox: with just 23 people, the chance that two share a birthday is just over 50 % (50.7 %, assuming 365 equally likely days). The trick: you don't compare people but pairs – 23 people form 253 pairs. With 57 people it's 99 %, with 70 it's 99.9 %. The twist: someone sharing *your* birthday is much rarer – that takes about 253 people, because only 22 of the pairs include you. Real-world test: at the 2014 World Cup (23 players per squad) exactly half of the 32 teams had a birthday pair. In a class of 30 the chance is about 70 %."
+      },
+      "sources": [
+        {
+          "title": "Scientific American – Probability and the Birthday Paradox",
+          "url": "https://www.scientificamerican.com/article/bring-science-home-probability-birthday-paradox/"
+        },
+        {
+          "title": "Harvey Mudd College Math Fun Facts – Birthday Problem",
+          "url": "https://math.hmc.edu/funfacts/?p=206"
+        },
+        {
+          "title": "Live Science – What is the birthday paradox?",
+          "url": "https://www.livescience.com/what-is-birthday-paradox"
+        },
+        {
+          "title": "BBC News – The birthday paradox at the World Cup (2014)",
+          "url": "https://www.bbc.com/news/magazine-27835311"
+        },
+        {
+          "title": "Yale University CS 467 – Birthday problem lecture notes (253 people for your own birthday)",
+          "url": "https://zoo.cs.yale.edu/classes/cs467/2008f/attach/ln054.html"
+        }
+      ],
+      "coverMs": 4800,
+      "script": "content/2026-12-15-2b/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-15-2b/en.mp4",
+          "cover": "media/2026-12-15-2b/cover-en.jpg",
+          "duration": 67.687,
+          "sizeBytes": 7147910,
+          "title": "23 people, one shared birthday?",
+          "caption": "Just 23 people – and it's more likely than not that two share a birthday 🎂🤯 Have you met your birthday twin?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#math",
+            "#birthday",
+            "#learnontiktok"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-18T05:55:04+00:00"
+  "updatedAt": "2026-12-18T14:24:49+00:00"
 }

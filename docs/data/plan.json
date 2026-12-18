@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T05:55:25Z",
+  "updatedAt": "2026-12-18T14:25:01Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -787,13 +787,19 @@
         "de": "Bei 23 Leuten haben wahrscheinlich zwei am selben Tag Geburtstag",
         "en": "In a group of 23 people, two probably share a birthday"
       },
-      "facts": "Geburtstagsparadoxon: ab 23 Personen > 50 % Wahrscheinlichkeit, ab 70 Personen > 99,9 % – weil man alle Paare zählt (253 Paare bei 23 Leuten)",
-      "visualIdea": "Bühne: Personen kommen herein, Verbindungslinien zwischen allen Paaren, Prozent-Zähler steigt",
-      "sources": [],
-      "status": "planned",
+      "facts": "Geburtstagsparadoxon: ab 23 Personen 50,7 % (365 gleich wahrscheinliche Tage), weil man Paare zählt (253 Paare); 57 Personen → 99 %, 70 → 99,9 %. Twist: für jemanden mit *deinem* Geburtstag braucht es ≈ 253 Leute (nur 22 Paare enthalten dich). Praxistest WM 2014: 16 von 32 Kadern (je 23 Spieler) mit Geburtstags-Paar",
+      "visualIdea": "Neue Figur „pairs“: 23 Personen erscheinen im Kreis, zwei leuchten golden (gleicher Geburtstag); alle 253 Paar-Linien wachsen; Variante „du“ mit nur 22 goldenen Linien; Zähler 253, Balken 23/57/70 Personen, 32 Trikots (16 hervorgehoben)",
+      "sources": [
+        "https://www.scientificamerican.com/article/bring-science-home-probability-birthday-paradox/",
+        "https://math.hmc.edu/funfacts/?p=206",
+        "https://www.livescience.com/what-is-birthday-paradox",
+        "https://www.bbc.com/news/magazine-27835311",
+        "https://zoo.cs.yale.edu/classes/cs467/2008f/attach/ln054.html"
+      ],
+      "status": "produced",
       "date": "2026-12-18",
       "slot": 2,
-      "time": "15:30"
+      "time": "15:24"
     },
     {
       "id": "2026-12-16-1",
@@ -1046,6 +1052,24 @@
       "sources": [],
       "status": "planned",
       "time": "15:30"
+    },
+    {
+      "id": "2026-12-26-2",
+      "date": "2026-12-26",
+      "slot": 1,
+      "category": {
+        "de": "Erde/Geografie",
+        "en": "Earth/Geography"
+      },
+      "topic": {
+        "de": "Der Gipfel, der dem Weltall am nächsten ist, ist nicht der Everest – sondern der Chimborazo",
+        "en": "The peak closest to space isn't Everest – it's Chimborazo"
+      },
+      "facts": "Die Erde ist am Äquator ausgebeult (Äquatorradius ≈ 21 km größer als Polradius). Chimborazo (Ecuador, 6263 m ü. M., fast am Äquator) ist vom Erdmittelpunkt ≈ 6384 km entfernt – rund 2 km weiter als der Everest (8849 m ü. M.). Höchster Berg über dem Meeresspiegel bleibt der Everest (bei Produktion mit 2 Quellen prüfen, z. B. NOAA, Smithsonian)",
+      "visualIdea": "Bühne: Erde als leicht gequetschte Kugel (übertrieben), Everest und Chimborazo als Figuren `mountain`, Linien vom Erdmittelpunkt zu beiden Gipfeln – die Chimborazo-Linie ist länger; Kletterer winkt oben",
+      "sources": [],
+      "status": "planned",
+      "time": "07:00"
     }
   ],
   "ideas": [
@@ -1092,7 +1116,7 @@
     "Warum ist der Himmel blau? (Rayleigh-Streuung)",
     "Wie viele Bakterien in deinem Körper leben",
     "Die kürzeste Kriegsdauer der Geschichte (Anglo-Sansibar-Krieg, ~38 Min.)",
-    "Der Chimborazo ist vom Erdmittelpunkt aus höher als der Everest"
+    "Die Tage werden länger: Zur Zeit der Dinosaurier hatte ein Tag nur rund 23 Stunden"
   ],
   "trendsAt": "2026-12-06T09:42:52.050Z",
   "ideasDoneAt": "2026-12-09T16:37:38.362Z"

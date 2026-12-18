@@ -535,6 +535,17 @@
             A.parts.alarm.style.display = al && (t * 2.6) % 1 < 0.6 ? '' : 'none';
             if (al) { x += Math.sin(t * 38 + A.ph) * 3; deg += Math.sin(t * 29 + A.ph) * 1.6; }
           }
+          // pairs: people pop in one by one (`pop`), pair lines draw in order (`link`), a matching pair glows gold (`match`)
+          if (A.def.pairs) {
+            const pp = a.pop, kp0 = pp ? prog(t, T(pp.at ?? pp) ?? 0, pp.dur || 2) : 1, nds = A.parts.nodes ? A.parts.nodes.children : [];
+            for (let i = 0; i < nds.length; i++) {
+              const v = Math.max(0, Math.min(1, kp0 * nds.length - i));
+              nds[i].style.opacity = v.toFixed(2); nds[i].style.transform = `scale(${(0.4 + 0.6 * ease.out(v) + 0.15 * Math.sin(Math.PI * v)).toFixed(3)})`;
+            }
+            const L = a.link, kl = L ? prog(t, T(L.at ?? L) ?? 0, L.dur || 3) : 0, ls = A.parts.links ? A.parts.links.children : [];
+            for (let i = 0; i < ls.length; i++) ls[i].setAttribute('opacity', (Math.max(0, Math.min(1, kl * ls.length - i)) * 0.75).toFixed(2));
+            if (A.parts.match) A.parts.match.setAttribute('opacity', (a.match != null ? ease.out(prog(t, T(a.match.at ?? a.match), 0.5)) : 0).toFixed(3));
+          }
           // launchtower: catch arms swing shut – `catch: {at, dur}`, open angle `catchFrom` (default 38°)
           if (A.def.chop && A.parts.armU) {
             const cc = a.catch, op = a.catchFrom ?? 38, kc = cc ? ease.inOut(prog(t, T(cc.at ?? cc) ?? 0, cc.dur || 0.8)) : 0, ang = lerp(op, 0, kc);

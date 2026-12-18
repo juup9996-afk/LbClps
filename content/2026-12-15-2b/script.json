@@ -1,0 +1,347 @@
+{
+ "id": "2026-12-15-2b",
+ "date": "2026-12-18",
+ "slot": 2,
+ "version": 1,
+ "revisionOf": null,
+ "topic": {
+  "de": "Bei 23 Leuten haben wahrscheinlich zwei am selben Tag Geburtstag",
+  "en": "In a group of 23 people, two probably share a birthday"
+ },
+ "category": {
+  "de": "Mathe",
+  "en": "Math"
+ },
+ "summary": {
+  "de": "Geburtstagsparadoxon: Schon bei 23 Personen liegt die Chance, dass zwei am selben Tag Geburtstag haben, bei gut 50 % (50,7 %, bei 365 gleich wahrscheinlichen Tagen). Der Trick: Man vergleicht nicht Personen, sondern Paare – 23 Leute bilden 253 Paare. Bei 57 Personen sind es 99 %, bei 70 schon 99,9 %. Der Twist: Dass jemand an *deinem* Geburtstag Geburtstag hat, ist viel seltener – dafür braucht es rund 253 Leute, denn nur 22 der Paare enthalten dich. Praxistest: Bei der Fußball-WM 2014 (23 Spieler pro Kader) hatte genau die Hälfte der 32 Teams ein Geburtstags-Paar. In einer Klasse mit 30 Leuten liegt die Chance bei etwa 70 %.",
+  "en": "The birthday paradox: with just 23 people, the chance that two share a birthday is just over 50 % (50.7 %, assuming 365 equally likely days). The trick: you don't compare people but pairs – 23 people form 253 pairs. With 57 people it's 99 %, with 70 it's 99.9 %. The twist: someone sharing *your* birthday is much rarer – that takes about 253 people, because only 22 of the pairs include you. Real-world test: at the 2014 World Cup (23 players per squad) exactly half of the 32 teams had a birthday pair. In a class of 30 the chance is about 70 %."
+ },
+ "sources": [
+  {
+   "title": "Scientific American – Probability and the Birthday Paradox",
+   "url": "https://www.scientificamerican.com/article/bring-science-home-probability-birthday-paradox/"
+  },
+  {
+   "title": "Harvey Mudd College Math Fun Facts – Birthday Problem",
+   "url": "https://math.hmc.edu/funfacts/?p=206"
+  },
+  {
+   "title": "Live Science – What is the birthday paradox?",
+   "url": "https://www.livescience.com/what-is-birthday-paradox"
+  },
+  {
+   "title": "BBC News – The birthday paradox at the World Cup (2014)",
+   "url": "https://www.bbc.com/news/magazine-27835311"
+  },
+  {
+   "title": "Yale University CS 467 – Birthday problem lecture notes (253 people for your own birthday)",
+   "url": "https://zoo.cs.yale.edu/classes/cs467/2008f/attach/ln054.html"
+  }
+ ],
+ "coverAt": 4.8,
+ "post": {
+  "en": {
+   "title": "23 people, one shared birthday?",
+   "caption": "Just 23 people – and it's more likely than not that two share a birthday 🎂🤯 Have you met your birthday twin?",
+   "hashtags": [
+    "#didyouknow",
+    "#facts",
+    "#math",
+    "#birthday",
+    "#learnontiktok"
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "type": "stage",
+   "title": {
+    "en": "*23* people – a shared *birthday*?"
+   },
+   "actors": [
+    {
+     "actor": "pairs",
+     "x": 0.5,
+     "y": 0.5,
+     "scale": 1.05,
+     "pop": {
+      "at": 0.05,
+      "dur": 1.7
+     },
+     "match": {
+      "sentence": 0,
+      "plus": 2.9
+     }
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.5,
+     "y": 0.5,
+     "text": {
+      "en": "*23* people"
+     },
+     "at": 0.5,
+     "until": {
+      "sentence": 0,
+      "plus": 2.8
+     }
+    },
+    {
+     "x": 0.5,
+     "y": 0.5,
+     "text": {
+      "en": "same birthday 🎂"
+     },
+     "at": {
+      "sentence": 0,
+      "plus": 3.1
+     }
+    }
+   ],
+   "say": {
+    "en": "Did you know that in a group of just 23 people, two probably share a birthday?"
+   }
+  },
+  {
+   "type": "split",
+   "left": {
+    "visual": "calendar-days",
+    "title": {
+     "en": "*365* days"
+    },
+    "sub": {
+     "en": "in a year"
+    }
+   },
+   "right": {
+    "visual": "users",
+    "title": {
+     "en": "*23* people"
+    },
+    "sub": {
+     "en": "in the group"
+    }
+   },
+   "say": {
+    "en": "Sounds wrong. A year has {365|three hundred sixty-five} days."
+   }
+  },
+  {
+   "type": "counter",
+   "value": 50.7,
+   "from": 0,
+   "decimals": 1,
+   "suffix": "%",
+   "visual": "coins",
+   "label": {
+    "en": "chance of a shared birthday"
+   },
+   "sub": {
+    "en": "better than a *coin flip*"
+   },
+   "say": {
+    "en": "But the chance is just over fifty percent – better than a coin flip."
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "Count *pairs*, not people"
+   },
+   "actors": [
+    {
+     "actor": "pairs",
+     "x": 0.5,
+     "y": 0.5,
+     "scale": 1.05,
+     "link": {
+      "at": {
+       "sentence": 0,
+       "plus": 0.4
+      },
+      "dur": 5.2
+     }
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.5,
+     "y": 0.5,
+     "text": {
+      "en": "*253* pairs"
+     },
+     "at": {
+      "sentence": 1,
+      "plus": 1.0
+     }
+    }
+   ],
+   "say": {
+    "en": "The trick: don't count people – count pairs. Everyone gets compared with everyone."
+   }
+  },
+  {
+   "type": "counter",
+   "value": 253,
+   "from": 0,
+   "visual": "link",
+   "label": {
+    "en": "pairs in a group of 23"
+   },
+   "sub": {
+    "en": "= 253 chances for a *match*"
+   },
+   "say": {
+    "en": "23 people make {253|two hundred fifty-three} pairs. That's {253|two hundred fifty-three} chances for a match."
+   }
+  },
+  {
+   "type": "compare",
+   "title": {
+    "en": "It climbs *fast*"
+   },
+   "sync": true,
+   "items": [
+    {
+     "label": {
+      "en": "23 people"
+     },
+     "value": 50.7,
+     "display": "51 %",
+     "visual": "users",
+     "dim": true
+    },
+    {
+     "label": {
+      "en": "57 people"
+     },
+     "value": 99,
+     "display": "99 %",
+     "visual": "users"
+    },
+    {
+     "label": {
+      "en": "70 people"
+     },
+     "value": 99.9,
+     "display": "99.9 %",
+     "visual": "users"
+    }
+   ],
+   "say": {
+    "en": "And it climbs fast. With 57 people, it's 99 percent. With 70, it's almost certain."
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "Only *22* pairs include *you*"
+   },
+   "actors": [
+    {
+     "actor": "pairs",
+     "variant": "you",
+     "x": 0.5,
+     "y": 0.5,
+     "scale": 1.05,
+     "link": {
+      "at": {
+       "sentence": 0,
+       "plus": 0.8
+      },
+      "dur": 2.4
+     }
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.6,
+     "y": 0.09,
+     "text": {
+      "en": "*you*"
+     },
+     "at": 0.4
+    },
+    {
+     "x": 0.5,
+     "y": 0.5,
+     "text": {
+      "en": "≈ *253* people for *yours*"
+     },
+     "at": {
+      "sentence": 1,
+      "plus": 0.3
+     }
+    }
+   ],
+   "say": {
+    "en": "Here's the twist: only 22 of those pairs include you. For someone to share your birthday, you'd need about {253|two hundred fifty-three} people."
+   }
+  },
+  {
+   "type": "icons",
+   "visual": "shirt",
+   "count": 32,
+   "cols": 8,
+   "steps": [
+    {
+     "highlight": [
+      0,
+      2,
+      5,
+      7,
+      8,
+      11,
+      12,
+      14,
+      17,
+      19,
+      20,
+      22,
+      25,
+      26,
+      29,
+      31
+     ],
+     "label": {
+      "en": "World Cup 2014: *16 of 32* teams had a birthday pair"
+     },
+     "sentence": 1
+    }
+   ],
+   "say": {
+    "en": "Real life agrees. At the {2014|twenty fourteen} World Cup, every squad had 23 players – and exactly half of the 32 teams had a birthday match."
+   }
+  },
+  {
+   "type": "text",
+   "visual": "school",
+   "text": {
+    "en": "A class of *30*?"
+   },
+   "sub": {
+    "en": "≈ 70 % chance of a shared birthday"
+   },
+   "say": {
+    "en": "In a class of 30, the chance is about seventy percent."
+   }
+  },
+  {
+   "type": "outro",
+   "visual": "emoji:🎂",
+   "title": {
+    "en": "Met your *birthday twin*?"
+   },
+   "sub": {
+    "en": "New facts every day"
+   },
+   "cta": {
+    "en": "Follow"
+   },
+   "say": {
+    "en": "Have you met your birthday twin? Follow for new facts every day."
+   }
+  }
+ ]
+}

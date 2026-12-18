@@ -4,7 +4,7 @@ Pflegt die Tagesroutine (Schritt 2b) aus `app-state:stats.json`. Nur Videos verg
 
 ## Top / Flop
 
-Stand `stats.at` 2026-12-18T02:38Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
+Stand `stats.at` 2026-12-18T08:52Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
 
 | Video | Thema | Kategorie | Länge | Gepostet (Berlin) | Aufrufe (Alter) | Like-Rate | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -28,13 +28,19 @@ Stand `stats.at` 2026-12-18T02:38Z. Alter in Klammern. 7-Tage-Werte aus `history
 | 2026-12-12-2-r2 | Honig verdirbt nie (Rev.) | Essen | kurz | 15.12. 08:13 | 76 (71 h) | 5,3 % | Bühne (Biene, Wabe), DYK |
 | 2026-12-12-2b-r2 | Perihel: Erde im Winter am nächsten (Rev.) | Weltall | lang | 15.12. 16:50 | 72 (62 h) | 8,3 % | Bühne (Globus), DYK |
 
-Noch nicht vergleichbar (< 48 h): Gänsehaut-Revision (13.12-1b-r2), 16.12. 11:56 Berlin: 73 / 6,8 % nach 43 h.
+Noch nicht vergleichbar (< 48 h): Gänsehaut-Revision (13.12-1b-r2), 16.12. 11:56 Berlin: 73 / 6,8 % nach 46 h (seit Tag 1 unverändert).
 Handy vs. Apollo (13.12-2b), 17.12. 15:24 Berlin: 79 / 0 Likes nach 12 h (erster Entwurf seit 15.12., der angekommen ist).
 Gepostet-Zeit = wann der Besitzer den
 Entwurf im Posteingang fertigstellt (Upload „inbox“), nicht die Upload-Zeit.
 Ausgeschlossen: Oktopus + Venus (05.12.) – privat gepostet, 0–1 Aufrufe.
 
 ## Beobachtungen
+
+- (18.12.2026, abends) `stats.at` 18.12. 08:52Z. **Keine Zahl hat sich bewegt** (Apollo 79 / 0 Likes, Gänsehaut 73, Perihel 72) –
+  bestätigt wieder: der erste Tag entscheidet. Fünf Entwürfe (13.12-1, 13.12-2, 14.12-1, 14.12-2, 15.12-2c) liegen noch im
+  TikTok-Posteingang und warten aufs Fertigstellen – erst dann gibt es neue Zahlen. Neues Video (Geburtstagsparadox) lang, **DYK-Hook**,
+  Alltagsding (Geburtstag) + verblüffende Zahl wie Bananen/Schach (die beiden Ausreißer), Bewegung ab 0,05 s (Personen erscheinen im
+  Kreis), neue Figur `pairs` (Paar-Linien), Re-Hook „only 22 pairs include you“ bei ≈ 37 s.
 
 - (18.12.2026, morgens) `stats.at` 18.12. 02:38Z. Perihel-Revision jetzt vergleichbar: 72 nach 62 h → **18 Videos in Folge im 60–85-Band**.
   Das Apollo-Video (erster angekommener Entwurf seit dem 15.12., vom Besitzer am 17.12. 15:24 gepostet) liegt nach 12 h bei 79 Aufrufen,

@@ -339,6 +339,10 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   („Stäbchen“) schwenken von offen (`catchFrom`, Standard 38°) zu und halten die Rakete. Booster bei gleicher `scale` mit Mitte bei
   Turm-x + 50·scale px; er hängt mit den Gitterflossen auf dem oberen Arm, wenn sein Fuß 197·scale px über dem Turm-Fuß steht
   (Booster höheres `z`) – Beispiel `content/2026-12-15-1b`.
+  `pairs` (23 Personen-Marken im Kreis, Mitte-Anker, 700 × 700 – Geburtstagsparadox, Netzwerke, „jeder mit jedem“):
+  **`pop: {at, dur}`** = Personen erscheinen nacheinander, **`link: {at, dur}`** = alle 253 Paar-Linien zeichnen sich nacheinander
+  (erst alle von Person 1, dann Person 2 …), **`match: <Zeit>`** = zwei Personen + ihre Linie leuchten golden. Variante `you` = Person 1
+  (oben) ist golden „du“: nur ihre 22 Linien zeichnen sich (gold), die übrigen 231 Paare bleiben blass – Beispiel `content/2026-12-15-2b`.
   `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),

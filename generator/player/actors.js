@@ -1517,5 +1517,43 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower };
+  /* ---------- pairs: 23 people (round tokens) in a ring, a line for every pair (birthday paradox) – centre anchor, 700 × 700.
+     `pop: {at, dur}` = the people pop in one after another; `link: {at, dur}` = the pair lines draw in (person 1's lines first,
+     then person 2's …); `match: <time>` = two people + their line glow gold. Variant `all` (default) = all 253 lines,
+     `you` = person 1 (top) is gold „you“: only its 22 lines draw (gold), the other 231 pairs stay faint. ---------- */
+  function pairs(variant) {
+    const N = 23, R = 290, C = 350, you = variant === 'you';
+    const pt = i => { const a = (-90 + i * 360 / N) * Math.PI / 180; return [C + R * Math.cos(a), C + R * Math.sin(a)]; };
+    const fills = ['#5fb4ff', '#3dd6c6', '#8fa8ff', '#7dd3fc', '#a5b4fc'];
+    let links = '', faint = '', nodes = '';
+    for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
+      const [x1, y1] = pt(i), [x2, y2] = pt(j);
+      const ln = (st, w, op) => `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${st}" stroke-width="${w}" stroke-linecap="round" opacity="${op}"/>`;
+      if (you && i === 0) links += ln('#ffc94d', 4.5, 0);
+      else if (you) faint += ln('#5f7fb8', 1.6, 0.32);
+      else links += ln('#5fb4ff', 1.8, 0);
+    }
+    for (let i = 0; i < N; i++) {
+      const [x, y] = pt(i), f = you && i === 0 ? '#ffc94d' : fills[i % fills.length];
+      nodes += `<g class="nd" style="transform-box:fill-box;transform-origin:center">
+          <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="27" fill="#13264d" stroke="${you && i === 0 ? '#ffc94d' : '#2c4a85'}" stroke-width="4"/>
+          <circle cx="${x.toFixed(1)}" cy="${(y - 8).toFixed(1)}" r="9.5" fill="${f}" stroke="${O}" stroke-width="3"/>
+          <path d="M${(x - 15).toFixed(1)} ${(y + 17).toFixed(1)} a 15 13 0 0 1 30 0 z" fill="${f}" stroke="${O}" stroke-width="3" stroke-linejoin="round"/></g>`;
+    }
+    const [ax, ay] = pt(4), [bx, by] = pt(15);
+    const match = you ? '' : `<g data-part="match" opacity="0">
+          <line x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${O}" stroke-width="12" stroke-linecap="round"/>
+          <line x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="#ffc94d" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="36" fill="none" stroke="#ffc94d" stroke-width="6"/>
+          <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="36" fill="none" stroke="#ffc94d" stroke-width="6"/></g>`;
+    return {
+      w: 700, h: 700, anchor: 'center', pivots: {}, pairs: true,
+      svg: `<svg viewBox="0 0 700 700" width="700" height="700" overflow="visible">
+        <circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="#2c4a85" stroke-width="3" stroke-dasharray="6 12"/>
+        <g>${faint}</g><g data-part="links">${links}</g>${match}<g data-part="nodes">${nodes}</g>
+      </svg>`,
+    };
+  }
+
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs };
 })();
