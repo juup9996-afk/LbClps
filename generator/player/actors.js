@@ -1430,5 +1430,92 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso };
+  /* ---------- starship: giant stainless-steel rocket (bottom anchor). Variant `stack` (default, 110 × 560: Ship with heat-shield
+     tiles and flaps on top of the Super Heavy booster with grid fins – proportions fit next to `rocket` at the same scale ≈ 123 m vs
+     111 m) and `booster` (booster alone, 110 × 300: grid fins at the top, their underside 42 px below the top edge).
+     `fire: <time> | {at, until}` = big engine flame (part `flame`), lift off with `moves`, `shadow: false`. ---------- */
+  function starship(variant) {
+    const S = `stroke="${O}" stroke-width="5" stroke-linejoin="round"`, id = 'shp' + (++n);
+    const steel = `<linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#9fb0c8"/><stop offset=".35" stop-color="#eef4ff"/><stop offset=".6" stop-color="#cfdbec"/><stop offset="1" stop-color="#8d9fba"/></linearGradient>`;
+    const flame = (y, big) => `<g data-part="flame">
+          <path d="M${big ? 6 : 14} ${y} C ${big ? -10 : 2} ${y + 70}, 30 ${y + 120}, 55 ${y + (big ? 190 : 150)} C 80 ${y + 120}, ${big ? 120 : 108} ${y + 70}, ${big ? 104 : 96} ${y} Z" fill="#ff9a3c" opacity=".92"/>
+          <path d="M22 ${y} C 18 ${y + 50}, 40 ${y + 92}, 55 ${y + (big ? 140 : 112)} C 70 ${y + 92}, 92 ${y + 50}, 88 ${y} Z" fill="#ffd257"/>
+          <path d="M38 ${y} C 38 ${y + 34}, 48 ${y + 58}, 55 ${y + 78} C 62 ${y + 58}, 72 ${y + 34}, 72 ${y} Z" fill="#fff3b0"/>
+        </g>`;
+    const grid = y => [6, 104].map(cx => `<rect x="${cx - 6}" y="${y}" width="12" height="28" rx="2" fill="#5b6f91" ${S}/>
+          <path d="M${cx - 6} ${y + 9} h12 M${cx - 6} ${y + 18} h12" stroke="${O}" stroke-width="2"/>`).join('');
+    const engines = y => `<path d="M24 ${y} L 20 ${y + 20} L 90 ${y + 20} L 86 ${y} Z" fill="#33415e" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M34 ${y + 4} v12 M48 ${y + 4} v12 M62 ${y + 4} v12 M76 ${y + 4} v12" stroke="#7f8fb0" stroke-width="3"/>`;
+    const booster = (y0, y1) => `<rect x="17" y="${y0}" width="76" height="${y1 - y0}" fill="url(#${id}g)"/>
+          <rect x="17" y="${y0}" width="76" height="12" fill="#3a4766"/>
+          <path d="M17 ${y0 + 4} h76" stroke="#6f7fa0" stroke-width="2" stroke-dasharray="5 4"/>
+          <path d="M17 ${Math.round(y0 + (y1 - y0) * 0.45)} h76 M17 ${Math.round(y0 + (y1 - y0) * 0.75)} h76" stroke="#9fb0c8" stroke-width="2" opacity=".8"/>
+          <path d="M17 ${y1 - 30} Q 55 ${y1 - 18}, 93 ${y1 - 30} L 93 ${y1} L 17 ${y1} Z" fill="#6c7894" opacity=".55"/>
+          <rect x="17" y="${y0}" width="76" height="${y1 - y0}" fill="none" stroke="${O}" stroke-width="5"/>
+          ${grid(y0 + 14)}`;
+    if (variant === 'booster') {
+      return {
+        w: 110, h: 300, pivots: { flame: [55, 296] },
+        svg: `<svg viewBox="0 0 110 300" width="110" height="300" overflow="visible"><defs>${steel}</defs>
+          ${flame(296, true)}
+          ${engines(280)}
+          ${booster(0, 282)}
+        </svg>`,
+      };
+    }
+    return {
+      w: 110, h: 560, pivots: { flame: [55, 556] },
+      svg: `<svg viewBox="0 0 110 560" width="110" height="560" overflow="visible"><defs>${steel}
+          <pattern id="${id}t" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 0 H10 M0 0 V10" stroke="#33415e" stroke-width="1.4"/></pattern></defs>
+        ${flame(556, true)}
+        ${engines(540)}
+        ${booster(262, 542)}
+        <path d="M17 70 Q 18 18, 55 4 Q 92 18, 93 70 L 93 262 L 17 262 Z" fill="url(#${id}g)"/>
+        <path d="M17 70 Q 18 18, 55 4 L 55 262 L 17 262 Z" fill="#1d2944"/>
+        <path d="M17 70 Q 18 18, 55 4 L 55 262 L 17 262 Z" fill="url(#${id}t)" opacity=".7"/>
+        <path d="M17 70 Q 18 18, 55 4 Q 92 18, 93 70 L 93 262 L 17 262 Z" fill="none" ${S}/>
+        <path d="M17 40 L 2 70 L 4 96 L 17 92 Z" fill="#1d2944" ${S}/>
+        <path d="M93 40 L 108 70 L 106 96 L 93 92 Z" fill="#c4d1e6" ${S}/>
+        <path d="M17 200 L 0 222 L 0 258 L 17 258 Z" fill="#1d2944" ${S}/>
+        <path d="M93 200 L 110 222 L 110 258 L 93 258 Z" fill="#c4d1e6" ${S}/>
+        <path d="M60 30 Q 80 50, 84 120" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".55"/>
+      </svg>`,
+    };
+  }
+
+  /* ---------- launchtower: launch-and-catch tower (bottom anchor, 300 × 700): steel lattice column on the left, a carriage with
+     two big catch arms ("chopsticks") pointing right. **`catch: {at, dur}`** = the arms swing from open (upper arm up, lower arm
+     down) to closed around a rocket. Arms hinge at x 112, closed at heights 254 (upper) / 274 (lower); a `starship` `booster` at the
+     same scale with its centre at tower x + 50·scale px hangs with its grid fins on the upper arm when its foot is 197·scale px
+     above the tower foot. `catchFrom` = opening angle (default 38°). Put the booster on a higher `z`. ---------- */
+  function launchtower() {
+    const S = `stroke="${O}" stroke-width="5" stroke-linejoin="round"`, id = 'ltw' + (++n);
+    let brace = '';
+    for (let y = 60; y < 650; y += 56) brace += `<path d="M34 ${y} L 108 ${y + 56} M108 ${y} L 34 ${y + 56}" stroke="#4f6a9c" stroke-width="4"/><path d="M34 ${y} H108" stroke="#4f6a9c" stroke-width="5"/>`;
+    const arm = (part, y) => `<g data-part="${part}">
+          <rect x="104" y="${y - 9}" width="190" height="18" rx="5" fill="#6d8fc9" ${S}/>
+          <path d="M116 ${y} H 284" stroke="#dbe6f7" stroke-width="3" stroke-dasharray="14 10"/>
+          <rect x="276" y="${y - 12}" width="18" height="24" rx="4" fill="#ffc94d" stroke="${O}" stroke-width="4"/>
+        </g>`;
+    return {
+      w: 300, h: 700, pivots: { armU: [112, 254], armL: [112, 274] }, chop: true,
+      svg: `<svg viewBox="0 0 300 700" width="300" height="700" overflow="visible">
+        <defs><clipPath id="${id}c"><rect x="34" y="40" width="74" height="626"/></clipPath></defs>
+        <rect x="60" y="6" width="22" height="40" rx="4" fill="#33415e" ${S}/>
+        <line x1="71" y1="6" x2="71" y2="-26" stroke="${O}" stroke-width="5" stroke-linecap="round"/>
+        <rect x="34" y="40" width="74" height="626" fill="#22355e"/>
+        <g clip-path="url(#${id}c)">${brace}</g>
+        <rect x="34" y="40" width="74" height="626" fill="none" ${S}/>
+        <rect x="26" y="34" width="90" height="16" rx="4" fill="#4f6a9c" ${S}/>
+        ${arm('armL', 274)}
+        ${arm('armU', 254)}
+        <rect x="22" y="232" width="98" height="64" rx="8" fill="#4f6a9c" ${S}/>
+        <circle cx="112" cy="254" r="8" fill="#ffc94d" stroke="${O}" stroke-width="4"/>
+        <circle cx="112" cy="274" r="8" fill="#ffc94d" stroke="${O}" stroke-width="4"/>
+        <rect x="0" y="660" width="170" height="40" rx="6" fill="#6b7a99" ${S}/>
+      </svg>`,
+    };
+  }
+
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower };
 })();

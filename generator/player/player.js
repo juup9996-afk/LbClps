@@ -535,6 +535,13 @@
             A.parts.alarm.style.display = al && (t * 2.6) % 1 < 0.6 ? '' : 'none';
             if (al) { x += Math.sin(t * 38 + A.ph) * 3; deg += Math.sin(t * 29 + A.ph) * 1.6; }
           }
+          // launchtower: catch arms swing shut – `catch: {at, dur}`, open angle `catchFrom` (default 38°)
+          if (A.def.chop && A.parts.armU) {
+            const cc = a.catch, op = a.catchFrom ?? 38, kc = cc ? ease.inOut(prog(t, T(cc.at ?? cc) ?? 0, cc.dur || 0.8)) : 0, ang = lerp(op, 0, kc);
+            const [ux, uy] = P.armU, [lx, ly] = P.armL;
+            A.parts.armU.setAttribute('transform', `rotate(${(-ang).toFixed(2)} ${ux} ${uy})`);
+            A.parts.armL.setAttribute('transform', `rotate(${ang.toFixed(2)} ${lx} ${ly})`);
+          }
           // gut: walls squeeze in pulses (stiff patches harder), the lump turns from round into a cube – `squeeze: {at, dur}`
           if (A.parts.blob && A.def.blob) {
             const sq = a.squeeze, s0 = sq ? (T(sq.at ?? sq) ?? 0) : 1e9, sd = (sq && sq.dur) || 3, [r0, r1] = A.def.blob, [gcx, gcy] = A.def.center;

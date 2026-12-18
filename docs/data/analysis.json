@@ -1,10 +1,17 @@
 {
-  "updatedAt": "2026-12-17T14:55:00Z",
+  "updatedAt": "2026-12-18T06:30:00Z",
   "summary": {
-    "de": "Vorn liegen weiter „Bananen sind Beeren“ (616) und „Schachpartien“ (585). 17 Videos in Folge landen bei 60–85 Aufrufen. Die Entwürfe seit dem 15.12. sind laut TikTok „in Verarbeitung“, kommen aber in der App an – bitte dort fertig posten, dann gibt es wieder neue Zahlen.",
-    "en": "“Bananas are berries” (616) and “Chess games” (585) still lead. 17 videos in a row land at 60–85 views. TikTok calls the drafts since 15 Dec “processing”, but they do arrive in the app – post them from there and new numbers will follow."
+    "de": "Vorn liegen weiter „Bananen sind Beeren“ (616) und „Schachpartien“ (585). 18 Videos in Folge landen bei 60–85 Aufrufen. Das Apollo-Video ist nach der Upload-Reparatur angekommen und startet normal (79 nach 12 Std.) – vier weitere Entwürfe warten im TikTok-Posteingang.",
+    "en": "“Bananas are berries” (616) and “Chess games” (585) still lead. 18 videos in a row land at 60–85 views. After the upload fix the Apollo video arrived and started normally (79 after 12 h) – four more drafts are waiting in the TikTok inbox."
   },
   "insights": [
+    {
+      "at": "2026-12-18",
+      "text": {
+        "de": "Perihel-Revision nach 2,5 Tagen bei 72 Aufrufen → 18 Videos in Folge im 60–85-Band. Das Apollo-Video (erster angekommener Entwurf seit dem 15.12.) hat nach 12 Std. 79 Aufrufe, aber noch keine Likes. Neues Starship-Video setzt die Neugier-Lücke in die erste Sekunde: Die Rakete schwebt zwischen offenen Fang-Armen, das Zuschnappen kommt erst am Ende.",
+        "en": "Perihelion revision at 72 views after 2.5 days → 18 videos in a row in the 60–85 band. The Apollo video (first draft to arrive since 15 Dec) has 79 views after 12 h but no likes yet. The new Starship video puts a curiosity gap in second one: the booster hovers between open catch arms, the catch itself only comes at the end."
+      }
+    },
     {
       "at": "2026-12-17",
       "text": {
@@ -80,13 +87,6 @@
       "text": {
         "de": "Die zwei Top-Videos wurden um 21:25 und 00:34 Uhr gepostet (USA: Nachmittag/Abend), alle anderen zwischen 08:45 und 18:33 Uhr. Da die Videos englisch sind, schaut vermutlich vor allem US-Publikum. Noch eine Vermutung – kann auch der Start-Schub eines neuen Kontos sein.",
         "en": "The two top videos went out at 21:25 and 00:34 Berlin time (US afternoon/evening), all others between 08:45 and 18:33. As the videos are in English, the audience is probably mostly American. Still a hunch – it could also be a new account's launch boost."
-      }
-    },
-    {
-      "at": "2026-12-09",
-      "text": {
-        "de": "Kurze Fakten über Alltagsdinge (Banane, Schach) holen bisher 3–4× so viele Aufrufe wie die anderen Videos. Noch vorsichtig: Es sind auch die ältesten Videos – nach 7 Tagen vergleiche ich fair.",
-        "en": "Short facts about everyday things (banana, chess) get 3–4× the views of the other videos so far. Still cautious: they are also the oldest – after 7 days I compare fairly."
       }
     }
   ],

@@ -2487,7 +2487,73 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-15-1b",
+      "date": "2026-12-18",
+      "slot": 1,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-18T05:55:04+00:00",
+      "topic": {
+        "de": "Starship ist die größte Rakete, die je geflogen ist – und wird von „Stäbchen“ gefangen",
+        "en": "Starship is the biggest rocket ever flown – and it gets caught by \"chopsticks\""
+      },
+      "category": {
+        "de": "Technik",
+        "en": "Technology"
+      },
+      "summary": {
+        "de": "Starship ist die größte und stärkste Rakete, die je geflogen ist: über 120 m hoch – höher als die Freiheitsstatue (93 m bis zur Fackelspitze) und die Mondrakete Saturn V (111 m). Der Super-Heavy-Booster zündet 33 Triebwerke und hat mehr als doppelt so viel Schub wie die Saturn V. Nach dem Start fliegt er zum Startturm zurück und wird dort von zwei riesigen Armen („Stäbchen“) in der Luft gefangen – zum ersten Mal am 13. Oktober 2024.",
+        "en": "Starship is the biggest and most powerful rocket ever flown: over 120 m tall – taller than the Statue of Liberty (93 m to the tip of the torch) and the Saturn V Moon rocket (111 m). Its Super Heavy booster fires 33 engines with more than twice the thrust of the Saturn V. After launch it flies back to the launch tower, where two giant arms (\"chopsticks\") catch it in mid-air – first done on 13 October 2024."
+      },
+      "sources": [
+        {
+          "title": "PBS NewsHour – SpaceX launches its biggest Starship mega rocket yet on test flight",
+          "url": "https://www.pbs.org/newshour/science/spacex-launches-its-biggest-starship-mega-rocket-yet-on-test-flight"
+        },
+        {
+          "title": "NPR – SpaceX rocket booster successfully 'caught' on first attempt during flight test (13.10.2024)",
+          "url": "https://www.npr.org/2024/10/13/nx-s1-5151788/spacex-starship-booster-caught-first-launch"
+        },
+        {
+          "title": "Scientific American – SpaceX catches a falling Starship, a first in spaceflight history",
+          "url": "https://www.scientificamerican.com/article/spacex-catches-a-falling-starship-a-first-in-spaceflight-history/"
+        },
+        {
+          "title": "NASA – What Was the Saturn V?",
+          "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-saturn-v-grades-5-8/"
+        },
+        {
+          "title": "National Park Service – Statue of Liberty: Statue Statistics",
+          "url": "https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm"
+        },
+        {
+          "title": "BGR – Is SpaceX's Starship the most powerful rocket ever built?",
+          "url": "https://www.bgr.com/2270727/spacex-starship-most-powerful-rocket-ever-built/"
+        }
+      ],
+      "coverMs": 2200,
+      "script": "content/2026-12-15-1b/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-15-1b/en.mp4",
+          "cover": "media/2026-12-15-1b/cover-en.jpg",
+          "duration": 32.656,
+          "sizeBytes": 3136423,
+          "title": "Caught by giant chopsticks",
+          "caption": "The biggest rocket ever flown gets caught in mid-air by its own launch tower 🚀🥢 Would you watch that live?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#space",
+            "#rocket",
+            "#starship",
+            "#learnontiktok"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-17T14:28:26+00:00"
+  "updatedAt": "2026-12-18T05:55:04+00:00"
 }

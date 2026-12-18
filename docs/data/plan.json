@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T14:28:34Z",
+  "updatedAt": "2026-12-18T05:55:25Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -762,14 +762,20 @@
         "en": "Technology"
       },
       "topic": {
-        "de": "Starship ist die größte Rakete, die je geflogen ist",
-        "en": "Starship is the biggest rocket ever flown"
+        "de": "Starship ist die größte Rakete, die je geflogen ist – und wird von „Stäbchen“ gefangen",
+        "en": "Starship is the biggest rocket ever flown – and it gets caught by \"chopsticks\""
       },
-      "facts": "Gesamthöhe ~121–124 m (Booster + Ship) vs. Freiheitsstatue mit Sockel ~93 m; stärkste Rakete nach Schub; Booster wird vom Startturm mit „Stäbchen“ gefangen (bei Produktion mit 2 Quellen prüfen, Versionen beachten) – Idee aus den Trend-Screenshots vom 06.12., sachlich bleiben",
-      "visualIdea": "Bühne: Rakete neben Freiheitsstatue-Silhouette/Person, Start mit Flammen-Partikeln; Größenvergleich",
-      "sources": [],
-      "status": "planned",
-      "time": "07:00"
+      "facts": "Über 120 m hoch (V3 ≈ 124 m) – höher als Freiheitsstatue (93 m bis Fackelspitze, NPS) und Saturn V (111 m, NASA); Booster: 33 Triebwerke, mehr als doppelt so viel Schub wie Saturn V; Booster wird vom Startturm mit zwei Armen gefangen – erstmals 13.10.2024 (NPR, Scientific American)",
+      "visualIdea": "Hook: Booster schwebt mit Flamme zwischen offenen Fang-Armen (Neugier-Lücke), Balkenvergleich Freiheitsstatue/Saturn V/Starship, Start nebeneinander, am Ende schnappen die Arme zu – neue Figuren starship + launchtower",
+      "sources": [
+        "https://www.pbs.org/newshour/science/spacex-launches-its-biggest-starship-mega-rocket-yet-on-test-flight",
+        "https://www.npr.org/2024/10/13/nx-s1-5151788/spacex-starship-booster-caught-first-launch",
+        "https://www.scientificamerican.com/article/spacex-catches-a-falling-starship-a-first-in-spaceflight-history/",
+        "https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-saturn-v-grades-5-8/",
+        "https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm"
+      ],
+      "status": "produced",
+      "time": "06:55"
     },
     {
       "id": "2026-12-15-2b",
@@ -1022,6 +1028,24 @@
       "sources": [],
       "status": "planned",
       "time": "07:00"
+    },
+    {
+      "id": "2026-12-25-2",
+      "date": "2026-12-25",
+      "slot": 2,
+      "category": {
+        "de": "Körper",
+        "en": "Body"
+      },
+      "topic": {
+        "de": "Menschen leuchten ganz schwach im Dunkeln – nur zu schwach fürs Auge",
+        "en": "Humans glow faintly in the dark – just too weakly for our eyes"
+      },
+      "facts": "Ultraschwache Biolumineszenz: Japanische Studie (Kobayashi et al. 2009, PLoS ONE) filmte mit hochempfindlicher Kamera – Leuchten ≈ 1000× schwächer, als das Auge sieht, am stärksten mittags/nachmittags, im Gesicht am hellsten; Ursache: Stoffwechsel/freie Radikale (bei Produktion mit 2 Quellen prüfen)",
+      "visualIdea": "Bühne: Person im Dunkeln, Gesicht leuchtet sehr schwach (Kamera-Sicht vs. Auge), Tageskurve des Leuchtens",
+      "sources": [],
+      "status": "planned",
+      "time": "15:30"
     }
   ],
   "ideas": [
@@ -1068,8 +1092,7 @@
     "Warum ist der Himmel blau? (Rayleigh-Streuung)",
     "Wie viele Bakterien in deinem Körper leben",
     "Die kürzeste Kriegsdauer der Geschichte (Anglo-Sansibar-Krieg, ~38 Min.)",
-    "Der Chimborazo ist vom Erdmittelpunkt aus höher als der Everest",
-    "Menschen leuchten ganz schwach im Dunkeln (zu schwach fürs Auge)"
+    "Der Chimborazo ist vom Erdmittelpunkt aus höher als der Everest"
   ],
   "trendsAt": "2026-12-06T09:42:52.050Z",
   "ideasDoneAt": "2026-12-09T16:37:38.362Z"

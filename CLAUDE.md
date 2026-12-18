@@ -333,6 +333,12 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   `torso` (Körper-Schema kopfüber, Mitte-Anker, 320 × 400: oben Magen + Leber, Zwerchfell, unten die Lunge, die atmet –
   `breathe` = Stärke): Variante `loose` = mit **`bristle: <Zeit>`** sacken die Organe auf die Lunge und quetschen sie (Warnzeichen),
   `anchored` = mit `bristle` erscheinen goldene Gewebebänder, die die Organe an den Rippen halten – Beispiel `content/2026-12-15-2`.
+  `starship` (Riesenrakete aus Edelstahl): Variante `stack` (Ship mit Hitzeschild-Kacheln + Booster mit Gitterflossen, 110 × 560 –
+  passt maßstäblich neben `rocket` bei gleicher `scale`) und `booster` (nur der Booster, 110 × 300); `fire` + `moves` wie bei `rocket`.
+  `launchtower` (Start- und Fangturm, 300 × 700, Gitter-Säule links, zwei Fang-Arme nach rechts): **`catch: {at, dur}`** = die Arme
+  („Stäbchen“) schwenken von offen (`catchFrom`, Standard 38°) zu und halten die Rakete. Booster bei gleicher `scale` mit Mitte bei
+  Turm-x + 50·scale px; er hängt mit den Gitterflossen auf dem oberen Arm, wenn sein Fuß 197·scale px über dem Turm-Fuß steht
+  (Booster höheres `z`) – Beispiel `content/2026-12-15-1b`.
   `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),

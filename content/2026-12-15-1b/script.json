@@ -1,0 +1,371 @@
+{
+  "id": "2026-12-15-1b",
+  "date": "2026-12-18",
+  "slot": 1,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Starship ist die größte Rakete, die je geflogen ist – und wird von „Stäbchen“ gefangen",
+    "en": "Starship is the biggest rocket ever flown – and it gets caught by \"chopsticks\""
+  },
+  "category": {
+    "de": "Technik",
+    "en": "Technology"
+  },
+  "summary": {
+    "de": "Starship ist die größte und stärkste Rakete, die je geflogen ist: über 120 m hoch – höher als die Freiheitsstatue (93 m bis zur Fackelspitze) und die Mondrakete Saturn V (111 m). Der Super-Heavy-Booster zündet 33 Triebwerke und hat mehr als doppelt so viel Schub wie die Saturn V. Nach dem Start fliegt er zum Startturm zurück und wird dort von zwei riesigen Armen („Stäbchen“) in der Luft gefangen – zum ersten Mal am 13. Oktober 2024.",
+    "en": "Starship is the biggest and most powerful rocket ever flown: over 120 m tall – taller than the Statue of Liberty (93 m to the tip of the torch) and the Saturn V Moon rocket (111 m). Its Super Heavy booster fires 33 engines with more than twice the thrust of the Saturn V. After launch it flies back to the launch tower, where two giant arms (\"chopsticks\") catch it in mid-air – first done on 13 October 2024."
+  },
+  "sources": [
+    {
+      "title": "PBS NewsHour – SpaceX launches its biggest Starship mega rocket yet on test flight",
+      "url": "https://www.pbs.org/newshour/science/spacex-launches-its-biggest-starship-mega-rocket-yet-on-test-flight"
+    },
+    {
+      "title": "NPR – SpaceX rocket booster successfully 'caught' on first attempt during flight test (13.10.2024)",
+      "url": "https://www.npr.org/2024/10/13/nx-s1-5151788/spacex-starship-booster-caught-first-launch"
+    },
+    {
+      "title": "Scientific American – SpaceX catches a falling Starship, a first in spaceflight history",
+      "url": "https://www.scientificamerican.com/article/spacex-catches-a-falling-starship-a-first-in-spaceflight-history/"
+    },
+    {
+      "title": "NASA – What Was the Saturn V?",
+      "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-saturn-v-grades-5-8/"
+    },
+    {
+      "title": "National Park Service – Statue of Liberty: Statue Statistics",
+      "url": "https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm"
+    },
+    {
+      "title": "BGR – Is SpaceX's Starship the most powerful rocket ever built?",
+      "url": "https://www.bgr.com/2270727/spacex-starship-most-powerful-rocket-ever-built/"
+    }
+  ],
+  "coverAt": 2.2,
+  "post": {
+    "en": {
+      "title": "Caught by giant chopsticks",
+      "caption": "The biggest rocket ever flown gets caught in mid-air by its own launch tower 🚀🥢 Would you watch that live?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#space",
+        "#rocket",
+        "#starship",
+        "#learnontiktok"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "Caught with *chopsticks*?"
+      },
+      "titleSize": "sm",
+      "height": 760,
+      "ground": 0.9,
+      "land": "earth",
+      "actors": [
+        {
+          "actor": "launchtower",
+          "x": 0.36,
+          "y": 0.9,
+          "scale": 0.9,
+          "shadow": false,
+          "z": 1
+        },
+        {
+          "actor": "starship",
+          "variant": "booster",
+          "x": 0.405,
+          "y": 0.44,
+          "scale": 0.9,
+          "shadow": false,
+          "z": 3,
+          "fire": 0,
+          "moves": [
+            {
+              "at": 0,
+              "y": 0.6,
+              "dur": 2.4
+            }
+          ]
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.76,
+          "y": 0.5,
+          "text": {
+            "en": "biggest rocket *ever*"
+          },
+          "at": 1.4
+        }
+      ],
+      "say": {
+        "en": "Did you know the biggest rocket ever flown gets caught by giant chopsticks?"
+      }
+    },
+    {
+      "type": "compare",
+      "title": {
+        "en": "How *tall*?"
+      },
+      "items": [
+        {
+          "label": {
+            "en": "Statue of Liberty"
+          },
+          "value": 93,
+          "display": "93 m",
+          "visual": "emoji:🗽",
+          "dim": true
+        },
+        {
+          "label": {
+            "en": "Apollo Moon rocket"
+          },
+          "value": 111,
+          "display": "111 m",
+          "visual": "emoji:🚀",
+          "dim": true
+        },
+        {
+          "label": {
+            "en": "Starship"
+          },
+          "value": 123,
+          "display": "120+ m",
+          "visual": "rocket"
+        }
+      ],
+      "say": {
+        "en": "Starship is over {120|a hundred and twenty} meters tall – taller than the Statue of Liberty or the Apollo Moon rocket."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "*33* engines at once"
+      },
+      "titleSize": "sm",
+      "height": 760,
+      "ground": 0.9,
+      "land": "earth",
+      "actors": [
+        {
+          "actor": "rocket",
+          "x": 0.28,
+          "y": 0.9,
+          "scale": 0.95,
+          "shadow": false,
+          "fire": {
+            "sentence": 0,
+            "plus": 0.3
+          },
+          "moves": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 0.8
+              },
+              "y": 0.84,
+              "dur": 3.2
+            }
+          ]
+        },
+        {
+          "actor": "starship",
+          "x": 0.66,
+          "y": 0.9,
+          "scale": 0.95,
+          "shadow": false,
+          "fire": {
+            "sentence": 0,
+            "plus": 0.3
+          },
+          "moves": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 0.8
+              },
+              "y": 0.74,
+              "dur": 3.2
+            }
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "visual": "emoji:☁️",
+          "x": 0.66,
+          "y": 0.88,
+          "at": {
+            "sentence": 0,
+            "plus": 0.4
+          },
+          "until": 3.6,
+          "every": 0.1,
+          "life": 1.6,
+          "spread": 200,
+          "size": 0.8,
+          "rise": 70
+        },
+        {
+          "type": "particles",
+          "visual": "emoji:☁️",
+          "x": 0.28,
+          "y": 0.88,
+          "at": {
+            "sentence": 0,
+            "plus": 0.4
+          },
+          "until": 3.6,
+          "every": 0.16,
+          "life": 1.4,
+          "spread": 120,
+          "size": 0.6,
+          "rise": 60
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.28,
+          "y": 0.95,
+          "text": {
+            "en": "Moon rocket"
+          },
+          "until": {
+            "sentence": 0,
+            "plus": 1.4
+          }
+        },
+        {
+          "x": 0.66,
+          "y": 0.95,
+          "text": {
+            "en": "Starship"
+          },
+          "until": {
+            "sentence": 0,
+            "plus": 1.4
+          }
+        },
+        {
+          "x": 0.66,
+          "y": 0.96,
+          "text": {
+            "en": "*2×+* the push"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 2.0
+          }
+        }
+      ],
+      "say": {
+        "en": "Its booster fires thirty-three engines – more than twice the push of the Moon rocket."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Caught in *mid-air*"
+      },
+      "titleSize": "sm",
+      "height": 760,
+      "ground": 0.9,
+      "land": "earth",
+      "actors": [
+        {
+          "actor": "launchtower",
+          "x": 0.36,
+          "y": 0.9,
+          "scale": 0.9,
+          "shadow": false,
+          "z": 1,
+          "catch": {
+            "at": {
+              "sentence": 0,
+              "plus": 1.6
+            },
+            "dur": 0.7
+          }
+        },
+        {
+          "actor": "starship",
+          "variant": "booster",
+          "x": 0.405,
+          "y": 0.6,
+          "scale": 0.9,
+          "shadow": false,
+          "z": 3,
+          "fire": {
+            "at": 0,
+            "until": {
+              "sentence": 0,
+              "plus": 2.2
+            }
+          },
+          "moves": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 0.6
+              },
+              "y": 0.667,
+              "dur": 1.5
+            }
+          ]
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.78,
+          "y": 0.42,
+          "text": {
+            "en": "*caught* ✓"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 2.4
+          }
+        },
+        {
+          "x": 0.78,
+          "y": 0.56,
+          "text": {
+            "en": "first: Oct *2024*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.1
+          }
+        }
+      ],
+      "say": {
+        "en": "Then it flies back – and two tower arms catch it in mid-air. First done in {2024|twenty twenty-four}."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "emoji:🚀",
+      "title": {
+        "en": "Would you watch it *live*?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "say": {
+        "en": "Would you watch that live? Follow for new facts every day."
+      }
+    }
+  ]
+}

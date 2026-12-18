@@ -4,7 +4,7 @@ Pflegt die Tagesroutine (Schritt 2b) aus `app-state:stats.json`. Nur Videos verg
 
 ## Top / Flop
 
-Stand `stats.at` 2026-12-17T13:26Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
+Stand `stats.at` 2026-12-18T02:38Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
 
 | Video | Thema | Kategorie | Länge | Gepostet (Berlin) | Aufrufe (Alter) | Like-Rate | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -25,15 +25,22 @@ Stand `stats.at` 2026-12-17T13:26Z. Alter in Klammern. 7-Tage-Werte aus `history
 | 2026-12-10-2b | Everest wächst | Erde | lang | 13.12. 11:46 | 84 (64 h) | 9,5 % | Bühne (Platten), DYK, mittags |
 | 2026-12-12-1-r2 | Hai älter als Bäume (Rev.) | Tiere | lang | 13.12. 23:43 | 82 (78 h) | **11,0 %** | Bühne (Hai, Farnbaum), spät abends |
 | 2026-12-11-1b | Pinguine stehlen Kieselsteine | Tiere | kurz | 14.12. 23:13 | 68 (63 h) | 4,4 % | Bühne (Pinguin, Nest), spät abends |
-| 2026-12-12-2-r2 | Honig verdirbt nie (Rev.) | Essen | kurz | 15.12. 08:13 | 76 (54 h) | 5,3 % | Bühne (Biene, Wabe), DYK |
+| 2026-12-12-2-r2 | Honig verdirbt nie (Rev.) | Essen | kurz | 15.12. 08:13 | 76 (71 h) | 5,3 % | Bühne (Biene, Wabe), DYK |
+| 2026-12-12-2b-r2 | Perihel: Erde im Winter am nächsten (Rev.) | Weltall | lang | 15.12. 16:50 | 72 (62 h) | 8,3 % | Bühne (Globus), DYK |
 
-Noch nicht vergleichbar (< 48 h): Perihel-Revision (12.12-2b-r2), 15.12. 16:50 Berlin: 72 / 8,3 % nach 46 h.
-Gänsehaut-Revision (13.12-1b-r2), 16.12. 11:56 Berlin: 73 / 6,8 % nach 26 h.
+Noch nicht vergleichbar (< 48 h): Gänsehaut-Revision (13.12-1b-r2), 16.12. 11:56 Berlin: 73 / 6,8 % nach 43 h.
+Handy vs. Apollo (13.12-2b), 17.12. 15:24 Berlin: 79 / 0 Likes nach 12 h (erster Entwurf seit 15.12., der angekommen ist).
 Gepostet-Zeit = wann der Besitzer den
 Entwurf im Posteingang fertigstellt (Upload „inbox“), nicht die Upload-Zeit.
 Ausgeschlossen: Oktopus + Venus (05.12.) – privat gepostet, 0–1 Aufrufe.
 
 ## Beobachtungen
+
+- (18.12.2026, morgens) `stats.at` 18.12. 02:38Z. Perihel-Revision jetzt vergleichbar: 72 nach 62 h → **18 Videos in Folge im 60–85-Band**.
+  Das Apollo-Video (erster angekommener Entwurf seit dem 15.12., vom Besitzer am 17.12. 15:24 gepostet) liegt nach 12 h bei 79 Aufrufen,
+  aber 0 Likes – wieder im Band. Drei weitere Entwürfe (13.12-1, 13.12-2, 14.12-1) und der Mistelzweig liegen im TikTok-Posteingang.
+  Neues Video (Starship) kurz, **DYK-Hook** (nach dem Mythos-Test gestern wieder DYK), Riesending + Alltagsvergleich wie Bananen/Schach,
+  Rakete hebt schon in den ersten Sekunden ab.
 
 - (17.12.2026, abends) `stats.at` 17.12. 13:26Z. Honig-Revision jetzt vergleichbar: 76 nach 54 h → **17 Videos in Folge im 60–85-Band**;
   Nachzügler nur minimal (Hunger Games 85 → 86, Tripelpunkt 66 → 69). Weiter keine neuen Videos online (22 auf dem Konto).
