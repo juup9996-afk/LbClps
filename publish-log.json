@@ -357,9 +357,31 @@
       "at": "2026-12-18T14:59:07+00:00",
       "publishId": "v_inbox_file~v2.7720658226798282774",
       "tiktokStatus": "PROCESSING_UPLOAD"
+    },
+    "2026-12-15-1": {
+      "status": "inbox",
+      "lang": "en",
+      "mode": "inbox",
+      "error": null,
+      "attempts": 1,
+      "unconfirmed": false,
+      "confirmedBy": null,
+      "tiktokStatus": null,
+      "auto": true,
+      "slot": "2026-12-18 16:30",
+      "ownTime": null,
+      "post": {
+        "lang": "en",
+        "text": "People were already teaching at Oxford more than 200 years before the Aztecs founded Tenochtitlan 🏛️🤯 Did you know that?\n\n#didyouknow #facts #history #oxford #aztec #learnontiktok",
+        "privacy": "PUBLIC_TO_EVERYONE",
+        "mode": "inbox",
+        "coverMs": 2400
+      },
+      "at": "2026-12-18T15:31:05+00:00",
+      "publishId": "v_inbox_file~v2.7720666792074577942"
     }
   },
-  "updatedAt": "2026-12-18T14:59:07+00:00",
+  "updatedAt": "2026-12-18T15:31:05+00:00",
   "slots": {
     "2026-12-06 16:30": "2026-12-08-1-r2",
     "2026-12-09 08:00": "2026-12-09-2",
@@ -368,6 +390,7 @@
     "2026-12-14 08:00": "2026-12-12-2-r2",
     "2026-12-14 16:30": "2026-12-12-2b-r2",
     "2026-12-15 08:00": "2026-12-13-1b-r2",
-    "2026-12-15 16:30": "2026-12-13-2b"
+    "2026-12-15 16:30": "2026-12-13-2b",
+    "2026-12-18 16:30": "2026-12-15-1"
   }
 }
