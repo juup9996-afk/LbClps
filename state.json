@@ -675,7 +675,7 @@
     "2026-12-15-2c": {
       "status": "queued",
       "decidedAt": "2026-12-15T15:49:41.533Z",
-      "updatedAt": "2026-12-15T15:49:41.533Z",
+      "updatedAt": "2026-12-18T14:58:11.226Z",
       "post": {
         "lang": "en",
         "description": "The mistletoe we kiss under is a parasite that drinks from trees 🌿💋 Would you still kiss under it?",
@@ -700,7 +700,8 @@
         "scheduleAt": "2026-12-17T15:30:00.000Z",
         "text": "The mistletoe we kiss under is a parasite that drinks from trees 🌿💋 Would you still kiss under it?\n\n#didyouknow #facts #mistletoe #nature #christmas #learnontiktok"
       },
-      "queuedAt": "2026-12-15T15:49:41.533Z"
+      "queuedAt": "2026-12-15T15:49:41.533Z",
+      "retryAt": "2026-12-18T14:58:11.226Z"
     },
     "2026-12-13-2b": {
       "status": "queued",
@@ -874,7 +875,7 @@
       "at": "2026-12-09T16:56:09.477Z"
     }
   ],
-  "updatedAt": "2026-12-18T14:58:09.750Z",
+  "updatedAt": "2026-12-18T14:58:11.528Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
