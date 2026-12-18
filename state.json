@@ -637,7 +637,8 @@
         "text": "Heat, sun and antennas – the Eiffel Tower is never quite the same size ☀️🗼 Which building should we explore next?\n\n#didyouknow #facts #eiffeltower #physics #learnontiktok"
       },
       "queuedAt": "2026-12-15T15:49:33.924Z",
-      "retryAt": "2026-12-17T14:25:07.597Z"
+      "retryAt": "2026-12-17T14:25:07.597Z",
+      "arrivedAt": "2026-12-18T14:55:42.297Z"
     },
     "2026-12-14-1": {
       "status": "queued",
@@ -871,7 +872,7 @@
       "at": "2026-12-09T16:56:09.477Z"
     }
   ],
-  "updatedAt": "2026-12-18T14:54:16.092Z",
+  "updatedAt": "2026-12-18T14:55:42.564Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
