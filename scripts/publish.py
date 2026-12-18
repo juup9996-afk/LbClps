@@ -30,8 +30,10 @@ AUTO_WINDOW_MIN = 90  # a posting time counts as due for this long (GitHub's 15-
 BUDGET_S = 12 * 60  # the whole run must finish well inside the workflow's step timeout – otherwise nothing gets saved
 MAX_ATTEMPTS = 2  # an upload TikTok never finishes is sent again once by itself; after that the owner decides (Erneut posten)
 STUCK_FAIL_H = 6  # an upload still "processing" after this long counts as failed
-# Drafts (inbox): since 15.12. TikTok's status check keeps saying PROCESSING_UPLOAD although the draft arrives in the app.
-# So an accepted draft upload counts as delivered ("inbox", unconfirmed) after this long – no duplicate re-uploads.
+# Drafts (inbox): from 15.12. TikTok's status check kept saying PROCESSING_UPLOAD – TikTok held the drafts back while unfinished
+# drafts piled up in the owner's inbox and delivered all of them later at once (the wombat video arrived ~12× because every
+# re-upload was held too). Once the owner had cleared the inbox (18.12.), new uploads arrived within seconds (SEND_TO_USER_INBOX).
+# So an accepted draft upload counts as delivered ("inbox", unconfirmed) after this long – never re-upload a draft by itself.
 INBOX_UNCONFIRMED_S = 4 * 60
 UNCONFIRMED_CHECK_H = 48  # keep asking TikTok about unconfirmed drafts this long (a later FAILED is still reported)
 CUSTOM_WINDOW_H = 12  # an own time per video (Plan tab) is still posted this long after it passed
@@ -364,7 +366,7 @@ def main():
                 print(json.dumps(post_info, ensure_ascii=False, indent=2))
                 continue
             write(vid, status="uploading", lang=lang, mode="inbox" if inbox else "direct", error=None, attempts=attempt,
-                  unconfirmed=False, confirmedBy=None, **extra)
+                  unconfirmed=False, confirmedBy=None, tiktokStatus=None, **extra)
             t_up = time.monotonic()
             pid = tiktok.upload(token, file, post_info, inbox=inbox)
             write(vid, status="processing", publishId=pid)

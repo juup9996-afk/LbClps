@@ -45,3 +45,7 @@ Neue Regeln unten anhängen: `- (Datum) Regel – Anlass`.
   ungewollt (im Reiter „Test-Video“ speichert schon das Antippen einer Stimme). Feedback zum Honig-Video: „falsche stimme“.
   Darum bei jedem Lauf `voices.en` prüfen: weicht die Stimme von Bella ab oder hat sie sich seit dem letzten Lauf geändert,
   im Abschluss **deutlich melden**, statt still damit zu rendern.
+- (18.12.2026) **TikTok-Entwürfe nie selbst erneut hochladen.** Liegen im TikTok-Posteingang des Besitzers noch unfertige Entwürfe,
+  hält TikTok neue zurück (Status bleibt `PROCESSING_UPLOAD`) und liefert später alle auf einmal – das Wombat-Video kam so ≈ 12× an.
+  Nach dem Aufräumen des Posteingangs kamen neue Uploads in Sekunden an. Bei Upload-Problemen: Besitzer bitten, alte Entwürfe zu
+  posten/löschen, erst dann „Erneut versuchen“.
