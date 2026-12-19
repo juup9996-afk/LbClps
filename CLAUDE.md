@@ -350,6 +350,13 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   = linkes Auge schließt sich, die Nase taucht groß und deutlich auf, **`blink: [Zeiten]`** = beide Augen blinzeln, **`fly: {at, dur}`** =
   Vogel fliegt durchs Blickfeld, **`spot: {at, fill}`** = schwarzer blinder Fleck erscheint und wird ab `fill` übermalt –
   Beispiel `content/2026-12-16-1`.
+  `flamingo` (Flamingo von der Seite, 320 × 540, lange Beine; **`pink`** = Farbe 0–1 (0 = grau-weiß, 1 = voll rosa) als Zahl oder
+  `{at, to, dur, from?}` bzw. Liste davon (läuft der Reihe nach, Startwert `pinkFrom`, Standard 1) – Farbe aus dem Futter, Verblassen,
+  Mauser; **`feed: {at, until?, deg?}`** = Hals runter, frisst kopfüber (`deg` 150–165 bis ins Wasser bei `water.level` ≈ 0.72, ≈ 95 = zu
+  einem Küken davor), **`milk: {at, until?}`** = rote Kropfmilch tropft aus dem Schnabel, **`preen: {at, until?}`** = Hals nach hinten zur
+  Bürzeldrüse am Schwanz (Gefieder pflegen/„Make-up“); Variante `chick` = graues Flaum-Küken, 170 × 180. Küken (Skala 1, `face: "left"`)
+  bekommt die Milch, wenn es bei Flamingo-x + 0.23 steht) und `shrimp` (Salinenkrebschen, 140 × 80, Mitte-Anker, korallenrot; schwimmt mit
+  `motion: "float"`, `shadow: false`, `moves` mit `walk: false`, `flapSpeed` ≈ 14 = Beinchen paddeln) – Beispiel `content/2026-12-16-2`.
   `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),

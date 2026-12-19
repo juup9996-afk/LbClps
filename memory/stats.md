@@ -4,7 +4,7 @@ Pflegt die Tagesroutine (Schritt 2b) aus `app-state:stats.json`. Nur Videos verg
 
 ## Top / Flop
 
-Stand `stats.at` 2026-12-19T02:32Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
+Stand `stats.at` 2026-12-19T08:26Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
 
 | Video | Thema | Kategorie | Länge | Gepostet (Berlin) | Aufrufe (Alter) | Like-Rate | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -26,16 +26,24 @@ Stand `stats.at` 2026-12-19T02:32Z. Alter in Klammern. 7-Tage-Werte aus `history
 | 2026-12-12-1-r2 | Hai älter als Bäume (Rev.) | Tiere | lang | 13.12. 23:43 | 82 (78 h) | **11,0 %** | Bühne (Hai, Farnbaum), spät abends |
 | 2026-12-11-1b | Pinguine stehlen Kieselsteine | Tiere | kurz | 14.12. 23:13 | 68 (63 h) | 4,4 % | Bühne (Pinguin, Nest), spät abends |
 | 2026-12-12-2-r2 | Honig verdirbt nie (Rev.) | Essen | kurz | 15.12. 08:13 | 76 (71 h) | 5,3 % | Bühne (Biene, Wabe), DYK |
-| 2026-12-12-2b-r2 | Perihel: Erde im Winter am nächsten (Rev.) | Weltall | lang | 15.12. 16:50 | 73 (83 h) | 8,2 % | Bühne (Globus), DYK |
-| 2026-12-13-1b-r2 | Gänsehaut (Rev.) | Körper | kurz 26 s | 16.12. 11:56 | 73 (64 h) | 6,8 % | Bühne (Haut, Katze), DYK |
+| 2026-12-12-2b-r2 | Perihel: Erde im Winter am nächsten (Rev.) | Weltall | lang | 15.12. 16:50 | 73 (94 h) | 8,2 % | Bühne (Globus), DYK |
+| 2026-12-13-1b-r2 | Gänsehaut (Rev.) | Körper | kurz 26 s | 16.12. 11:56 | 73 (75 h) | 6,8 % | Bühne (Haut, Katze), DYK |
+| 2026-12-13-2b | Handy vs. Apollo-Computer | Technik | lang | 17.12. 15:24 | 79 (48 h) | **0 %** | Bühne (Rakete, Fähre, Seilspeicher), DYK |
 
-Noch nicht vergleichbar (< 48 h): Handy vs. Apollo (13.12-2b), 17.12. 15:24 Berlin: 79 / 0 Likes nach 36 h.
-Wombat-Würfel (13.12-1), 18.12. 16:00 Berlin: **92** / 0 Likes nach 11 h – höchster Start seit dem 07.12.
+Noch nicht vergleichbar (< 48 h): Wombat-Würfel (13.12-1), 18.12. 16:00 Berlin: **92** / 0 Likes nach 23 h (seit 11 h unverändert).
 Gepostet-Zeit = wann der Besitzer den
 Entwurf im Posteingang fertigstellt (Upload „inbox“), nicht die Upload-Zeit.
 Ausgeschlossen: Oktopus + Venus (05.12.) – privat gepostet, 0–1 Aufrufe.
 
 ## Beobachtungen
+
+- (19.12.2026, abends) `stats.at` 19.12. 08:26Z. Apollo jetzt vergleichbar: 79 nach 48 h → **20 Videos in Folge im 60–85-Band**, aber als
+  erstes vergleichbares Video **ohne einen Like** (vorher 1–11 %). Wombat steht nach 23 h bei 92 / 0 Likes – seit 11 h keine Bewegung,
+  bestätigt wieder: der erste Tag entscheidet. Zwei Posts in Folge ohne Like: möglich, dass TikTok die neuen Videos eher Fremden zeigt
+  (1 Follower) – weiter beobachten, keine Regel. Das Ananas-Video kam heute 08:02 in 20 s im Posteingang an (Posteingang frei).
+  Neues Video (Flamingos) lang 64 s, **DYK-Hook** (heute früh war die Nase ohne DYK), Tier + Alltags-Überraschung (Farbe = Futter),
+  Bewegung ab 0,2 s (Flamingo frisst und färbt sich rosa), Re-Hook „Here's the twist“ bei 33 s (Eltern verlieren ihr Rosa), neue Figuren
+  `flamingo` (Farbe 0–1 animierbar, frisst kopfüber, Kropfmilch, „Make-up“) und `shrimp`.
 
 - (19.12.2026, morgens) `stats.at` 19.12. 02:32Z. Gänsehaut-Revision jetzt vergleichbar: 73 nach 64 h → **19 Videos in Folge im 60–85-Band**.
   Das Wombat-Video (Tier + skurriler Körper-Fakt, DYK, kurz; vom Besitzer 18.12. 16:00 gepostet) startet mit **92 Aufrufen nach 11 h**

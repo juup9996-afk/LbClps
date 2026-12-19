@@ -2675,7 +2675,72 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-16-2",
+      "date": "2026-12-19",
+      "slot": 2,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-19T14:29:05+00:00",
+      "topic": {
+        "de": "Flamingos sind nur wegen ihres Futters rosa",
+        "en": "Flamingos are only pink because of their food"
+      },
+      "category": {
+        "de": "Tiere",
+        "en": "Animals"
+      },
+      "summary": {
+        "de": "Flamingos bekommen ihr Rosa aus dem Futter: Salinenkrebschen und Algen stecken voller Carotinoide (dieselben Farbstoffe wie in Karotten). Die Leber wandelt sie in rosa Farbstoff um, der in Federn, Beinen und Schnabel landet. Küken schlüpfen grau-weiß und brauchen 2–3 Jahre bis zum vollen Rosa. Sie fressen kopfüber und filtern das Futter aus dem Wasser. Im Zoo verblassen Flamingos ohne diese Farbstoffe – darum mischen Pfleger sie ins Futter. Der Twist: Mutter und Vater bilden im Schlund eine leuchtend rote „Kropfmilch“ für das Küken – voller Farbstoff, deshalb werden beide Eltern während der Aufzucht fast weiß. Und in der Balzzeit tragen sie „Make-up“ auf: gefärbtes Öl aus der Bürzeldrüse am Schwanz, das sie auf die Federn reiben.",
+        "en": "Flamingos get their pink from food: brine shrimp and algae are full of carotenoids (the same pigments as in carrots). The liver turns them into pink pigment that ends up in feathers, legs and beak. Chicks hatch grey-white and take 2–3 years to turn fully pink. They feed upside down, filtering food from the water. In zoos, flamingos fade without these pigments – so keepers add them to the food. The twist: mom and dad both make a bright red 'crop milk' in their throat for the chick – full of pigment, so both parents turn almost white while raising it. And in mating season they wear 'make-up': coloured oil from the preen gland near the tail that they rub onto their feathers."
+      },
+      "sources": [
+        {
+          "title": "Smithsonian's National Zoo – Why are flamingos pink? And other flamingo facts",
+          "url": "https://nationalzoo.si.edu/animals/news/why-are-flamingos-pink-and-other-flamingo-facts"
+        },
+        {
+          "title": "Live Science – Why are flamingos pink?",
+          "url": "https://www.livescience.com/32968-why-are-flamingos-pink.html"
+        },
+        {
+          "title": "San Diego Zoo Wildlife Alliance – Growing up flamingo (crop milk, parents lose colour)",
+          "url": "https://blogs.sandiegozoo.org/zoonooz/growing-up-flamingo/"
+        },
+        {
+          "title": "SeaWorld – Flamingos: care of young",
+          "url": "https://seaworld.org/animals/all-about/flamingos/care-of-young/"
+        },
+        {
+          "title": "Smithsonian Magazine – Pink flamingoes attract mates with make-up (Amat et al., Behavioral Ecology and Sociobiology)",
+          "url": "https://www.smithsonianmag.com/science-nature/pink-flamingoes-attract-mates-with-make-up-37749985/"
+        },
+        {
+          "title": "National Geographic – Flamingos use 'makeup' to attract mates",
+          "url": "https://www.nationalgeographic.com/animals/article/101110-flamingos-makeup-mating-science-animals"
+        }
+      ],
+      "coverMs": 3400,
+      "script": "content/2026-12-16-2/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-16-2/en.mp4",
+          "cover": "media/2026-12-16-2/cover-en.jpg",
+          "duration": 63.838,
+          "sizeBytes": 6499725,
+          "title": "Flamingos aren't born pink",
+          "caption": "Flamingos are only pink because of what they eat 🦩🦐 What color would your food turn you?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#animals",
+            "#flamingo",
+            "#learnontiktok"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-19T05:54:49+00:00"
+  "updatedAt": "2026-12-19T14:29:05+00:00"
 }

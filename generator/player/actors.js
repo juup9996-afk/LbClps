@@ -1607,5 +1607,91 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview };
+  /* ---------- flamingo: side view facing right, 320 × 540 (stands on long legs). Its colour comes from food: every
+     tinted shape has a grey-white (`data-c0`) and a pink colour (`data-c1`) – player.js mixes them with `pink` (0–1).
+     Parts: legL/legR (walk), upper (body + neck, tilts forward while feeding), body (breathes), neck (bends down to feed
+     upside down / back to the tail gland to preen), head (nod), lid (blink), milk (red crop-milk drops from the beak).
+     Variant `chick` = fluffy grey chick with a straight beak, 170 × 180 (no colour change). ---------- */
+  function flamingo(variant) {
+    const tint = (c0, c1, attr = 'fill') => `data-c0="${c0}" data-c1="${c1}" data-tint="${attr}" ${attr}="${c1}"`;
+    if (variant === 'chick') {
+      const leg = (part, x) => `<g data-part="${part}"><path d="M${x} 128 L ${x} 168" stroke="${O}" stroke-width="12" stroke-linecap="round"/>
+        <path d="M${x} 128 L ${x} 168" stroke="#8b95a8" stroke-width="6" stroke-linecap="round"/>
+        <path d="M${x - 8} 172 h 22" stroke="${O}" stroke-width="10" stroke-linecap="round"/><path d="M${x - 8} 172 h 22" stroke="#8b95a8" stroke-width="5" stroke-linecap="round"/></g>`;
+      return {
+        w: 170, h: 180,
+        pivots: { legL: [70, 128], legR: [92, 128], body: [80, 170], head: [108, 78], lid: [0, 0] },
+        svg: `<svg viewBox="0 0 170 180" width="170" height="180" overflow="visible">
+          ${leg('legR', 92)}${leg('legL', 70)}
+          <g data-part="body">
+            <path d="M34 112 C 30 80, 56 62, 82 64 C 112 66, 128 90, 124 116 C 120 142, 98 156, 76 154 C 52 152, 36 136, 34 112 Z" fill="#c9d0dc" stroke="${O}" stroke-width="5"/>
+            <path d="M36 104 l -12 -4 l 8 12 M40 128 l -12 4 l 12 6 M60 150 l -4 10 l 12 -6" fill="#c9d0dc" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M58 96 C 70 88, 90 88, 104 98" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round" opacity=".3"/>
+          </g>
+          <g data-part="head">
+            <circle cx="112" cy="58" r="28" fill="#d6dce7" stroke="${O}" stroke-width="5"/>
+            <path d="M98 32 l -2 -12 l 10 8 l 4 -12 l 4 14" fill="#d6dce7" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M136 48 L 162 58 L 136 70 Z" fill="#3b4458" stroke="${O}" stroke-width="4.5" stroke-linejoin="round"/>
+            <circle cx="122" cy="52" r="6" fill="${O}"/><circle cx="124" cy="50" r="2" fill="#fff"/>
+            <g data-part="lid"><circle cx="122" cy="52" r="7.5" fill="#d6dce7"/><path d="M115 53 h 14" stroke="${O}" stroke-width="3.5" stroke-linecap="round"/></g>
+          </g>
+        </svg>`,
+      };
+    }
+    const LEG0 = '#aeb8cb', LEG1 = '#ff6f9c', B0 = '#eef1f7', B1 = '#ff8fb6', W0 = '#d3dae8', W1 = '#ff5c8f';
+    const leg = (part, x) => `<g data-part="${part}">
+        <path d="M${x} 296 L ${x + 6} 420 L ${x - 2} 526" fill="none" stroke="${O}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M${x} 296 L ${x + 6} 420 L ${x - 2} 526" fill="none" ${tint(LEG0, LEG1, 'stroke')} stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="${x + 6}" cy="420" r="7" ${tint(LEG0, LEG1)} stroke="${O}" stroke-width="3.5"/>
+        <path d="M${x - 4} 527 C ${x + 6} 519, ${x + 20} 519, ${x + 32} 530 L ${x - 4} 533 Z" ${tint(LEG0, LEG1)} stroke="${O}" stroke-width="4" stroke-linejoin="round"/></g>`;
+    const neckD = 'M214 238 C 240 204, 240 170, 214 140 C 188 110, 190 80, 218 66';
+    return {
+      w: 320, h: 540, flamingo: true, neckPv: [214, 232], hip: [142, 292], tip: [281, 110],
+      pivots: { legL: [132, 296], legR: [154, 296], body: [150, 292], head: [222, 66], lid: [0, 0] },
+      svg: `<svg viewBox="0 0 320 540" width="320" height="540" overflow="visible">
+        ${leg('legR', 154)}${leg('legL', 132)}
+        <g data-part="upper">
+          <g data-part="body">
+            <path d="M86 238 C 66 240, 48 248, 34 260 C 52 264, 72 262, 90 254 Z" ${tint(W0, B1)} stroke="${O}" stroke-width="4.5" stroke-linejoin="round"/>
+            <path d="M72 246 C 78 206, 140 192, 196 208 C 236 220, 250 254, 232 284 C 212 312, 150 320, 110 306 C 86 298, 70 276, 72 246 Z" ${tint(B0, B1)} stroke="${O}" stroke-width="5"/>
+            <path d="M114 262 C 92 272, 66 272, 40 264 C 60 250, 88 244, 118 246 Z" fill="#1a2242" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M96 236 C 124 212, 186 210, 220 236 C 206 262, 158 274, 110 268 C 92 262, 88 246, 96 236 Z" ${tint(W0, W1)} stroke="${O}" stroke-width="4.5" stroke-linejoin="round"/>
+            <path d="M120 250 C 150 256, 180 252, 204 240 M116 260 C 146 266, 172 262, 190 256" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round" opacity=".3"/>
+          </g>
+          <g data-part="neck">
+            <path d="${neckD}" fill="none" stroke="${O}" stroke-width="27" stroke-linecap="round"/>
+            <path d="${neckD}" fill="none" ${tint(B0, B1, 'stroke')} stroke-width="16" stroke-linecap="round"/>
+            <g data-part="head">
+              <circle cx="226" cy="60" r="21" ${tint(B0, B1)} stroke="${O}" stroke-width="5"/>
+              <path d="M240 46 C 262 44, 278 56, 282 76 L 270 86 C 262 78, 252 76, 242 76 C 236 68, 236 56, 240 46 Z" fill="#f6efe2" stroke="${O}" stroke-width="4.5" stroke-linejoin="round"/>
+              <path d="M282 76 C 287 88, 287 100, 281 112 C 272 104, 268 94, 270 86 Z" fill="#1a2242" stroke="${O}" stroke-width="4.5" stroke-linejoin="round"/>
+              <circle cx="230" cy="54" r="5.5" fill="#ffd166" stroke="${O}" stroke-width="2"/><circle cx="230.5" cy="54" r="2.4" fill="${O}"/>
+              <g data-part="lid"><circle cx="230" cy="54" r="7.5" ${tint(B0, B1)}/><path d="M223 55 h 14" stroke="${O}" stroke-width="3" stroke-linecap="round"/></g>
+            </g>
+          </g>
+          <ellipse cx="210" cy="232" rx="15" ry="13" ${tint(B0, B1)}/>
+        </g>
+        <g data-part="milk" opacity="0">${[0, 1, 2].map(() => `<circle r="6" cx="0" cy="0" fill="#e8304f" stroke="${O}" stroke-width="2"/>`).join('')}</g>
+      </svg>`,
+    };
+  }
+
+  /* ---------- shrimp: brine shrimp / krill, side view facing right, 140 × 80, centre anchor, coral-red (carotenoids).
+     The little legs paddle via `flapSpeed` (part wingL); swim with `motion: "float"` + `moves`, `shadow: false`. ---------- */
+  function shrimp() {
+    return {
+      w: 140, h: 80, anchor: 'center',
+      pivots: { wingL: [72, 52] },
+      svg: `<svg viewBox="0 0 140 80" width="140" height="80" overflow="visible">
+        <path d="M116 30 C 128 18, 134 12, 140 4 M110 28 C 116 14, 118 8, 120 0" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round"/>
+        <g data-part="wingL"><path d="M50 54 l -4 14 M64 56 l -2 14 M78 56 l 0 14 M92 54 l 2 13" stroke="${O}" stroke-width="4" stroke-linecap="round"/></g>
+        <path d="M24 46 L 4 30 L 9 50 L 4 68 Z" fill="#ff9a7a" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M20 46 C 30 26, 70 18, 104 26 C 118 30, 124 40, 120 48 C 102 58, 60 60, 20 46 Z" fill="#ff7a59" stroke="${O}" stroke-width="4.5"/>
+        <path d="M48 30 C 52 40, 52 50, 48 56 M66 26 C 70 36, 70 48, 66 57 M84 26 C 88 36, 88 48, 84 56" fill="none" stroke="${O}" stroke-width="2.5" opacity=".35"/>
+        <circle cx="113" cy="33" r="5.5" fill="${O}"/><circle cx="114.5" cy="31.5" r="1.8" fill="#fff"/>
+      </svg>`,
+    };
+  }
+
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp };
 })();

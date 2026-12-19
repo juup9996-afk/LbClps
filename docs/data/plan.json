@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T05:55:05Z",
+  "updatedAt": "2026-12-19T14:29:14Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -837,11 +837,18 @@
         "de": "Flamingos sind nur wegen ihres Futters rosa",
         "en": "Flamingos are only pink because of their food"
       },
-      "facts": "Farbe aus Carotinoiden in Algen und Krebstierchen; Küken schlüpfen grau-weiß; ohne carotinoidreiches Futter verblassen sie (Zoos füttern zu); Flamingo-Kropfmilch – Eltern füttern rötliche Milch und verblassen dabei selbst",
-      "visualIdea": "Bühne: grauer Flamingo frisst Krebschen → färbt sich rosa; Küken grau; Eltern füttern Milch und werden blasser",
-      "sources": [],
-      "status": "planned",
-      "time": "15:30"
+      "facts": "Rosa aus Carotinoiden in Salinenkrebschen und Algen (wie in Karotten), Leber macht daraus rosa Farbstoff; Küken schlüpfen grau-weiß, 2–3 Jahre bis zum vollen Rosa; fressen kopfüber; im Zoo ohne Farbstoff blass → wird ins Futter gemischt; Twist: beide Eltern bilden rote Kropfmilch und werden dabei fast weiß; Balzzeit: „Make-up“ aus der Bürzeldrüse",
+      "visualIdea": "Neue Figuren flamingo + shrimp: grauer Flamingo frisst kopfüber und färbt sich rosa; Küken grau; Zoo-Flamingo verblasst, Napf → wieder rosa; Eltern füttern rote Kropfmilch und verblassen; Flamingo reibt Öl von der Schwanzdrüse auf die Federn",
+      "sources": [
+        "https://nationalzoo.si.edu/animals/news/why-are-flamingos-pink-and-other-flamingo-facts",
+        "https://www.livescience.com/32968-why-are-flamingos-pink.html",
+        "https://blogs.sandiegozoo.org/zoonooz/growing-up-flamingo/",
+        "https://seaworld.org/animals/all-about/flamingos/care-of-young/",
+        "https://www.smithsonianmag.com/science-nature/pink-flamingoes-attract-mates-with-make-up-37749985/",
+        "https://www.nationalgeographic.com/animals/article/101110-flamingos-makeup-mating-science-animals"
+      ],
+      "status": "produced",
+      "time": "15:29"
     },
     {
       "id": "2026-12-17-1",
@@ -1094,6 +1101,24 @@
       "sources": [],
       "status": "planned",
       "time": "15:30"
+    },
+    {
+      "id": "2026-12-27-1",
+      "date": "2026-12-27",
+      "slot": 1,
+      "category": {
+        "de": "Tiere",
+        "en": "Animals"
+      },
+      "topic": {
+        "de": "Honigbienen zeigen sich mit einem Tanz den Weg zum Futter",
+        "en": "Honeybees dance to show each other the way to food"
+      },
+      "facts": "Schwänzeltanz: Winkel zur Senkrechten = Winkel zur Sonne, Dauer des Schwänzellaufs = Entfernung; Karl von Frisch, Nobelpreis 1973",
+      "visualIdea": "Bühne: Biene tanzt eine Acht auf der Wabe, Pfeil dreht sich zur Sonne, zweite Biene fliegt los zur Blume",
+      "sources": [],
+      "status": "planned",
+      "time": "07:00"
     }
   ],
   "ideas": [
@@ -1140,7 +1165,7 @@
     "Wie viele Bakterien in deinem Körper leben",
     "Die kürzeste Kriegsdauer der Geschichte (Anglo-Sansibar-Krieg, ~38 Min.)",
     "Die Tage werden länger: Zur Zeit der Dinosaurier hatte ein Tag nur rund 23 Stunden",
-    "Honigbienen zeigen sich mit einem Tanz den Weg zum Futter (Schwänzeltanz)"
+    "Koalas haben Fingerabdrücke, die unseren zum Verwechseln ähnlich sind"
   ],
   "trendsAt": "2026-12-06T09:42:52.050Z",
   "ideasDoneAt": "2026-12-09T16:37:38.362Z"

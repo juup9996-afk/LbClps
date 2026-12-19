@@ -577,6 +577,36 @@
               pr.spot.setAttribute('opacity', ks.toFixed(3));
             }
           }
+          // flamingo: colour from food – `pink: 0..1 | {from?, to, at, dur} | [...]` (0 = grey-white, 1 = full pink; changes run in
+          // order, start value `pinkFrom`, default 1), head down to filter-feed upside down (`feed: {at, until?, deg?}`), neck back to
+          // the tail gland for "make-up" (`preen: {at, until?}`), red crop milk drips from the beak (`milk: {at, until?}`)
+          if (A.def.flamingo) {
+            const pr = A.parts, at0 = v => T(v && typeof v === 'object' && 'at' in v ? v.at : v) ?? 0;
+            const mix = (c1, c2, k) => '#' + [1, 3, 5].map(i => Math.round(lerp(parseInt(c1.substr(i, 2), 16), parseInt(c2.substr(i, 2), 16), k)).toString(16).padStart(2, '0')).join('');
+            let pk = typeof a.pink === 'number' ? a.pink : (a.pinkFrom ?? 1);
+            for (const c of list(a.pink).filter(c => c && typeof c === 'object').map(c => ({ ...c, t0: at0(c) })).sort((u, v) => u.t0 - v.t0)) {
+              if (t < c.t0) break; pk = lerp(c.from ?? pk, c.to ?? 1, ease.inOut(prog(t, c.t0, c.dur || 2)));
+            }
+            pk = clamp(pk);
+            if (A.pk !== pk.toFixed(3)) { A.pk = pk.toFixed(3); A.tints = A.tints || [...A.el.querySelectorAll('[data-c1]')];
+              for (const e of A.tints) e.setAttribute(e.dataset.tint || 'fill', mix(e.dataset.c0, e.dataset.c1, pk)); }
+            const win = v => { let k = 0, o = null; for (const w of list(v)) { const d = w.dur || 0.8;
+              const kk = ease.inOut(prog(t, at0(w), d)) * (w.until != null ? 1 - ease.inOut(prog(t, T(w.until), d)) : 1); if (kk > k) { k = kk; o = w; } } return [k, o]; };
+            const [kf, fo] = win(a.feed), [kp] = win(a.preen), [km, mo] = win(a.milk);
+            const nd = kf * ((fo && fo.deg) ?? 150) + kf * 5 * Math.sin(t * 3.2 + A.ph) - kp * 96 + kp * 5 * Math.sin(t * 8 + A.ph), tilt = kf * 14 - kp * 3;
+            const [nx, ny] = A.def.neckPv, [hx, hy] = A.def.hip;
+            if (pr.upper) pr.upper.setAttribute('transform', `rotate(${tilt.toFixed(2)} ${hx} ${hy})`);
+            if (pr.neck) pr.neck.setAttribute('transform', `rotate(${nd.toFixed(2)} ${nx} ${ny})`);
+            if (pr.milk) {
+              pr.milk.setAttribute('opacity', km.toFixed(3));
+              if (km > 0) {
+                const rp = (p, c, dg) => { const r = dg * Math.PI / 180, dx = p[0] - c[0], dy = p[1] - c[1]; return [c[0] + dx * Math.cos(r) - dy * Math.sin(r), c[1] + dx * Math.sin(r) + dy * Math.cos(r)]; };
+                const tip = rp(rp(A.def.tip, A.def.neckPv, nd), A.def.hip, tilt);
+                [...pr.milk.children].forEach((c, i) => { const k = (((t - at0(mo)) / 0.9 + i / 3) % 1 + 1) % 1;
+                  c.setAttribute('cx', tip[0].toFixed(1)); c.setAttribute('cy', (tip[1] + 8 + k * 60).toFixed(1)); c.setAttribute('opacity', Math.min(1, k * 6, (1 - k) * 3).toFixed(2)); });
+              }
+            }
+          }
           // launchtower: catch arms swing shut – `catch: {at, dur}`, open angle `catchFrom` (default 38°)
           if (A.def.chop && A.parts.armU) {
             const cc = a.catch, op = a.catchFrom ?? 38, kc = cc ? ease.inOut(prog(t, T(cc.at ?? cc) ?? 0, cc.dur || 0.8)) : 0, ang = lerp(op, 0, kc);
