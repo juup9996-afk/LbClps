@@ -1555,5 +1555,57 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs };
+  /* ---------- eyeview: what you see through your own eyes (centre anchor, 800 × 640). Top: your two eyes (parts lidL/lidR =
+     eyelids). Below: the field of view as a wide eye-shaped window with sky, sun, hills and trees (part `scene`), a bird
+     (`flyer`), a blind spot (`spot`), your nose as a soft wedge at the bottom (`nose`, both eyes open), the bigger one-eye
+     view of the nose (`noseOne`) and a dashed "selection" box around the nose (`marquee`). player.js: `hide`, `mark`,
+     `wink`, `blink`, `fly`, `spot` – see CLAUDE.md. ---------- */
+  function eyeview() {
+    const id = 'ev' + (++n), SK = '#f1b48e', SH = '#d68d68';
+    const lens = 'M20 365 C 120 20, 680 20, 780 365 C 680 710, 120 710, 20 365 Z';
+    const eye = (cx, part) => {
+      const cy = 52, al = `M${cx - 46} ${cy} Q ${cx} ${cy - 36} ${cx + 46} ${cy} Q ${cx} ${cy + 36} ${cx - 46} ${cy} Z`;
+      return `<clipPath id="${id}${part}"><path d="${al}"/></clipPath>
+        <path d="${al}" fill="#eef5ff"/>
+        <g clip-path="url(#${id}${part})"><circle cx="${cx}" cy="${cy}" r="16" fill="#3b82f6" stroke="${O}" stroke-width="3"/>
+          <circle cx="${cx}" cy="${cy}" r="7.5" fill="${O}"/><circle cx="${cx + 5}" cy="${cy - 5}" r="3" fill="#fff"/>
+          <g data-part="${part}" transform="translate(0 ${cy - 30}) scale(1 0) translate(0 ${-(cy - 30)})">
+            <rect x="${cx - 50}" y="${cy - 30}" width="100" height="62" fill="${SK}"/></g></g>
+        <path d="${al}" fill="none" stroke="${O}" stroke-width="5"/>`;
+    };
+    return {
+      w: 800, h: 640, anchor: 'center', pivots: {}, eyeview: true,
+      svg: `<svg viewBox="0 0 800 640" width="800" height="640" overflow="visible">
+        <defs><clipPath id="${id}v"><path d="${lens}"/></clipPath>
+          <filter id="${id}f" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.5"/></filter>
+          <linearGradient id="${id}n" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9a27e"/><stop offset=".45" stop-color="#f7c4a2"/><stop offset="1" stop-color="#d4896a"/></linearGradient>
+          <linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f63b8"/><stop offset="1" stop-color="#86bdf0"/></linearGradient></defs>
+        ${eye(330, 'lidL')}${eye(470, 'lidR')}
+        <g clip-path="url(#${id}v)">
+          <g data-part="scene">
+            <rect x="-40" y="0" width="880" height="460" fill="url(#${id}s)"/>
+            <circle cx="315" cy="200" r="64" fill="#ffe7a3" opacity=".28"/><circle cx="315" cy="200" r="40" fill="#ffc94d" stroke="${O}" stroke-width="4"/>
+            <path d="M-40 405 Q 120 330 290 392 T 600 380 T 840 372 V 640 H -40 Z" fill="#25a08e" stroke="${O}" stroke-width="4"/>
+            <path d="M-40 462 Q 200 418 400 450 T 840 440 V 640 H -40 Z" fill="#1b7f72" stroke="${O}" stroke-width="4"/>
+            <rect x="176" y="380" width="22" height="66" rx="6" fill="#7a4a2a" stroke="${O}" stroke-width="4"/>
+            <circle cx="187" cy="352" r="50" fill="#34c3a4" stroke="${O}" stroke-width="5"/><circle cx="170" cy="338" r="14" fill="#5fe0c2" opacity=".6"/>
+            <rect x="655" y="392" width="16" height="46" rx="5" fill="#7a4a2a" stroke="${O}" stroke-width="4"/>
+            <circle cx="663" cy="372" r="32" fill="#2fb397" stroke="${O}" stroke-width="5"/>
+            <g data-part="spot" opacity="0"><circle cx="520" cy="300" r="40" fill="#050b1c"/>
+              <circle cx="520" cy="300" r="50" fill="none" stroke="#ffc94d" stroke-width="4" stroke-dasharray="10 8"/></g>
+            <g data-part="flyer" opacity="0"><path d="M-26 0 q 13 -16 26 0 q 13 -16 26 0" fill="none" stroke="${O}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M-26 0 q 13 -16 26 0 q 13 -16 26 0" fill="none" stroke="#eef5ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+          </g>
+          <g data-part="nose" filter="url(#${id}f)"><path d="M285 670 C 300 560, 340 452, 400 446 C 460 452, 500 560, 515 670 Z" fill="url(#${id}n)" stroke="#b86f52" stroke-width="4"/>
+            <path d="M388 470 C 380 540, 376 600, 372 660" fill="none" stroke="#ffe0cb" stroke-width="12" stroke-linecap="round" opacity=".75"/></g>
+          <g data-part="noseOne" opacity="0" filter="url(#${id}f)"><path d="M80 680 C 190 600, 300 470, 410 424 C 448 430, 462 560, 474 680 Z" fill="url(#${id}n)" stroke="#b86f52" stroke-width="4"/>
+            <path d="M180 625 C 260 560, 330 492, 400 456" fill="none" stroke="#ffe0cb" stroke-width="13" stroke-linecap="round" opacity=".7"/></g>
+          <rect data-part="marquee" opacity="0" x="270" y="404" width="260" height="250" rx="18" fill="none" stroke="#ffc94d" stroke-width="5" stroke-dasharray="16 10"/>
+        </g>
+        <path d="${lens}" fill="none" stroke="${O}" stroke-width="9"/><path d="${lens}" fill="none" stroke="#5fb4ff" stroke-width="3" opacity=".8"/>
+      </svg>`,
+    };
+  }
+
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview };
 })();

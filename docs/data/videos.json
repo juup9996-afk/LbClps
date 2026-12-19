@@ -2614,7 +2614,68 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-16-1",
+      "date": "2026-12-19",
+      "slot": 1,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-19T05:54:49+00:00",
+      "topic": {
+        "de": "Dein Gehirn blendet deine eigene Nase aus",
+        "en": "Your brain hides your own nose from you"
+      },
+      "category": {
+        "de": "Psychologie",
+        "en": "Psychology"
+      },
+      "summary": {
+        "de": "Deine Nase ist in allem, was du siehst – beide Augen sehen sie ständig. Weil sie sich nie bewegt und das Gehirn weiß, dass sie da ist, filtert es sie aus der Wahrnehmung (sagt u. a. der Sehforscher Michael Webster, University of Nevada, Reno). Kneifst du ein Auge zu, taucht sie auf. Genauso übermalt das Gehirn den blinden Fleck jedes Auges – die Stelle, an der der Sehnerv austritt und keine Lichtsinneszellen sitzen.",
+        "en": "Your nose is in everything you see – both eyes see it all the time. Because it never moves and your brain knows it's there, the brain filters it out of awareness (says vision scientist Michael Webster, University of Nevada, Reno, among others). Close one eye and it shows up. In the same way the brain paints over each eye's blind spot – where the optic nerve leaves the eye and there are no light-sensing cells."
+      },
+      "sources": [
+        {
+          "title": "Live Science – Why don't you usually see your nose?",
+          "url": "https://www.livescience.com/health/why-dont-you-usually-see-your-nose"
+        },
+        {
+          "title": "Scientific American – Your Hidden Censor: What Your Mind Will Not Let You See",
+          "url": "https://www.scientificamerican.com/article/your-hidden-censor-what-your-mind-will-not-let-you-see/"
+        },
+        {
+          "title": "IFLScience – Why don't we see our own noses all the time?",
+          "url": "https://www.iflscience.com/why-dont-we-see-our-own-noses-all-the-time-83313"
+        },
+        {
+          "title": "American Academy of Ophthalmology – Blind Spot",
+          "url": "https://www.aao.org/eye-health/anatomy/blind-spot"
+        },
+        {
+          "title": "Scientific American – Mind the Gap (blind spot filling-in)",
+          "url": "https://www.scientificamerican.com/article/mind-the-gap/"
+        }
+      ],
+      "coverMs": 1200,
+      "script": "content/2026-12-16-1/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-16-1/en.mp4",
+          "cover": "media/2026-12-16-1/cover-en.jpg",
+          "duration": 29.02,
+          "sizeBytes": 2947235,
+          "title": "You're looking at your nose right now",
+          "caption": "Your nose is in everything you see – your brain just edits it out 👃🧠 Did you close one eye to check?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#brain",
+            "#psychology",
+            "#learnontiktok"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-18T14:24:49+00:00"
+  "updatedAt": "2026-12-19T05:54:49+00:00"
 }

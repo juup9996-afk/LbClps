@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T14:25:01Z",
+  "updatedAt": "2026-12-19T05:55:05Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -805,7 +805,7 @@
       "id": "2026-12-16-1",
       "date": "2026-12-19",
       "slot": 1,
-      "time": "07:00",
+      "time": "06:54",
       "category": {
         "de": "Psychologie",
         "en": "Psychology"
@@ -814,10 +814,16 @@
         "de": "Dein Gehirn blendet deine eigene Nase aus",
         "en": "Your brain hides your own nose from you"
       },
-      "facts": "Die Nase ist ständig im Blickfeld, aber das Gehirn filtert unveränderliche Reize heraus (sensorische Anpassung / Troxler-Effekt); mit einem Auge zu wird sie sichtbar",
-      "visualIdea": "Bühne: Person, Blickfeld-Kegel mit Nase am Rand, die verblasst; Augen zu → Nase taucht auf",
-      "sources": [],
-      "status": "planned"
+      "facts": "Die Nase ist ständig im Blickfeld beider Augen, aber sie bewegt sich nie und das Gehirn weiß, dass sie da ist – darum filtert es sie aus der Wahrnehmung (Michael Webster, Uni Nevada, Reno, in Live Science). Ein Auge zu → sie wird sichtbar. Genauso übermalt das Gehirn den blinden Fleck jedes Auges (Austritt des Sehnervs, keine Lichtsinneszellen – AAO).",
+      "visualIdea": "Neue Figur „eyeview“: Blick durch die eigenen Augen (Landschaft im Augen-Fenster), Nase verblasst mit gestricheltem Auswahlrahmen, Vogel fliegt durchs Bild (bewegt = bemerkt), ein Auge zwinkert → Nase taucht auf, blinder Fleck erscheint und wird übermalt",
+      "sources": [
+        "https://www.livescience.com/health/why-dont-you-usually-see-your-nose",
+        "https://www.scientificamerican.com/article/your-hidden-censor-what-your-mind-will-not-let-you-see/",
+        "https://www.iflscience.com/why-dont-we-see-our-own-noses-all-the-time-83313",
+        "https://www.aao.org/eye-health/anatomy/blind-spot",
+        "https://www.scientificamerican.com/article/mind-the-gap/"
+      ],
+      "status": "produced"
     },
     {
       "id": "2026-12-16-2",
@@ -1070,6 +1076,24 @@
       "sources": [],
       "status": "planned",
       "time": "07:00"
+    },
+    {
+      "id": "2026-12-26-2b",
+      "date": "2026-12-26",
+      "slot": 2,
+      "category": {
+        "de": "Physik",
+        "en": "Physics"
+      },
+      "topic": {
+        "de": "Eigentlich müsste der Himmel violett sein – unsere Augen sehen ihn blau",
+        "en": "The sky should really look violet – our eyes see it blue"
+      },
+      "facts": "Luft streut kurzwelliges Licht am stärksten (Rayleigh-Streuung) – Violett noch stärker als Blau. Aber die Sonne strahlt weniger Violett ab, ein Teil wird hoch oben geschluckt, und unsere Augen sind für Blau viel empfindlicher → wir sehen Blau",
+      "visualIdea": "Bühne: Sonnenstrahl trifft Luftteilchen, blaue/violette Lichtpunkte fliegen in alle Richtungen, Auge mit Farb-Empfindlichkeitskurve",
+      "sources": [],
+      "status": "planned",
+      "time": "15:30"
     }
   ],
   "ideas": [
@@ -1113,10 +1137,10 @@
       "src": "season",
       "at": "2026-12-09T16:28:02.000Z"
     },
-    "Warum ist der Himmel blau? (Rayleigh-Streuung)",
     "Wie viele Bakterien in deinem Körper leben",
     "Die kürzeste Kriegsdauer der Geschichte (Anglo-Sansibar-Krieg, ~38 Min.)",
-    "Die Tage werden länger: Zur Zeit der Dinosaurier hatte ein Tag nur rund 23 Stunden"
+    "Die Tage werden länger: Zur Zeit der Dinosaurier hatte ein Tag nur rund 23 Stunden",
+    "Honigbienen zeigen sich mit einem Tanz den Weg zum Futter (Schwänzeltanz)"
   ],
   "trendsAt": "2026-12-06T09:42:52.050Z",
   "ideasDoneAt": "2026-12-09T16:37:38.362Z"

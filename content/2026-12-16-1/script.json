@@ -1,0 +1,292 @@
+{
+  "id": "2026-12-16-1",
+  "date": "2026-12-19",
+  "slot": 1,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Dein Gehirn blendet deine eigene Nase aus",
+    "en": "Your brain hides your own nose from you"
+  },
+  "category": {
+    "de": "Psychologie",
+    "en": "Psychology"
+  },
+  "summary": {
+    "de": "Deine Nase ist in allem, was du siehst – beide Augen sehen sie ständig. Weil sie sich nie bewegt und das Gehirn weiß, dass sie da ist, filtert es sie aus der Wahrnehmung (sagt u. a. der Sehforscher Michael Webster, University of Nevada, Reno). Kneifst du ein Auge zu, taucht sie auf. Genauso übermalt das Gehirn den blinden Fleck jedes Auges – die Stelle, an der der Sehnerv austritt und keine Lichtsinneszellen sitzen.",
+    "en": "Your nose is in everything you see – both eyes see it all the time. Because it never moves and your brain knows it's there, the brain filters it out of awareness (says vision scientist Michael Webster, University of Nevada, Reno, among others). Close one eye and it shows up. In the same way the brain paints over each eye's blind spot – where the optic nerve leaves the eye and there are no light-sensing cells."
+  },
+  "sources": [
+    {
+      "title": "Live Science – Why don't you usually see your nose?",
+      "url": "https://www.livescience.com/health/why-dont-you-usually-see-your-nose"
+    },
+    {
+      "title": "Scientific American – Your Hidden Censor: What Your Mind Will Not Let You See",
+      "url": "https://www.scientificamerican.com/article/your-hidden-censor-what-your-mind-will-not-let-you-see/"
+    },
+    {
+      "title": "IFLScience – Why don't we see our own noses all the time?",
+      "url": "https://www.iflscience.com/why-dont-we-see-our-own-noses-all-the-time-83313"
+    },
+    {
+      "title": "American Academy of Ophthalmology – Blind Spot",
+      "url": "https://www.aao.org/eye-health/anatomy/blind-spot"
+    },
+    {
+      "title": "Scientific American – Mind the Gap (blind spot filling-in)",
+      "url": "https://www.scientificamerican.com/article/mind-the-gap/"
+    }
+  ],
+  "coverAt": 1.2,
+  "post": {
+    "en": {
+      "title": "You're looking at your nose right now",
+      "caption": "Your nose is in everything you see – your brain just edits it out 👃🧠 Did you close one eye to check?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#brain",
+        "#psychology",
+        "#learnontiktok"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "Your *nose* is in every view"
+      },
+      "actors": [
+        {
+          "actor": "eyeview",
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 1.12,
+          "fly": {
+            "at": 0.1,
+            "dur": 3.6
+          },
+          "hide": {
+            "at": {
+              "sentence": 1,
+              "plus": 0.4
+            },
+            "dur": 1.3
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.61,
+          "text": {
+            "en": "your *nose* 👃"
+          },
+          "at": 0.4,
+          "until": {
+            "sentence": 1,
+            "plus": 0.2
+          }
+        },
+        {
+          "x": 0.5,
+          "y": 0.61,
+          "text": {
+            "en": "edited out ✂️"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 1.2
+          }
+        }
+      ],
+      "say": {
+        "en": "Your nose is in every single thing you see. Your brain just edits it out."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "It *never moves*"
+      },
+      "actors": [
+        {
+          "actor": "eyeview",
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 1.12,
+          "noseFrom": 0.06,
+          "blink": [
+            0.3,
+            1.4
+          ],
+          "fly": {
+            "at": {
+              "sentence": 1,
+              "plus": 0
+            },
+            "dur": 3.4
+          },
+          "mark": {
+            "at": {
+              "sentence": 1,
+              "plus": 1.2
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.66,
+          "y": 0.27,
+          "text": {
+            "en": "both eyes see it 👀"
+          },
+          "at": 0.2,
+          "until": {
+            "sentence": 1,
+            "plus": 0
+          }
+        },
+        {
+          "x": 0.66,
+          "y": 0.3,
+          "text": {
+            "en": "moves → *noticed*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.3
+          }
+        },
+        {
+          "x": 0.5,
+          "y": 0.61,
+          "text": {
+            "en": "still → *ignored*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 1.4
+          }
+        }
+      ],
+      "say": {
+        "en": "Both eyes see it all day. But it never moves, so your brain tunes it out."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Close *one eye* 😉"
+      },
+      "minDuration": 3.6,
+      "actors": [
+        {
+          "actor": "eyeview",
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 1.12,
+          "noseFrom": 0.06,
+          "wink": {
+            "at": {
+              "sentence": 1,
+              "plus": 0.1
+            },
+            "dur": 0.35
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.68,
+          "y": 0.7,
+          "text": {
+            "en": "there it is!"
+          },
+          "at": {
+            "sentence": 2,
+            "plus": 0
+          }
+        }
+      ],
+      "say": {
+        "en": "Want proof? Close one eye. There it is."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Every eye has a *blind spot*"
+      },
+      "actors": [
+        {
+          "actor": "eyeview",
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 1.12,
+          "noseFrom": 0.06,
+          "spot": {
+            "at": {
+              "sentence": 0,
+              "plus": 1.0
+            },
+            "fill": {
+              "sentence": 1,
+              "plus": 0.5
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.63,
+          "y": 0.3,
+          "text": {
+            "en": "no light sensors"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.4
+          },
+          "until": {
+            "sentence": 1,
+            "plus": 0.5
+          }
+        },
+        {
+          "x": 0.63,
+          "y": 0.3,
+          "text": {
+            "en": "painted over 🖌️"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 1.1
+          }
+        }
+      ],
+      "say": {
+        "en": "Each eye also has a blind spot with no light sensors. Your brain just paints over it."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "brain",
+      "title": {
+        "en": "What else is it *hiding*?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "say": {
+        "en": "What else is your brain hiding? Follow for new facts every day."
+      }
+    }
+  ]
+}

@@ -546,6 +546,37 @@
             for (let i = 0; i < ls.length; i++) ls[i].setAttribute('opacity', (Math.max(0, Math.min(1, kl * ls.length - i)) * 0.75).toFixed(2));
             if (A.parts.match) A.parts.match.setAttribute('opacity', (a.match != null ? ease.out(prog(t, T(a.match.at ?? a.match), 0.5)) : 0).toFixed(3));
           }
+          // eyeview: nose fades out with a dashed "selection" (`hide`), selection alone (`mark`), one eye closes and the nose
+          // shows (`wink`), both eyes blink (`blink`), a bird crosses the view (`fly`), a blind spot appears and is painted over (`spot`)
+          if (A.def.eyeview) {
+            const pr = A.parts, at0 = v => T(v && typeof v === 'object' && 'at' in v ? v.at : v) ?? 0;
+            const h = a.hide, kh = h ? ease.inOut(prog(t, at0(h), h.dur || 1.3)) : 0;
+            const w = a.wink, kw = w ? ease.inOut(prog(t, at0(w), w.dur || 0.35)) * (w.until != null ? 1 - ease.inOut(prog(t, T(w.until), w.dur || 0.35)) : 1) : 0;
+            const n0 = a.noseFrom ?? 1, nOp = (n0 + (0.06 - n0) * kh) * (1 - kw);
+            if (pr.nose) pr.nose.setAttribute('opacity', nOp.toFixed(3));
+            if (pr.noseOne) pr.noseOne.setAttribute('opacity', kw.toFixed(3));
+            if (pr.scene) pr.scene.setAttribute('transform', `translate(${(22 * kw).toFixed(1)} 0)`);
+            let bl = 0;
+            for (const b of [].concat(a.blink ?? [])) { const tb = T(b); if (tb != null && t >= tb && t < tb + 0.3) bl = Math.sin(Math.PI * (t - tb) / 0.3); }
+            const lid = (el, k) => { if (el) el.setAttribute('transform', `translate(0 22) scale(1 ${Math.max(0.001, k).toFixed(3)}) translate(0 -22)`); };
+            lid(pr.lidL, Math.max(kw, bl)); lid(pr.lidR, bl);
+            if (pr.marquee) {
+              let m = 0;
+              if (h) m = Math.max(m, prog(t, at0(h) - 0.6, 0.3) * (1 - prog(t, at0(h) + (h.dur || 1.3) + 0.2, 0.4)));
+              const mk = a.mark; if (mk) m = Math.max(m, prog(t, at0(mk), 0.3) * (mk.until != null ? 1 - prog(t, T(mk.until), 0.4) : 1));
+              pr.marquee.setAttribute('opacity', m.toFixed(3)); pr.marquee.setAttribute('stroke-dashoffset', (-t * 40).toFixed(1));
+            }
+            if (pr.flyer) {
+              const f = a.fly, kf = f ? prog(t, at0(f), f.dur || 3.5) : 0, on = f && kf > 0 && kf < 1;
+              pr.flyer.setAttribute('opacity', on ? '1' : '0');
+              if (on) { const fy = 205 + 40 * kf + Math.sin(kf * 9) * 14, flap = 0.55 + 0.45 * Math.abs(Math.sin(t * 9));
+                pr.flyer.setAttribute('transform', `translate(${(40 + 720 * kf).toFixed(1)} ${fy.toFixed(1)}) scale(1.3 ${(1.3 * flap).toFixed(3)})`); }
+            }
+            if (pr.spot) {
+              const sp = a.spot, ks = sp ? prog(t, at0(sp), 0.4) * (sp.fill != null ? 1 - ease.inOut(prog(t, T(sp.fill), 0.9)) : 1) : 0;
+              pr.spot.setAttribute('opacity', ks.toFixed(3));
+            }
+          }
           // launchtower: catch arms swing shut – `catch: {at, dur}`, open angle `catchFrom` (default 38°)
           if (A.def.chop && A.parts.armU) {
             const cc = a.catch, op = a.catchFrom ?? 38, kc = cc ? ease.inOut(prog(t, T(cc.at ?? cc) ?? 0, cc.dur || 0.8)) : 0, ang = lerp(op, 0, kc);

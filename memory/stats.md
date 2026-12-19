@@ -4,7 +4,7 @@ Pflegt die Tagesroutine (Schritt 2b) aus `app-state:stats.json`. Nur Videos verg
 
 ## Top / Flop
 
-Stand `stats.at` 2026-12-18T08:52Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
+Stand `stats.at` 2026-12-19T02:32Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
 
 | Video | Thema | Kategorie | Länge | Gepostet (Berlin) | Aufrufe (Alter) | Like-Rate | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -26,15 +26,24 @@ Stand `stats.at` 2026-12-18T08:52Z. Alter in Klammern. 7-Tage-Werte aus `history
 | 2026-12-12-1-r2 | Hai älter als Bäume (Rev.) | Tiere | lang | 13.12. 23:43 | 82 (78 h) | **11,0 %** | Bühne (Hai, Farnbaum), spät abends |
 | 2026-12-11-1b | Pinguine stehlen Kieselsteine | Tiere | kurz | 14.12. 23:13 | 68 (63 h) | 4,4 % | Bühne (Pinguin, Nest), spät abends |
 | 2026-12-12-2-r2 | Honig verdirbt nie (Rev.) | Essen | kurz | 15.12. 08:13 | 76 (71 h) | 5,3 % | Bühne (Biene, Wabe), DYK |
-| 2026-12-12-2b-r2 | Perihel: Erde im Winter am nächsten (Rev.) | Weltall | lang | 15.12. 16:50 | 72 (62 h) | 8,3 % | Bühne (Globus), DYK |
+| 2026-12-12-2b-r2 | Perihel: Erde im Winter am nächsten (Rev.) | Weltall | lang | 15.12. 16:50 | 73 (83 h) | 8,2 % | Bühne (Globus), DYK |
+| 2026-12-13-1b-r2 | Gänsehaut (Rev.) | Körper | kurz 26 s | 16.12. 11:56 | 73 (64 h) | 6,8 % | Bühne (Haut, Katze), DYK |
 
-Noch nicht vergleichbar (< 48 h): Gänsehaut-Revision (13.12-1b-r2), 16.12. 11:56 Berlin: 73 / 6,8 % nach 46 h (seit Tag 1 unverändert).
-Handy vs. Apollo (13.12-2b), 17.12. 15:24 Berlin: 79 / 0 Likes nach 12 h (erster Entwurf seit 15.12., der angekommen ist).
+Noch nicht vergleichbar (< 48 h): Handy vs. Apollo (13.12-2b), 17.12. 15:24 Berlin: 79 / 0 Likes nach 36 h.
+Wombat-Würfel (13.12-1), 18.12. 16:00 Berlin: **92** / 0 Likes nach 11 h – höchster Start seit dem 07.12.
 Gepostet-Zeit = wann der Besitzer den
 Entwurf im Posteingang fertigstellt (Upload „inbox“), nicht die Upload-Zeit.
 Ausgeschlossen: Oktopus + Venus (05.12.) – privat gepostet, 0–1 Aufrufe.
 
 ## Beobachtungen
+
+- (19.12.2026, morgens) `stats.at` 19.12. 02:32Z. Gänsehaut-Revision jetzt vergleichbar: 73 nach 64 h → **19 Videos in Folge im 60–85-Band**.
+  Das Wombat-Video (Tier + skurriler Körper-Fakt, DYK, kurz; vom Besitzer 18.12. 16:00 gepostet) startet mit **92 Aufrufen nach 11 h**
+  – bester Start seit dem 07.12., aber wie Apollo **0 Likes** (vorher 3–11 %). Beobachten, ob die Like-Rate bei neuen Posts generell
+  einbricht. Konto: 24 Videos, 1 Follower. Eiffelturm, Neutronenstern, Blitz, Mistel und Oxford liegen fertig im Posteingang.
+  Neues Video (Nase) kurz, **ohne DYK** (zum Mitmachen: „Your nose is in every single thing you see“ – Zuschauer prüfen es sofort
+  selbst; die letzten beiden hatten DYK), Körper-/Alltags-Überraschung wie Bananen, Bewegung ab 0,1 s (Vogel fliegt durchs Blickfeld),
+  neue Figur `eyeview` (Blick durch die eigenen Augen).
 
 - (18.12.2026, abends) `stats.at` 18.12. 08:52Z. **Keine Zahl hat sich bewegt** (Apollo 79 / 0 Likes, Gänsehaut 73, Perihel 72) –
   bestätigt wieder: der erste Tag entscheidet. Fünf Entwürfe (13.12-1, 13.12-2, 14.12-1, 14.12-2, 15.12-2c) liegen noch im

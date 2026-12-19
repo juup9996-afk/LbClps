@@ -343,6 +343,13 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   **`pop: {at, dur}`** = Personen erscheinen nacheinander, **`link: {at, dur}`** = alle 253 Paar-Linien zeichnen sich nacheinander
   (erst alle von Person 1, dann Person 2 …), **`match: <Zeit>`** = zwei Personen + ihre Linie leuchten golden. Variante `you` = Person 1
   (oben) ist golden „du“: nur ihre 22 Linien zeichnen sich (gold), die übrigen 231 Paare bleiben blass – Beispiel `content/2026-12-15-2b`.
+  `eyeview` (Blick durch die eigenen Augen, Mitte-Anker, 800 × 640: oben zwei Augen, darunter das Blickfeld als Augen-Fenster mit
+  Himmel, Sonne, Hügeln, Bäumen und der eigenen Nase unten in der Mitte – Wahrnehmung, Sehen, optische Täuschungen; bei `scale` 1.12
+  füllt es die Bühne): **`hide: {at, dur}`** = gestrichelter Auswahlrahmen um die Nase, die Nase verblasst („rausgeschnitten“),
+  `noseFrom` = Start-Deckkraft der Nase (0.06 = schon ausgeblendet), **`mark: {at, until?}`** = nur der Rahmen, **`wink: {at, dur, until?}`**
+  = linkes Auge schließt sich, die Nase taucht groß und deutlich auf, **`blink: [Zeiten]`** = beide Augen blinzeln, **`fly: {at, dur}`** =
+  Vogel fliegt durchs Blickfeld, **`spot: {at, fill}`** = schwarzer blinder Fleck erscheint und wird ab `fill` übermalt –
+  Beispiel `content/2026-12-16-1`.
   `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),
