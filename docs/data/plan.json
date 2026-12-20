@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T14:29:14Z",
+  "updatedAt": "2026-12-20T05:56:00Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -862,11 +862,16 @@
         "de": "Warum Zwiebeln uns zum Weinen bringen",
         "en": "Why onions make us cry"
       },
-      "facts": "Beim Schneiden mischen sich Stoffe aus zerstörten Zellen; das Enzym Lachrymatory-Factor-Synthase bildet ein flüchtiges Reizgas (syn-Propanthial-S-oxid), das die Augen reizt → Tränen. Tipps: Zwiebel kühlen, scharfes Messer",
-      "visualIdea": "Bühne: Person schneidet Zwiebel, Gaswolke steigt auf (Partikel) → Tränen fallen; Szene mit Kühlschrank-Trick",
-      "sources": [],
-      "status": "planned",
-      "time": "07:00"
+      "facts": "Schneiden zerstört Zellen: Schwefelstoff + Enzym Alliinase mischen sich; die Lachrymatory-Factor-Synthase (2002 entdeckt) bildet das Reizgas syn-Propanthial-S-oxid → Nerven der Hornhaut → Tränen. Vermutlich Fraßschutz. Cornell (PNAS 2025): Beim Schneiden spritzt ein Tröpfchennebel mit ≈ 5–40 m/s – scharfes Messer + langsam schneiden = weniger Nebel.",
+      "visualIdea": "Bühne: Messer hackt halbe Zwiebel, Tröpfchen sprühen (neue Figur onion); Reizgas steigt ins Auge, Nerv → Tränendrüse → Tränen (neue Figur eye); Wombat schnuppert und dreht ab; stumpf+schnell vs. scharf+langsam",
+      "sources": [
+        "https://www.loc.gov/everyday-mysteries/food-and-nutrition/item/why-does-chopping-an-onion-make-you-cry/",
+        "https://edu.rsc.org/magnificent-molecules/propanethial-s-oxide/3010038.article",
+        "https://news.cornell.edu/stories/2025/10/mist-opportunity-reveals-how-onions-make-cooks-cry",
+        "https://physicsworld.com/a/the-physics-behind-why-cutting-onions-makes-us-cry/"
+      ],
+      "status": "produced",
+      "time": "06:55"
     },
     {
       "id": "2026-12-20-2",
@@ -1119,19 +1124,27 @@
       "sources": [],
       "status": "planned",
       "time": "07:00"
+    },
+    {
+      "id": "2026-12-27-2",
+      "date": "2026-12-27",
+      "slot": 2,
+      "category": {
+        "de": "Psychologie",
+        "en": "Psychology"
+      },
+      "topic": {
+        "de": "Rund 9 von 10 Menschen haben mindestens einmal pro Woche einen Ohrwurm",
+        "en": "About 9 in 10 people get an earworm at least once a week"
+      },
+      "facts": "Ohrwürmer (unwillkürlich wiederkehrende Musik): Umfragen (u. a. Liikkanen, Univ. Helsinki) – rund 90 % erleben sie mindestens wöchentlich; meist ein kurzer Ausschnitt (Refrain), oft einfache, schnelle Melodien mit überraschenden Intervallen (Jakubowski et al. 2016). Tipps: Lied zu Ende hören, Kaugummi kauen (Reading-Studie 2015), Kopf mit Rätsel beschäftigen.",
+      "visualIdea": "Bühne: Person mit Noten, die im Kopf im Kreis laufen (Schleife); Kaugummi-Trick stoppt die Schleife",
+      "sources": [],
+      "status": "planned",
+      "time": "15:30"
     }
   ],
   "ideas": [
-    {
-      "de": "Rund 9 von 10 Menschen haben mindestens einmal pro Woche einen Ohrwurm",
-      "en": "About 9 in 10 people get an earworm at least once a week",
-      "why": {
-        "de": "Grammy-Nominierungen und Musik-Awards sind gerade Trend – jeder kennt das Lied, das nicht aus dem Kopf geht.",
-        "en": "Grammy nominations and music awards are trending – everyone knows the song that won't leave your head."
-      },
-      "src": "trend",
-      "at": "2026-12-09T16:38:34.000Z"
-    },
     {
       "de": "Der Wüstenplanet aus „Dune“ wurde von echten Wanderdünen in Oregon inspiriert",
       "en": "Dune's desert planet was inspired by real moving dunes in Oregon",
@@ -1165,7 +1178,8 @@
     "Wie viele Bakterien in deinem Körper leben",
     "Die kürzeste Kriegsdauer der Geschichte (Anglo-Sansibar-Krieg, ~38 Min.)",
     "Die Tage werden länger: Zur Zeit der Dinosaurier hatte ein Tag nur rund 23 Stunden",
-    "Koalas haben Fingerabdrücke, die unseren zum Verwechseln ähnlich sind"
+    "Koalas haben Fingerabdrücke, die unseren zum Verwechseln ähnlich sind",
+    "Bei Seepferdchen werden die Männchen schwanger und bringen die Jungen zur Welt"
   ],
   "trendsAt": "2026-12-06T09:42:52.050Z",
   "ideasDoneAt": "2026-12-09T16:37:38.362Z"

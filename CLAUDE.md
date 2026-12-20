@@ -357,6 +357,13 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   Bürzeldrüse am Schwanz (Gefieder pflegen/„Make-up“); Variante `chick` = graues Flaum-Küken, 170 × 180. Küken (Skala 1, `face: "left"`)
   bekommt die Milch, wenn es bei Flamingo-x + 0.23 steht) und `shrimp` (Salinenkrebschen, 140 × 80, Mitte-Anker, korallenrot; schwimmt mit
   `motion: "float"`, `shadow: false`, `moves` mit `walk: false`, `flapSpeed` ≈ 14 = Beinchen paddeln) – Beispiel `content/2026-12-16-2`.
+  `onion` (rote Zwiebel): Variante `half` (Standard, 420 × 300) = halbierte Zwiebel mit Ringen auf einem Schneidebrett + Kochmesser;
+  **`cut: {at, until?, speed?}`** = Messer hackt, bei jedem Schnitt sprüht ein Fächer feiner Tröpfchen hoch (`spray: false` = ohne,
+  `speed` 1.7 = hektisch, 0.55 = langsam), `knife: false` = ohne Messer; Variante `whole` (240 × 260) = ganze Zwiebel mit Schale.
+  `eye` (ein großes Auge in Nahaufnahme, Mitte-Anker, 360 × 250, Tränendrüse oben außen): **`sting: {at, until?}`** = Auge kneift zu,
+  rote Äderchen, zittert; **`alarm: <Zeit>`** = goldenes Nervensignal zur Tränendrüse, die leuchtet, danach rollen Tränen;
+  `tear: {at, until?}` = Tränen auch ohne Alarm, `blink: [Zeiten]`. Reizgas mit `fx particles` + `visual: "cloud"` (size ≈ 1.2) vom
+  Ding zum Auge aufsteigen lassen – Beispiel `content/2026-12-17-1`.
   `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),

@@ -1693,5 +1693,86 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp };
+  /* ---------- onion: red onion (bottom anchor). Variant `half` (default, 420 × 300) = halved onion on a cutting board, the cut face
+     with its nested rings towards the viewer, plus a chef's knife (part `knife`; `knife: false` hides it). `cut: {at, until?, speed?}`
+     = the knife chops; with every chop part `mist` bursts out as a fan of tiny droplets (`spray: false` = without). Variant `whole`
+     (240 × 260) = whole onion with papery purple skin, sprout tip and roots. ---------- */
+  function onion(variant) {
+    const SKIN = '#8e3fb8', SKD = '#6a2a8c', RING = '#c98ade', FL = '#f7ecfb';
+    if (variant === 'whole') {
+      return {
+        w: 240, h: 260, pivots: { body: [120, 250] },
+        svg: `<svg viewBox="0 0 240 260" width="240" height="260" overflow="visible">
+          <path d="M104 236 l -14 20 M116 238 l -4 22 M128 238 l 6 21 M138 234 l 14 18" stroke="#d8c7a0" stroke-width="5" stroke-linecap="round"/>
+          <g data-part="body">
+            <path d="M120 22 C 118 46, 112 62, 92 76 C 40 104, 18 148, 30 190 C 44 232, 92 246, 120 244 C 148 246, 196 232, 210 190 C 222 148, 200 104, 148 76 C 128 62, 122 46, 120 22 Z" fill="${SKIN}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M120 40 C 108 96, 70 130, 70 186 M120 40 C 132 96, 170 130, 170 186 M120 40 C 120 110, 120 160, 120 236" fill="none" stroke="${SKD}" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+            <path d="M58 136 C 52 160, 56 186, 70 204" fill="none" stroke="#c98ade" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+            <path d="M120 22 C 122 12, 126 6, 132 2" fill="none" stroke="#d8c7a0" stroke-width="6" stroke-linecap="round"/>
+          </g>
+        </svg>`,
+      };
+    }
+    const cx = 190, by = 256, R = 120, H = 158;
+    const arch = (k, fill, stroke, sw) => { const r = R - k * 19, hh = H - k * 24;
+      return `<path d="M${cx - r} ${by} C ${cx - r} ${by - hh * 0.62}, ${cx - r * 0.5} ${by - hh}, ${cx} ${by - hh} C ${cx + r * 0.5} ${by - hh}, ${cx + r} ${by - hh * 0.62}, ${cx + r} ${by} Z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`; };
+    let rings = arch(0, SKIN, O, 5) + arch(0.35, FL, 'none', 0);
+    for (let k = 1; k <= 5; k++) rings += arch(k, k % 2 ? '#fbf3fd' : FL, RING, 3.5);
+    const drops = Array.from({ length: 24 }, (_, i) => `<circle cx="0" cy="0" r="${(5 + (i * 7) % 5).toFixed(1)}" fill="${i % 3 ? '#cfe8ff' : '#efd2fa'}" stroke="${O}" stroke-width="2" opacity="0"/>`).join('');
+    return {
+      w: 420, h: 300, pivots: {}, onion: true, cutAt: [200, 112],
+      svg: `<svg viewBox="0 0 420 300" width="420" height="300" overflow="visible">
+        <rect x="8" y="256" width="404" height="34" rx="10" fill="#c99a62" stroke="${O}" stroke-width="5"/>
+        <path d="M30 272 H 200 M240 276 H 380" stroke="#a87a45" stroke-width="3" stroke-linecap="round"/>
+        ${rings}
+        <path d="M${cx} ${by - H} C ${cx + 2} ${by - H - 14}, ${cx + 8} ${by - H - 22}, ${cx + 14} ${by - H - 26}" fill="none" stroke="#d8c7a0" stroke-width="6" stroke-linecap="round"/>
+        <path d="M${cx - 34} ${by} C ${cx - 30} ${by - 30}, ${cx + 30} ${by - 30}, ${cx + 34} ${by} Z" fill="#efe2c2" stroke="${RING}" stroke-width="3"/>
+        <g data-part="mist">${drops}</g>
+        <g data-part="knife">
+          <path d="M60 92 C 120 98, 220 100, 300 94 L 300 52 C 230 52, 140 60, 60 92 Z" fill="#dfe6f2" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M80 86 C 150 90, 230 90, 296 86" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+          <rect x="298" y="56" width="16" height="40" rx="4" fill="#9aa7bf" stroke="${O}" stroke-width="4"/>
+          <rect x="312" y="60" width="96" height="32" rx="12" fill="#1d3b7a" stroke="${O}" stroke-width="5"/>
+          <circle cx="338" cy="76" r="4" fill="#9fd0ff"/><circle cx="380" cy="76" r="4" fill="#9fd0ff"/>
+        </g>
+      </svg>`,
+    };
+  }
+
+  /* ---------- eye: one big human eye, close-up (centre anchor, 360 × 250) with the tear gland above its outer corner (part `gland`).
+     `sting: {at, until?}` = the eye squints, red veins show, it trembles a little; `alarm: <time>` = a golden nerve signal runs from
+     the eye to the gland, the gland glows and tears start; `tear: {at, until?}` = tears roll down (also without alarm);
+     `blink: [times]`. ---------- */
+  function eye() {
+    const id = 'eye' + (++n), SK = '#f1b48e';
+    const al = 'M40 130 Q 180 20 320 130 Q 180 230 40 130 Z';
+    const drops = [0, 1, 2].map(i => `<path d="M0 -14 C 6 -4, 10 2, 10 7 A 10 10 0 0 1 -10 7 C -10 2, -6 -4, 0 -14 Z" fill="#9fd0ff" stroke="${O}" stroke-width="3" opacity="0"/>`).join('');
+    return {
+      w: 360, h: 250, anchor: 'center', pivots: {}, eyeball: true,
+      svg: `<svg viewBox="0 0 360 250" width="360" height="250" overflow="visible">
+        <defs><clipPath id="${id}c"><path d="${al}"/></clipPath>
+          <filter id="${id}f" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+        <path d="M30 128 Q 180 -2 330 128" fill="none" stroke="#c98a66" stroke-width="7" stroke-linecap="round" opacity=".5"/>
+        <g data-part="glandGlow" opacity="0"><ellipse cx="286" cy="52" rx="44" ry="30" fill="#ffd166" filter="url(#${id}f)"/></g>
+        <g data-part="gland"><path d="M252 58 C 256 32, 300 24, 322 42 C 332 54, 318 70, 296 70 C 276 72, 252 70, 252 58 Z" fill="#f6b9c9" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M270 52 q 8 -8 16 0 q 8 8 16 0" fill="none" stroke="#e58aa6" stroke-width="3" stroke-linecap="round"/></g>
+        <path d="${al}" fill="#f4f8ff"/>
+        <g clip-path="url(#${id}c)">
+          <g data-part="veins" opacity="0"><path d="M44 130 C 70 124, 84 132, 104 122 M52 146 C 74 150, 90 144, 108 150 M316 128 C 290 122, 276 132, 258 124 M306 146 C 286 150, 268 142, 252 150" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/></g>
+          <circle cx="180" cy="126" r="52" fill="#3b82f6" stroke="${O}" stroke-width="4"/>
+          <circle cx="180" cy="126" r="40" fill="none" stroke="#60a5fa" stroke-width="6" opacity=".7"/>
+          <circle cx="180" cy="126" r="24" fill="${O}"/><circle cx="196" cy="110" r="9" fill="#fff"/>
+          <path data-part="wet" d="M60 150 Q 180 226 300 150" fill="none" stroke="#bfe3ff" stroke-width="8" stroke-linecap="round" opacity="0"/>
+          <g data-part="lid" transform="translate(0 20) scale(1 0) translate(0 -20)"><rect x="30" y="20" width="300" height="200" fill="${SK}"/>
+            <path d="M30 218 H 330" stroke="${O}" stroke-width="5"/></g>
+        </g>
+        <path d="${al}" fill="none" stroke="${O}" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M84 84 l -10 -16 M120 62 l -6 -18 M160 52 l -2 -18 M200 52 l 2 -18 M240 62 l 6 -18 M276 84 l 10 -16" stroke="${O}" stroke-width="5" stroke-linecap="round"/>
+        <path data-part="nerve" d="M214 100 C 236 84, 250 76, 268 64" fill="none" stroke="#ffd166" stroke-width="7" stroke-linecap="round" stroke-dasharray="10 12" opacity="0"/>
+        <g data-part="tears">${drops}</g>
+      </svg>`,
+    };
+  }
+
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye };
 })();

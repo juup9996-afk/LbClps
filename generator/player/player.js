@@ -607,6 +607,57 @@
               }
             }
           }
+          // onion (half on a board): the knife chops (`cut: {at, until?, speed?}`), each chop sprays a fan of droplets (part `mist`,
+          // `spray: false` = without), `knife: false` hides the knife
+          if (A.def.onion) {
+            const pr = A.parts, c = a.cut, at0 = v => T(v && typeof v === 'object' && 'at' in v ? v.at : v) ?? 0;
+            if (pr.knife) pr.knife.style.display = a.knife === false ? 'none' : '';
+            const P0 = 0.72 / ((c && c.speed) || 1), c0 = c ? at0(c) : 1e9, c1 = c && c.until != null ? T(c.until) : 1e9;
+            const on = t >= c0 && t < c1, ph = on ? ((t - c0) / P0) % 1 : 0;
+            const kin = prog(t, c0 - 0.4, 0.4) * (1 - prog(t, c1, 0.4));
+            const dy = on ? -44 + 98 * Math.pow(Math.sin(Math.PI * ph), 2) : -44 * kin + (1 - kin) * -44;
+            if (pr.knife) pr.knife.setAttribute('transform', `translate(0 ${dy.toFixed(1)})`);
+            if (pr.mist) {
+              const ds = pr.mist.children, [ox, oy] = A.def.cutAt, sp = a.spray !== false;
+              for (let i = 0; i < ds.length; i++) {
+                const r1 = (Math.sin(i * 12.9898) * 43758.5453) % 1, r2 = (Math.sin(i * 78.233) * 12543.123) % 1;
+                const bt = t - c0 - P0 * 0.5, k = bt / P0 + 0.08 * Math.abs(r2), kk = k - Math.floor(k);
+                if (!sp || !on || bt < 0) { ds[i].setAttribute('opacity', '0'); continue; }
+                const ang = (-90 + (i % 2 ? 1 : -1) * (12 + 70 * Math.abs(r1))) * Math.PI / 180, dist = (130 + 220 * Math.abs(r2)) * ease.out(kk);
+                ds[i].setAttribute('cx', (ox + Math.cos(ang) * dist).toFixed(1));
+                ds[i].setAttribute('cy', (oy + Math.sin(ang) * dist + 60 * kk * kk).toFixed(1));
+                ds[i].setAttribute('opacity', (Math.min(1, kk * 10) * (1 - kk)).toFixed(2));
+              }
+            }
+          }
+          // eye (close-up): `sting` = squint + red veins + tremble, `alarm` = golden nerve signal to the tear gland, gland glows,
+          // tears start; `tear: {at, until?}` = tears roll down; `blink: [times]`
+          if (A.def.eyeball) {
+            const pr = A.parts, at0 = v => T(v && typeof v === 'object' && 'at' in v ? v.at : v) ?? 0;
+            const win = (v, d) => { let k = 0; for (const w of list(v)) { const kk = ease.inOut(prog(t, at0(w), d)) * (w && w.until != null ? 1 - ease.inOut(prog(t, T(w.until), d)) : 1); if (kk > k) k = kk; } return k; };
+            const ks = win(a.sting, 0.6);
+            let bl = 0;
+            for (const b of [].concat(a.blink ?? [])) { const tb = T(b); if (tb != null && t >= tb && t < tb + 0.3) bl = Math.sin(Math.PI * (t - tb) / 0.3); }
+            const lidK = Math.max(bl, ks * (0.42 + 0.06 * Math.sin(t * 9 + A.ph)));
+            if (pr.lid) pr.lid.setAttribute('transform', `translate(0 20) scale(1 ${Math.max(0.001, lidK).toFixed(3)}) translate(0 -20)`);
+            if (pr.veins) pr.veins.setAttribute('opacity', (ks * 0.9).toFixed(3));
+            const al = a.alarm != null ? at0(a.alarm) : null;
+            if (pr.nerve) { const kn = al != null ? prog(t, al, 0.25) * (1 - prog(t, al + 1.6, 0.4)) : 0;
+              pr.nerve.setAttribute('opacity', kn.toFixed(3)); pr.nerve.setAttribute('stroke-dashoffset', (t * 60).toFixed(1)); }
+            const kg = al != null ? prog(t, al + 0.5, 0.4) : 0;
+            if (pr.glandGlow) pr.glandGlow.setAttribute('opacity', (kg * (0.65 + 0.35 * Math.sin(t * 6))).toFixed(3));
+            if (pr.gland) pr.gland.setAttribute('transform', `translate(286 50) scale(${(1 + 0.08 * kg * Math.sin(t * 6)).toFixed(3)}) translate(-286 -50)`);
+            const tw = a.tear ?? (al != null ? { at: al + 0.7 } : null);
+            const tt = tw ? at0(tw) : 1e9, tu = tw && tw.until != null ? T(tw.until) : 1e9, kt = prog(t, tt, 0.5) * (1 - prog(t, tu, 0.5));
+            if (pr.wet) pr.wet.setAttribute('opacity', (kt * 0.9).toFixed(3));
+            if (pr.tears) [...pr.tears.children].forEach((d, i) => {
+              const k = ((t - tt) / 1.5 + i / 3) % 1, live = t >= tt && t < tu + 1.5;
+              const x = [92, 268, 130][i], y = 160 + k * 150;
+              d.setAttribute('transform', `translate(${x} ${y.toFixed(1)}) scale(${(0.6 + 0.6 * Math.min(1, k * 4)).toFixed(2)})`);
+              d.setAttribute('opacity', live && t >= tt + i * 0.35 ? (Math.min(1, k * 8) * Math.min(1, (1 - k) * 3) * Math.max(kt, 0.001)).toFixed(2) : '0');
+            });
+            A.el.style.translate = ks > 0.01 ? `${(ks * 2.5 * Math.sin(t * 31)).toFixed(2)}px 0` : "";
+          }
           // launchtower: catch arms swing shut – `catch: {at, dur}`, open angle `catchFrom` (default 38°)
           if (A.def.chop && A.parts.armU) {
             const cc = a.catch, op = a.catchFrom ?? 38, kc = cc ? ease.inOut(prog(t, T(cc.at ?? cc) ?? 0, cc.dur || 0.8)) : 0, ang = lerp(op, 0, kc);

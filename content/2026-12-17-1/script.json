@@ -1,0 +1,363 @@
+{
+  "id": "2026-12-17-1",
+  "date": "2026-12-20",
+  "slot": 1,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Warum Zwiebeln uns zum Weinen bringen",
+    "en": "Why onions make us cry"
+  },
+  "category": {
+    "de": "Essen",
+    "en": "Food"
+  },
+  "summary": {
+    "de": "Schneidet man eine Zwiebel, platzen Zellen: ein Schwefelstoff und das Enzym Alliinase, die vorher getrennt lagen, mischen sich. Ein zweites Enzym (Lachrymatory-Factor-Synthase, 2002 entdeckt) macht daraus das flüchtige Reizgas syn-Propanthial-S-oxid. Es steigt in die Augen, Nerven der Hornhaut schlagen Alarm und die Tränendrüsen spülen es weg. Vermutlich schützt sich die Zwiebel so vor Fressfeinden. Hochgeschwindigkeitsvideos der Cornell University (PNAS 2025) zeigen: Beim Schneiden schießt ein feiner Tröpfchennebel mit etwa 5–40 m/s heraus – stumpfe Messer und schnelle Schnitte machen mehr Nebel, ein scharfes Messer und langsame Schnitte weniger.",
+    "en": "Cutting an onion bursts its cells: a sulfur compound and the enzyme alliinase, which were stored apart, mix. A second enzyme (lachrymatory factor synthase, found in 2002) turns the product into the volatile irritant syn-propanethial-S-oxide. It drifts into your eyes, nerves in the cornea sound the alarm and the tear glands wash it away. It's probably the onion's defense against animals that eat it. High-speed videos from Cornell University (PNAS 2025) show a fine mist of droplets shooting out at about 5–40 m/s – dull knives and fast cuts make more mist, a sharp knife and slow cuts less."
+  },
+  "sources": [
+    {
+      "title": "Library of Congress – Everyday Mysteries: Why does chopping an onion make you cry?",
+      "url": "https://www.loc.gov/everyday-mysteries/food-and-nutrition/item/why-does-chopping-an-onion-make-you-cry/"
+    },
+    {
+      "title": "Royal Society of Chemistry – Propanethial S-oxide: why chopping onions turns on the waterworks",
+      "url": "https://edu.rsc.org/magnificent-molecules/propanethial-s-oxide/3010038.article"
+    },
+    {
+      "title": "Cornell Chronicle – ‘Mist opportunity’ reveals how onions make cooks cry (2025)",
+      "url": "https://news.cornell.edu/stories/2025/10/mist-opportunity-reveals-how-onions-make-cooks-cry"
+    },
+    {
+      "title": "Physics World – The physics behind why cutting onions makes us cry",
+      "url": "https://physicsworld.com/a/the-physics-behind-why-cutting-onions-makes-us-cry/"
+    },
+    {
+      "title": "ACS Chem. Biol. (PubMed) – Crystal structure of lachrymatory factor synthase",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28708375/"
+    }
+  ],
+  "coverAt": 1.6,
+  "post": {
+    "en": {
+      "title": "Onions spray you when you cut them",
+      "caption": "A cut onion sprays a tiny mist right at your eyes 🧅😭 What's your trick against onion tears?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#onion",
+        "#cookinghacks",
+        "#learnontiktok"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "Onions *spray* you"
+      },
+      "actors": [
+        {
+          "actor": "onion",
+          "variant": "half",
+          "x": 0.5,
+          "scale": 1.85,
+          "cut": {
+            "at": 0.1
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.07,
+          "text": {
+            "en": "mist: up to *40 m/s* 💨"
+          },
+          "at": 1.3
+        }
+      ],
+      "say": {
+        "en": "Did you know a cut onion sprays a tiny mist right at you?"
+      }
+    },
+    {
+      "type": "split",
+      "left": {
+        "visual": "flask-conical",
+        "title": {
+          "en": "Sulfur *compound*"
+        },
+        "sub": {
+          "en": "stored in the cell"
+        }
+      },
+      "right": {
+        "visual": "sparkles",
+        "title": {
+          "en": "*Enzyme*"
+        },
+        "sub": {
+          "en": "kept apart"
+        }
+      },
+      "vs": "+",
+      "say": {
+        "en": "Cutting bursts its cells, so two chemicals that were kept apart mix."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "A gas *stings* your eyes"
+      },
+      "actors": [
+        {
+          "actor": "eye",
+          "x": 0.5,
+          "y": 0.29,
+          "scale": 1.3,
+          "sting": {
+            "at": {
+              "sentence": 0,
+              "plus": 1.6
+            }
+          },
+          "alarm": {
+            "sentence": 1,
+            "plus": 0.2
+          },
+          "z": 2
+        },
+        {
+          "actor": "onion",
+          "variant": "half",
+          "x": 0.5,
+          "scale": 1.05,
+          "knife": false
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "visual": "cloud",
+          "x": 0.5,
+          "y": 0.6,
+          "at": 0.3,
+          "every": 0.28,
+          "life": 1.7,
+          "spread": 120,
+          "size": 1.25,
+          "rise": 250,
+          "opacity": 1
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.8,
+          "y": 0.62,
+          "text": {
+            "en": "irritant gas"
+          },
+          "at": 0.6,
+          "until": {
+            "sentence": 1,
+            "plus": 0
+          }
+        },
+        {
+          "x": 0.84,
+          "y": 0.07,
+          "text": {
+            "en": "nerve alarm ⚡"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.3
+          }
+        },
+        {
+          "x": 0.2,
+          "y": 0.62,
+          "text": {
+            "en": "tears wash it out 💧"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 1.4
+          }
+        }
+      ],
+      "say": {
+        "en": "An enzyme turns them into a gas that drifts into your eyes. Nerves sound the alarm, and tears wash it away."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "A *chemical* defense"
+      },
+      "minDuration": 3.6,
+      "actors": [
+        {
+          "actor": "onion",
+          "variant": "whole",
+          "x": 0.33,
+          "scale": 1.25
+        },
+        {
+          "actor": "wombat",
+          "variant": "brown",
+          "x": 0.66,
+          "scale": 0.95,
+          "face": "left",
+          "from": "right",
+          "enter": 0,
+          "walk": 1.0,
+          "moves": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 1.5
+              },
+              "x": 1.3,
+              "face": "right",
+              "dur": 2.0
+            }
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "visual": "cloud",
+          "x": 0.4,
+          "y": 0.5,
+          "at": {
+            "sentence": 0,
+            "plus": 0.6
+          },
+          "until": {
+            "sentence": 0,
+            "plus": 2.4
+          },
+          "every": 0.25,
+          "life": 1.4,
+          "spread": 70,
+          "size": 1.1,
+          "rise": 160,
+          "opacity": 1
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.62,
+          "y": 0.22,
+          "text": {
+            "en": "not a snack 🙅"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.2
+          }
+        }
+      ],
+      "say": {
+        "en": "That sting probably keeps hungry animals away."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Sharp knife, *slow* cuts"
+      },
+      "actors": [
+        {
+          "actor": "onion",
+          "variant": "half",
+          "x": 0.26,
+          "scale": 0.95,
+          "cut": {
+            "at": 0.1,
+            "speed": 1.7
+          }
+        },
+        {
+          "actor": "onion",
+          "variant": "half",
+          "x": 0.74,
+          "scale": 0.95,
+          "cut": {
+            "at": 0.4,
+            "speed": 0.55
+          },
+          "spray": false
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.26,
+          "y": 0.3,
+          "text": {
+            "en": "dull + fast"
+          },
+          "at": 0.4
+        },
+        {
+          "x": 0.74,
+          "y": 0.3,
+          "text": {
+            "en": "sharp + slow ✓"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.2
+          }
+        },
+        {
+          "x": 0.26,
+          "y": 0.18,
+          "text": {
+            "en": "more mist 😭"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0
+          }
+        },
+        {
+          "x": 0.74,
+          "y": 0.18,
+          "text": {
+            "en": "less mist 🙂"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.5
+          }
+        }
+      ],
+      "say": {
+        "en": "Your best trick: a sharp knife and slow cuts. Less crushing, less mist."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "chef-hat",
+      "title": {
+        "en": "What's your *onion trick*?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "say": {
+        "en": "What's your onion trick? Follow for new facts every day."
+      }
+    }
+  ]
+}

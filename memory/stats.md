@@ -4,7 +4,7 @@ Pflegt die Tagesroutine (Schritt 2b) aus `app-state:stats.json`. Nur Videos verg
 
 ## Top / Flop
 
-Stand `stats.at` 2026-12-19T08:26Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
+Stand `stats.at` 2026-12-20T04:47Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
 
 | Video | Thema | Kategorie | Länge | Gepostet (Berlin) | Aufrufe (Alter) | Like-Rate | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -28,14 +28,21 @@ Stand `stats.at` 2026-12-19T08:26Z. Alter in Klammern. 7-Tage-Werte aus `history
 | 2026-12-12-2-r2 | Honig verdirbt nie (Rev.) | Essen | kurz | 15.12. 08:13 | 76 (71 h) | 5,3 % | Bühne (Biene, Wabe), DYK |
 | 2026-12-12-2b-r2 | Perihel: Erde im Winter am nächsten (Rev.) | Weltall | lang | 15.12. 16:50 | 73 (94 h) | 8,2 % | Bühne (Globus), DYK |
 | 2026-12-13-1b-r2 | Gänsehaut (Rev.) | Körper | kurz 26 s | 16.12. 11:56 | 73 (75 h) | 6,8 % | Bühne (Haut, Katze), DYK |
-| 2026-12-13-2b | Handy vs. Apollo-Computer | Technik | lang | 17.12. 15:24 | 79 (48 h) | **0 %** | Bühne (Rakete, Fähre, Seilspeicher), DYK |
+| 2026-12-13-2b | Handy vs. Apollo-Computer | Technik | lang | 17.12. 15:24 | 79 (63 h) | **0 %** | Bühne (Rakete, Fähre, Seilspeicher), DYK |
 
-Noch nicht vergleichbar (< 48 h): Wombat-Würfel (13.12-1), 18.12. 16:00 Berlin: **92** / 0 Likes nach 23 h (seit 11 h unverändert).
+Noch nicht vergleichbar (< 48 h): Wombat-Würfel (13.12-1), 18.12. 16:00 Berlin: **92** / 0 Likes nach 39 h (seit 27 h unverändert).
 Gepostet-Zeit = wann der Besitzer den
 Entwurf im Posteingang fertigstellt (Upload „inbox“), nicht die Upload-Zeit.
 Ausgeschlossen: Oktopus + Venus (05.12.) – privat gepostet, 0–1 Aufrufe.
 
 ## Beobachtungen
+
+- (20.12.2026, morgens) `stats.at` 20.12. 04:47Z. **Nichts bewegt sich** (Wombat 92 / 0 Likes nach 39 h, Apollo 79 / 0 Likes nach 63 h).
+  Seit dem Wombat (18.12. 16:00) wurde nichts mehr gepostet – **7 Entwürfe** warten im TikTok-Posteingang (Eiffelturm, Neutronenstern,
+  Blitz, Mistel, Oxford, Ananas, Faultier). Neue Zahlen gibt es erst, wenn sie fertiggestellt werden; ein voller Posteingang hat am 18.12.
+  schon einmal Uploads blockiert. Neues Video (Zwiebeln) kurz 34 s, **DYK-Hook** mit Alltagsding + verblüffender Zahl (Nebel mit bis zu
+  40 m/s, nur als Label), Bewegung ab 0,1 s (Messer hackt, Tröpfchen sprühen), Mitmach-Tipp am Ende + Frage „What's your onion trick?“
+  (Kommentare anregen – bisher 0 Kommentare überall), neue Figuren `onion` und `eye`.
 
 - (19.12.2026, abends) `stats.at` 19.12. 08:26Z. Apollo jetzt vergleichbar: 79 nach 48 h → **20 Videos in Folge im 60–85-Band**, aber als
   erstes vergleichbares Video **ohne einen Like** (vorher 1–11 %). Wombat steht nach 23 h bei 92 / 0 Likes – seit 11 h keine Bewegung,

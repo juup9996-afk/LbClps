@@ -2740,7 +2740,68 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-17-1",
+      "date": "2026-12-20",
+      "slot": 1,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-20T05:55:52+00:00",
+      "topic": {
+        "de": "Warum Zwiebeln uns zum Weinen bringen",
+        "en": "Why onions make us cry"
+      },
+      "category": {
+        "de": "Essen",
+        "en": "Food"
+      },
+      "summary": {
+        "de": "Schneidet man eine Zwiebel, platzen Zellen: ein Schwefelstoff und das Enzym Alliinase, die vorher getrennt lagen, mischen sich. Ein zweites Enzym (Lachrymatory-Factor-Synthase, 2002 entdeckt) macht daraus das flüchtige Reizgas syn-Propanthial-S-oxid. Es steigt in die Augen, Nerven der Hornhaut schlagen Alarm und die Tränendrüsen spülen es weg. Vermutlich schützt sich die Zwiebel so vor Fressfeinden. Hochgeschwindigkeitsvideos der Cornell University (PNAS 2025) zeigen: Beim Schneiden schießt ein feiner Tröpfchennebel mit etwa 5–40 m/s heraus – stumpfe Messer und schnelle Schnitte machen mehr Nebel, ein scharfes Messer und langsame Schnitte weniger.",
+        "en": "Cutting an onion bursts its cells: a sulfur compound and the enzyme alliinase, which were stored apart, mix. A second enzyme (lachrymatory factor synthase, found in 2002) turns the product into the volatile irritant syn-propanethial-S-oxide. It drifts into your eyes, nerves in the cornea sound the alarm and the tear glands wash it away. It's probably the onion's defense against animals that eat it. High-speed videos from Cornell University (PNAS 2025) show a fine mist of droplets shooting out at about 5–40 m/s – dull knives and fast cuts make more mist, a sharp knife and slow cuts less."
+      },
+      "sources": [
+        {
+          "title": "Library of Congress – Everyday Mysteries: Why does chopping an onion make you cry?",
+          "url": "https://www.loc.gov/everyday-mysteries/food-and-nutrition/item/why-does-chopping-an-onion-make-you-cry/"
+        },
+        {
+          "title": "Royal Society of Chemistry – Propanethial S-oxide: why chopping onions turns on the waterworks",
+          "url": "https://edu.rsc.org/magnificent-molecules/propanethial-s-oxide/3010038.article"
+        },
+        {
+          "title": "Cornell Chronicle – ‘Mist opportunity’ reveals how onions make cooks cry (2025)",
+          "url": "https://news.cornell.edu/stories/2025/10/mist-opportunity-reveals-how-onions-make-cooks-cry"
+        },
+        {
+          "title": "Physics World – The physics behind why cutting onions makes us cry",
+          "url": "https://physicsworld.com/a/the-physics-behind-why-cutting-onions-makes-us-cry/"
+        },
+        {
+          "title": "ACS Chem. Biol. (PubMed) – Crystal structure of lachrymatory factor synthase",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28708375/"
+        }
+      ],
+      "coverMs": 1600,
+      "script": "content/2026-12-17-1/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-17-1/en.mp4",
+          "cover": "media/2026-12-17-1/cover-en.jpg",
+          "duration": 33.687,
+          "sizeBytes": 3834454,
+          "title": "Onions spray you when you cut them",
+          "caption": "A cut onion sprays a tiny mist right at your eyes 🧅😭 What's your trick against onion tears?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#onion",
+            "#cookinghacks",
+            "#learnontiktok"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-19T14:29:05+00:00"
+  "updatedAt": "2026-12-20T05:55:52+00:00"
 }
