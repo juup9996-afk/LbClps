@@ -1,0 +1,674 @@
+{
+ "id": "2026-12-20-2",
+ "date": "2026-12-20",
+ "slot": 2,
+ "version": 1,
+ "revisionOf": null,
+ "topic": {
+  "de": "Mythos: Russland ist größer als Pluto – seit 2015 stimmt's nicht mehr",
+  "en": "Myth: Russia is bigger than Pluto – not since 2015"
+ },
+ "category": {
+  "de": "Erde/Geografie",
+  "en": "Earth/Geography"
+ },
+ "summary": {
+  "de": "Der bekannte Fakt „Russland ist größer als Pluto“ ist veraltet: Russland hat ≈ 17,1 Mio. km², ältere Schätzungen gaben Plutos ganzer Oberfläche etwas weniger (≈ 16,6 Mio. km²). Von der Erde aus ist Pluto nur ein Pünktchen, seine dünne Atmosphäre verwischt den Rand. 2015 hat die NASA-Sonde New Horizons ihn aus der Nähe vermessen: 2.377 km Durchmesser → ≈ 17,7 Mio. km², also mehr als Russland – der Überschuss ist fast so groß wie Texas. Twist: Jahrzehntelang „schrumpfte“ Pluto auf dem Papier – 1930 hielt man ihn für etwa so schwer wie die Erde, jede neue Schätzung fiel kleiner aus, 1978 verriet sein Mond Charon die echte Masse: rund 0,2 % der Erdmasse. 1980 witzelten zwei Forscher, bei dem Tempo sei Pluto 1984 verschwunden.",
+  "en": "The famous fact 'Russia is bigger than Pluto' is out of date: Russia covers ≈ 17.1 million km², older estimates gave Pluto's whole surface a bit less (≈ 16.6 million km²). From Earth Pluto is a tiny dot and its thin atmosphere blurs its edge. In 2015 NASA's New Horizons measured it up close: 2,377 km wide → ≈ 17.7 million km², more than Russia – the extra is almost the size of Texas. Twist: for decades Pluto 'shrank' on paper – in 1930 it was thought to weigh about as much as Earth, every new estimate came out smaller, and in 1978 its moon Charon revealed the real mass: about 0.2 % of Earth's. In 1980 two scientists joked that at this rate Pluto would vanish by 1984."
+ },
+ "sources": [
+  {
+   "title": "NASA Science – Pluto: Facts (diameter 2,377 km)",
+   "url": "https://science.nasa.gov/dwarf-planets/pluto/facts"
+  },
+  {
+   "title": "NASA – How Big is Pluto? New Horizons Settles Decades-Long Debate (2015)",
+   "url": "https://www.nasa.gov/solar-system/how-big-is-pluto-new-horizons-settles-decades-long-debate/"
+  },
+  {
+   "title": "CIA World Factbook – Russia (area 17,098,242 km²)",
+   "url": "https://www.cia.gov/the-world-factbook/countries/russia/summaries"
+  },
+  {
+   "title": "Duncombe & Seidelmann (1980), Icarus – A history of the determination of Pluto's mass",
+   "url": "https://ui.adsabs.harvard.edu/abs/1980Icar...44...12D/abstract"
+  },
+  {
+   "title": "NASA History – 45 Years Ago: Astronomers Discover Pluto's Moon Charon",
+   "url": "https://www.nasa.gov/history/45-years-ago-astronomers-discover-plutos-moon-charon"
+  },
+  {
+   "title": "Science News – 50 years ago, astronomers were chipping away at Pluto's mass",
+   "url": "https://www.sciencenews.org/article/50-years-ago-astronomers-pluto-mass-charon-dwarf-planet"
+  },
+  {
+   "title": "arXiv 1504.00630 – Beyond the New Horizon (cites Dessler & Russell 1980, 'Pending Disappearance of Pluto')",
+   "url": "https://arxiv.org/abs/1504.00630"
+  },
+  {
+   "title": "Map outlines: Natural Earth via world.geo.json (public domain), equal-area projection",
+   "url": "https://github.com/johan/world.geo.json"
+  }
+ ],
+ "coverAt": 1.6,
+ "post": {
+  "en": {
+   "title": "Russia is NOT bigger than Pluto",
+   "caption": "Russia bigger than Pluto? Not since 2015 🪐 Which 'fact' should we check next?",
+   "hashtags": [
+    "#didyouknow",
+    "#facts",
+    "#pluto",
+    "#space",
+    "#learnontiktok"
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "type": "stage",
+   "title": {
+    "en": "Russia bigger than *Pluto*?"
+   },
+   "height": 760,
+   "groundLine": false,
+   "actors": [
+    {
+     "actor": "planet",
+     "variant": "pluto",
+     "x": 0.2,
+     "y": 0.47,
+     "scale": 1.3,
+     "rotate": 9,
+     "enter": 0,
+     "motion": "float"
+    },
+    {
+     "actor": "countrymap",
+     "variant": "russia",
+     "x": 0.66,
+     "y": 0.5,
+     "scale": 0.95,
+     "enter": 0.15
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.2,
+     "y": 0.72,
+     "text": {
+      "en": "Pluto"
+     },
+     "at": 0.4
+    },
+    {
+     "x": 0.66,
+     "y": 0.74,
+     "text": {
+      "en": "Russia"
+     },
+     "at": 0.5
+    },
+    {
+     "x": 0.5,
+     "y": 0.07,
+     "text": {
+      "en": "❌ *out of date*"
+     },
+     "at": {
+      "sentence": 1,
+      "plus": 0.3
+     }
+    }
+   ],
+   "say": {
+    "en": "You've probably heard that Russia is bigger than Pluto. That fact is out of date."
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "Pluto's surface, *unrolled*"
+   },
+   "height": 760,
+   "groundLine": false,
+   "actors": [
+    {
+     "actor": "countrymap",
+     "variant": "russia",
+     "x": 0.5,
+     "y": 0.29,
+     "scale": 0.8,
+     "enter": 0
+    },
+    {
+     "actor": "planet",
+     "variant": "pluto",
+     "x": 0.5,
+     "y": 0.74,
+     "scale": 0.75,
+     "rotate": 9,
+     "enter": {
+      "sentence": 1
+     },
+     "exit": {
+      "sentence": 1,
+      "plus": 1.1
+     }
+    },
+    {
+     "actor": "plutomap",
+     "x": 0.5,
+     "y": 0.74,
+     "scale": 0.775,
+     "enter": {
+      "sentence": 1,
+      "plus": 1.1
+     }
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.5,
+     "y": 0.035,
+     "text": {
+      "en": "Russia: *17.1* million km²"
+     },
+     "at": 0.4
+    },
+    {
+     "x": 0.5,
+     "y": 0.96,
+     "text": {
+      "en": "Pluto (old): *16.6* million km²"
+     },
+     "at": {
+      "sentence": 1,
+      "plus": 1.4
+     }
+    }
+   ],
+   "say": {
+    "en": "Russia covers about 17 million square kilometers. Old estimates gave Pluto's surface a bit less."
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "From Earth: a tiny *dot*"
+   },
+   "height": 760,
+   "ground": 0.9,
+   "groundLine": false,
+   "actors": [
+    {
+     "visual": "telescope",
+     "size": 230,
+     "x": 0.24,
+     "y": 0.72,
+     "enter": 0
+    },
+    {
+     "actor": "planet",
+     "variant": "pluto",
+     "x": 0.73,
+     "y": 0.3,
+     "scale": 0.36,
+     "rotate": 9,
+     "enter": 0.2,
+     "motion": "pulse"
+    }
+   ],
+   "fx": [
+    {
+     "type": "ring",
+     "cx": 0.73,
+     "cy": 0.3,
+     "r": 78,
+     "at": 1.2
+    },
+    {
+     "type": "ring",
+     "cx": 0.73,
+     "cy": 0.3,
+     "r": 96,
+     "at": 1.6
+    },
+    {
+     "type": "beam",
+     "x1": 0.32,
+     "y1": 0.62,
+     "x2": 0.69,
+     "y2": 0.36,
+     "at": 0.5,
+     "dur": 1.1,
+     "repeat": 1.0,
+     "tone": "sun"
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.73,
+     "y": 0.56,
+     "text": {
+      "en": "blurry edge"
+     },
+     "at": 2.0
+    }
+   ],
+   "say": {
+    "en": "From Earth, Pluto is a tiny dot, and its thin air blurs the edge."
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "2015: *New Horizons* flyby"
+   },
+   "height": 760,
+   "groundLine": false,
+   "actors": [
+    {
+     "actor": "planet",
+     "variant": "pluto",
+     "x": 0.33,
+     "y": 0.56,
+     "scale": 1.25,
+     "rotate": 9,
+     "enter": 0
+    },
+    {
+     "actor": "probe",
+     "x": 1.2,
+     "y": 0.2,
+     "scale": 0.8,
+     "enter": 0,
+     "motion": "float",
+     "shadow": false,
+     "z": 4,
+     "moves": [
+      {
+       "at": 0.1,
+       "x": 0.74,
+       "y": 0.2,
+       "dur": 1.6,
+       "walk": false
+      },
+      {
+       "at": 3.6,
+       "x": -0.25,
+       "y": 0.12,
+       "dur": 2.2,
+       "walk": false
+      }
+     ],
+     "highlight": 1.9
+    }
+   ],
+   "fx": [
+    {
+     "type": "beam",
+     "x1": 0.72,
+     "y1": 0.22,
+     "x2": 0.42,
+     "y2": 0.5,
+     "at": 1.8,
+     "dur": 0.5,
+     "repeat": 0.35,
+     "tone": "sun"
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.74,
+     "y": 0.47,
+     "text": {
+      "en": "📸 measured up close"
+     },
+     "at": 2.2,
+     "until": 3.8
+    }
+   ],
+   "minDuration": 4.6,
+   "say": {
+    "en": "Then in {2015|twenty fifteen}, NASA's New Horizons probe flew past and measured it."
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "Pluto *wins*"
+   },
+   "height": 760,
+   "groundLine": false,
+   "actors": [
+    {
+     "actor": "countrymap",
+     "variant": "russia",
+     "x": 0.44,
+     "y": 0.29,
+     "scale": 0.8,
+     "enter": 0
+    },
+    {
+     "actor": "countrymap",
+     "variant": "texas",
+     "x": 0.84,
+     "y": 0.29,
+     "scale": 0.8,
+     "enter": {
+      "sentence": 1,
+      "plus": 0.6
+     },
+     "highlight": {
+      "sentence": 1,
+      "plus": 0.8
+     }
+    },
+    {
+     "actor": "plutomap",
+     "x": 0.5,
+     "y": 0.74,
+     "scale": 0.775,
+     "enter": 0,
+     "moves": [
+      {
+       "at": 0.5,
+       "scale": 1.032,
+       "dur": 1.2
+      }
+     ],
+     "highlight": 1.0
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.745,
+     "y": 0.29,
+     "text": {
+      "en": "+"
+     },
+     "at": {
+      "sentence": 1,
+      "plus": 0.6
+     }
+    },
+    {
+     "x": 0.84,
+     "y": 0.5,
+     "text": {
+      "en": "≈ *Texas* 🤠"
+     },
+     "at": {
+      "sentence": 1,
+      "plus": 0.9
+     }
+    },
+    {
+     "x": 0.5,
+     "y": 0.96,
+     "text": {
+      "en": "Pluto (2015): *17.7* million km²"
+     },
+     "at": 0.8
+    }
+   ],
+   "say": {
+    "en": "Pluto is bigger than we thought. It beats Russia by almost a whole Texas."
+   }
+  },
+  {
+   "type": "text",
+   "visual": "trending-down",
+   "text": {
+    "en": "Here's the *twist*…"
+   },
+   "sub": {
+    "en": "Pluto kept shrinking – on paper"
+   },
+   "say": {
+    "en": "Here's the twist. For decades, Pluto kept shrinking, on paper."
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "Pluto's estimated *mass*"
+   },
+   "height": 760,
+   "groundLine": false,
+   "actors": [
+    {
+     "actor": "planet",
+     "variant": "earth",
+     "x": 0.27,
+     "y": 0.5,
+     "scale": 1.05,
+     "rotate": 8,
+     "enter": 0
+    },
+    {
+     "actor": "planet",
+     "variant": "pluto",
+     "x": 0.73,
+     "y": 0.5,
+     "scale": 1.05,
+     "rotate": 9,
+     "enter": 0.2,
+     "moves": [
+      {
+       "at": {
+        "sentence": 1,
+        "plus": 0.2
+       },
+       "scale": 0.46,
+       "dur": 1.4
+      }
+     ]
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.27,
+     "y": 0.86,
+     "text": {
+      "en": "Earth"
+     },
+     "at": 0.3
+    },
+    {
+     "x": 0.73,
+     "y": 0.86,
+     "text": {
+      "en": "Pluto"
+     },
+     "at": 0.4
+    },
+    {
+     "x": 0.5,
+     "y": 0.07,
+     "text": {
+      "en": "1930: as heavy as *Earth*?"
+     },
+     "at": 0.6,
+     "until": {
+      "sentence": 1
+     }
+    },
+    {
+     "x": 0.5,
+     "y": 0.07,
+     "text": {
+      "en": "later: about *1/10* of Earth"
+     },
+     "at": {
+      "sentence": 1,
+      "plus": 0.8
+     }
+    }
+   ],
+   "say": {
+    "en": "In {1930|nineteen thirty}, astronomers thought it might weigh as much as Earth. Then every estimate got smaller."
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "1978: its moon *Charon*"
+   },
+   "height": 760,
+   "groundLine": false,
+   "actors": [
+    {
+     "actor": "planet",
+     "variant": "earth",
+     "x": 0.2,
+     "y": 0.52,
+     "scale": 1.25,
+     "rotate": 8,
+     "enter": 0
+    },
+    {
+     "actor": "planet",
+     "variant": "pluto",
+     "x": 0.7,
+     "y": 0.52,
+     "scale": 0.32,
+     "rotate": 9,
+     "enter": 0,
+     "highlight": {
+      "sentence": 0,
+      "plus": 2.6
+     }
+    },
+    {
+     "actor": "planet",
+     "variant": "charon",
+     "scale": 0.16,
+     "enter": 0.5,
+     "orbit": {
+      "cx": 0.7,
+      "cy": 0.52,
+      "r": 120,
+      "ry": 46,
+      "period": 3.2
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "ring",
+     "cx": 0.7,
+     "cy": 0.52,
+     "r": 120,
+     "ry": 46,
+     "at": 0.5
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.7,
+     "y": 0.76,
+     "text": {
+      "en": "moon *Charon*"
+     },
+     "at": 0.8
+    },
+    {
+     "x": 0.5,
+     "y": 0.07,
+     "text": {
+      "en": "Pluto = *0.2 %* of Earth's mass"
+     },
+     "at": 2.6
+    }
+   ],
+   "say": {
+    "en": "In {1978|nineteen seventy-eight}, its moon Charon revealed the truth: just {0.2|zero point two} percent of Earth's mass."
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "Gone by *1984*?"
+   },
+   "height": 760,
+   "groundLine": false,
+   "actors": [
+    {
+     "actor": "planet",
+     "variant": "pluto",
+     "x": 0.5,
+     "y": 0.5,
+     "scale": 1.0,
+     "rotate": 9,
+     "enter": 0,
+     "moves": [
+      {
+       "at": 0.9,
+       "scale": 0.04,
+       "dur": 2.4
+      },
+      {
+       "at": 4.0,
+       "scale": 1.0,
+       "dur": 0.5
+      }
+     ]
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.5,
+     "y": 0.07,
+     "text": {
+      "en": "\"at this rate…\""
+     },
+     "at": 0.8,
+     "until": 3.9
+    },
+    {
+     "x": 0.5,
+     "y": 0.9,
+     "text": {
+      "en": "just a joke 😄"
+     },
+     "at": 4.2
+    }
+   ],
+   "minDuration": 5.0,
+   "say": {
+    "en": "Two scientists even joked that at this rate, Pluto would vanish by {1984|nineteen eighty-four}."
+   }
+  },
+  {
+   "type": "text",
+   "visual": "orbit",
+   "text": {
+    "en": "Tiny and light – but *bigger* than Russia"
+   },
+   "sub": {
+    "en": "17.7 vs. 17.1 million km²"
+   },
+   "say": {
+    "en": "Tiny and light, but still bigger than Russia."
+   }
+  },
+  {
+   "type": "outro",
+   "visual": "telescope",
+   "title": {
+    "en": "Which \"fact\" should we *check* next?"
+   },
+   "sub": {
+    "en": "New facts every day"
+   },
+   "cta": {
+    "en": "Follow"
+   },
+   "say": {
+    "en": "Which fact should we check next? Follow for new facts every day."
+   }
+  }
+ ]
+}

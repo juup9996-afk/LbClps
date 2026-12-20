@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T05:56:00Z",
+  "updatedAt": "2026-12-20T14:29:09Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -880,16 +880,23 @@
         "en": "Earth/Geography"
       },
       "topic": {
-        "de": "Russland ist größer als die Oberfläche von Pluto",
-        "en": "Russia is bigger than Pluto's surface"
+        "de": "Mythos: Russland ist größer als Pluto – seit 2015 stimmt's nicht mehr",
+        "en": "Myth: Russia is bigger than Pluto – not since 2015"
       },
-      "facts": "Russland ≈ 17,1 Mio. km², Plutos gesamte Oberfläche ≈ 16,7 Mio. km² (vor dem Video mit NASA + 2. Quelle prüfen)",
-      "visualIdea": "Bühne: Pluto (Planet-Figur) wird zur Karte ‚ausgerollt' und neben Russland gelegt; Scale-Vergleich",
-      "sources": [],
-      "status": "planned",
+      "facts": "Russland ≈ 17,1 Mio. km² (CIA Factbook). Alte Schätzung Pluto ≈ 2.300 km → ≈ 16,6 Mio. km²; New Horizons 2015: 2.377 km (NASA) → ≈ 17,7 Mio. km² – Pluto ist größer, Überschuss ≈ Texas. Twist: Plutos geschätzte Masse schrumpfte von ≈ 1 Erdmasse (1930) bis 0,2 % (Charon, 1978); Dessler & Russell witzelten 1980: 1984 verschwunden.",
+      "visualIdea": "Bühnen: Pluto (Herz) neben Russland-Umriss; Pluto-Oberfläche als flächentreue Karte ausgerollt; Sonde New Horizons fliegt vorbei; Russland + Texas = Pluto; Pluto schrumpft neben der Erde, Mond Charon kreist.",
+      "sources": [
+        "https://science.nasa.gov/dwarf-planets/pluto/facts",
+        "https://www.nasa.gov/solar-system/how-big-is-pluto-new-horizons-settles-decades-long-debate/",
+        "https://www.cia.gov/the-world-factbook/countries/russia/summaries",
+        "https://ui.adsabs.harvard.edu/abs/1980Icar...44...12D/abstract",
+        "https://www.nasa.gov/history/45-years-ago-astronomers-discover-plutos-moon-charon",
+        "https://arxiv.org/abs/1504.00630"
+      ],
+      "status": "produced",
       "date": "2026-12-20",
       "slot": 2,
-      "time": "15:30"
+      "time": "15:28"
     },
     {
       "id": "2026-12-21-1",

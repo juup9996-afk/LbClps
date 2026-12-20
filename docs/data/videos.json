@@ -2801,7 +2801,80 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-20-2",
+      "date": "2026-12-20",
+      "slot": 2,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-20T14:28:58+00:00",
+      "topic": {
+        "de": "Mythos: Russland ist größer als Pluto – seit 2015 stimmt's nicht mehr",
+        "en": "Myth: Russia is bigger than Pluto – not since 2015"
+      },
+      "category": {
+        "de": "Erde/Geografie",
+        "en": "Earth/Geography"
+      },
+      "summary": {
+        "de": "Der bekannte Fakt „Russland ist größer als Pluto“ ist veraltet: Russland hat ≈ 17,1 Mio. km², ältere Schätzungen gaben Plutos ganzer Oberfläche etwas weniger (≈ 16,6 Mio. km²). Von der Erde aus ist Pluto nur ein Pünktchen, seine dünne Atmosphäre verwischt den Rand. 2015 hat die NASA-Sonde New Horizons ihn aus der Nähe vermessen: 2.377 km Durchmesser → ≈ 17,7 Mio. km², also mehr als Russland – der Überschuss ist fast so groß wie Texas. Twist: Jahrzehntelang „schrumpfte“ Pluto auf dem Papier – 1930 hielt man ihn für etwa so schwer wie die Erde, jede neue Schätzung fiel kleiner aus, 1978 verriet sein Mond Charon die echte Masse: rund 0,2 % der Erdmasse. 1980 witzelten zwei Forscher, bei dem Tempo sei Pluto 1984 verschwunden.",
+        "en": "The famous fact 'Russia is bigger than Pluto' is out of date: Russia covers ≈ 17.1 million km², older estimates gave Pluto's whole surface a bit less (≈ 16.6 million km²). From Earth Pluto is a tiny dot and its thin atmosphere blurs its edge. In 2015 NASA's New Horizons measured it up close: 2,377 km wide → ≈ 17.7 million km², more than Russia – the extra is almost the size of Texas. Twist: for decades Pluto 'shrank' on paper – in 1930 it was thought to weigh about as much as Earth, every new estimate came out smaller, and in 1978 its moon Charon revealed the real mass: about 0.2 % of Earth's. In 1980 two scientists joked that at this rate Pluto would vanish by 1984."
+      },
+      "sources": [
+        {
+          "title": "NASA Science – Pluto: Facts (diameter 2,377 km)",
+          "url": "https://science.nasa.gov/dwarf-planets/pluto/facts"
+        },
+        {
+          "title": "NASA – How Big is Pluto? New Horizons Settles Decades-Long Debate (2015)",
+          "url": "https://www.nasa.gov/solar-system/how-big-is-pluto-new-horizons-settles-decades-long-debate/"
+        },
+        {
+          "title": "CIA World Factbook – Russia (area 17,098,242 km²)",
+          "url": "https://www.cia.gov/the-world-factbook/countries/russia/summaries"
+        },
+        {
+          "title": "Duncombe & Seidelmann (1980), Icarus – A history of the determination of Pluto's mass",
+          "url": "https://ui.adsabs.harvard.edu/abs/1980Icar...44...12D/abstract"
+        },
+        {
+          "title": "NASA History – 45 Years Ago: Astronomers Discover Pluto's Moon Charon",
+          "url": "https://www.nasa.gov/history/45-years-ago-astronomers-discover-plutos-moon-charon"
+        },
+        {
+          "title": "Science News – 50 years ago, astronomers were chipping away at Pluto's mass",
+          "url": "https://www.sciencenews.org/article/50-years-ago-astronomers-pluto-mass-charon-dwarf-planet"
+        },
+        {
+          "title": "arXiv 1504.00630 – Beyond the New Horizon (cites Dessler & Russell 1980, 'Pending Disappearance of Pluto')",
+          "url": "https://arxiv.org/abs/1504.00630"
+        },
+        {
+          "title": "Map outlines: Natural Earth via world.geo.json (public domain), equal-area projection",
+          "url": "https://github.com/johan/world.geo.json"
+        }
+      ],
+      "coverMs": 1600,
+      "script": "content/2026-12-20-2/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-20-2/en.mp4",
+          "cover": "media/2026-12-20-2/cover-en.jpg",
+          "duration": 67.793,
+          "sizeBytes": 6466241,
+          "title": "Russia is NOT bigger than Pluto",
+          "caption": "Russia bigger than Pluto? Not since 2015 🪐 Which 'fact' should we check next?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#pluto",
+            "#space",
+            "#learnontiktok"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-20T05:55:52+00:00"
+  "updatedAt": "2026-12-20T14:28:58+00:00"
 }

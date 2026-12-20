@@ -4,7 +4,7 @@ Pflegt die Tagesroutine (Schritt 2b) aus `app-state:stats.json`. Nur Videos verg
 
 ## Top / Flop
 
-Stand `stats.at` 2026-12-20T04:47Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
+Stand `stats.at` 2026-12-20T10:27Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
 
 | Video | Thema | Kategorie | Länge | Gepostet (Berlin) | Aufrufe (Alter) | Like-Rate | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -28,14 +28,21 @@ Stand `stats.at` 2026-12-20T04:47Z. Alter in Klammern. 7-Tage-Werte aus `history
 | 2026-12-12-2-r2 | Honig verdirbt nie (Rev.) | Essen | kurz | 15.12. 08:13 | 76 (71 h) | 5,3 % | Bühne (Biene, Wabe), DYK |
 | 2026-12-12-2b-r2 | Perihel: Erde im Winter am nächsten (Rev.) | Weltall | lang | 15.12. 16:50 | 73 (94 h) | 8,2 % | Bühne (Globus), DYK |
 | 2026-12-13-1b-r2 | Gänsehaut (Rev.) | Körper | kurz 26 s | 16.12. 11:56 | 73 (75 h) | 6,8 % | Bühne (Haut, Katze), DYK |
-| 2026-12-13-2b | Handy vs. Apollo-Computer | Technik | lang | 17.12. 15:24 | 79 (63 h) | **0 %** | Bühne (Rakete, Fähre, Seilspeicher), DYK |
+| 2026-12-13-2b | Handy vs. Apollo-Computer | Technik | lang | 17.12. 15:24 | 79 (69 h) | **0 %** | Bühne (Rakete, Fähre, Seilspeicher), DYK |
 
-Noch nicht vergleichbar (< 48 h): Wombat-Würfel (13.12-1), 18.12. 16:00 Berlin: **92** / 0 Likes nach 39 h (seit 27 h unverändert).
+Noch nicht vergleichbar (< 48 h): Wombat-Würfel (13.12-1), 18.12. 16:00 Berlin: **92** / 0 Likes nach 45 h (seit 33 h unverändert).
 Gepostet-Zeit = wann der Besitzer den
 Entwurf im Posteingang fertigstellt (Upload „inbox“), nicht die Upload-Zeit.
 Ausgeschlossen: Oktopus + Venus (05.12.) – privat gepostet, 0–1 Aufrufe.
 
 ## Beobachtungen
+
+- (20.12.2026, abends) `stats.at` 20.12. 10:27Z. Weiter **keine Bewegung** (Wombat 92 / 0, Apollo 79 / 0). Heute 08:01 kam das
+  Starship-Video in den Posteingang → jetzt **8 Entwürfe** wartend (Eiffelturm, Neutronenstern, Blitz, Mistel, Oxford, Ananas, Faultier,
+  Starship). Neues Video (Russland/Pluto) lang 68 s, **Mythos-Hook ohne DYK** (zweiter Mythos-Test nach dem Faultier – der geplante Fakt
+  war laut NASA seit 2015 veraltet): Weltall + Länder-Vergleich, Bewegung ab 0 s (Pluto dreht sich), Re-Hook „Here's the twist“ bei 31 s
+  (Pluto „schrumpfte“ jahrzehntelang auf dem Papier), Frage „Which fact should we check next?“ (Kommentare anregen).
+  Neue Figuren: `planet` pluto/charon, `plutomap`, `countrymap` (Russland, Texas), `probe`.
 
 - (20.12.2026, morgens) `stats.at` 20.12. 04:47Z. **Nichts bewegt sich** (Wombat 92 / 0 Likes nach 39 h, Apollo 79 / 0 Likes nach 63 h).
   Seit dem Wombat (18.12. 16:00) wurde nichts mehr gepostet – **7 Entwürfe** warten im TikTok-Posteingang (Eiffelturm, Neutronenstern,

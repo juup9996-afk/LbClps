@@ -364,6 +364,12 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   rote Äderchen, zittert; **`alarm: <Zeit>`** = goldenes Nervensignal zur Tränendrüse, die leuchtet, danach rollen Tränen;
   `tear: {at, until?}` = Tränen auch ohne Alarm, `blink: [Zeiten]`. Reizgas mit `fx particles` + `visual: "cloud"` (size ≈ 1.2) vom
   Ding zum Auge aufsteigen lassen – Beispiel `content/2026-12-17-1`.
+  `planet` hat zusätzlich `pluto` (beige mit hellem „Herz“) und `charon`. `plutomap` (Plutos ganze Oberfläche flächentreu als
+  Karte „ausgerollt“, Ellipse 544 × 286, Mitte-Anker; bei `scale` 1 gleicher Maßstab wie `countrymap` = ≈ 17,7 Mio. km², `scale` 0.969 =
+  alte Schätzung) und `countrymap` (Länder-Umriss flächentreu, Mitte-Anker: `russia` blau 616 × 364, `texas` gold 108 × 104 – bei
+  gleicher `scale` echte Flächenverhältnisse; Umrisse aus Natural Earth, neue Länder mit `python3 generator/countrymap.py <geo.json> <lon> <lat>` erzeugen) – für
+  Flächenvergleiche. `probe` (Raumsonde mit Schüssel-Antenne, 320 × 220, Mitte-Anker, schaut nach links; mit `motion: "float"`,
+  `shadow: false`, `moves` mit `walk: false` vorbeifliegen, Messung = `fx beam`) – Beispiel `content/2026-12-20-2`.
   `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),

@@ -1,10 +1,17 @@
 {
-  "updatedAt": "2026-12-20T05:54:41Z",
+  "updatedAt": "2026-12-20T14:26:11Z",
   "summary": {
-    "de": "Vorn liegen weiter „Bananen sind Beeren“ (616) und „Schachpartien“ (585). 20 Videos in Folge landen bei 60–85 Aufrufen. Seit dem Wombat (92, bester Start seit dem 07.12.) wurde nichts mehr gepostet – 7 fertige Entwürfe warten im TikTok-Posteingang, deshalb gibt es gerade keine neuen Zahlen.",
-    "en": "“Bananas are berries” (616) and “Chess games” (585) still lead. 20 videos in a row land at 60–85 views. Nothing has been posted since Wombat (92, best start since 7 Dec) – 7 finished drafts are waiting in the TikTok inbox, so there are no new numbers right now."
+    "de": "Vorn liegen weiter „Bananen sind Beeren“ (616) und „Schachpartien“ (585). 20 Videos in Folge landen bei 60–85 Aufrufen. Seit dem Wombat (92) wurde nichts mehr gepostet – inzwischen warten 8 fertige Entwürfe im TikTok-Posteingang, deshalb gibt es gerade keine neuen Zahlen.",
+    "en": "“Bananas are berries” (616) and “Chess games” (585) still lead. 20 videos in a row land at 60–85 views. Nothing has been posted since Wombat (92) – 8 finished drafts are now waiting in the TikTok inbox, so there are no new numbers right now."
   },
   "insights": [
+    {
+      "at": "2026-12-20",
+      "text": {
+        "de": "Abends: weiter keine Bewegung, dafür kam das Starship-Video in den Posteingang (jetzt 8 Entwürfe). Der geplante Fakt „Russland ist größer als Pluto“ ist seit der NASA-Messung 2015 veraltet – daraus wurde der zweite „Mythos entlarvt“-Test (nach dem Faultier): Pluto dreht sich ab Sekunde 0, Re-Hook bei 31 s, Frage an die Zuschauer für Kommentare.",
+        "en": "Evening: still no movement, but the Starship video reached the inbox (now 8 drafts). The planned fact “Russia is bigger than Pluto” has been outdated since NASA's 2015 measurement – so it became the second “myth busted” test (after the sloth): Pluto spins from second 0, re-hook at 31 s, question to viewers for comments."
+      }
+    },
     {
       "at": "2026-12-20",
       "text": {
@@ -81,23 +88,16 @@
         "de": "Feedback „falsche Stimme“: Vom 11.12. mittags bis heute stand in den Einstellungen „Nicole“ statt Bella – 4 Videos sind damit entstanden. Alle vier kommen als Überarbeitung mit Bella zurück (Hai geht dadurch noch einmal ins TikTok-Postfach). Bella spricht schneller, darum haben die langen Videos ein paar Sätze mehr bekommen, damit sie über 60 s bleiben. Ab jetzt wird jeder Stimmwechsel im Abschluss gemeldet.",
         "en": "Feedback “wrong voice”: from midday on Dec 11 until today the settings said “Nicole” instead of Bella – 4 videos were made with it. All four come back as revisions with Bella (Shark goes to the TikTok inbox once more). Bella speaks faster, so the long videos got a few extra sentences to stay over 60 s. Any voice change is now flagged in the run summary."
       }
-    },
-    {
-      "at": "2026-12-12",
-      "text": {
-        "de": "Auch Tripelpunkt (66) und Flugsaurier (63) bleiben nach über 48 h im 60–85-Band – jetzt 9 Videos in Folge. Die Rentier-Revision liegt mit 77 Aufrufen und 7,8 % Likes vorn. Das heutige Honig-Video ist bewusst wie die Bananen gebaut: ein Alltagsding mit Überraschung.",
-        "en": "Triple point (66) and pterosaur (63) also stay in the 60–85 band after 48+ h – now 9 videos in a row. The reindeer revision leads with 77 views and 7.8% likes. Today's honey video is built like the banana one on purpose: an everyday thing with a twist."
-      }
     }
   ],
   "next": [
     {
-      "de": "Bitte die 7 Entwürfe im TikTok-Posteingang fertigstellen (oder löschen) – sonst hält TikTok neue Uploads zurück und es gibt keine neuen Zahlen.",
-      "en": "Please finish (or delete) the 7 drafts in the TikTok inbox – otherwise TikTok holds new uploads back and there are no new numbers."
+      "de": "Bitte die 8 Entwürfe im TikTok-Posteingang fertigstellen (oder löschen) – sonst hält TikTok neue Uploads zurück und es gibt keine neuen Zahlen.",
+      "en": "Please finish (or delete) the 8 drafts in the TikTok inbox – otherwise TikTok holds new uploads back and there are no new numbers."
     },
     {
-      "de": "Einstieg testen: „Mythos entlarvt“ (Faultier) und „Mach mit“ (Nase, heute) gegen „Did you know“ – sobald die Zahlen da sind, vergleichen.",
-      "en": "Test the opening: “myth busted” (sloths) and “try it yourself” (nose, today) against “Did you know” – compare once the numbers are in."
+      "de": "Einstieg testen: „Mythos entlarvt“ (Faultier, Russland/Pluto) und „Mach mit“ (Nase) gegen „Did you know“ – sobald die Zahlen da sind, vergleichen.",
+      "en": "Test the opening: “myth busted” (sloth, Russia/Pluto) and “try it yourself” (nose) against “Did you know” – compare once the numbers are in."
     },
     {
       "de": "Abends weiter lange Videos mit Animation (höchste Like-Rate), zügig geschnitten. Da nur der erste Tag zählt: den stärksten Moment immer in die erste Sekunde.",
