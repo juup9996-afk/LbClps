@@ -467,9 +467,31 @@
       },
       "at": "2026-12-20T15:32:36+00:00",
       "publishId": "v_inbox_file~v2.7721409267907135510"
+    },
+    "2026-12-16-1": {
+      "status": "inbox",
+      "lang": "en",
+      "mode": "inbox",
+      "error": null,
+      "attempts": 1,
+      "unconfirmed": false,
+      "confirmedBy": null,
+      "tiktokStatus": null,
+      "auto": true,
+      "slot": "2026-12-21 08:00",
+      "ownTime": null,
+      "post": {
+        "lang": "en",
+        "text": "Your nose is in everything you see – your brain just edits it out 👃🧠 Did you close one eye to check?\n\n#didyouknow #facts #brain #psychology #learnontiktok",
+        "privacy": "PUBLIC_TO_EVERYONE",
+        "mode": "inbox",
+        "coverMs": 1200
+      },
+      "at": "2026-12-21T07:02:24+00:00",
+      "publishId": "v_inbox_file~v2.7721648989136930838"
     }
   },
-  "updatedAt": "2026-12-20T15:32:36+00:00",
+  "updatedAt": "2026-12-21T07:02:24+00:00",
   "slots": {
     "2026-12-06 16:30": "2026-12-08-1-r2",
     "2026-12-09 08:00": "2026-12-09-2",
@@ -483,6 +505,7 @@
     "2026-12-19 08:00": "2026-12-17-1b",
     "2026-12-19 16:30": "2026-12-15-2",
     "2026-12-20 08:00": "2026-12-15-1b",
-    "2026-12-20 16:30": "2026-12-15-2b"
+    "2026-12-20 16:30": "2026-12-15-2b",
+    "2026-12-21 08:00": "2026-12-16-1"
   }
 }
