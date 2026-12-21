@@ -1897,5 +1897,87 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard };
+  /* ---------- elephant: African elephant, side view like the cow (bottom anchor, 430 × 310), `grey` / `blue`. Walks with
+     `from`/`moves` (4 legs), ear flaps (part `ear`), trunk + tusk move with the head, tail swishes. ---------- */
+  const ELE = {
+    grey: { body: '#a3b1cc', far: '#7f8eac', ear: '#93a2c0', inner: '#f2b9c9', tusk: '#fff6e0', nail: '#e9eef7' },
+    blue: { body: '#7fb0ff', far: '#5b8fe0', ear: '#6fa0f0', inner: '#ffc4d3', tusk: '#fff6e0', nail: '#e6f0ff' },
+  };
+  function elephant(variant) {
+    const c = ELE[variant] || ELE.grey;
+    const leg = (part, x, fill) => `<g data-part="${part}">
+        <rect x="${x}" y="176" width="48" height="122" rx="18" fill="${fill}" stroke="${O}" stroke-width="5"/>
+        <path d="M${x + 8} 296 q 5 -9 10 0 M${x + 22} 296 q 5 -9 10 0 M${x + 36} 296 q 3 -7 6 0" fill="${c.nail}" stroke="${O}" stroke-width="3"/></g>`;
+    const trunk = 'M372 140 C 392 170, 398 212, 392 250 C 389 268, 398 280, 414 276';
+    return {
+      w: 430, h: 310,
+      pivots: { legFB: [126, 186], legFF: [266, 186], legNB: [106, 186], legNF: [246, 186], tail: [70, 118], head: [306, 120], ear: [300, 84], lid: [354, 104], body: [190, 214] },
+      svg: `<svg viewBox="0 0 430 310" width="430" height="310" overflow="visible">
+        ${leg('legFB', 102, c.far)}${leg('legFF', 242, c.far)}
+        <g data-part="tail">
+          <path d="M70 118 C 46 140, 42 180, 48 214" fill="none" stroke="${O}" stroke-width="12" stroke-linecap="round"/>
+          <path d="M70 118 C 46 140, 42 180, 48 214" fill="none" stroke="${c.body}" stroke-width="5" stroke-linecap="round"/>
+          <path d="M48 206 l -9 24 M48 206 l 1 26 M48 206 l 10 22" stroke="${O}" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <g data-part="body">
+          <path d="M64 150 C 60 84, 120 52, 200 54 C 270 56, 316 84, 318 140 C 320 196, 290 222, 200 222 C 110 222, 66 210, 64 150 Z" fill="${c.body}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M110 92 C 150 74, 214 72, 262 86" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity=".35"/>
+          <path d="M120 206 C 160 214, 230 214, 270 204" fill="none" stroke="${c.far}" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+        </g>
+        ${leg('legNB', 82, c.body)}${leg('legNF', 222, c.body)}
+        <g data-part="head">
+          <path d="${trunk}" fill="none" stroke="${O}" stroke-width="40" stroke-linecap="round"/>
+          <path d="${trunk}" fill="none" stroke="${c.body}" stroke-width="30" stroke-linecap="round"/>
+          <path d="M386 196 h 14 M386 216 h 14 M384 236 h 14" stroke="${c.far}" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="338" cy="118" r="58" fill="${c.body}" stroke="${O}" stroke-width="5"/>
+          <path d="M360 160 C 372 182, 394 188, 410 178" fill="none" stroke="${O}" stroke-width="15" stroke-linecap="round"/>
+          <path d="M360 160 C 372 182, 394 188, 410 178" fill="none" stroke="${c.tusk}" stroke-width="7" stroke-linecap="round"/>
+          <g data-part="ear">
+            <path d="M302 70 C 258 54, 222 88, 228 138 C 232 184, 270 206, 300 186 C 316 170, 318 104, 302 70 Z" fill="${c.ear}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M296 88 C 266 80, 246 104, 250 138 C 254 170, 278 184, 294 170 C 304 152, 306 112, 296 88 Z" fill="${c.inner}" opacity=".55"/>
+          </g>
+          <circle cx="356" cy="104" r="9" fill="#fff" stroke="${O}" stroke-width="3.5"/>
+          <circle cx="359" cy="105" r="5" fill="${O}"/><circle cx="360.5" cy="102.5" r="1.8" fill="#fff"/>
+          <g data-part="lid"><path d="M346 104 a 10 10 0 0 1 20 0 z" fill="${c.body}" stroke="${O}" stroke-width="3" stroke-linejoin="round"/></g>
+        </g>
+      </svg>`,
+    };
+  }
+
+  /* ---------- cloud: fluffy cumulus (centre anchor, 520 × 300), `white` / `rain` (grey, heavier). Part `body` breathes,
+     `bristle: <time> | {at, dur, until}` = shows the water inside: blue droplets appear all through the cloud (part `dots`)
+     – e.g. "every cubic metre holds half a gram of water". Variant `measure` (white) = instead gold dashed size arrows
+     (width + height, part `size`) appear with `bristle` – label them "1 km". ---------- */
+  const CLOUD = { white: { fill: '#eef5ff', shade: '#c7d8f2', hi: '#ffffff' }, measure: { fill: '#eef5ff', shade: '#c7d8f2', hi: '#ffffff' }, rain: { fill: '#9aa8c4', shade: '#7686a6', hi: '#c4cee2' } };
+  function cloud(variant) {
+    const c = CLOUD[variant] || CLOUD.white, id = 'cloud' + (++n);
+    const puffs = [[128, 168, 74], [220, 118, 96], [330, 104, 92], [420, 160, 74], [270, 176, 80]];
+    const base = `<rect x="60" y="150" width="400" height="104" rx="52"/>`;
+    const shape = puffs.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('') + base;
+    let dots = '', seed = 7;
+    const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    for (let i = 0; i < 70; i++) dots += `<circle cx="${(70 + rnd() * 380).toFixed(0)}" cy="${(30 + rnd() * 220).toFixed(0)}" r="${(3 + rnd() * 3.5).toFixed(1)}" fill="#3b82f6"/>`;
+    return {
+      w: 520, h: 300, anchor: 'center', pivots: { body: [260, 254] },
+      bristle: variant === 'measure' ? [{ part: 'size', op: [0, 1] }] : [{ part: 'dots', op: [0, 0.9] }],
+      svg: `<svg viewBox="0 0 520 300" width="520" height="300" overflow="visible">
+        <defs><clipPath id="${id}c">${shape}</clipPath></defs>
+        <g data-part="body">
+          <g fill="${O}" stroke="${O}" stroke-width="12">${shape}</g>
+          <g fill="${c.fill}">${shape}</g>
+          <g clip-path="url(#${id}c)">
+            <rect x="40" y="214" width="440" height="60" fill="${c.shade}"/>
+            <circle cx="200" cy="80" r="46" fill="${c.hi}" opacity=".7"/><circle cx="318" cy="64" r="40" fill="${c.hi}" opacity=".6"/>
+            <g data-part="dots" opacity="0">${dots}</g>
+          </g>
+        </g>
+        ${variant !== 'measure' ? '' : `<g data-part="size" opacity="0" stroke="#ffd257" stroke-width="5" stroke-linecap="round" fill="none">
+          <path d="M60 290 H 460" stroke-dasharray="14 10"/><path d="M74 278 L 60 290 L 74 302 M446 278 L 460 290 L 446 302"/>
+          <path d="M494 12 V 254" stroke-dasharray="14 10"/><path d="M482 26 L 494 12 L 506 26 M482 240 L 494 254 L 506 240"/>
+        </g>`}
+      </svg>`,
+    };
+  }
+
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud };
 })();

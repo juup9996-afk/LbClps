@@ -2935,7 +2935,73 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-21-2",
+      "date": "2026-12-21",
+      "slot": 2,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-21T14:27:46+00:00",
+      "topic": {
+        "de": "Eine Schäfchenwolke wiegt so viel wie rund 100 Elefanten",
+        "en": "A fluffy cloud weighs as much as about 100 elephants"
+      },
+      "category": {
+        "de": "Natur",
+        "en": "Nature"
+      },
+      "summary": {
+        "de": "Eine kleine Cumulus-Wolke (≈ 1 km³) enthält nur ≈ 0,5 g Wasser pro m³ – zusammen aber ≈ 500 Tonnen, so viel wie 100 Elefanten. Sie schwebt, weil das Wasser in winzige Tröpfchen verteilt ist, die so langsam sinken, dass aufsteigende Luft sie trägt. Regen entsteht erst, wenn rund eine Million Tröpfchen zu einem Regentropfen verschmelzen.",
+        "en": "A small cumulus cloud (≈ 1 km³) holds only ≈ 0.5 g of water per m³ – but ≈ 500 tonnes in total, as much as 100 elephants. It floats because the water is split into tiny droplets that sink so slowly that rising air carries them. Rain only starts when about a million droplets merge into one raindrop."
+      },
+      "sources": [
+        {
+          "title": "USGS Water Science School – How much does a cloud weigh?",
+          "url": "https://www.usgs.gov/water-science-school/science/how-much-does-a-cloud-weigh"
+        },
+        {
+          "title": "Library of Congress – Everyday Mysteries: How much does a cloud weigh?",
+          "url": "https://www.loc.gov/everyday-mysteries/meteorology-climatology/item/how-much-does-a-cloud-weigh/"
+        },
+        {
+          "title": "Mental Floss – How Much Does a Cloud Weigh? (Peggy LeMone, NCAR: ≈ 100 elephants)",
+          "url": "https://www.mentalfloss.com/article/49786/how-much-does-cloud-weigh"
+        },
+        {
+          "title": "University of Wisconsin–Madison AOS – Concept for the day: Clouds (1 raindrop ≈ 1 million cloud droplets)",
+          "url": "https://www.aos.wisc.edu/~hopkins/online/cod/cod07t.htm"
+        },
+        {
+          "title": "Live Science – Why do clouds float?",
+          "url": "https://livescience.com/planet-earth/why-do-clouds-float"
+        },
+        {
+          "title": "Scientific American – Why do clouds float when they have so much water in them?",
+          "url": "https://www.scientificamerican.com/article/why-do-clouds-float-when/"
+        }
+      ],
+      "coverMs": 2800,
+      "script": "content/2026-12-21-2/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-21-2/en.mp4",
+          "cover": "media/2026-12-21-2/cover-en.jpg",
+          "duration": 64.514,
+          "sizeBytes": 6352985,
+          "title": "A cloud weighs as much as 100 elephants",
+          "caption": "One fluffy cloud holds about 500 tonnes of water – as much as 100 elephants ☁️🐘 What does the sky above you look like right now?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#clouds",
+            "#weather",
+            "#science",
+            "#learnontiktok"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-21T05:54:56+00:00"
+  "updatedAt": "2026-12-21T14:27:46+00:00"
 }

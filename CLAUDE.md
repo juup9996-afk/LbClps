@@ -376,6 +376,11 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   `heightboard` (Messlatte, 160 × 640, `shadow: false`, goldener Kopf-Schieber nach links): passt zu `person` mit `scale` 1.6 bei
   Brett-x + 0.2 links davon (Brett `scale` 1, gleicher Boden); `bristle: {at, dur}` senkt den Schieber genau so weit, wie die Person mit
   `moves: [{at, scale: 0.93, dur}]` (gleiches at/dur) schrumpft – „(exaggerated)“ dazuschreiben – Beispiel `content/2026-12-21-1`.
+  `elephant` (Afrikanischer Elefant von der Seite wie die Kuh, `grey`/`blue`, 430 × 310; läuft mit `from`/`moves`, Ohr wedelt,
+  Rüssel + Stoßzahn) und `cloud` (Schäfchenwolke, Mitte-Anker, 520 × 300, `white`/`rain` (grau); **`bristle: <Zeit>`** = blaue
+  Wassertröpfchen erscheinen in der ganzen Wolke; Variante `measure` = stattdessen goldene Maßpfeile für Breite + Höhe („1 km“ dazuschreiben)).
+  Wolke gegen Elefant auf der `balance`: Wolke `scale` 0.4 sitzt mit der Mitte 0.055 (Bühnenhöhe 760) über der Schalenoberfläche,
+  Elefant `scale` 0.48 steht auf der Schale – Beispiel `content/2026-12-21-2`.
   `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),

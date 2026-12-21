@@ -1,0 +1,484 @@
+{
+ "id": "2026-12-21-2",
+ "date": "2026-12-21",
+ "slot": 2,
+ "version": 1,
+ "revisionOf": null,
+ "topic": {
+  "de": "Eine Schäfchenwolke wiegt so viel wie rund 100 Elefanten",
+  "en": "A fluffy cloud weighs as much as about 100 elephants"
+ },
+ "category": {
+  "de": "Natur",
+  "en": "Nature"
+ },
+ "summary": {
+  "de": "Eine kleine Cumulus-Wolke (≈ 1 km³) enthält nur ≈ 0,5 g Wasser pro m³ – zusammen aber ≈ 500 Tonnen, so viel wie 100 Elefanten. Sie schwebt, weil das Wasser in winzige Tröpfchen verteilt ist, die so langsam sinken, dass aufsteigende Luft sie trägt. Regen entsteht erst, wenn rund eine Million Tröpfchen zu einem Regentropfen verschmelzen.",
+  "en": "A small cumulus cloud (≈ 1 km³) holds only ≈ 0.5 g of water per m³ – but ≈ 500 tonnes in total, as much as 100 elephants. It floats because the water is split into tiny droplets that sink so slowly that rising air carries them. Rain only starts when about a million droplets merge into one raindrop."
+ },
+ "sources": [
+  {
+   "title": "USGS Water Science School – How much does a cloud weigh?",
+   "url": "https://www.usgs.gov/water-science-school/science/how-much-does-a-cloud-weigh"
+  },
+  {
+   "title": "Library of Congress – Everyday Mysteries: How much does a cloud weigh?",
+   "url": "https://www.loc.gov/everyday-mysteries/meteorology-climatology/item/how-much-does-a-cloud-weigh/"
+  },
+  {
+   "title": "Mental Floss – How Much Does a Cloud Weigh? (Peggy LeMone, NCAR: ≈ 100 elephants)",
+   "url": "https://www.mentalfloss.com/article/49786/how-much-does-cloud-weigh"
+  },
+  {
+   "title": "University of Wisconsin–Madison AOS – Concept for the day: Clouds (1 raindrop ≈ 1 million cloud droplets)",
+   "url": "https://www.aos.wisc.edu/~hopkins/online/cod/cod07t.htm"
+  },
+  {
+   "title": "Live Science – Why do clouds float?",
+   "url": "https://livescience.com/planet-earth/why-do-clouds-float"
+  },
+  {
+   "title": "Scientific American – Why do clouds float when they have so much water in them?",
+   "url": "https://www.scientificamerican.com/article/why-do-clouds-float-when/"
+  }
+ ],
+ "coverAt": 2.8,
+ "post": {
+  "en": {
+   "title": "A cloud weighs as much as 100 elephants",
+   "caption": "One fluffy cloud holds about 500 tonnes of water – as much as 100 elephants ☁️🐘 What does the sky above you look like right now?",
+   "hashtags": [
+    "#didyouknow",
+    "#facts",
+    "#clouds",
+    "#weather",
+    "#science",
+    "#learnontiktok"
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "type": "stage",
+   "title": {
+    "en": "This cloud ≈ *100 elephants*"
+   },
+   "land": "earth",
+   "minDuration": 4.2,
+   "actors": [
+    {
+     "actor": "cloud",
+     "variant": "white",
+     "x": 0.5,
+     "y": 0.27,
+     "scale": 1.3,
+     "shadow": false,
+     "motion": "float"
+    },
+    {
+     "actor": "elephant",
+     "variant": "grey",
+     "x": 0.62,
+     "scale": 0.95,
+     "from": "right",
+     "enter": 0.1,
+     "walk": 2.2
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.2,
+     "y": 0.62,
+     "text": {
+      "en": "≈ *100* 🐘"
+     },
+     "at": 2.4
+    }
+   ],
+   "say": {
+    "en": "Did you know a single fluffy cloud weighs about as much as a hundred elephants?"
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "A small *cumulus* cloud"
+   },
+   "groundLine": false,
+   "actors": [
+    {
+     "actor": "cloud",
+     "variant": "measure",
+     "x": 0.47,
+     "y": 0.4,
+     "scale": 1.2,
+     "shadow": false,
+     "motion": "float",
+     "bristle": {
+      "at": 0.5,
+      "dur": 1.0
+     }
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.47,
+     "y": 0.73,
+     "text": {
+      "en": "*1 km* wide"
+     },
+     "at": 1.0
+    },
+    {
+     "x": 0.86,
+     "y": 0.12,
+     "text": {
+      "en": "*1 km* tall"
+     },
+     "at": {
+      "sentence": 0,
+      "plus": 2.4
+     }
+    }
+   ],
+   "say": {
+    "en": "Take a small cumulus cloud, about one kilometer wide, tall and deep."
+   }
+  },
+  {
+   "type": "counter",
+   "value": 0.5,
+   "from": 0,
+   "decimals": 1,
+   "suffix": " g",
+   "label": {
+    "en": "of water in each m³ of cloud"
+   },
+   "visual": "droplet",
+   "sub": {
+    "en": "≈ 10 drops"
+   },
+   "say": {
+    "en": "Each cubic meter of it holds only about half a gram of water."
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "Now add it *all up*"
+   },
+   "groundLine": false,
+   "actors": [
+    {
+     "actor": "cloud",
+     "variant": "white",
+     "x": 0.5,
+     "y": 0.45,
+     "scale": 1.25,
+     "shadow": false,
+     "motion": "float",
+     "bristle": {
+      "at": {
+       "sentence": 0,
+       "plus": 0.3
+      },
+      "dur": 2.0
+     }
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.5,
+     "y": 0.08,
+     "text": {
+      "en": "*1 billion* m³ × 0.5 g"
+     },
+     "at": 0.3
+    },
+    {
+     "x": 0.5,
+     "y": 0.84,
+     "text": {
+      "en": "≈ *500 tonnes* of water 💧"
+     },
+     "at": {
+      "sentence": 1,
+      "plus": 0.2
+     }
+    }
+   ],
+   "say": {
+    "en": "But the whole cloud has a billion cubic meters. Together, that's about five hundred tonnes of water."
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "Cloud vs. *100 elephants*"
+   },
+   "groundLine": false,
+   "minDuration": 3.6,
+   "actors": [
+    {
+     "actor": "balance",
+     "x": 0.5,
+     "scale": 1.12,
+     "shadow": false,
+     "tiltFrom": -10,
+     "tilt": [
+      {
+       "at": 1.1,
+       "deg": 0,
+       "dur": 1.1
+      }
+     ]
+    },
+    {
+     "actor": "cloud",
+     "variant": "white",
+     "x": 0.202,
+     "y": 0.6639,
+     "scale": 0.4,
+     "shadow": false,
+     "moves": [
+      {
+       "at": 1.1,
+       "x": 0.198,
+       "y": 0.5948,
+       "dur": 1.1,
+       "walk": false
+      }
+     ]
+    },
+    {
+     "actor": "elephant",
+     "variant": "grey",
+     "x": 0.798,
+     "y": 0.5805,
+     "scale": 0.48,
+     "shadow": false,
+     "moves": [
+      {
+       "at": 1.1,
+       "x": 0.802,
+       "y": 0.6495,
+       "dur": 1.1,
+       "walk": false
+      }
+     ],
+     "z": 3,
+     "enter": 0.3
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.2,
+     "y": 0.3,
+     "text": {
+      "en": "≈ 500 t"
+     },
+     "at": 1.8
+    },
+    {
+     "x": 0.8,
+     "y": 0.3,
+     "text": {
+      "en": "× *100*"
+     },
+     "at": 1.8
+    }
+   ],
+   "say": {
+    "en": "That's as heavy as a hundred elephants, floating right above your head."
+   }
+  },
+  {
+   "type": "text",
+   "text": {
+    "en": "So why doesn't it *fall*?"
+   },
+   "visual": "emoji:🤔",
+   "say": {
+    "en": "So why doesn't it fall on your head? Here's the trick."
+   }
+  },
+  {
+   "type": "scale",
+   "title": {
+    "en": "Thinner than a *hair*"
+   },
+   "mode": "diameter",
+   "items": [
+    {
+     "label": {
+      "en": "cloud droplet"
+     },
+     "value": 0.02,
+     "visual": "droplet",
+     "sub": {
+      "en": "≈ 0.02 mm"
+     }
+    },
+    {
+     "label": {
+      "en": "human hair"
+     },
+     "value": 0.07,
+     "sub": {
+      "en": "≈ 0.07 mm"
+     }
+    }
+   ],
+   "say": {
+    "en": "The water is split into billions of billions of droplets, each thinner than a hair."
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "Carried by *rising air*"
+   },
+   "land": "earth",
+   "actors": [
+    {
+     "actor": "cloud",
+     "variant": "white",
+     "x": 0.5,
+     "y": 0.28,
+     "scale": 1.15,
+     "shadow": false,
+     "motion": "float",
+     "bristle": 0.2
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.18,
+     "y": 0.6,
+     "text": {
+      "en": "warm air *rises*"
+     },
+     "at": 0.6
+    },
+    {
+     "x": 0.82,
+     "y": 0.6,
+     "text": {
+      "en": "droplets sink *slowly*"
+     },
+     "at": {
+      "sentence": 0,
+      "plus": 0.9
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "particles",
+     "visual": "arrow-up",
+     "x": 0.5,
+     "y": 0.88,
+     "at": 0.3,
+     "every": 0.22,
+     "life": 1.6,
+     "spread": 200,
+     "size": 1.4,
+     "rise": 200
+    },
+    {
+     "type": "particles",
+     "visual": "droplet",
+     "x": 0.5,
+     "y": 0.5,
+     "at": 0.8,
+     "every": 0.35,
+     "life": 2.4,
+     "spread": 200,
+     "size": 0.55,
+     "rise": 30,
+     "fall": true
+    }
+   ],
+   "say": {
+    "en": "They sink so slowly that the warm air rising underneath easily holds them up."
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "When does it *rain*?"
+   },
+   "land": "earth",
+   "actors": [
+    {
+     "actor": "cloud",
+     "variant": "rain",
+     "x": 0.5,
+     "y": 0.46,
+     "scale": 1.15,
+     "shadow": false,
+     "motion": "float",
+     "bristle": 0
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.5,
+     "y": 0.05,
+     "text": {
+      "en": "≈ *1,000,000* droplets = 1 raindrop"
+     },
+     "at": 0.4
+    }
+   ],
+   "fx": [
+    {
+     "type": "particles",
+     "visual": "droplet",
+     "x": 0.5,
+     "y": 0.7,
+     "at": {
+      "sentence": 1,
+      "plus": 0.1
+     },
+     "every": 0.08,
+     "life": 0.8,
+     "spread": 230,
+     "size": 0.7,
+     "rise": 160,
+     "fall": true,
+     "wiggle": 0
+    }
+   ],
+   "say": {
+    "en": "Rain only starts when about a million of these droplets merge into one raindrop. Now it's heavy enough to fall."
+   }
+  },
+  {
+   "type": "text",
+   "text": {
+    "en": "Every cloud: *tonnes of water*, carried by air"
+   },
+   "visual": "cloud",
+   "say": {
+    "en": "So every fluffy cloud is hundreds of tonnes of water, carried by the air."
+   }
+  },
+  {
+   "type": "outro",
+   "title": {
+    "en": "How many 🐘 are *above you*?"
+   },
+   "sub": {
+    "en": "New facts every day"
+   },
+   "cta": {
+    "en": "Follow"
+   },
+   "visual": "cloud",
+   "say": {
+    "en": "Look up today and count the elephants. Follow for new facts every day."
+   }
+  }
+ ]
+}

@@ -4,7 +4,7 @@ Pflegt die Tagesroutine (Schritt 2b) aus `app-state:stats.json`. Nur Videos verg
 
 ## Top / Flop
 
-Stand `stats.at` 2026-12-21T01:57Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
+Stand `stats.at` 2026-12-21T08:43Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
 
 | Video | Thema | Kategorie | Länge | Gepostet (Berlin) | Aufrufe (Alter) | Like-Rate | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -32,12 +32,19 @@ Stand `stats.at` 2026-12-21T01:57Z. Alter in Klammern. 7-Tage-Werte aus `history
 | 2026-12-13-1 | Wombats machen würfelförmigen Kot | Tiere | kurz | 18.12. 16:00 | 92 (82 h) | **0 %** | Bühne (Wombat, Darm), DYK |
 
 Noch nicht vergleichbar (< 48 h): **Eiffelturm wächst/neigt sich** (13.12-2, lang, Bühne Turm, DYK „Did you know that the Eiffel Tower changes size with the weather?“),
-  gepostet 20.12. 15:54 Berlin (Sonntag): **230 Aufrufe / 11 Likes (4,8 %) nach 11 h** – bester Start seit dem 06.12.
+  gepostet 20.12. 15:54 Berlin (Sonntag): **230 Aufrufe / 11 Likes (4,8 %) nach 11 h**, nach 18 h unverändert – bester Start seit dem 06.12.
 Gepostet-Zeit = wann der Besitzer den
 Entwurf im Posteingang fertigstellt (Upload „inbox“), nicht die Upload-Zeit.
 Ausgeschlossen: Oktopus + Venus (05.12.) – privat gepostet, 0–1 Aufrufe.
 
 ## Beobachtungen
+
+- (21.12.2026, abends) `stats.at` 21.12. 08:43Z. Eiffelturm nach 18 h unverändert bei 230 / 11 – wieder: **der erste Tag entscheidet**.
+  Heute 08:02 kam das Nasen-Video in den Posteingang → jetzt **9 Entwürfe** wartend (Neutronenstern, Mistel, Blitz, Oxford, Ananas,
+  Faultier, Starship, Geburtstagsparadox, Nase). Neues Video (Wolke = 100 Elefanten) lang 64,5 s, **DYK-Hook** mit Alltagsding + verblüffender
+  Zahl (Muster Bananen/Schach/Eiffelturm), Bewegung ab 0,1 s (Elefant läuft unter die Wolke), Re-Hook „So why doesn't it fall on your head?“
+  bei 28 s, Frage „How many 🐘 are above you?“. Neue Figuren `cloud` (mit Tröpfchen/Maßpfeilen/Regen) und `elephant`. Plan: neuer Eintrag
+  „gemischtes Kartenspiel = nie dagewesene Reihenfolge“ (Mathe, Alltagsding + Riesenzahl wie das Schach-Video).
 
 - (21.12.2026, morgens) `stats.at` 21.12. 01:57Z. **Endlich Bewegung:** Der Besitzer hat gestern 15:54 den Eiffelturm-Entwurf gepostet →
   **230 Aufrufe / 11 Likes nach 11 h** (alle anderen seit dem 08.12. blieben bei 60–92). Wie Bananen (616) und Schach (585): ein
