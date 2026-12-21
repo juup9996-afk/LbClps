@@ -370,6 +370,12 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   gleicher `scale` echte Flächenverhältnisse; Umrisse aus Natural Earth, neue Länder mit `python3 generator/countrymap.py <geo.json> <lon> <lat>` erzeugen) – für
   Flächenvergleiche. `probe` (Raumsonde mit Schüssel-Antenne, 320 × 220, Mitte-Anker, schaut nach links; mit `motion: "float"`,
   `shadow: false`, `moves` mit `walk: false` vorbeifliegen, Messung = `fx beam`) – Beispiel `content/2026-12-20-2`.
+  `spine` (Wirbelsäule von der Seite, Mitte-Anker, 300 × 600: 6 Wirbel + 5 türkise Bandscheiben mit Wassertropfen;
+  **`bristle: <Zeit> | {at, dur, until}`** = Bandscheiben werden flach (halb so dick, übertrieben), Wasser verblasst, der Stapel sinkt,
+  goldene Strichlinie `ref` zeigt die alte Höhe; `until` = saugen sich wieder voll; schon flach starten mit `{at: -3, dur: 2.2, until: …}`) und
+  `heightboard` (Messlatte, 160 × 640, `shadow: false`, goldener Kopf-Schieber nach links): passt zu `person` mit `scale` 1.6 bei
+  Brett-x + 0.2 links davon (Brett `scale` 1, gleicher Boden); `bristle: {at, dur}` senkt den Schieber genau so weit, wie die Person mit
+  `moves: [{at, scale: 0.93, dur}]` (gleiches at/dur) schrumpft – „(exaggerated)“ dazuschreiben – Beispiel `content/2026-12-21-1`.
   `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),

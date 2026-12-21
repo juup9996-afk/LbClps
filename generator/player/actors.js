@@ -1845,5 +1845,57 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe };
+
+  /* ---------- spine: side view of a stack of 6 vertebrae (bone) with 5 discs (teal cushions with water dots) in between,
+     center anchor, 300 × 600, back (spinous processes) to the right. `bristle: <time> | {at, dur, until}` = the discs get squeezed
+     flat (and bulge a little), water dots fade, the stack sinks – `until` = they soak up water and spring back. Part `ref` = gold
+     dashed line at the original top (shows the lost height). Exaggerated: each disc loses half its thickness. ---------- */
+  function spine() {
+    const V = 62, D = 30, top = 30, loss = D / 2, n = 6, bone = '#f3e6c8', boneD = '#cdb88f';
+    let svg = '', bristle = [], pivots = {};
+    for (let k = 0; k < n; k++) {
+      const y = top + k * (V + D), below = n - 1 - k;
+      svg += `<g data-part="v${k}"><path d="M232 ${y + 14} l 44 ${V / 2 - 14} l -44 ${V / 2 - 6} z" fill="${boneD}" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="52" y="${y}" width="186" height="${V}" rx="16" fill="${bone}" stroke="${O}" stroke-width="5"/>
+        <path d="M70 ${y + 18} h 150 M70 ${y + V - 18} h 150" stroke="${boneD}" stroke-width="4" stroke-linecap="round" opacity=".7"/></g>`;
+      bristle.push({ part: `v${k}`, shift: [[0, 0], [0, below * loss]] });
+      if (k < n - 1) {
+        const dy = y + V, cy = dy + D / 2, dbelow = n - 2 - k;
+        svg += `<g data-part="d${k}"><rect x="48" y="${dy + 1}" width="194" height="${D - 2}" rx="${(D - 2) / 2}" fill="#22c3a6" stroke="${O}" stroke-width="4"/>
+          <ellipse cx="138" cy="${cy}" rx="52" ry="${D / 2 - 6}" fill="#bff5ea"/></g>
+          <g data-part="w${k}">${[96, 122, 148, 174].map((x, i) => `<circle cx="${x + (i % 2) * 4}" cy="${cy + (i % 2 ? 2 : -2)}" r="4.5" fill="#3b82f6"/>`).join('')}</g>`;
+        const sh = [[0, 0], [0, dbelow * loss + loss / 2]];
+        bristle.push({ part: `d${k}`, pivot: [145, cy], shift: sh, scale: [[1, 1], [1.07, 0.5]] });
+        bristle.push({ part: `w${k}`, pivot: [145, cy], shift: sh, scale: [[1, 1], [1.07, 0.5]], op: [1, 0.12] });
+      }
+    }
+    const ref = `<g data-part="ref"><path d="M20 ${top} h 270" stroke="#ffd257" stroke-width="5" stroke-dasharray="14 10" stroke-linecap="round"/></g>`;
+    bristle.push({ part: 'ref', op: [0, 1] });
+    return {
+      w: 300, h: 600, anchor: 'center', pivots, bristle,
+      svg: `<svg viewBox="0 0 300 600" width="300" height="600" overflow="visible">${svg}${ref}</svg>`,
+    };
+  }
+
+  /* ---------- heightboard: wall measuring board (bottom anchor, 160 × 640) with a gold head slider that reaches left over a
+     `person` standing at board-x − 0.2 (person `scale` 1.6, board `scale` 1, same ground). `bristle: <time> | {at, dur, until}` =
+     the slider drops by 36 px – matches the person shrinking with `moves: [{at, scale: 0.93, dur}]` (same at/dur – exaggerated,
+     say so). Part `ref` = gold dashed line at the morning height, appears with the drop. ---------- */
+  function heightboard() {
+    const Y = 117, drop = 36;
+    let ticks = '';
+    for (let i = 0; i <= 25; i++) { const y = 628 - i * 24, L = i % 5 === 0 ? 40 : 20; ticks += `<path d="M120 ${y} h ${-L}" stroke="#cfe6ff" stroke-width="${i % 5 === 0 ? 4 : 3}" stroke-linecap="round" opacity=".85"/>`; }
+    return {
+      w: 160, h: 640, pivots: {},
+      bristle: [{ part: 'slider', shift: [[0, 0], [0, drop]] }, { part: 'ref', op: [0, 1] }],
+      svg: `<svg viewBox="0 0 160 640" width="160" height="640" overflow="visible">
+        <rect x="40" y="20" width="80" height="620" rx="10" fill="#1e4fbf" stroke="${O}" stroke-width="5"/>${ticks}
+        <g data-part="ref"><path d="M-205 ${Y + 14} h 245" stroke="#ffd257" stroke-width="4" stroke-dasharray="12 9" stroke-linecap="round" opacity=".9"/></g>
+        <g data-part="slider"><rect x="-205" y="${Y}" width="265" height="14" rx="7" fill="#ffd257" stroke="${O}" stroke-width="4"/>
+          <rect x="34" y="${Y - 12}" width="92" height="38" rx="9" fill="#ffd257" stroke="${O}" stroke-width="4"/></g>
+      </svg>`,
+    };
+  }
+
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard };
 })();

@@ -4,7 +4,7 @@ Pflegt die Tagesroutine (Schritt 2b) aus `app-state:stats.json`. Nur Videos verg
 
 ## Top / Flop
 
-Stand `stats.at` 2026-12-20T10:27Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
+Stand `stats.at` 2026-12-21T01:57Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
 
 | Video | Thema | Kategorie | Länge | Gepostet (Berlin) | Aufrufe (Alter) | Like-Rate | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -29,13 +29,24 @@ Stand `stats.at` 2026-12-20T10:27Z. Alter in Klammern. 7-Tage-Werte aus `history
 | 2026-12-12-2b-r2 | Perihel: Erde im Winter am nächsten (Rev.) | Weltall | lang | 15.12. 16:50 | 73 (94 h) | 8,2 % | Bühne (Globus), DYK |
 | 2026-12-13-1b-r2 | Gänsehaut (Rev.) | Körper | kurz 26 s | 16.12. 11:56 | 73 (75 h) | 6,8 % | Bühne (Haut, Katze), DYK |
 | 2026-12-13-2b | Handy vs. Apollo-Computer | Technik | lang | 17.12. 15:24 | 79 (69 h) | **0 %** | Bühne (Rakete, Fähre, Seilspeicher), DYK |
+| 2026-12-13-1 | Wombats machen würfelförmigen Kot | Tiere | kurz | 18.12. 16:00 | 92 (82 h) | **0 %** | Bühne (Wombat, Darm), DYK |
 
-Noch nicht vergleichbar (< 48 h): Wombat-Würfel (13.12-1), 18.12. 16:00 Berlin: **92** / 0 Likes nach 45 h (seit 33 h unverändert).
+Noch nicht vergleichbar (< 48 h): **Eiffelturm wächst/neigt sich** (13.12-2, lang, Bühne Turm, DYK „Did you know that the Eiffel Tower changes size with the weather?“),
+  gepostet 20.12. 15:54 Berlin (Sonntag): **230 Aufrufe / 11 Likes (4,8 %) nach 11 h** – bester Start seit dem 06.12.
 Gepostet-Zeit = wann der Besitzer den
 Entwurf im Posteingang fertigstellt (Upload „inbox“), nicht die Upload-Zeit.
 Ausgeschlossen: Oktopus + Venus (05.12.) – privat gepostet, 0–1 Aufrufe.
 
 ## Beobachtungen
+
+- (21.12.2026, morgens) `stats.at` 21.12. 01:57Z. **Endlich Bewegung:** Der Besitzer hat gestern 15:54 den Eiffelturm-Entwurf gepostet →
+  **230 Aufrufe / 11 Likes nach 11 h** (alle anderen seit dem 08.12. blieben bei 60–92). Wie Bananen (616) und Schach (585): ein
+  **weltbekanntes Ding + überraschende Eigenschaft** im Hook. Möglich auch: Sonntagnachmittag bzw. erster Post nach 2 Tagen Pause.
+  Erst 3 Videos mit dem Muster → Tendenz, noch keine Regel. Wombat jetzt vergleichbar: 92 / 0 Likes nach 82 h. Posteingang: das
+  Geburtstagsparadox kam gestern 16:32 dazu, Eiffelturm ist raus → weiter **8 Entwürfe**. Neues Video (Morgens größer) kurz 33 s,
+  **DYK-Hook** mit Alltags-Körper-Überraschung, Bewegung ab 1,9 s (Person schrumpft an der Messlatte), Mitmach-Aufruf „Measure yourself
+  tonight and tomorrow morning“ + Frage „How much do you shrink?“. Neue Figuren `spine`, `heightboard`. Plan: neuer Eintrag
+  Freiheitsstatue (Wahrzeichen + Überraschung wie der Eiffelturm).
 
 - (20.12.2026, abends) `stats.at` 20.12. 10:27Z. Weiter **keine Bewegung** (Wombat 92 / 0, Apollo 79 / 0). Heute 08:01 kam das
   Starship-Video in den Posteingang → jetzt **8 Entwürfe** wartend (Eiffelturm, Neutronenstern, Blitz, Mistel, Oxford, Ananas, Faultier,

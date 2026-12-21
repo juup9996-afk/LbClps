@@ -1,1193 +1,1218 @@
 {
-  "updatedAt": "2026-12-20T14:29:09Z",
-  "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
-  "items": [
-    {
-      "id": "2026-12-05-1",
-      "date": "2026-12-05",
-      "slot": 1,
-      "time": "09:42",
-      "category": {
-        "de": "Tiere",
-        "en": "Animals"
-      },
-      "topic": {
-        "de": "Der Oktopus hat drei Herzen",
-        "en": "The octopus has three hearts"
-      },
-      "facts": "Zwei Kiemenherzen + ein Körperherz, blaues Blut, Herz setzt beim Schwimmen kurz aus",
-      "visualIdea": "Icons (3 Herzen), Tropfen, Schwimmen vs. Krabbeln",
-      "sources": [
-        "https://www.livescience.com/how-many-hearts-does-an-octopus-have"
-      ],
-      "status": "produced"
-    },
-    {
-      "id": "2026-12-05-2",
-      "date": "2026-12-05",
-      "slot": 1,
-      "time": "09:43",
-      "category": {
-        "de": "Weltall",
-        "en": "Space"
-      },
-      "topic": {
-        "de": "Auf der Venus ist ein Tag länger als ein Jahr",
-        "en": "On Venus a day is longer than a year"
-      },
-      "facts": "Drehung 243 Erdtage, Umlauf 225; dreht rückwärts; Sonnentag ~117 Erdtage",
-      "visualIdea": "Balkenvergleich 243 vs 225, Sonnenaufgang im Westen",
-      "sources": [
-        "https://spaceplace.nasa.gov/all-about-venus/"
-      ],
-      "status": "produced"
-    },
-    {
-      "id": "2026-12-06-1",
-      "date": "2026-12-05",
-      "slot": 1,
-      "time": "11:14",
-      "category": {
-        "de": "Geschichte",
-        "en": "History"
-      },
-      "topic": {
-        "de": "Kleopatra lebte näher an der Mondlandung als am Pyramidenbau",
-        "en": "Cleopatra lived closer to the Moon landing than to the pyramids"
-      },
-      "facts": "Cheops-Pyramide ~2560 v. Chr., Kleopatra 69–30 v. Chr., Apollo 11 1969",
-      "visualIdea": "Zeitstrahl mit proportionalen Abständen + Klammern ≈2.500 vs ≈2.000 Jahre",
-      "sources": [
-        "https://www.britannica.com/place/Great-Pyramid-of-Giza",
-        "https://www.worldhistory.org/Great_Pyramid_of_Giza/",
-        "https://www.worldatlas.com/articles/so-cleopatra-lived-closer-in-time-to-the-first-lunar-landing-than-the-great-pyramids.html"
-      ],
-      "status": "produced"
-    },
-    {
-      "id": "2026-12-06-2",
-      "date": "2026-12-05",
-      "slot": 2,
-      "time": "12:14",
-      "category": {
-        "de": "Natur",
-        "en": "Nature"
-      },
-      "topic": {
-        "de": "Bananen sind Beeren – Erdbeeren nicht",
-        "en": "Bananas are berries – strawberries aren't"
-      },
-      "facts": "Botanische Beere: aus einem Fruchtknoten, Samen im Fruchtfleisch; Erdbeere = Sammelnussfrucht",
-      "visualIdea": "Split: Banane ✓ vs Erdbeere ✕, Liste weiterer 'Beeren' (Gurke, Tomate)",
-      "sources": [
-        "https://www.livescience.com/57477-why-are-bananas-considered-berries.html",
-        "https://www.mcgill.ca/oss/node/6843",
-        "https://sciencenotes.org/is-a-strawberry-a-berry-why-the-answer-is-surprisingly-no/"
-      ],
-      "status": "produced"
-    },
-    {
-      "id": "2026-12-07-1",
-      "date": "2026-12-05",
-      "slot": 2,
-      "time": "12:55",
-      "category": {
-        "de": "Technik",
-        "en": "Tech"
-      },
-      "topic": {
-        "de": "Im Motor des BMW M4 Competition steckt ein 3D-Druck-Teil",
-        "en": "The BMW M4 Competition's engine is built with a 3D-printed part"
-      },
-      "facts": "S58-Reihensechszylinder (M3/M4): Zylinderkopf wird um einen 3D-gedruckten Sandkern gegossen, Sand wird herausgeschüttelt → Kühlkanäle in Formen, die klassisch nicht gießbar wären; leichter, bessere Kühlung",
-      "visualIdea": "Motor-Icon, Schnitt durch den Zylinderkopf mit Kühlkanälen, Zähler bis 510 PS, Split klassischer Guss vs. 3D-Druck-Kern",
-      "sources": [
-        "https://www.press.bmwgroup.com/usa/photo/detail/P90335309/production-in-3d-printing-process-of-the-sand-core-for-the-water-jacket-of-the-all-new-high",
-        "https://www.voxelmatters.com/bmw-s58-engine-3d-printed-cylinder/",
-        "https://www.3dnatives.com/de/bmw-erstellt-zylinderkopf-mit-3d-druck-190220191/"
-      ],
-      "status": "produced",
-      "requestAt": "2026-12-05T10:12:52.380Z"
-    },
-    {
-      "id": "2026-12-10-1",
-      "date": "2026-12-05",
-      "slot": 2,
-      "time": "15:05",
-      "category": {
-        "de": "Mathe",
-        "en": "Maths"
-      },
-      "topic": {
-        "de": "Mehr Schachpartien als Atome im Universum",
-        "en": "More chess games than atoms in the universe"
-      },
-      "facts": "Shannon-Zahl ~10^120 vs. ~10^80 Atome",
-      "visualIdea": "Kreis-Größenvergleich / Zehnerpotenzen",
-      "sources": [
-        "https://mathworld.wolfram.com/ShannonNumber.html",
-        "https://norvig.com/atoms.html"
-      ],
-      "status": "produced"
-    },
-    {
-      "id": "2026-12-07-2",
-      "date": "2026-12-06",
-      "slot": 1,
-      "time": "06:51",
-      "category": {
-        "de": "Tiere",
-        "en": "Animals"
-      },
-      "topic": {
-        "de": "Kühe haben beste Freundinnen",
-        "en": "Cows have best friends"
-      },
-      "facts": "Studie Univ. Northampton (K. McLennan): Jungkühe mit ihrer bevorzugten Partnerin zeigten in Isolation niedrigere Herzfrequenz/Stresszeichen als mit einer fremden Kuh – vorsichtig formulieren („studies suggest“)",
-      "visualIdea": "zwei Kuh-Emojis, Herzfrequenz-Kurve ruhig vs. hoch",
-      "sources": [
-        "https://core.ac.uk/download/19509063.pdf",
-        "https://www.talks.cam.ac.uk/talk/index/30976/"
-      ],
-      "status": "produced",
-      "requestAt": "2026-12-05T14:04:07.571Z"
-    },
-    {
-      "id": "2026-12-08-1",
-      "date": "2026-12-06",
-      "slot": 2,
-      "time": "15:27",
-      "category": {
-        "de": "Technik",
-        "en": "Tech"
-      },
-      "topic": {
-        "de": "GTA V ist eines der meistverkauften Spiele aller Zeiten",
-        "en": "GTA V is one of the best-selling games of all time"
-      },
-      "facts": "Verkaufszahlen laut Take-Two (über 200 Mio. Exemplare, aktuelle Zahl prüfen); 1 Mrd. $ Umsatz in 3 Tagen (Guinness-Rekord 2013). Keine Spiel-Screenshots/Logos (Urheberrecht) – Icons/Zähler. Trend-Hashtags: #gta6 #gtavi",
-      "visualIdea": "Zähler hochzählend, Vergleich mit anderen Bestsellern (Balken), Zeitstrahl 2013 → GTA VI",
-      "sources": [],
-      "status": "produced",
-      "trend": "GTA VI"
-    },
-    {
-      "id": "2026-12-06-2b",
-      "date": "2026-12-06",
-      "slot": 2,
-      "category": {
-        "de": "Geschichte",
-        "en": "History"
-      },
-      "topic": {
-        "de": "James Bond ist nach einem echten Vogelkundler benannt",
-        "en": "James Bond was named after a real bird expert"
-      },
-      "facts": "Ian Fleming (begeisterter Vogelbeobachter) nahm 1952 auf Jamaika den Namen vom US-Ornithologen James Bond (Birds of the West Indies, 1936) – „der langweiligste Name, den ich je gehört habe“; 1961 Brief von Mary Bond, Flemings Entschuldigung + Angebot seines Namens für eine „besonders scheußliche Vogelart“; 1964 Treffen in Goldeneye, Widmung „To the real James Bond from the thief of his identity“; Bond-Linie (Karibik-Vögel aus dem Norden); Die Another Day (2002)",
-      "visualIdea": "Neue Vogel-Figur (bird): Vögel fliegen zur Person, Vogelbuch mit Vögeln, Brief fliegt zwischen zwei Personen, Treffen 1964 mit Widmung, gestrichelte Bond-Linie mit leuchtendem Puls",
-      "sources": [
-        "https://www.smithsonianmag.com/arts-culture/who-was-the-real-james-bond-180978746/",
-        "https://en.wikipedia.org/wiki/James_Bond_(ornithologist)",
-        "https://bigthink.com/strange-maps/672-licence-to-map-the-other-james-bond/"
-      ],
-      "requestAt": "2026-12-06T19:35:41.723Z",
-      "trend": "Robert Pattinson als neuer Bond",
-      "status": "produced",
-      "time": "20:44"
-    },
-    {
-      "id": "2026-12-08-2",
-      "date": "2026-12-07",
-      "slot": 1,
-      "time": "06:55",
-      "category": {
-        "de": "Weltall",
-        "en": "Space"
-      },
-      "topic": {
-        "de": "Auf dem Merkur dauert ein Tag zwei Jahre",
-        "en": "On Mercury, one day lasts two years"
-      },
-      "facts": "Sonnentag ~176 Erdtage = 2 Merkurjahre (je ~88 Tage); Sonne kann am Himmel kurz anhalten und rückwärts laufen; ~430 °C bis −180 °C. Anderer Blickwinkel als das Venus-Video",
-      "visualIdea": "Umlaufbahn mit Sonnen-Icon, Zeitstrahl Tag vs. Jahr",
-      "sources": [
-        "https://science.nasa.gov/mercury/facts",
-        "https://esa.int/Our_Activities/Space_Science/BepiColombo/Meet_Mercury",
-        "https://www.britannica.com/place/Mercury-planet/Basic-astronomical-data"
-      ],
-      "status": "produced",
-      "requestAt": "2026-12-05T14:03:42.158Z"
-    },
-    {
-      "id": "2026-12-09-1",
-      "date": "2026-12-07",
-      "slot": 2,
-      "time": "15:29",
-      "category": {
-        "de": "Geschichte",
-        "en": "History"
-      },
-      "topic": {
-        "de": "Die Tribute von Panem haben ein 2.500 Jahre altes Vorbild",
-        "en": "The Hunger Games are based on a 2,500-year-old myth"
-      },
-      "facts": "Suzanne Collins nennt den griechischen Mythos von Theseus (Athen schickt 7 junge Männer + 7 junge Frauen nach Kreta zum Minotaurus) und römische Gladiatorenkämpfe als Vorbild (Interviews, Scholastic). Trend-Hashtag: #hungergames",
-      "visualIdea": "Zeitstrahl Mythos → Rom → Panem, Icon-Raster 7 + 7, Split Mythos vs. Buch",
-      "sources": [
-        "https://slj.com/story/a-killer-story-an-interview-with-suzanne-collins-author-of-the-hunger-games",
-        "https://www.scholastic.com/content/dam/newsroom/press-kit/hunger-games/Suzanne%20Collins%20QA%20no%20contact.pdf",
-        "https://www.britannica.com/topic/Minotaur",
-        "https://www.nationalgeographic.com/history/history-magazine/article/minotaur-in-greek-roman-mythology"
-      ],
-      "status": "produced",
-      "trend": "Hunger Games"
-    },
-    {
-      "id": "2026-12-09-2",
-      "date": "2026-12-08",
-      "slot": 1,
-      "time": "06:53",
-      "category": {
-        "de": "Physik",
-        "en": "Physics"
-      },
-      "topic": {
-        "de": "Wasser kann gleichzeitig kochen und gefrieren",
-        "en": "Water can boil and freeze at the same time"
-      },
-      "facts": "Tripelpunkt: 0,01 °C und ~611 Pa (≈ 0,6 % des Luftdrucks) – Eis, Wasser und Dampf gleichzeitig; im Vakuum-Experiment sichtbar",
-      "visualIdea": "Drei Icons (Schneeflocke, Tropfen, Dampf), Druck-Zähler",
-      "sources": [
-        "https://www.nist.gov/si-redefinition/kelvin-present-realization",
-        "https://nvlpubs.nist.gov/nistpubs/jres/80A/jresv80An3p505_A1b.pdf",
-        "https://physdemo.uoregon.edu/index.php/Cold_Boiling--water_in_a_vacuum",
-        "https://wiki.physics.wisc.edu/facultywiki/Freezing_by_Evaporation"
-      ],
-      "status": "produced",
-      "requestAt": "2026-12-05T14:03:56.403Z"
-    },
-    {
-      "id": "2026-12-10-2",
-      "date": "2026-12-08",
-      "slot": 2,
-      "time": "15:25",
-      "category": {
-        "de": "Tiere",
-        "en": "Animals"
-      },
-      "topic": {
-        "de": "Der „Pterodactylus“ war kein Dinosaurier – und manche Flugsaurier waren so groß wie ein Flugzeug",
-        "en": "Pterodactyls weren't dinosaurs – and some were as big as a small plane"
-      },
-      "facts": "Flugsaurier (Pterosaurier) sind keine Dinosaurier; Pterodactylus selbst nur ~1 m Spannweite; Quetzalcoatlus ~10–11 m Spannweite, stehend so hoch wie eine Giraffe (NHM, Smithsonian prüfen). Das virale Video nicht als echt darstellen. Trend-Hashtag: #pterodactyl",
-      "visualIdea": "Größenvergleich Kreise/Balken: Mensch, Pterodactylus, Quetzalcoatlus, Kleinflugzeug",
-      "sources": [
-        "https://www.nhm.ac.uk/discover/the-truth-about-pterosaurs.html",
-        "https://www.amnh.org/explore/news-blogs/what-is-a-pterosaur",
-        "https://www.britannica.com/story/why-are-pterodactyls-not-dinosaurs",
-        "https://www.livescience.com/24071-pterodactyl-pteranodon-flying-dinosaurs.html"
-      ],
-      "status": "produced",
-      "trend": "Pterodactyl-Video (Ciudad Juárez)"
-    },
-    {
-      "id": "2026-12-11-1",
-      "date": "2026-12-09",
-      "slot": 1,
-      "time": "06:52",
-      "category": {
-        "de": "Weltall",
-        "en": "Space"
-      },
-      "topic": {
-        "de": "Das Sonnenlicht ist über 8 Minuten alt",
-        "en": "Sunlight is over 8 minutes old"
-      },
-      "facts": "Licht braucht ~8 Min. 20 s von der Sonnenoberfläche zur Erde; die Energie aus dem Kern braucht davor Zehntausende Jahre bis zur Oberfläche (Schätzungen schwanken stark)",
-      "visualIdea": "Zeitstrahl Kern → Oberfläche → Erde, Counter 8:20",
-      "sources": [
-        "https://howthingsfly.si.edu/ask-an-explainer/how-long-does-it-take-light-sun-get-earth",
-        "https://scied.ucar.edu/learning-zone/earth-system/energy-from-sun",
-        "https://www.astronomy.com/science/if-the-sun-suddenly-disappeared-it-would-take-about-eight-minutes-for-earth-to-become-dark-due-to-the-speed-of-light-how-long-would-it-take-to-feel-the-absence-of-the-suns-gravity/",
-        "https://ui.adsabs.harvard.edu/abs/1992ApJ...401..759M/abstract"
-      ],
-      "status": "produced",
-      "requestAt": "2026-12-05T14:04:14.008Z"
-    },
-    {
-      "id": "2026-12-09-2b",
-      "date": "2026-12-09",
-      "slot": 2,
-      "category": {
-        "de": "Natur",
-        "en": "Nature"
-      },
-      "topic": {
-        "de": "Ein Teelöffel Erde enthält mehr Lebewesen als es Menschen gibt",
-        "en": "A teaspoon of soil holds more living things than there are people on Earth"
-      },
-      "facts": "Ein Teelöffel (≈ 5 g) gesunder Boden: Milliarden Bakterien, dazu Pilzfäden, Einzeller, Fadenwürmer – mehr Lebewesen als ~8,1 Mrd. Menschen (Zahlen je Boden sehr unterschiedlich, vorsichtig formulieren; FAO „State of knowledge of soil biodiversity“, USDA NRCS prüfen).",
-      "visualIdea": "Teelöffel-Icon, Zoom hinein (Bakterien, Pilzfäden, Fadenwurm), Zähler Lebewesen vs. Weltbevölkerung",
-      "sources": [
-        "https://nhm.ac.uk/discover/life-in-soil.html",
-        "https://forces.si.edu/SOILS/02_04_00.html",
-        "https://www.ucdavis.edu/news/uncovering-hidden-life-soil",
-        "https://pmc.ncbi.nlm.nih.gov/articles/10437432"
-      ],
-      "status": "produced",
-      "requestAt": "2026-12-06T09:41:23.957Z",
-      "time": "15:28"
-    },
-    {
-      "id": "2026-12-09-2c",
-      "date": "2026-12-09",
-      "slot": 2,
-      "category": {
-        "de": "Tiere",
-        "en": "Animals"
-      },
-      "topic": {
-        "de": "Rentiere bekommen im Winter blaue Augen",
-        "en": "Reindeer get blue eyes in winter"
-      },
-      "facts": "Tapetum lucidum (Spiegelschicht hinter der Netzhaut) ist im Sommer goldgelb, im dunklen Arktis-Winter blau (Stokkan/Jeffery 2013); Rentiere sehen UV-Licht (Hogg 2011); Männchen werfen das Geweih im Frühwinter ab, Weibchen behalten es bis zum Frühjahr",
-      "visualIdea": "Bühne: Rentier im Schnee, Augen wechseln von Gold zu Blau; Männchen verliert Geweih, Weibchen behält es",
-      "sources": [
-        "https://www.ucl.ac.uk/news/2022/jul/opinion-how-reindeer-eyes-transform-winter-give-them-twilight-vision",
-        "https://www.nationalgeographic.com/science/article/why-are-reindeer-eyes-golden-in-summer-but-blue-in-winter",
-        "https://www.csmonitor.com/Science/2013/1030/Reindeer-eyes-turn-blue-in-winter-study-finds",
-        "https://phys.org/news/2011-05-reindeer-weird-world-ultraviolet.pdf"
-      ],
-      "status": "produced",
-      "requestAt": "2026-12-09T16:56:09.477Z",
-      "time": "18:03"
-    },
-    {
-      "id": "2026-12-11-2",
-      "date": "2026-12-10",
-      "slot": 1,
-      "time": "06:53",
-      "category": {
-        "de": "Körper",
-        "en": "Body"
-      },
-      "topic": {
-        "de": "Deine Nerven sind schneller als ein Rennwagen",
-        "en": "Your nerves are faster than a race car"
-      },
-      "facts": "Schnellste Nervenfasern bis ~120 m/s ≈ 430 km/h; dumpfer Schmerz (C-Fasern) ~0,5–2 m/s ≈ Gehtempo → Zeh anstoßen: erst Stoß, dann Schmerz",
-      "visualIdea": "Person mit Nervensignal + Rennwagen, Zähler, Balken, Zeh stößt an Stein: schnelles vs. langsames Signal",
-      "sources": [
-        "https://staff.washington.edu/chudler/cv.html",
-        "https://lecerveau.mcgill.ca/flash/capsules/articles_pdf/conduction_velocity.pdf",
-        "https://www.livescience.com/stubbing-your-toe-pain",
-        "https://opentext.uoregon.edu/neurobiology/chapter/pain/"
-      ],
-      "status": "produced"
-    },
-    {
-      "id": "2026-12-10-2b",
-      "date": "2026-12-10",
-      "slot": 2,
-      "category": {
-        "de": "Erde",
-        "en": "Earth"
-      },
-      "topic": {
-        "de": "Der Mount Everest wächst noch – ein paar Millimeter pro Jahr",
-        "en": "Mount Everest is still growing – a few millimetres every year"
-      },
-      "facts": "Indien schiebt ~4 cm/Jahr nach Norden (≈ Fingernägel); Gipfel steigt laut GPS ~2 mm/Jahr; Höhe 8.848,86 m (2020); Gipfelgestein = alter Meeresboden mit Fossilien; Studie 2024: Fluss Arun → 15–50 m extra (umstritten)",
-      "visualIdea": "Neue Figuren: Berg steigt aus dem Horizont, Platten schieben sich zusammen und der Berg wächst; Fisch schwimmt am Gipfel vorbei",
-      "sources": [
-        "https://www.ucl.ac.uk/mathematical-physical-sciences/news/2024/sep/river-pushing-mount-everests-peak",
-        "https://pubs.usgs.gov/gip/dynamic/himalaya.html",
-        "https://eos.org/features/how-to-build-the-worlds-highest-mountain",
-        "https://geolsoc.org.uk/Plate-Tectonics/Chap3-Plate-Margins/Convergent/Continental-Collision",
-        "https://www.nbcnews.com/news/world/everest-worlds-tallest-mountain-growing-even-taller-rcna173395"
-      ],
-      "status": "produced",
-      "requestAt": "2026-12-06T09:41:37.232Z",
-      "time": "15:25"
-    },
-    {
-      "id": "2026-12-11-1b",
-      "date": "2026-12-11",
-      "slot": 1,
-      "category": {
-        "de": "Tiere",
-        "en": "Animals"
-      },
-      "topic": {
-        "de": "Adeliepinguine schenken ihrer Partnerin Steine",
-        "en": "Adélie penguins give their partner stones"
-      },
-      "facts": "Keine Zweige in der Antarktis → Nest aus Kieselsteinen; der erhöhte Haufen lässt Schmelzwasser abfließen, Eier bleiben trocken. Partner tragen Steine zum Nest. Steine sind knapp – Nachbarn klauen, vor allem bei Rand-Nestern; Nester in der Mitte bleiben größer, mehr Bruterfolg.",
-      "visualIdea": "Bühne: Pinguin watschelt mit Stein im Schnabel zur Partnerin (neue Figuren penguin + nest), Schmelzwasser fließt um das Nest, Nachbar klaut einen Stein; Split Rand vs. Mitte",
-      "sources": [
-        "https://www.usgs.gov/publications/maintenance-nest-quality-adelie-penguins-pygoscelis-adeliae-additional-benefit-life",
-        "https://antarcticsun.usap.gov/science/4684",
-        "https://www.antarctica.gov.au/about-antarctica/animals/penguins/adelie-penguin/",
-        "https://www.discoverwildlife.com/animal-facts/birds/why-do-penguins-give-stones-to-each-other"
-      ],
-      "status": "produced",
-      "requestAt": "2026-12-09T16:26:15.921Z",
-      "time": "06:55"
-    },
-    {
-      "id": "2026-12-12-1",
-      "date": "2026-12-11",
-      "slot": 2,
-      "time": "15:29",
-      "category": {
-        "de": "Evolution",
-        "en": "Evolution"
-      },
-      "topic": {
-        "de": "Haie sind älter als Bäume",
-        "en": "Sharks are older than trees"
-      },
-      "facts": "Haiartige Fische ~450 Mio. J. (v. a. Schuppen), erste Bäume (Wattieza, ~8 m) ~385 Mio. J.; Knorpel versteinert selten → Zähne/Schuppen; bis ~30.000 Zähne im Leben; ≥ 4 Massenaussterben überlebt",
-      "visualIdea": "Neue Figuren Hai + Farnbaum, Bühne mit Wasser: Hai zuerst, Baum wächst später; Knorpel verschwindet, Zähne bleiben; Asteroid – Hai schwimmt weiter",
-      "sources": [
-        "https://www.livescience.com/animals/sharks/are-sharks-really-older-than-trees",
-        "https://australian.museum/publications/sharks/ancient-ones/",
-        "https://www.nhm.ac.uk/discover/what-can-shark-teeth-tell-us.html",
-        "https://www.nationalgeographic.com/science/article/news-shark-dinosaur-asteroid-extinction",
-        "https://www.livescience.com/1439-world-tree-reconstructed.html",
-        "https://www.smithsonianmag.com/smart-news/respect-sharks-are-older-than-trees-3818/"
-      ],
-      "status": "produced"
-    },
-    {
-      "id": "2026-12-12-2",
-      "date": "2026-12-12",
-      "slot": 1,
-      "time": "06:55",
-      "category": {
-        "de": "Essen",
-        "en": "Food"
-      },
-      "topic": {
-        "de": "Honig verdirbt (fast) nie",
-        "en": "Honey (almost) never spoils"
-      },
-      "facts": "Bienen fächeln Nektar trocken → ~17 % Wasser; Keime finden kein freies Wasser; sauer (pH ≈ 3,2–4,5); Glukoseoxidase → etwas Wasserstoffperoxid; mit Wasser kann er gären. Die Geschichte vom essbaren 3.000 Jahre alten Grab-Honig ist nicht belegt (nur Rückstände) – darum nicht im Video.",
-      "visualIdea": "Neue Figuren Biene, Honigglas, Wabe: Biene fliegt zum Glas, Bienen fächeln über der Wabe (Tropfen steigen), Keime fliegen zum Glas und schrumpfen; Liste 2 weitere Schutzschilde",
-      "sources": [
-        "https://www.smithsonianmag.com/science-nature/the-science-behind-honeys-eternal-shelf-life-1218690/",
-        "https://www.livescience.com/chemistry/does-honey-ever-go-bad",
-        "https://www.fao.org/4/y5110e/y5110e05.htm",
-        "https://fieldreport.caes.uga.edu/news/how-honey-bees-stay-clean/",
-        "https://pubmed.ncbi.nlm.nih.gov/32688187/",
-        "https://www.sussex.ac.uk/lasi/documents/pamphlet-howbeesmakeshoney-a4-1page-2011.pdf"
-      ],
-      "status": "produced"
-    },
-    {
-      "id": "2026-12-12-2b",
-      "date": "2026-12-12",
-      "slot": 2,
-      "category": {
-        "de": "Weltall",
-        "en": "Space"
-      },
-      "topic": {
-        "de": "Die Erde ist Anfang Januar der Sonne am nächsten – und trotzdem ist bei uns Winter",
-        "en": "Earth is closest to the Sun in early January – yet it's winter here"
-      },
-      "facts": "Perihel 3. Januar (~147,1 Mio. km), Aphel Anfang Juli (~152,1 Mio. km), rund 5 Mio. km Unterschied; Jahreszeiten kommen von der Achsneigung (~23,4°) – im Januar ist der Norden weggeneigt, in Australien Sommer; nahe der Sonne ist die Erde schneller → Nordwinter ≈ 89 Tage (kürzeste Jahreszeit), Sommer ≈ 93,7 Tage",
-      "visualIdea": "Bühne: Erde kreist um die Sonne; neue Figur globe (geneigte Achse, Nachtseite) im Januar und Juli; tiefe Wintersonne mit flachem Lichtstrahl; Kepler-Bahn (schnell nahe der Sonne)",
-      "sources": [
-        "https://spaceplace.nasa.gov/seasons/en/",
-        "https://aa.usno.navy.mil/faq/seasons_orbit",
-        "https://earthsky.org/tonight/earth-comes-closest-to-sun-every-year-in-early-january/",
-        "https://earthsky.org/tonight/years-shortest-season-starts-with-december-solstice/",
-        "https://www.nesdis.noaa.gov/about/k-12-education/understanding-our-planet/why-does-earth-have-seasons"
-      ],
-      "status": "produced",
-      "requestAt": "2026-12-09T16:26:11.732Z",
-      "time": "15:27"
-    },
-    {
-      "id": "2026-12-13-1b",
-      "date": "2026-12-13",
-      "slot": 1,
-      "category": {
-        "de": "Körper",
-        "en": "Body"
-      },
-      "topic": {
-        "de": "Warum wir Gänsehaut bekommen",
-        "en": "Why we get goosebumps"
-      },
-      "facts": "Winziger Muskel an jedem Haar (Arrector pili), gesteuert vom Sympathikus: Kälte, Angst, starke Gefühle (auch Musik) → Muskel zieht sich zusammen, Haar stellt sich auf, Haut wölbt sich. Bei Fell-Tieren: Fell plustert auf – hält warme Luft fest bzw. wirkt größer. Bei uns ein Überbleibsel (laut Harvard-Studie 2020 an Mäusen steuern dieselben Nerven auch das Haarwachstum)",
-      "visualIdea": "Bühne: frierende Person + Katze plustert sich auf; Haut-Querschnitt (neue Figur `skin`): Muskeln ziehen, Haare stellen sich auf, Gänsehaut-Hügel; Katze mit warmer Luft / wirkt größer, Hund läuft weg; Musik-Noten",
-      "sources": [
-        "https://www.nih.gov/news-events/nih-research-matters/what-goosebumps-are",
-        "https://hscrb.harvard.edu/news/the-real-reason-behind-goosebumps",
-        "https://www.health.harvard.edu/blog/wondering-about-goosebumps-of-course-you-are-2020080320688",
-        "https://www.livescience.com/32349-what-causes-goose-bumps.html",
-        "https://pubmed.ncbi.nlm.nih.gov/32679029/"
-      ],
-      "status": "produced",
-      "requestAt": "2026-12-09T16:26:19.326Z",
-      "time": "06:56"
-    },
-    {
-      "id": "2026-12-13-2b",
-      "date": "2026-12-13",
-      "slot": 2,
-      "category": {
-        "de": "Technik",
-        "en": "Tech"
-      },
-      "topic": {
-        "de": "Dein Handy rechnet über 100.000-mal schneller als der Computer der Mondlandung",
-        "en": "Your phone computes over 100,000 times faster than the Moon landing computer"
-      },
-      "facts": "Apollo Guidance Computer: ~2 MHz Takt, ~4 KB RAM / 72 KB Festspeicher, grob 40.000–85.000 Befehle/s; heutige Smartphones: Milliarden Operationen pro Sekunde",
-      "visualIdea": "Bühne: Rakete startet, daneben Handy; Zähler, wie oft das Handy schneller ist",
-      "sources": [
-        "https://theconversation.com/would-your-mobile-phone-be-powerful-enough-to-get-you-to-the-moon-115933",
-        "https://en.wikipedia.org/wiki/Apollo_Guidance_Computer",
-        "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.1201-pa.html",
-        "https://spectrum.ieee.org/software-as-hardware-apollos-rope-memory",
-        "https://www.righto.com/2019/07/software-woven-into-wire-core-rope-and.html",
-        "https://commons.wikimedia.org/wiki/File:Agc_rope.jpg"
-      ],
-      "status": "produced",
-      "requestAt": "2026-12-09T16:55:52.578Z",
-      "time": "15:29"
-    },
-    {
-      "id": "2026-12-13-1",
-      "date": "2026-12-14",
-      "slot": 1,
-      "time": "06:54",
-      "category": {
-        "de": "Tiere",
-        "en": "Animals"
-      },
-      "topic": {
-        "de": "Wombats machen würfelförmigen Kot",
-        "en": "Wombats poop cubes"
-      },
-      "facts": "Form entsteht im letzten Darmabschnitt durch steife/flexible Darmwand-Zonen (Georgia Tech, 2018)",
-      "visualIdea": "Würfel-Icons, Darm als Linie mit steifen/flexiblen Zonen",
-      "sources": [
-        "https://pubs.rsc.org/en/Content/ArticleLanding/2021/SM/D0SM01230K",
-        "https://www.utas.edu.au/news/2021/1/28/1109-scientists-get-to-the-bottom-of-wombat-cubed-poo-mystery/",
-        "https://www.smithsonianmag.com/smart-news/scientists-have-solved-mystery-how-wombats-poop-cubes-180976898/",
-        "https://theconversation.com/why-do-wombats-do-cube-shaped-poo-55975",
-        "https://www.nationalgeographic.com/animals/article/wombat-poop-cube-why-is-it-square-shaped"
-      ],
-      "status": "produced"
-    },
-    {
-      "id": "2026-12-13-2",
-      "date": "2026-12-14",
-      "slot": 2,
-      "time": "15:30",
-      "category": {
-        "de": "Physik",
-        "en": "Physics"
-      },
-      "topic": {
-        "de": "Der Eiffelturm verändert seine Größe",
-        "en": "The Eiffel Tower changes size"
-      },
-      "facts": "Wärmeausdehnung: im Sommer etwas höher (wie viel ist umstritten: offiziell wenige mm, Physiker-Schätzung bis 12–15 cm); die offiziellen ~15 cm = Kurve der Spitze an sonnigen Tagen (neigt sich von der Sonne weg); durch Antennen 312 m (1889) → 330 m",
-      "visualIdea": "Zähler in cm, Thermometer, Turm-Icon",
-      "sources": [
-        "https://www.toureiffel.paris/en/news/history-and-culture/why-does-eiffel-tower-change-size",
-        "https://www.snopes.com/fact-check/eiffel-tower-grows-summer-shrinks-winter/",
-        "https://www.yahoo.com/news/articles/eiffel-tower-gets-taller-every-091906912.html",
-        "https://www.sortiraparis.com/en/what-to-visit-in-paris/history-heritage/articles/331658-anecdote-did-you-know-the-eiffel-tower-changes-size-with-the-weather-heat-season",
-        "https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons.jpg"
-      ],
-      "status": "produced"
-    },
-    {
-      "id": "2026-12-14-1",
-      "date": "2026-12-15",
-      "slot": 1,
-      "time": "06:55",
-      "category": {
-        "de": "Weltall",
-        "en": "Space"
-      },
-      "topic": {
-        "de": "Ein Zuckerwürfel Neutronenstern wiegt so viel wie ein Berg",
-        "en": "A sugar cube of neutron star weighs as much as a mountain"
-      },
-      "facts": "NASA: Zuckerwürfel Neutronenstern-Materie ≈ 1 Billion kg (≈ 1 Mrd. t) – so viel wie ein Berg (andere Schätzungen 100 Mio. t). Kollabierter Kern eines explodierten Riesensterns, mehr Masse als die Sonne in ≈ 20 km Kugel.",
-      "visualIdea": "Balkenwaage: Zuckerwürfel wiegt einen Berg auf; Riesenstern fällt zusammen; winziger Neutronenstern drückt die Sonne hoch",
-      "sources": [
-        "https://science.nasa.gov/universe/neutron-stars-are-weird/",
-        "https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html",
-        "https://www.sciencenews.org/article/neutron-star-stuff-just-neutrons-no-quarks",
-        "https://www.space.com/22180-neutron-stars.html"
-      ],
-      "status": "produced"
-    },
-    {
-      "id": "2026-12-15-2c",
-      "date": "2026-12-15",
-      "slot": 2,
-      "category": {
-        "de": "Natur",
-        "en": "Nature"
-      },
-      "topic": {
-        "de": "Der Mistelzweig ist ein Schmarotzer – er zapft Bäumen das Wasser ab",
-        "en": "Mistletoe is a parasite – it taps trees for their water"
-      },
-      "facts": "Misteln sind Halbschmarotzer: grüne Blätter (eigene Photosynthese), Wasser und Mineralien zapfen sie mit einem Senker aus den Wasserleitungen des Asts; Vögel verbreiten die klebrigen Samen (Viscin); Name evtl. „Mist am Zweig“ (Theorie); Experiment in Australien (Watson & Herring 2012): ohne Misteln nach 3 Jahren ≈ 21 % weniger Vogelarten – das Laub düngt den Waldboden",
-      "visualIdea": "Winterbaum mit Mistelkugeln + Paar darunter, aufgeschnittener Ast mit Senker und Wasserfluss, Vogel frisst Beere, klebriger Samen fällt auf einen Ast und wächst, Misteln verschwinden (Experiment), Laub fällt auf Insekten",
-      "sources": [
-        "https://www.smithsonianmag.com/blogs/national-museum-of-natural-history/2021/12/21/five-things-you-didnt-know-about-mistletoe/",
-        "https://research.fs.usda.gov/treesearch/34006",
-        "https://anbg.gov.au/mistletoe/dispersal-germination.html",
-        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3415901",
-        "https://www.npr.org/2012/12/27/168147882/birds-hang-around-mistletoe-for-more-than-a-kiss",
-        "https://npr.org/2025/12/17/nx-s1-5641015/mistletoe-dung-manure-etymology"
-      ],
-      "status": "produced",
-      "requestAt": "2026-12-09T16:55:58.904Z",
-      "time": "15:28"
-    },
-    {
-      "id": "2026-12-14-2",
-      "date": "2026-12-16",
-      "slot": 1,
-      "time": "06:56",
-      "category": {
-        "de": "Physik",
-        "en": "Physics"
-      },
-      "topic": {
-        "de": "Ein Blitz ist heißer als die Sonnenoberfläche",
-        "en": "Lightning is hotter than the Sun's surface"
-      },
-      "facts": "Blitzkanal ≈ 30.000 °C (NOAA: bis ~50.000 °F) vs. Sonnenoberfläche ≈ 5.500 °C → ≈ 5×; Kanal nur 2–3 cm breit (Met Office); schlagartige Ausdehnung der Luft = Donner (NWS)",
-      "visualIdea": "Neue Figur Gewitterwolke mit Blitz (strike/hold/boom): Hook Blitz neben Sonne, Balkenvergleich, Kanal leuchtet, Druckwellen-Ringe = Donner",
-      "sources": [
-        "https://www.weather.gov/safety/lightning-temperature",
-        "https://scijinks.gov/lightning/",
-        "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/thunder-and-lightning",
-        "https://www.weather.gov/safety/lightning-science-thunder"
-      ],
-      "status": "produced"
-    },
-    {
-      "id": "2026-12-15-1",
-      "date": "2026-12-16",
-      "slot": 2,
-      "time": "15:27",
-      "category": {
-        "de": "Geschichte",
-        "en": "History"
-      },
-      "topic": {
-        "de": "Die Uni Oxford ist älter als das Aztekenreich",
-        "en": "Oxford University is older than the Aztec Empire"
-      },
-      "facts": "Lehre in Oxford spätestens 1096 (Aufschwung ab 1167, Paris-Verbot Heinrichs II.); Tenochtitlan um 1325, Aztekenreich (Dreibund) 1428, Fall 1521 → Oxford da schon 425 Jahre alt",
-      "visualIdea": "College + Tempel, der sich Stufe für Stufe aufbaut; Insel im See mit Adler auf dem Kaktus; Zeitstrahlen 1096→1325 und 1428→1521",
-      "sources": [
-        "https://www.ox.ac.uk/about/organisation/history",
-        "https://education.nationalgeographic.org/resource/tenochtitlan",
-        "https://education.nationalgeographic.org/resource/aztec-civilization",
-        "https://www.livescience.com/aztec-empire-mexico"
-      ],
-      "status": "produced"
-    },
-    {
-      "id": "2026-12-17-1b",
-      "date": "2026-12-17",
-      "slot": 1,
-      "category": {
-        "de": "Essen",
-        "en": "Food"
-      },
-      "topic": {
-        "de": "Eine Ananas-Pflanze braucht rund 2 Jahre – für eine einzige Ananas",
-        "en": "A pineapple plant needs about 2 years – for a single pineapple"
-      },
-      "facts": "18–24 Monate von der Pflanzung bis zur Ernte (UF/IFAS); meist nur eine Frucht pro Pflanze, eine zweite höchstens über einen Seitentrieb; die Frucht ist aus rund 100–200 (UF: 50 bis über 200) Blüten zusammengewachsen – jede Raute = eine Blüte",
-      "visualIdea": "Bühne: Ananas-Pflanze wächst im Zeitraffer (Monats-Labels), Blüte, Person zeigt auf die eine Frucht, Frucht-Nahaufnahme mit Blüten in den Rauten, die „verwachsen“",
-      "sources": [
-        "https://edis.ifas.ufl.edu/publication/MG055",
-        "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruit/pineapple",
-        "https://www.life.illinois.edu/help/digitalflowers/Fruits/48.htm",
-        "https://www.livescience.com/44499-how-do-pineapples-grow.html"
-      ],
-      "status": "produced",
-      "requestAt": "2026-12-09T16:56:04.247Z",
-      "time": "06:54"
-    },
-    {
-      "id": "2026-12-15-2",
-      "date": "2026-12-17",
-      "slot": 2,
-      "time": "15:28",
-      "category": {
-        "de": "Tiere",
-        "en": "Animals"
-      },
-      "topic": {
-        "de": "Mythos: Faultiere halten 40 Minuten die Luft an – ihr echter Atem-Trick",
-        "en": "Myth: sloths hold their breath for 40 minutes – their real breathing trick"
-      },
-      "facts": "40 Min. Luftanhalten ist laut Sloth Conservation Foundation ein Mythos (Laborversuch 1942: ≈ 15 Min.); im Wasser ≈ 3× schneller als an Land; Leber + Magen mit Gewebebändern an den unteren Rippen befestigt (Cliffe et al. 2014) – spart kopfüber bis zu 13 % Atem-Energie",
-      "visualIdea": "Faultier schwimmt unter Wasser (Mythos-Stempel), schwimmt über den Fluss, hängt am Ast; Körper-Schema: Organe sacken auf die Lunge vs. goldene Gewebebänder halten sie",
-      "sources": [
-        "https://slothconservation.org/myths-11-things-you-think-you-know-about-sloths/",
-        "https://slothconservation.org/scientific-resource/experimental-studies-of-the-respiration-of-sloths",
-        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4013704",
-        "https://www.nationalgeographic.com/science/article/to-breathe-upside-down-sloths-tape-organs-to-their-ribs",
-        "https://www.livescience.com/45147-how-sloths-hang-upside-down.html",
-        "https://www.nationalgeographic.com/animals/article/animals-sloths-americas-books",
-        "https://www.worldwildlife.org/resources/facts/why-are-sloths-slow-and-6-other-sloth-facts/"
-      ],
-      "status": "produced"
-    },
-    {
-      "id": "2026-12-15-1b",
-      "date": "2026-12-18",
-      "slot": 1,
-      "category": {
-        "de": "Technik",
-        "en": "Technology"
-      },
-      "topic": {
-        "de": "Starship ist die größte Rakete, die je geflogen ist – und wird von „Stäbchen“ gefangen",
-        "en": "Starship is the biggest rocket ever flown – and it gets caught by \"chopsticks\""
-      },
-      "facts": "Über 120 m hoch (V3 ≈ 124 m) – höher als Freiheitsstatue (93 m bis Fackelspitze, NPS) und Saturn V (111 m, NASA); Booster: 33 Triebwerke, mehr als doppelt so viel Schub wie Saturn V; Booster wird vom Startturm mit zwei Armen gefangen – erstmals 13.10.2024 (NPR, Scientific American)",
-      "visualIdea": "Hook: Booster schwebt mit Flamme zwischen offenen Fang-Armen (Neugier-Lücke), Balkenvergleich Freiheitsstatue/Saturn V/Starship, Start nebeneinander, am Ende schnappen die Arme zu – neue Figuren starship + launchtower",
-      "sources": [
-        "https://www.pbs.org/newshour/science/spacex-launches-its-biggest-starship-mega-rocket-yet-on-test-flight",
-        "https://www.npr.org/2024/10/13/nx-s1-5151788/spacex-starship-booster-caught-first-launch",
-        "https://www.scientificamerican.com/article/spacex-catches-a-falling-starship-a-first-in-spaceflight-history/",
-        "https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-saturn-v-grades-5-8/",
-        "https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm"
-      ],
-      "status": "produced",
-      "time": "06:55"
-    },
-    {
-      "id": "2026-12-15-2b",
-      "category": {
-        "de": "Mathe",
-        "en": "Math"
-      },
-      "topic": {
-        "de": "Bei 23 Leuten haben wahrscheinlich zwei am selben Tag Geburtstag",
-        "en": "In a group of 23 people, two probably share a birthday"
-      },
-      "facts": "Geburtstagsparadoxon: ab 23 Personen 50,7 % (365 gleich wahrscheinliche Tage), weil man Paare zählt (253 Paare); 57 Personen → 99 %, 70 → 99,9 %. Twist: für jemanden mit *deinem* Geburtstag braucht es ≈ 253 Leute (nur 22 Paare enthalten dich). Praxistest WM 2014: 16 von 32 Kadern (je 23 Spieler) mit Geburtstags-Paar",
-      "visualIdea": "Neue Figur „pairs“: 23 Personen erscheinen im Kreis, zwei leuchten golden (gleicher Geburtstag); alle 253 Paar-Linien wachsen; Variante „du“ mit nur 22 goldenen Linien; Zähler 253, Balken 23/57/70 Personen, 32 Trikots (16 hervorgehoben)",
-      "sources": [
-        "https://www.scientificamerican.com/article/bring-science-home-probability-birthday-paradox/",
-        "https://math.hmc.edu/funfacts/?p=206",
-        "https://www.livescience.com/what-is-birthday-paradox",
-        "https://www.bbc.com/news/magazine-27835311",
-        "https://zoo.cs.yale.edu/classes/cs467/2008f/attach/ln054.html"
-      ],
-      "status": "produced",
-      "date": "2026-12-18",
-      "slot": 2,
-      "time": "15:24"
-    },
-    {
-      "id": "2026-12-16-1",
-      "date": "2026-12-19",
-      "slot": 1,
-      "time": "06:54",
-      "category": {
-        "de": "Psychologie",
-        "en": "Psychology"
-      },
-      "topic": {
-        "de": "Dein Gehirn blendet deine eigene Nase aus",
-        "en": "Your brain hides your own nose from you"
-      },
-      "facts": "Die Nase ist ständig im Blickfeld beider Augen, aber sie bewegt sich nie und das Gehirn weiß, dass sie da ist – darum filtert es sie aus der Wahrnehmung (Michael Webster, Uni Nevada, Reno, in Live Science). Ein Auge zu → sie wird sichtbar. Genauso übermalt das Gehirn den blinden Fleck jedes Auges (Austritt des Sehnervs, keine Lichtsinneszellen – AAO).",
-      "visualIdea": "Neue Figur „eyeview“: Blick durch die eigenen Augen (Landschaft im Augen-Fenster), Nase verblasst mit gestricheltem Auswahlrahmen, Vogel fliegt durchs Bild (bewegt = bemerkt), ein Auge zwinkert → Nase taucht auf, blinder Fleck erscheint und wird übermalt",
-      "sources": [
-        "https://www.livescience.com/health/why-dont-you-usually-see-your-nose",
-        "https://www.scientificamerican.com/article/your-hidden-censor-what-your-mind-will-not-let-you-see/",
-        "https://www.iflscience.com/why-dont-we-see-our-own-noses-all-the-time-83313",
-        "https://www.aao.org/eye-health/anatomy/blind-spot",
-        "https://www.scientificamerican.com/article/mind-the-gap/"
-      ],
-      "status": "produced"
-    },
-    {
-      "id": "2026-12-16-2",
-      "date": "2026-12-19",
-      "slot": 2,
-      "category": {
-        "de": "Tiere",
-        "en": "Animals"
-      },
-      "topic": {
-        "de": "Flamingos sind nur wegen ihres Futters rosa",
-        "en": "Flamingos are only pink because of their food"
-      },
-      "facts": "Rosa aus Carotinoiden in Salinenkrebschen und Algen (wie in Karotten), Leber macht daraus rosa Farbstoff; Küken schlüpfen grau-weiß, 2–3 Jahre bis zum vollen Rosa; fressen kopfüber; im Zoo ohne Farbstoff blass → wird ins Futter gemischt; Twist: beide Eltern bilden rote Kropfmilch und werden dabei fast weiß; Balzzeit: „Make-up“ aus der Bürzeldrüse",
-      "visualIdea": "Neue Figuren flamingo + shrimp: grauer Flamingo frisst kopfüber und färbt sich rosa; Küken grau; Zoo-Flamingo verblasst, Napf → wieder rosa; Eltern füttern rote Kropfmilch und verblassen; Flamingo reibt Öl von der Schwanzdrüse auf die Federn",
-      "sources": [
-        "https://nationalzoo.si.edu/animals/news/why-are-flamingos-pink-and-other-flamingo-facts",
-        "https://www.livescience.com/32968-why-are-flamingos-pink.html",
-        "https://blogs.sandiegozoo.org/zoonooz/growing-up-flamingo/",
-        "https://seaworld.org/animals/all-about/flamingos/care-of-young/",
-        "https://www.smithsonianmag.com/science-nature/pink-flamingoes-attract-mates-with-make-up-37749985/",
-        "https://www.nationalgeographic.com/animals/article/101110-flamingos-makeup-mating-science-animals"
-      ],
-      "status": "produced",
-      "time": "15:29"
-    },
-    {
-      "id": "2026-12-17-1",
-      "date": "2026-12-20",
-      "slot": 1,
-      "category": {
-        "de": "Essen",
-        "en": "Food"
-      },
-      "topic": {
-        "de": "Warum Zwiebeln uns zum Weinen bringen",
-        "en": "Why onions make us cry"
-      },
-      "facts": "Schneiden zerstört Zellen: Schwefelstoff + Enzym Alliinase mischen sich; die Lachrymatory-Factor-Synthase (2002 entdeckt) bildet das Reizgas syn-Propanthial-S-oxid → Nerven der Hornhaut → Tränen. Vermutlich Fraßschutz. Cornell (PNAS 2025): Beim Schneiden spritzt ein Tröpfchennebel mit ≈ 5–40 m/s – scharfes Messer + langsam schneiden = weniger Nebel.",
-      "visualIdea": "Bühne: Messer hackt halbe Zwiebel, Tröpfchen sprühen (neue Figur onion); Reizgas steigt ins Auge, Nerv → Tränendrüse → Tränen (neue Figur eye); Wombat schnuppert und dreht ab; stumpf+schnell vs. scharf+langsam",
-      "sources": [
-        "https://www.loc.gov/everyday-mysteries/food-and-nutrition/item/why-does-chopping-an-onion-make-you-cry/",
-        "https://edu.rsc.org/magnificent-molecules/propanethial-s-oxide/3010038.article",
-        "https://news.cornell.edu/stories/2025/10/mist-opportunity-reveals-how-onions-make-cooks-cry",
-        "https://physicsworld.com/a/the-physics-behind-why-cutting-onions-makes-us-cry/"
-      ],
-      "status": "produced",
-      "time": "06:55"
-    },
-    {
-      "id": "2026-12-20-2",
-      "category": {
-        "de": "Erde/Geografie",
-        "en": "Earth/Geography"
-      },
-      "topic": {
-        "de": "Mythos: Russland ist größer als Pluto – seit 2015 stimmt's nicht mehr",
-        "en": "Myth: Russia is bigger than Pluto – not since 2015"
-      },
-      "facts": "Russland ≈ 17,1 Mio. km² (CIA Factbook). Alte Schätzung Pluto ≈ 2.300 km → ≈ 16,6 Mio. km²; New Horizons 2015: 2.377 km (NASA) → ≈ 17,7 Mio. km² – Pluto ist größer, Überschuss ≈ Texas. Twist: Plutos geschätzte Masse schrumpfte von ≈ 1 Erdmasse (1930) bis 0,2 % (Charon, 1978); Dessler & Russell witzelten 1980: 1984 verschwunden.",
-      "visualIdea": "Bühnen: Pluto (Herz) neben Russland-Umriss; Pluto-Oberfläche als flächentreue Karte ausgerollt; Sonde New Horizons fliegt vorbei; Russland + Texas = Pluto; Pluto schrumpft neben der Erde, Mond Charon kreist.",
-      "sources": [
-        "https://science.nasa.gov/dwarf-planets/pluto/facts",
-        "https://www.nasa.gov/solar-system/how-big-is-pluto-new-horizons-settles-decades-long-debate/",
-        "https://www.cia.gov/the-world-factbook/countries/russia/summaries",
-        "https://ui.adsabs.harvard.edu/abs/1980Icar...44...12D/abstract",
-        "https://www.nasa.gov/history/45-years-ago-astronomers-discover-plutos-moon-charon",
-        "https://arxiv.org/abs/1504.00630"
-      ],
-      "status": "produced",
-      "date": "2026-12-20",
-      "slot": 2,
-      "time": "15:28"
-    },
-    {
-      "id": "2026-12-21-1",
-      "category": {
-        "de": "Körper",
-        "en": "Body"
-      },
-      "topic": {
-        "de": "Morgens bist du rund 1 cm größer als abends",
-        "en": "You're about 1 cm taller in the morning than at night"
-      },
-      "facts": "Bandscheiben werden tagsüber durch das Körpergewicht zusammengedrückt und saugen sich nachts wieder voll – Unterschied ≈ 1 cm (bis ~1,5–2 cm); Astronauten werden im All bis zu ≈ 3 % größer (vor dem Video mit 2 Quellen prüfen)",
-      "visualIdea": "Bühne: Person steht morgens an der Messlatte, wird über den Tag ‚gestaucht' (Bandscheiben als Kissen), nachts wieder größer; Re-Hook: Astronaut im All",
-      "sources": [],
-      "status": "planned",
-      "date": "2026-12-21",
-      "slot": 1,
-      "time": "07:00"
-    },
-    {
-      "id": "2026-12-21-2",
-      "category": {
-        "de": "Natur",
-        "en": "Nature"
-      },
-      "topic": {
-        "de": "Eine Schäfchenwolke wiegt so viel wie rund 100 Elefanten",
-        "en": "A fluffy cloud weighs as much as about 100 elephants"
-      },
-      "facts": "Eine typische Cumulus-Wolke (~1 km³) enthält ≈ 0,5 g Wasser pro m³ → ≈ 500 t ≈ 100 Elefanten; sie schwebt, weil die Tröpfchen winzig sind und die Luft darunter noch schwerer ist (vor dem Video mit USGS/NCAR + 2. Quelle prüfen)",
-      "visualIdea": "Bühne: Wolke über einer Wiese, Elefanten-Icons stapeln sich auf einer Waage gegenüber; Tröpfchen-Zoom: winzig + verteilt",
-      "sources": [],
-      "status": "planned",
-      "date": "2026-12-21",
-      "slot": 2,
-      "time": "15:30"
-    },
-    {
-      "id": "2026-12-22-1",
-      "date": "2026-12-22",
-      "slot": 1,
-      "category": {
-        "de": "Essen",
-        "en": "Food"
-      },
-      "topic": {
-        "de": "Erdnüsse sind gar keine Nüsse – sondern Hülsenfrüchte",
-        "en": "Peanuts aren't nuts – they're legumes"
-      },
-      "facts": "Erdnuss = Hülsenfrucht (Fabaceae) wie Erbsen/Bohnen; Blüte senkt sich nach der Befruchtung in die Erde, Hülse reift unterirdisch (bei Produktion mit 2 Quellen prüfen)",
-      "visualIdea": "Bühne: Erdnusspflanze, Blütenstiel bohrt sich in den Boden, Hülse wächst unter der Erde; Vergleich Erbse/Bohne",
-      "sources": [],
-      "status": "planned",
-      "time": "07:00"
-    },
-    {
-      "id": "2026-12-22-2",
-      "date": "2026-12-22",
-      "slot": 2,
-      "category": {
-        "de": "Physik",
-        "en": "Physics"
-      },
-      "topic": {
-        "de": "Schnee ist eigentlich gar nicht weiß – sondern durchsichtig",
-        "en": "Snow isn't actually white – it's clear"
-      },
-      "facts": "Eiskristalle sind durchsichtig; die vielen Kristallflächen streuen alles Licht kreuz und quer zurück → wirkt weiß (bei der Produktion mit 2 Quellen prüfen)",
-      "visualIdea": "Schneeflocke unter der Lupe: klares Eis, Lichtstrahlen prallen an vielen Flächen ab; Alltagsding + Überraschung",
-      "sources": [],
-      "status": "planned",
-      "time": "15:30"
-    },
-    {
-      "id": "2026-12-23-1",
-      "date": "2026-12-23",
-      "slot": 1,
-      "category": {
-        "de": "Tiere",
-        "en": "Animals"
-      },
-      "topic": {
-        "de": "Seeotter halten sich beim Schlafen an den Pfoten, damit sie nicht wegtreiben",
-        "en": "Sea otters hold hands while sleeping so they don't drift apart"
-      },
-      "facts": "Seeotter schlafen auf dem Rücken im Wasser; Gruppen („Rafts“) halten sich teils an den Pfoten oder wickeln sich in Seetang, um nicht abzutreiben (bei Produktion mit 2 Quellen prüfen – wie häufig das Pfotenhalten wirklich ist)",
-      "visualIdea": "Bühne mit Wasser: zwei Otter treiben auf dem Rücken, Pfoten greifen ineinander, Strömungspfeile; Seetang-Variante",
-      "sources": [],
-      "status": "planned",
-      "time": "07:00"
-    },
-    {
-      "id": "2026-12-23-2",
-      "date": "2026-12-23",
-      "slot": 2,
-      "category": {
-        "de": "Weltall",
-        "en": "Space"
-      },
-      "topic": {
-        "de": "Der Mond entfernt sich jedes Jahr rund 3,8 cm von der Erde",
-        "en": "The Moon drifts about 3.8 cm farther from Earth every year"
-      },
-      "facts": "Messung per Laser auf die Apollo-Spiegel (Lunar Laser Ranging) seit 1969: ≈ 3,8 cm/Jahr (etwa so schnell, wie Fingernägel wachsen); Ursache: Gezeitenreibung – die Erde bremst, der Mond gewinnt Bahnenergie; Tage werden dadurch minimal länger (bei Produktion mit 2 Quellen prüfen)",
-      "visualIdea": "Bühne: Erde + Mond (planet earth/moon), Laserstrahl (beam) zur Mondoberfläche und zurück, Mond rückt sichtbar ab (übertrieben, Label); Re-Hook: Fingernagel-Vergleich; Zeitstrahl Tag früher kürzer",
-      "sources": [],
-      "status": "planned",
-      "time": "15:30"
-    },
-    {
-      "id": "2026-12-24-1",
-      "date": "2026-12-24",
-      "slot": 1,
-      "category": {
-        "de": "Geschichte",
-        "en": "History"
-      },
-      "topic": {
-        "de": "Die erste elektrische Lichterkette am Christbaum leuchtete 1882",
-        "en": "The first electric Christmas tree lights glowed in 1882"
-      },
-      "facts": "Edward H. Johnson (Edisons Firma), New York 1882: 80 handverdrahtete rote, weiße und blaue Glühbirnen; vorher echte Kerzen am Baum (beim Produzieren prüfen)",
-      "visualIdea": "Baum mit flackernden Kerzen → Lichterkette schaltet sich ein, Glühbirnen leuchten nacheinander",
-      "sources": [],
-      "status": "planned",
-      "time": "07:00"
-    },
-    {
-      "id": "2026-12-24-2",
-      "date": "2026-12-24",
-      "slot": 2,
-      "category": {
-        "de": "Natur",
-        "en": "Nature"
-      },
-      "topic": {
-        "de": "Ein 2 Meter hoher Weihnachtsbaum ist meist rund 8–10 Jahre alt",
-        "en": "A 2-metre Christmas tree is usually around 8–10 years old"
-      },
-      "facts": "Nordmanntanne/Fichte wachsen anfangs sehr langsam; bis zur typischen Verkaufsgröße (≈ 2 m) vergehen meist 8–12 Jahre – bei der Produktion mit Forst-/Uni-Quellen prüfen",
-      "visualIdea": "Bühne: kleiner Setzling wächst im Zeitraffer zum Weihnachtsbaum, Jahreszahlen-Labels, am Ende Lichterkette",
-      "sources": [],
-      "status": "planned",
-      "time": "15:30"
-    },
-    {
-      "id": "2026-12-25-1",
-      "date": "2026-12-25",
-      "slot": 1,
-      "category": {
-        "de": "Tiere",
-        "en": "Animals"
-      },
-      "topic": {
-        "de": "Auf der Erde leben rund 20 Billiarden Ameisen – etwa 2,5 Millionen pro Mensch",
-        "en": "About 20 quadrillion ants live on Earth – roughly 2.5 million per person"
-      },
-      "facts": "Schultheiss et al. 2022 (PNAS): ≈ 20 × 10^15 Ameisen, Biomasse ≈ 12 Mt Kohlenstoff ≈ 20 % der Menschen-Biomasse (bei Produktion prüfen)",
-      "visualIdea": "Ameisen-Zähler läuft hoch, ein Mensch neben einem riesigen Ameisenhaufen; Waage Ameisen ↔ Menschen",
-      "sources": [],
-      "status": "planned",
-      "time": "07:00"
-    },
-    {
-      "id": "2026-12-25-2",
-      "date": "2026-12-25",
-      "slot": 2,
-      "category": {
-        "de": "Körper",
-        "en": "Body"
-      },
-      "topic": {
-        "de": "Menschen leuchten ganz schwach im Dunkeln – nur zu schwach fürs Auge",
-        "en": "Humans glow faintly in the dark – just too weakly for our eyes"
-      },
-      "facts": "Ultraschwache Biolumineszenz: Japanische Studie (Kobayashi et al. 2009, PLoS ONE) filmte mit hochempfindlicher Kamera – Leuchten ≈ 1000× schwächer, als das Auge sieht, am stärksten mittags/nachmittags, im Gesicht am hellsten; Ursache: Stoffwechsel/freie Radikale (bei Produktion mit 2 Quellen prüfen)",
-      "visualIdea": "Bühne: Person im Dunkeln, Gesicht leuchtet sehr schwach (Kamera-Sicht vs. Auge), Tageskurve des Leuchtens",
-      "sources": [],
-      "status": "planned",
-      "time": "15:30"
-    },
-    {
-      "id": "2026-12-26-2",
-      "date": "2026-12-26",
-      "slot": 1,
-      "category": {
-        "de": "Erde/Geografie",
-        "en": "Earth/Geography"
-      },
-      "topic": {
-        "de": "Der Gipfel, der dem Weltall am nächsten ist, ist nicht der Everest – sondern der Chimborazo",
-        "en": "The peak closest to space isn't Everest – it's Chimborazo"
-      },
-      "facts": "Die Erde ist am Äquator ausgebeult (Äquatorradius ≈ 21 km größer als Polradius). Chimborazo (Ecuador, 6263 m ü. M., fast am Äquator) ist vom Erdmittelpunkt ≈ 6384 km entfernt – rund 2 km weiter als der Everest (8849 m ü. M.). Höchster Berg über dem Meeresspiegel bleibt der Everest (bei Produktion mit 2 Quellen prüfen, z. B. NOAA, Smithsonian)",
-      "visualIdea": "Bühne: Erde als leicht gequetschte Kugel (übertrieben), Everest und Chimborazo als Figuren `mountain`, Linien vom Erdmittelpunkt zu beiden Gipfeln – die Chimborazo-Linie ist länger; Kletterer winkt oben",
-      "sources": [],
-      "status": "planned",
-      "time": "07:00"
-    },
-    {
-      "id": "2026-12-26-2b",
-      "date": "2026-12-26",
-      "slot": 2,
-      "category": {
-        "de": "Physik",
-        "en": "Physics"
-      },
-      "topic": {
-        "de": "Eigentlich müsste der Himmel violett sein – unsere Augen sehen ihn blau",
-        "en": "The sky should really look violet – our eyes see it blue"
-      },
-      "facts": "Luft streut kurzwelliges Licht am stärksten (Rayleigh-Streuung) – Violett noch stärker als Blau. Aber die Sonne strahlt weniger Violett ab, ein Teil wird hoch oben geschluckt, und unsere Augen sind für Blau viel empfindlicher → wir sehen Blau",
-      "visualIdea": "Bühne: Sonnenstrahl trifft Luftteilchen, blaue/violette Lichtpunkte fliegen in alle Richtungen, Auge mit Farb-Empfindlichkeitskurve",
-      "sources": [],
-      "status": "planned",
-      "time": "15:30"
-    },
-    {
-      "id": "2026-12-27-1",
-      "date": "2026-12-27",
-      "slot": 1,
-      "category": {
-        "de": "Tiere",
-        "en": "Animals"
-      },
-      "topic": {
-        "de": "Honigbienen zeigen sich mit einem Tanz den Weg zum Futter",
-        "en": "Honeybees dance to show each other the way to food"
-      },
-      "facts": "Schwänzeltanz: Winkel zur Senkrechten = Winkel zur Sonne, Dauer des Schwänzellaufs = Entfernung; Karl von Frisch, Nobelpreis 1973",
-      "visualIdea": "Bühne: Biene tanzt eine Acht auf der Wabe, Pfeil dreht sich zur Sonne, zweite Biene fliegt los zur Blume",
-      "sources": [],
-      "status": "planned",
-      "time": "07:00"
-    },
-    {
-      "id": "2026-12-27-2",
-      "date": "2026-12-27",
-      "slot": 2,
-      "category": {
-        "de": "Psychologie",
-        "en": "Psychology"
-      },
-      "topic": {
-        "de": "Rund 9 von 10 Menschen haben mindestens einmal pro Woche einen Ohrwurm",
-        "en": "About 9 in 10 people get an earworm at least once a week"
-      },
-      "facts": "Ohrwürmer (unwillkürlich wiederkehrende Musik): Umfragen (u. a. Liikkanen, Univ. Helsinki) – rund 90 % erleben sie mindestens wöchentlich; meist ein kurzer Ausschnitt (Refrain), oft einfache, schnelle Melodien mit überraschenden Intervallen (Jakubowski et al. 2016). Tipps: Lied zu Ende hören, Kaugummi kauen (Reading-Studie 2015), Kopf mit Rätsel beschäftigen.",
-      "visualIdea": "Bühne: Person mit Noten, die im Kopf im Kreis laufen (Schleife); Kaugummi-Trick stoppt die Schleife",
-      "sources": [],
-      "status": "planned",
-      "time": "15:30"
-    }
-  ],
-  "ideas": [
-    {
-      "de": "Der Wüstenplanet aus „Dune“ wurde von echten Wanderdünen in Oregon inspiriert",
-      "en": "Dune's desert planet was inspired by real moving dunes in Oregon",
-      "why": {
-        "de": "„Dune: Part Three“ startet am 18.12. im Kino – das Thema ist gerade überall.",
-        "en": "“Dune: Part Three” hits cinemas on Dec 18 – the topic is everywhere right now."
-      },
-      "src": "world",
-      "at": "2026-12-09T16:28:02.000Z"
-    },
-    {
-      "de": "Die Geminiden-Sternschnuppen stammen von einem Asteroiden – nicht von einem Kometen",
-      "en": "The Geminid shooting stars come from an asteroid – not a comet",
-      "why": {
-        "de": "Höhepunkt in der Nacht vom 13. auf den 14.12. – der stärkste Sternschnuppenstrom des Jahres.",
-        "en": "Peak on the night of Dec 13–14 – the strongest meteor shower of the year."
-      },
-      "src": "season",
-      "at": "2026-12-09T16:28:02.000Z"
-    },
-    {
-      "de": "Der früheste Sonnenuntergang ist nicht am kürzesten Tag des Jahres",
-      "en": "The earliest sunset is not on the shortest day of the year",
-      "why": {
-        "de": "Bei uns geht die Sonne Mitte Dezember am frühesten unter – die Wintersonnenwende ist erst am 21.12.",
-        "en": "Here the Sun sets earliest in mid-December – the winter solstice is only on Dec 21."
-      },
-      "src": "season",
-      "at": "2026-12-09T16:28:02.000Z"
-    },
-    "Wie viele Bakterien in deinem Körper leben",
-    "Die kürzeste Kriegsdauer der Geschichte (Anglo-Sansibar-Krieg, ~38 Min.)",
-    "Die Tage werden länger: Zur Zeit der Dinosaurier hatte ein Tag nur rund 23 Stunden",
-    "Koalas haben Fingerabdrücke, die unseren zum Verwechseln ähnlich sind",
-    "Bei Seepferdchen werden die Männchen schwanger und bringen die Jungen zur Welt"
-  ],
-  "trendsAt": "2026-12-06T09:42:52.050Z",
-  "ideasDoneAt": "2026-12-09T16:37:38.362Z"
+ "updatedAt": "2026-12-21T05:55:10Z",
+ "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
+ "items": [
+  {
+   "id": "2026-12-05-1",
+   "date": "2026-12-05",
+   "slot": 1,
+   "time": "09:42",
+   "category": {
+    "de": "Tiere",
+    "en": "Animals"
+   },
+   "topic": {
+    "de": "Der Oktopus hat drei Herzen",
+    "en": "The octopus has three hearts"
+   },
+   "facts": "Zwei Kiemenherzen + ein Körperherz, blaues Blut, Herz setzt beim Schwimmen kurz aus",
+   "visualIdea": "Icons (3 Herzen), Tropfen, Schwimmen vs. Krabbeln",
+   "sources": [
+    "https://www.livescience.com/how-many-hearts-does-an-octopus-have"
+   ],
+   "status": "produced"
+  },
+  {
+   "id": "2026-12-05-2",
+   "date": "2026-12-05",
+   "slot": 1,
+   "time": "09:43",
+   "category": {
+    "de": "Weltall",
+    "en": "Space"
+   },
+   "topic": {
+    "de": "Auf der Venus ist ein Tag länger als ein Jahr",
+    "en": "On Venus a day is longer than a year"
+   },
+   "facts": "Drehung 243 Erdtage, Umlauf 225; dreht rückwärts; Sonnentag ~117 Erdtage",
+   "visualIdea": "Balkenvergleich 243 vs 225, Sonnenaufgang im Westen",
+   "sources": [
+    "https://spaceplace.nasa.gov/all-about-venus/"
+   ],
+   "status": "produced"
+  },
+  {
+   "id": "2026-12-06-1",
+   "date": "2026-12-05",
+   "slot": 1,
+   "time": "11:14",
+   "category": {
+    "de": "Geschichte",
+    "en": "History"
+   },
+   "topic": {
+    "de": "Kleopatra lebte näher an der Mondlandung als am Pyramidenbau",
+    "en": "Cleopatra lived closer to the Moon landing than to the pyramids"
+   },
+   "facts": "Cheops-Pyramide ~2560 v. Chr., Kleopatra 69–30 v. Chr., Apollo 11 1969",
+   "visualIdea": "Zeitstrahl mit proportionalen Abständen + Klammern ≈2.500 vs ≈2.000 Jahre",
+   "sources": [
+    "https://www.britannica.com/place/Great-Pyramid-of-Giza",
+    "https://www.worldhistory.org/Great_Pyramid_of_Giza/",
+    "https://www.worldatlas.com/articles/so-cleopatra-lived-closer-in-time-to-the-first-lunar-landing-than-the-great-pyramids.html"
+   ],
+   "status": "produced"
+  },
+  {
+   "id": "2026-12-06-2",
+   "date": "2026-12-05",
+   "slot": 2,
+   "time": "12:14",
+   "category": {
+    "de": "Natur",
+    "en": "Nature"
+   },
+   "topic": {
+    "de": "Bananen sind Beeren – Erdbeeren nicht",
+    "en": "Bananas are berries – strawberries aren't"
+   },
+   "facts": "Botanische Beere: aus einem Fruchtknoten, Samen im Fruchtfleisch; Erdbeere = Sammelnussfrucht",
+   "visualIdea": "Split: Banane ✓ vs Erdbeere ✕, Liste weiterer 'Beeren' (Gurke, Tomate)",
+   "sources": [
+    "https://www.livescience.com/57477-why-are-bananas-considered-berries.html",
+    "https://www.mcgill.ca/oss/node/6843",
+    "https://sciencenotes.org/is-a-strawberry-a-berry-why-the-answer-is-surprisingly-no/"
+   ],
+   "status": "produced"
+  },
+  {
+   "id": "2026-12-07-1",
+   "date": "2026-12-05",
+   "slot": 2,
+   "time": "12:55",
+   "category": {
+    "de": "Technik",
+    "en": "Tech"
+   },
+   "topic": {
+    "de": "Im Motor des BMW M4 Competition steckt ein 3D-Druck-Teil",
+    "en": "The BMW M4 Competition's engine is built with a 3D-printed part"
+   },
+   "facts": "S58-Reihensechszylinder (M3/M4): Zylinderkopf wird um einen 3D-gedruckten Sandkern gegossen, Sand wird herausgeschüttelt → Kühlkanäle in Formen, die klassisch nicht gießbar wären; leichter, bessere Kühlung",
+   "visualIdea": "Motor-Icon, Schnitt durch den Zylinderkopf mit Kühlkanälen, Zähler bis 510 PS, Split klassischer Guss vs. 3D-Druck-Kern",
+   "sources": [
+    "https://www.press.bmwgroup.com/usa/photo/detail/P90335309/production-in-3d-printing-process-of-the-sand-core-for-the-water-jacket-of-the-all-new-high",
+    "https://www.voxelmatters.com/bmw-s58-engine-3d-printed-cylinder/",
+    "https://www.3dnatives.com/de/bmw-erstellt-zylinderkopf-mit-3d-druck-190220191/"
+   ],
+   "status": "produced",
+   "requestAt": "2026-12-05T10:12:52.380Z"
+  },
+  {
+   "id": "2026-12-10-1",
+   "date": "2026-12-05",
+   "slot": 2,
+   "time": "15:05",
+   "category": {
+    "de": "Mathe",
+    "en": "Maths"
+   },
+   "topic": {
+    "de": "Mehr Schachpartien als Atome im Universum",
+    "en": "More chess games than atoms in the universe"
+   },
+   "facts": "Shannon-Zahl ~10^120 vs. ~10^80 Atome",
+   "visualIdea": "Kreis-Größenvergleich / Zehnerpotenzen",
+   "sources": [
+    "https://mathworld.wolfram.com/ShannonNumber.html",
+    "https://norvig.com/atoms.html"
+   ],
+   "status": "produced"
+  },
+  {
+   "id": "2026-12-07-2",
+   "date": "2026-12-06",
+   "slot": 1,
+   "time": "06:51",
+   "category": {
+    "de": "Tiere",
+    "en": "Animals"
+   },
+   "topic": {
+    "de": "Kühe haben beste Freundinnen",
+    "en": "Cows have best friends"
+   },
+   "facts": "Studie Univ. Northampton (K. McLennan): Jungkühe mit ihrer bevorzugten Partnerin zeigten in Isolation niedrigere Herzfrequenz/Stresszeichen als mit einer fremden Kuh – vorsichtig formulieren („studies suggest“)",
+   "visualIdea": "zwei Kuh-Emojis, Herzfrequenz-Kurve ruhig vs. hoch",
+   "sources": [
+    "https://core.ac.uk/download/19509063.pdf",
+    "https://www.talks.cam.ac.uk/talk/index/30976/"
+   ],
+   "status": "produced",
+   "requestAt": "2026-12-05T14:04:07.571Z"
+  },
+  {
+   "id": "2026-12-08-1",
+   "date": "2026-12-06",
+   "slot": 2,
+   "time": "15:27",
+   "category": {
+    "de": "Technik",
+    "en": "Tech"
+   },
+   "topic": {
+    "de": "GTA V ist eines der meistverkauften Spiele aller Zeiten",
+    "en": "GTA V is one of the best-selling games of all time"
+   },
+   "facts": "Verkaufszahlen laut Take-Two (über 200 Mio. Exemplare, aktuelle Zahl prüfen); 1 Mrd. $ Umsatz in 3 Tagen (Guinness-Rekord 2013). Keine Spiel-Screenshots/Logos (Urheberrecht) – Icons/Zähler. Trend-Hashtags: #gta6 #gtavi",
+   "visualIdea": "Zähler hochzählend, Vergleich mit anderen Bestsellern (Balken), Zeitstrahl 2013 → GTA VI",
+   "sources": [],
+   "status": "produced",
+   "trend": "GTA VI"
+  },
+  {
+   "id": "2026-12-06-2b",
+   "date": "2026-12-06",
+   "slot": 2,
+   "category": {
+    "de": "Geschichte",
+    "en": "History"
+   },
+   "topic": {
+    "de": "James Bond ist nach einem echten Vogelkundler benannt",
+    "en": "James Bond was named after a real bird expert"
+   },
+   "facts": "Ian Fleming (begeisterter Vogelbeobachter) nahm 1952 auf Jamaika den Namen vom US-Ornithologen James Bond (Birds of the West Indies, 1936) – „der langweiligste Name, den ich je gehört habe“; 1961 Brief von Mary Bond, Flemings Entschuldigung + Angebot seines Namens für eine „besonders scheußliche Vogelart“; 1964 Treffen in Goldeneye, Widmung „To the real James Bond from the thief of his identity“; Bond-Linie (Karibik-Vögel aus dem Norden); Die Another Day (2002)",
+   "visualIdea": "Neue Vogel-Figur (bird): Vögel fliegen zur Person, Vogelbuch mit Vögeln, Brief fliegt zwischen zwei Personen, Treffen 1964 mit Widmung, gestrichelte Bond-Linie mit leuchtendem Puls",
+   "sources": [
+    "https://www.smithsonianmag.com/arts-culture/who-was-the-real-james-bond-180978746/",
+    "https://en.wikipedia.org/wiki/James_Bond_(ornithologist)",
+    "https://bigthink.com/strange-maps/672-licence-to-map-the-other-james-bond/"
+   ],
+   "requestAt": "2026-12-06T19:35:41.723Z",
+   "trend": "Robert Pattinson als neuer Bond",
+   "status": "produced",
+   "time": "20:44"
+  },
+  {
+   "id": "2026-12-08-2",
+   "date": "2026-12-07",
+   "slot": 1,
+   "time": "06:55",
+   "category": {
+    "de": "Weltall",
+    "en": "Space"
+   },
+   "topic": {
+    "de": "Auf dem Merkur dauert ein Tag zwei Jahre",
+    "en": "On Mercury, one day lasts two years"
+   },
+   "facts": "Sonnentag ~176 Erdtage = 2 Merkurjahre (je ~88 Tage); Sonne kann am Himmel kurz anhalten und rückwärts laufen; ~430 °C bis −180 °C. Anderer Blickwinkel als das Venus-Video",
+   "visualIdea": "Umlaufbahn mit Sonnen-Icon, Zeitstrahl Tag vs. Jahr",
+   "sources": [
+    "https://science.nasa.gov/mercury/facts",
+    "https://esa.int/Our_Activities/Space_Science/BepiColombo/Meet_Mercury",
+    "https://www.britannica.com/place/Mercury-planet/Basic-astronomical-data"
+   ],
+   "status": "produced",
+   "requestAt": "2026-12-05T14:03:42.158Z"
+  },
+  {
+   "id": "2026-12-09-1",
+   "date": "2026-12-07",
+   "slot": 2,
+   "time": "15:29",
+   "category": {
+    "de": "Geschichte",
+    "en": "History"
+   },
+   "topic": {
+    "de": "Die Tribute von Panem haben ein 2.500 Jahre altes Vorbild",
+    "en": "The Hunger Games are based on a 2,500-year-old myth"
+   },
+   "facts": "Suzanne Collins nennt den griechischen Mythos von Theseus (Athen schickt 7 junge Männer + 7 junge Frauen nach Kreta zum Minotaurus) und römische Gladiatorenkämpfe als Vorbild (Interviews, Scholastic). Trend-Hashtag: #hungergames",
+   "visualIdea": "Zeitstrahl Mythos → Rom → Panem, Icon-Raster 7 + 7, Split Mythos vs. Buch",
+   "sources": [
+    "https://slj.com/story/a-killer-story-an-interview-with-suzanne-collins-author-of-the-hunger-games",
+    "https://www.scholastic.com/content/dam/newsroom/press-kit/hunger-games/Suzanne%20Collins%20QA%20no%20contact.pdf",
+    "https://www.britannica.com/topic/Minotaur",
+    "https://www.nationalgeographic.com/history/history-magazine/article/minotaur-in-greek-roman-mythology"
+   ],
+   "status": "produced",
+   "trend": "Hunger Games"
+  },
+  {
+   "id": "2026-12-09-2",
+   "date": "2026-12-08",
+   "slot": 1,
+   "time": "06:53",
+   "category": {
+    "de": "Physik",
+    "en": "Physics"
+   },
+   "topic": {
+    "de": "Wasser kann gleichzeitig kochen und gefrieren",
+    "en": "Water can boil and freeze at the same time"
+   },
+   "facts": "Tripelpunkt: 0,01 °C und ~611 Pa (≈ 0,6 % des Luftdrucks) – Eis, Wasser und Dampf gleichzeitig; im Vakuum-Experiment sichtbar",
+   "visualIdea": "Drei Icons (Schneeflocke, Tropfen, Dampf), Druck-Zähler",
+   "sources": [
+    "https://www.nist.gov/si-redefinition/kelvin-present-realization",
+    "https://nvlpubs.nist.gov/nistpubs/jres/80A/jresv80An3p505_A1b.pdf",
+    "https://physdemo.uoregon.edu/index.php/Cold_Boiling--water_in_a_vacuum",
+    "https://wiki.physics.wisc.edu/facultywiki/Freezing_by_Evaporation"
+   ],
+   "status": "produced",
+   "requestAt": "2026-12-05T14:03:56.403Z"
+  },
+  {
+   "id": "2026-12-10-2",
+   "date": "2026-12-08",
+   "slot": 2,
+   "time": "15:25",
+   "category": {
+    "de": "Tiere",
+    "en": "Animals"
+   },
+   "topic": {
+    "de": "Der „Pterodactylus“ war kein Dinosaurier – und manche Flugsaurier waren so groß wie ein Flugzeug",
+    "en": "Pterodactyls weren't dinosaurs – and some were as big as a small plane"
+   },
+   "facts": "Flugsaurier (Pterosaurier) sind keine Dinosaurier; Pterodactylus selbst nur ~1 m Spannweite; Quetzalcoatlus ~10–11 m Spannweite, stehend so hoch wie eine Giraffe (NHM, Smithsonian prüfen). Das virale Video nicht als echt darstellen. Trend-Hashtag: #pterodactyl",
+   "visualIdea": "Größenvergleich Kreise/Balken: Mensch, Pterodactylus, Quetzalcoatlus, Kleinflugzeug",
+   "sources": [
+    "https://www.nhm.ac.uk/discover/the-truth-about-pterosaurs.html",
+    "https://www.amnh.org/explore/news-blogs/what-is-a-pterosaur",
+    "https://www.britannica.com/story/why-are-pterodactyls-not-dinosaurs",
+    "https://www.livescience.com/24071-pterodactyl-pteranodon-flying-dinosaurs.html"
+   ],
+   "status": "produced",
+   "trend": "Pterodactyl-Video (Ciudad Juárez)"
+  },
+  {
+   "id": "2026-12-11-1",
+   "date": "2026-12-09",
+   "slot": 1,
+   "time": "06:52",
+   "category": {
+    "de": "Weltall",
+    "en": "Space"
+   },
+   "topic": {
+    "de": "Das Sonnenlicht ist über 8 Minuten alt",
+    "en": "Sunlight is over 8 minutes old"
+   },
+   "facts": "Licht braucht ~8 Min. 20 s von der Sonnenoberfläche zur Erde; die Energie aus dem Kern braucht davor Zehntausende Jahre bis zur Oberfläche (Schätzungen schwanken stark)",
+   "visualIdea": "Zeitstrahl Kern → Oberfläche → Erde, Counter 8:20",
+   "sources": [
+    "https://howthingsfly.si.edu/ask-an-explainer/how-long-does-it-take-light-sun-get-earth",
+    "https://scied.ucar.edu/learning-zone/earth-system/energy-from-sun",
+    "https://www.astronomy.com/science/if-the-sun-suddenly-disappeared-it-would-take-about-eight-minutes-for-earth-to-become-dark-due-to-the-speed-of-light-how-long-would-it-take-to-feel-the-absence-of-the-suns-gravity/",
+    "https://ui.adsabs.harvard.edu/abs/1992ApJ...401..759M/abstract"
+   ],
+   "status": "produced",
+   "requestAt": "2026-12-05T14:04:14.008Z"
+  },
+  {
+   "id": "2026-12-09-2b",
+   "date": "2026-12-09",
+   "slot": 2,
+   "category": {
+    "de": "Natur",
+    "en": "Nature"
+   },
+   "topic": {
+    "de": "Ein Teelöffel Erde enthält mehr Lebewesen als es Menschen gibt",
+    "en": "A teaspoon of soil holds more living things than there are people on Earth"
+   },
+   "facts": "Ein Teelöffel (≈ 5 g) gesunder Boden: Milliarden Bakterien, dazu Pilzfäden, Einzeller, Fadenwürmer – mehr Lebewesen als ~8,1 Mrd. Menschen (Zahlen je Boden sehr unterschiedlich, vorsichtig formulieren; FAO „State of knowledge of soil biodiversity“, USDA NRCS prüfen).",
+   "visualIdea": "Teelöffel-Icon, Zoom hinein (Bakterien, Pilzfäden, Fadenwurm), Zähler Lebewesen vs. Weltbevölkerung",
+   "sources": [
+    "https://nhm.ac.uk/discover/life-in-soil.html",
+    "https://forces.si.edu/SOILS/02_04_00.html",
+    "https://www.ucdavis.edu/news/uncovering-hidden-life-soil",
+    "https://pmc.ncbi.nlm.nih.gov/articles/10437432"
+   ],
+   "status": "produced",
+   "requestAt": "2026-12-06T09:41:23.957Z",
+   "time": "15:28"
+  },
+  {
+   "id": "2026-12-09-2c",
+   "date": "2026-12-09",
+   "slot": 2,
+   "category": {
+    "de": "Tiere",
+    "en": "Animals"
+   },
+   "topic": {
+    "de": "Rentiere bekommen im Winter blaue Augen",
+    "en": "Reindeer get blue eyes in winter"
+   },
+   "facts": "Tapetum lucidum (Spiegelschicht hinter der Netzhaut) ist im Sommer goldgelb, im dunklen Arktis-Winter blau (Stokkan/Jeffery 2013); Rentiere sehen UV-Licht (Hogg 2011); Männchen werfen das Geweih im Frühwinter ab, Weibchen behalten es bis zum Frühjahr",
+   "visualIdea": "Bühne: Rentier im Schnee, Augen wechseln von Gold zu Blau; Männchen verliert Geweih, Weibchen behält es",
+   "sources": [
+    "https://www.ucl.ac.uk/news/2022/jul/opinion-how-reindeer-eyes-transform-winter-give-them-twilight-vision",
+    "https://www.nationalgeographic.com/science/article/why-are-reindeer-eyes-golden-in-summer-but-blue-in-winter",
+    "https://www.csmonitor.com/Science/2013/1030/Reindeer-eyes-turn-blue-in-winter-study-finds",
+    "https://phys.org/news/2011-05-reindeer-weird-world-ultraviolet.pdf"
+   ],
+   "status": "produced",
+   "requestAt": "2026-12-09T16:56:09.477Z",
+   "time": "18:03"
+  },
+  {
+   "id": "2026-12-11-2",
+   "date": "2026-12-10",
+   "slot": 1,
+   "time": "06:53",
+   "category": {
+    "de": "Körper",
+    "en": "Body"
+   },
+   "topic": {
+    "de": "Deine Nerven sind schneller als ein Rennwagen",
+    "en": "Your nerves are faster than a race car"
+   },
+   "facts": "Schnellste Nervenfasern bis ~120 m/s ≈ 430 km/h; dumpfer Schmerz (C-Fasern) ~0,5–2 m/s ≈ Gehtempo → Zeh anstoßen: erst Stoß, dann Schmerz",
+   "visualIdea": "Person mit Nervensignal + Rennwagen, Zähler, Balken, Zeh stößt an Stein: schnelles vs. langsames Signal",
+   "sources": [
+    "https://staff.washington.edu/chudler/cv.html",
+    "https://lecerveau.mcgill.ca/flash/capsules/articles_pdf/conduction_velocity.pdf",
+    "https://www.livescience.com/stubbing-your-toe-pain",
+    "https://opentext.uoregon.edu/neurobiology/chapter/pain/"
+   ],
+   "status": "produced"
+  },
+  {
+   "id": "2026-12-10-2b",
+   "date": "2026-12-10",
+   "slot": 2,
+   "category": {
+    "de": "Erde",
+    "en": "Earth"
+   },
+   "topic": {
+    "de": "Der Mount Everest wächst noch – ein paar Millimeter pro Jahr",
+    "en": "Mount Everest is still growing – a few millimetres every year"
+   },
+   "facts": "Indien schiebt ~4 cm/Jahr nach Norden (≈ Fingernägel); Gipfel steigt laut GPS ~2 mm/Jahr; Höhe 8.848,86 m (2020); Gipfelgestein = alter Meeresboden mit Fossilien; Studie 2024: Fluss Arun → 15–50 m extra (umstritten)",
+   "visualIdea": "Neue Figuren: Berg steigt aus dem Horizont, Platten schieben sich zusammen und der Berg wächst; Fisch schwimmt am Gipfel vorbei",
+   "sources": [
+    "https://www.ucl.ac.uk/mathematical-physical-sciences/news/2024/sep/river-pushing-mount-everests-peak",
+    "https://pubs.usgs.gov/gip/dynamic/himalaya.html",
+    "https://eos.org/features/how-to-build-the-worlds-highest-mountain",
+    "https://geolsoc.org.uk/Plate-Tectonics/Chap3-Plate-Margins/Convergent/Continental-Collision",
+    "https://www.nbcnews.com/news/world/everest-worlds-tallest-mountain-growing-even-taller-rcna173395"
+   ],
+   "status": "produced",
+   "requestAt": "2026-12-06T09:41:37.232Z",
+   "time": "15:25"
+  },
+  {
+   "id": "2026-12-11-1b",
+   "date": "2026-12-11",
+   "slot": 1,
+   "category": {
+    "de": "Tiere",
+    "en": "Animals"
+   },
+   "topic": {
+    "de": "Adeliepinguine schenken ihrer Partnerin Steine",
+    "en": "Adélie penguins give their partner stones"
+   },
+   "facts": "Keine Zweige in der Antarktis → Nest aus Kieselsteinen; der erhöhte Haufen lässt Schmelzwasser abfließen, Eier bleiben trocken. Partner tragen Steine zum Nest. Steine sind knapp – Nachbarn klauen, vor allem bei Rand-Nestern; Nester in der Mitte bleiben größer, mehr Bruterfolg.",
+   "visualIdea": "Bühne: Pinguin watschelt mit Stein im Schnabel zur Partnerin (neue Figuren penguin + nest), Schmelzwasser fließt um das Nest, Nachbar klaut einen Stein; Split Rand vs. Mitte",
+   "sources": [
+    "https://www.usgs.gov/publications/maintenance-nest-quality-adelie-penguins-pygoscelis-adeliae-additional-benefit-life",
+    "https://antarcticsun.usap.gov/science/4684",
+    "https://www.antarctica.gov.au/about-antarctica/animals/penguins/adelie-penguin/",
+    "https://www.discoverwildlife.com/animal-facts/birds/why-do-penguins-give-stones-to-each-other"
+   ],
+   "status": "produced",
+   "requestAt": "2026-12-09T16:26:15.921Z",
+   "time": "06:55"
+  },
+  {
+   "id": "2026-12-12-1",
+   "date": "2026-12-11",
+   "slot": 2,
+   "time": "15:29",
+   "category": {
+    "de": "Evolution",
+    "en": "Evolution"
+   },
+   "topic": {
+    "de": "Haie sind älter als Bäume",
+    "en": "Sharks are older than trees"
+   },
+   "facts": "Haiartige Fische ~450 Mio. J. (v. a. Schuppen), erste Bäume (Wattieza, ~8 m) ~385 Mio. J.; Knorpel versteinert selten → Zähne/Schuppen; bis ~30.000 Zähne im Leben; ≥ 4 Massenaussterben überlebt",
+   "visualIdea": "Neue Figuren Hai + Farnbaum, Bühne mit Wasser: Hai zuerst, Baum wächst später; Knorpel verschwindet, Zähne bleiben; Asteroid – Hai schwimmt weiter",
+   "sources": [
+    "https://www.livescience.com/animals/sharks/are-sharks-really-older-than-trees",
+    "https://australian.museum/publications/sharks/ancient-ones/",
+    "https://www.nhm.ac.uk/discover/what-can-shark-teeth-tell-us.html",
+    "https://www.nationalgeographic.com/science/article/news-shark-dinosaur-asteroid-extinction",
+    "https://www.livescience.com/1439-world-tree-reconstructed.html",
+    "https://www.smithsonianmag.com/smart-news/respect-sharks-are-older-than-trees-3818/"
+   ],
+   "status": "produced"
+  },
+  {
+   "id": "2026-12-12-2",
+   "date": "2026-12-12",
+   "slot": 1,
+   "time": "06:55",
+   "category": {
+    "de": "Essen",
+    "en": "Food"
+   },
+   "topic": {
+    "de": "Honig verdirbt (fast) nie",
+    "en": "Honey (almost) never spoils"
+   },
+   "facts": "Bienen fächeln Nektar trocken → ~17 % Wasser; Keime finden kein freies Wasser; sauer (pH ≈ 3,2–4,5); Glukoseoxidase → etwas Wasserstoffperoxid; mit Wasser kann er gären. Die Geschichte vom essbaren 3.000 Jahre alten Grab-Honig ist nicht belegt (nur Rückstände) – darum nicht im Video.",
+   "visualIdea": "Neue Figuren Biene, Honigglas, Wabe: Biene fliegt zum Glas, Bienen fächeln über der Wabe (Tropfen steigen), Keime fliegen zum Glas und schrumpfen; Liste 2 weitere Schutzschilde",
+   "sources": [
+    "https://www.smithsonianmag.com/science-nature/the-science-behind-honeys-eternal-shelf-life-1218690/",
+    "https://www.livescience.com/chemistry/does-honey-ever-go-bad",
+    "https://www.fao.org/4/y5110e/y5110e05.htm",
+    "https://fieldreport.caes.uga.edu/news/how-honey-bees-stay-clean/",
+    "https://pubmed.ncbi.nlm.nih.gov/32688187/",
+    "https://www.sussex.ac.uk/lasi/documents/pamphlet-howbeesmakeshoney-a4-1page-2011.pdf"
+   ],
+   "status": "produced"
+  },
+  {
+   "id": "2026-12-12-2b",
+   "date": "2026-12-12",
+   "slot": 2,
+   "category": {
+    "de": "Weltall",
+    "en": "Space"
+   },
+   "topic": {
+    "de": "Die Erde ist Anfang Januar der Sonne am nächsten – und trotzdem ist bei uns Winter",
+    "en": "Earth is closest to the Sun in early January – yet it's winter here"
+   },
+   "facts": "Perihel 3. Januar (~147,1 Mio. km), Aphel Anfang Juli (~152,1 Mio. km), rund 5 Mio. km Unterschied; Jahreszeiten kommen von der Achsneigung (~23,4°) – im Januar ist der Norden weggeneigt, in Australien Sommer; nahe der Sonne ist die Erde schneller → Nordwinter ≈ 89 Tage (kürzeste Jahreszeit), Sommer ≈ 93,7 Tage",
+   "visualIdea": "Bühne: Erde kreist um die Sonne; neue Figur globe (geneigte Achse, Nachtseite) im Januar und Juli; tiefe Wintersonne mit flachem Lichtstrahl; Kepler-Bahn (schnell nahe der Sonne)",
+   "sources": [
+    "https://spaceplace.nasa.gov/seasons/en/",
+    "https://aa.usno.navy.mil/faq/seasons_orbit",
+    "https://earthsky.org/tonight/earth-comes-closest-to-sun-every-year-in-early-january/",
+    "https://earthsky.org/tonight/years-shortest-season-starts-with-december-solstice/",
+    "https://www.nesdis.noaa.gov/about/k-12-education/understanding-our-planet/why-does-earth-have-seasons"
+   ],
+   "status": "produced",
+   "requestAt": "2026-12-09T16:26:11.732Z",
+   "time": "15:27"
+  },
+  {
+   "id": "2026-12-13-1b",
+   "date": "2026-12-13",
+   "slot": 1,
+   "category": {
+    "de": "Körper",
+    "en": "Body"
+   },
+   "topic": {
+    "de": "Warum wir Gänsehaut bekommen",
+    "en": "Why we get goosebumps"
+   },
+   "facts": "Winziger Muskel an jedem Haar (Arrector pili), gesteuert vom Sympathikus: Kälte, Angst, starke Gefühle (auch Musik) → Muskel zieht sich zusammen, Haar stellt sich auf, Haut wölbt sich. Bei Fell-Tieren: Fell plustert auf – hält warme Luft fest bzw. wirkt größer. Bei uns ein Überbleibsel (laut Harvard-Studie 2020 an Mäusen steuern dieselben Nerven auch das Haarwachstum)",
+   "visualIdea": "Bühne: frierende Person + Katze plustert sich auf; Haut-Querschnitt (neue Figur `skin`): Muskeln ziehen, Haare stellen sich auf, Gänsehaut-Hügel; Katze mit warmer Luft / wirkt größer, Hund läuft weg; Musik-Noten",
+   "sources": [
+    "https://www.nih.gov/news-events/nih-research-matters/what-goosebumps-are",
+    "https://hscrb.harvard.edu/news/the-real-reason-behind-goosebumps",
+    "https://www.health.harvard.edu/blog/wondering-about-goosebumps-of-course-you-are-2020080320688",
+    "https://www.livescience.com/32349-what-causes-goose-bumps.html",
+    "https://pubmed.ncbi.nlm.nih.gov/32679029/"
+   ],
+   "status": "produced",
+   "requestAt": "2026-12-09T16:26:19.326Z",
+   "time": "06:56"
+  },
+  {
+   "id": "2026-12-13-2b",
+   "date": "2026-12-13",
+   "slot": 2,
+   "category": {
+    "de": "Technik",
+    "en": "Tech"
+   },
+   "topic": {
+    "de": "Dein Handy rechnet über 100.000-mal schneller als der Computer der Mondlandung",
+    "en": "Your phone computes over 100,000 times faster than the Moon landing computer"
+   },
+   "facts": "Apollo Guidance Computer: ~2 MHz Takt, ~4 KB RAM / 72 KB Festspeicher, grob 40.000–85.000 Befehle/s; heutige Smartphones: Milliarden Operationen pro Sekunde",
+   "visualIdea": "Bühne: Rakete startet, daneben Handy; Zähler, wie oft das Handy schneller ist",
+   "sources": [
+    "https://theconversation.com/would-your-mobile-phone-be-powerful-enough-to-get-you-to-the-moon-115933",
+    "https://en.wikipedia.org/wiki/Apollo_Guidance_Computer",
+    "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.1201-pa.html",
+    "https://spectrum.ieee.org/software-as-hardware-apollos-rope-memory",
+    "https://www.righto.com/2019/07/software-woven-into-wire-core-rope-and.html",
+    "https://commons.wikimedia.org/wiki/File:Agc_rope.jpg"
+   ],
+   "status": "produced",
+   "requestAt": "2026-12-09T16:55:52.578Z",
+   "time": "15:29"
+  },
+  {
+   "id": "2026-12-13-1",
+   "date": "2026-12-14",
+   "slot": 1,
+   "time": "06:54",
+   "category": {
+    "de": "Tiere",
+    "en": "Animals"
+   },
+   "topic": {
+    "de": "Wombats machen würfelförmigen Kot",
+    "en": "Wombats poop cubes"
+   },
+   "facts": "Form entsteht im letzten Darmabschnitt durch steife/flexible Darmwand-Zonen (Georgia Tech, 2018)",
+   "visualIdea": "Würfel-Icons, Darm als Linie mit steifen/flexiblen Zonen",
+   "sources": [
+    "https://pubs.rsc.org/en/Content/ArticleLanding/2021/SM/D0SM01230K",
+    "https://www.utas.edu.au/news/2021/1/28/1109-scientists-get-to-the-bottom-of-wombat-cubed-poo-mystery/",
+    "https://www.smithsonianmag.com/smart-news/scientists-have-solved-mystery-how-wombats-poop-cubes-180976898/",
+    "https://theconversation.com/why-do-wombats-do-cube-shaped-poo-55975",
+    "https://www.nationalgeographic.com/animals/article/wombat-poop-cube-why-is-it-square-shaped"
+   ],
+   "status": "produced"
+  },
+  {
+   "id": "2026-12-13-2",
+   "date": "2026-12-14",
+   "slot": 2,
+   "time": "15:30",
+   "category": {
+    "de": "Physik",
+    "en": "Physics"
+   },
+   "topic": {
+    "de": "Der Eiffelturm verändert seine Größe",
+    "en": "The Eiffel Tower changes size"
+   },
+   "facts": "Wärmeausdehnung: im Sommer etwas höher (wie viel ist umstritten: offiziell wenige mm, Physiker-Schätzung bis 12–15 cm); die offiziellen ~15 cm = Kurve der Spitze an sonnigen Tagen (neigt sich von der Sonne weg); durch Antennen 312 m (1889) → 330 m",
+   "visualIdea": "Zähler in cm, Thermometer, Turm-Icon",
+   "sources": [
+    "https://www.toureiffel.paris/en/news/history-and-culture/why-does-eiffel-tower-change-size",
+    "https://www.snopes.com/fact-check/eiffel-tower-grows-summer-shrinks-winter/",
+    "https://www.yahoo.com/news/articles/eiffel-tower-gets-taller-every-091906912.html",
+    "https://www.sortiraparis.com/en/what-to-visit-in-paris/history-heritage/articles/331658-anecdote-did-you-know-the-eiffel-tower-changes-size-with-the-weather-heat-season",
+    "https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons.jpg"
+   ],
+   "status": "produced"
+  },
+  {
+   "id": "2026-12-14-1",
+   "date": "2026-12-15",
+   "slot": 1,
+   "time": "06:55",
+   "category": {
+    "de": "Weltall",
+    "en": "Space"
+   },
+   "topic": {
+    "de": "Ein Zuckerwürfel Neutronenstern wiegt so viel wie ein Berg",
+    "en": "A sugar cube of neutron star weighs as much as a mountain"
+   },
+   "facts": "NASA: Zuckerwürfel Neutronenstern-Materie ≈ 1 Billion kg (≈ 1 Mrd. t) – so viel wie ein Berg (andere Schätzungen 100 Mio. t). Kollabierter Kern eines explodierten Riesensterns, mehr Masse als die Sonne in ≈ 20 km Kugel.",
+   "visualIdea": "Balkenwaage: Zuckerwürfel wiegt einen Berg auf; Riesenstern fällt zusammen; winziger Neutronenstern drückt die Sonne hoch",
+   "sources": [
+    "https://science.nasa.gov/universe/neutron-stars-are-weird/",
+    "https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html",
+    "https://www.sciencenews.org/article/neutron-star-stuff-just-neutrons-no-quarks",
+    "https://www.space.com/22180-neutron-stars.html"
+   ],
+   "status": "produced"
+  },
+  {
+   "id": "2026-12-15-2c",
+   "date": "2026-12-15",
+   "slot": 2,
+   "category": {
+    "de": "Natur",
+    "en": "Nature"
+   },
+   "topic": {
+    "de": "Der Mistelzweig ist ein Schmarotzer – er zapft Bäumen das Wasser ab",
+    "en": "Mistletoe is a parasite – it taps trees for their water"
+   },
+   "facts": "Misteln sind Halbschmarotzer: grüne Blätter (eigene Photosynthese), Wasser und Mineralien zapfen sie mit einem Senker aus den Wasserleitungen des Asts; Vögel verbreiten die klebrigen Samen (Viscin); Name evtl. „Mist am Zweig“ (Theorie); Experiment in Australien (Watson & Herring 2012): ohne Misteln nach 3 Jahren ≈ 21 % weniger Vogelarten – das Laub düngt den Waldboden",
+   "visualIdea": "Winterbaum mit Mistelkugeln + Paar darunter, aufgeschnittener Ast mit Senker und Wasserfluss, Vogel frisst Beere, klebriger Samen fällt auf einen Ast und wächst, Misteln verschwinden (Experiment), Laub fällt auf Insekten",
+   "sources": [
+    "https://www.smithsonianmag.com/blogs/national-museum-of-natural-history/2021/12/21/five-things-you-didnt-know-about-mistletoe/",
+    "https://research.fs.usda.gov/treesearch/34006",
+    "https://anbg.gov.au/mistletoe/dispersal-germination.html",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3415901",
+    "https://www.npr.org/2012/12/27/168147882/birds-hang-around-mistletoe-for-more-than-a-kiss",
+    "https://npr.org/2025/12/17/nx-s1-5641015/mistletoe-dung-manure-etymology"
+   ],
+   "status": "produced",
+   "requestAt": "2026-12-09T16:55:58.904Z",
+   "time": "15:28"
+  },
+  {
+   "id": "2026-12-14-2",
+   "date": "2026-12-16",
+   "slot": 1,
+   "time": "06:56",
+   "category": {
+    "de": "Physik",
+    "en": "Physics"
+   },
+   "topic": {
+    "de": "Ein Blitz ist heißer als die Sonnenoberfläche",
+    "en": "Lightning is hotter than the Sun's surface"
+   },
+   "facts": "Blitzkanal ≈ 30.000 °C (NOAA: bis ~50.000 °F) vs. Sonnenoberfläche ≈ 5.500 °C → ≈ 5×; Kanal nur 2–3 cm breit (Met Office); schlagartige Ausdehnung der Luft = Donner (NWS)",
+   "visualIdea": "Neue Figur Gewitterwolke mit Blitz (strike/hold/boom): Hook Blitz neben Sonne, Balkenvergleich, Kanal leuchtet, Druckwellen-Ringe = Donner",
+   "sources": [
+    "https://www.weather.gov/safety/lightning-temperature",
+    "https://scijinks.gov/lightning/",
+    "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/thunder-and-lightning",
+    "https://www.weather.gov/safety/lightning-science-thunder"
+   ],
+   "status": "produced"
+  },
+  {
+   "id": "2026-12-15-1",
+   "date": "2026-12-16",
+   "slot": 2,
+   "time": "15:27",
+   "category": {
+    "de": "Geschichte",
+    "en": "History"
+   },
+   "topic": {
+    "de": "Die Uni Oxford ist älter als das Aztekenreich",
+    "en": "Oxford University is older than the Aztec Empire"
+   },
+   "facts": "Lehre in Oxford spätestens 1096 (Aufschwung ab 1167, Paris-Verbot Heinrichs II.); Tenochtitlan um 1325, Aztekenreich (Dreibund) 1428, Fall 1521 → Oxford da schon 425 Jahre alt",
+   "visualIdea": "College + Tempel, der sich Stufe für Stufe aufbaut; Insel im See mit Adler auf dem Kaktus; Zeitstrahlen 1096→1325 und 1428→1521",
+   "sources": [
+    "https://www.ox.ac.uk/about/organisation/history",
+    "https://education.nationalgeographic.org/resource/tenochtitlan",
+    "https://education.nationalgeographic.org/resource/aztec-civilization",
+    "https://www.livescience.com/aztec-empire-mexico"
+   ],
+   "status": "produced"
+  },
+  {
+   "id": "2026-12-17-1b",
+   "date": "2026-12-17",
+   "slot": 1,
+   "category": {
+    "de": "Essen",
+    "en": "Food"
+   },
+   "topic": {
+    "de": "Eine Ananas-Pflanze braucht rund 2 Jahre – für eine einzige Ananas",
+    "en": "A pineapple plant needs about 2 years – for a single pineapple"
+   },
+   "facts": "18–24 Monate von der Pflanzung bis zur Ernte (UF/IFAS); meist nur eine Frucht pro Pflanze, eine zweite höchstens über einen Seitentrieb; die Frucht ist aus rund 100–200 (UF: 50 bis über 200) Blüten zusammengewachsen – jede Raute = eine Blüte",
+   "visualIdea": "Bühne: Ananas-Pflanze wächst im Zeitraffer (Monats-Labels), Blüte, Person zeigt auf die eine Frucht, Frucht-Nahaufnahme mit Blüten in den Rauten, die „verwachsen“",
+   "sources": [
+    "https://edis.ifas.ufl.edu/publication/MG055",
+    "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruit/pineapple",
+    "https://www.life.illinois.edu/help/digitalflowers/Fruits/48.htm",
+    "https://www.livescience.com/44499-how-do-pineapples-grow.html"
+   ],
+   "status": "produced",
+   "requestAt": "2026-12-09T16:56:04.247Z",
+   "time": "06:54"
+  },
+  {
+   "id": "2026-12-15-2",
+   "date": "2026-12-17",
+   "slot": 2,
+   "time": "15:28",
+   "category": {
+    "de": "Tiere",
+    "en": "Animals"
+   },
+   "topic": {
+    "de": "Mythos: Faultiere halten 40 Minuten die Luft an – ihr echter Atem-Trick",
+    "en": "Myth: sloths hold their breath for 40 minutes – their real breathing trick"
+   },
+   "facts": "40 Min. Luftanhalten ist laut Sloth Conservation Foundation ein Mythos (Laborversuch 1942: ≈ 15 Min.); im Wasser ≈ 3× schneller als an Land; Leber + Magen mit Gewebebändern an den unteren Rippen befestigt (Cliffe et al. 2014) – spart kopfüber bis zu 13 % Atem-Energie",
+   "visualIdea": "Faultier schwimmt unter Wasser (Mythos-Stempel), schwimmt über den Fluss, hängt am Ast; Körper-Schema: Organe sacken auf die Lunge vs. goldene Gewebebänder halten sie",
+   "sources": [
+    "https://slothconservation.org/myths-11-things-you-think-you-know-about-sloths/",
+    "https://slothconservation.org/scientific-resource/experimental-studies-of-the-respiration-of-sloths",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4013704",
+    "https://www.nationalgeographic.com/science/article/to-breathe-upside-down-sloths-tape-organs-to-their-ribs",
+    "https://www.livescience.com/45147-how-sloths-hang-upside-down.html",
+    "https://www.nationalgeographic.com/animals/article/animals-sloths-americas-books",
+    "https://www.worldwildlife.org/resources/facts/why-are-sloths-slow-and-6-other-sloth-facts/"
+   ],
+   "status": "produced"
+  },
+  {
+   "id": "2026-12-15-1b",
+   "date": "2026-12-18",
+   "slot": 1,
+   "category": {
+    "de": "Technik",
+    "en": "Technology"
+   },
+   "topic": {
+    "de": "Starship ist die größte Rakete, die je geflogen ist – und wird von „Stäbchen“ gefangen",
+    "en": "Starship is the biggest rocket ever flown – and it gets caught by \"chopsticks\""
+   },
+   "facts": "Über 120 m hoch (V3 ≈ 124 m) – höher als Freiheitsstatue (93 m bis Fackelspitze, NPS) und Saturn V (111 m, NASA); Booster: 33 Triebwerke, mehr als doppelt so viel Schub wie Saturn V; Booster wird vom Startturm mit zwei Armen gefangen – erstmals 13.10.2024 (NPR, Scientific American)",
+   "visualIdea": "Hook: Booster schwebt mit Flamme zwischen offenen Fang-Armen (Neugier-Lücke), Balkenvergleich Freiheitsstatue/Saturn V/Starship, Start nebeneinander, am Ende schnappen die Arme zu – neue Figuren starship + launchtower",
+   "sources": [
+    "https://www.pbs.org/newshour/science/spacex-launches-its-biggest-starship-mega-rocket-yet-on-test-flight",
+    "https://www.npr.org/2024/10/13/nx-s1-5151788/spacex-starship-booster-caught-first-launch",
+    "https://www.scientificamerican.com/article/spacex-catches-a-falling-starship-a-first-in-spaceflight-history/",
+    "https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-saturn-v-grades-5-8/",
+    "https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm"
+   ],
+   "status": "produced",
+   "time": "06:55"
+  },
+  {
+   "id": "2026-12-15-2b",
+   "category": {
+    "de": "Mathe",
+    "en": "Math"
+   },
+   "topic": {
+    "de": "Bei 23 Leuten haben wahrscheinlich zwei am selben Tag Geburtstag",
+    "en": "In a group of 23 people, two probably share a birthday"
+   },
+   "facts": "Geburtstagsparadoxon: ab 23 Personen 50,7 % (365 gleich wahrscheinliche Tage), weil man Paare zählt (253 Paare); 57 Personen → 99 %, 70 → 99,9 %. Twist: für jemanden mit *deinem* Geburtstag braucht es ≈ 253 Leute (nur 22 Paare enthalten dich). Praxistest WM 2014: 16 von 32 Kadern (je 23 Spieler) mit Geburtstags-Paar",
+   "visualIdea": "Neue Figur „pairs“: 23 Personen erscheinen im Kreis, zwei leuchten golden (gleicher Geburtstag); alle 253 Paar-Linien wachsen; Variante „du“ mit nur 22 goldenen Linien; Zähler 253, Balken 23/57/70 Personen, 32 Trikots (16 hervorgehoben)",
+   "sources": [
+    "https://www.scientificamerican.com/article/bring-science-home-probability-birthday-paradox/",
+    "https://math.hmc.edu/funfacts/?p=206",
+    "https://www.livescience.com/what-is-birthday-paradox",
+    "https://www.bbc.com/news/magazine-27835311",
+    "https://zoo.cs.yale.edu/classes/cs467/2008f/attach/ln054.html"
+   ],
+   "status": "produced",
+   "date": "2026-12-18",
+   "slot": 2,
+   "time": "15:24"
+  },
+  {
+   "id": "2026-12-16-1",
+   "date": "2026-12-19",
+   "slot": 1,
+   "time": "06:54",
+   "category": {
+    "de": "Psychologie",
+    "en": "Psychology"
+   },
+   "topic": {
+    "de": "Dein Gehirn blendet deine eigene Nase aus",
+    "en": "Your brain hides your own nose from you"
+   },
+   "facts": "Die Nase ist ständig im Blickfeld beider Augen, aber sie bewegt sich nie und das Gehirn weiß, dass sie da ist – darum filtert es sie aus der Wahrnehmung (Michael Webster, Uni Nevada, Reno, in Live Science). Ein Auge zu → sie wird sichtbar. Genauso übermalt das Gehirn den blinden Fleck jedes Auges (Austritt des Sehnervs, keine Lichtsinneszellen – AAO).",
+   "visualIdea": "Neue Figur „eyeview“: Blick durch die eigenen Augen (Landschaft im Augen-Fenster), Nase verblasst mit gestricheltem Auswahlrahmen, Vogel fliegt durchs Bild (bewegt = bemerkt), ein Auge zwinkert → Nase taucht auf, blinder Fleck erscheint und wird übermalt",
+   "sources": [
+    "https://www.livescience.com/health/why-dont-you-usually-see-your-nose",
+    "https://www.scientificamerican.com/article/your-hidden-censor-what-your-mind-will-not-let-you-see/",
+    "https://www.iflscience.com/why-dont-we-see-our-own-noses-all-the-time-83313",
+    "https://www.aao.org/eye-health/anatomy/blind-spot",
+    "https://www.scientificamerican.com/article/mind-the-gap/"
+   ],
+   "status": "produced"
+  },
+  {
+   "id": "2026-12-16-2",
+   "date": "2026-12-19",
+   "slot": 2,
+   "category": {
+    "de": "Tiere",
+    "en": "Animals"
+   },
+   "topic": {
+    "de": "Flamingos sind nur wegen ihres Futters rosa",
+    "en": "Flamingos are only pink because of their food"
+   },
+   "facts": "Rosa aus Carotinoiden in Salinenkrebschen und Algen (wie in Karotten), Leber macht daraus rosa Farbstoff; Küken schlüpfen grau-weiß, 2–3 Jahre bis zum vollen Rosa; fressen kopfüber; im Zoo ohne Farbstoff blass → wird ins Futter gemischt; Twist: beide Eltern bilden rote Kropfmilch und werden dabei fast weiß; Balzzeit: „Make-up“ aus der Bürzeldrüse",
+   "visualIdea": "Neue Figuren flamingo + shrimp: grauer Flamingo frisst kopfüber und färbt sich rosa; Küken grau; Zoo-Flamingo verblasst, Napf → wieder rosa; Eltern füttern rote Kropfmilch und verblassen; Flamingo reibt Öl von der Schwanzdrüse auf die Federn",
+   "sources": [
+    "https://nationalzoo.si.edu/animals/news/why-are-flamingos-pink-and-other-flamingo-facts",
+    "https://www.livescience.com/32968-why-are-flamingos-pink.html",
+    "https://blogs.sandiegozoo.org/zoonooz/growing-up-flamingo/",
+    "https://seaworld.org/animals/all-about/flamingos/care-of-young/",
+    "https://www.smithsonianmag.com/science-nature/pink-flamingoes-attract-mates-with-make-up-37749985/",
+    "https://www.nationalgeographic.com/animals/article/101110-flamingos-makeup-mating-science-animals"
+   ],
+   "status": "produced",
+   "time": "15:29"
+  },
+  {
+   "id": "2026-12-17-1",
+   "date": "2026-12-20",
+   "slot": 1,
+   "category": {
+    "de": "Essen",
+    "en": "Food"
+   },
+   "topic": {
+    "de": "Warum Zwiebeln uns zum Weinen bringen",
+    "en": "Why onions make us cry"
+   },
+   "facts": "Schneiden zerstört Zellen: Schwefelstoff + Enzym Alliinase mischen sich; die Lachrymatory-Factor-Synthase (2002 entdeckt) bildet das Reizgas syn-Propanthial-S-oxid → Nerven der Hornhaut → Tränen. Vermutlich Fraßschutz. Cornell (PNAS 2025): Beim Schneiden spritzt ein Tröpfchennebel mit ≈ 5–40 m/s – scharfes Messer + langsam schneiden = weniger Nebel.",
+   "visualIdea": "Bühne: Messer hackt halbe Zwiebel, Tröpfchen sprühen (neue Figur onion); Reizgas steigt ins Auge, Nerv → Tränendrüse → Tränen (neue Figur eye); Wombat schnuppert und dreht ab; stumpf+schnell vs. scharf+langsam",
+   "sources": [
+    "https://www.loc.gov/everyday-mysteries/food-and-nutrition/item/why-does-chopping-an-onion-make-you-cry/",
+    "https://edu.rsc.org/magnificent-molecules/propanethial-s-oxide/3010038.article",
+    "https://news.cornell.edu/stories/2025/10/mist-opportunity-reveals-how-onions-make-cooks-cry",
+    "https://physicsworld.com/a/the-physics-behind-why-cutting-onions-makes-us-cry/"
+   ],
+   "status": "produced",
+   "time": "06:55"
+  },
+  {
+   "id": "2026-12-20-2",
+   "category": {
+    "de": "Erde/Geografie",
+    "en": "Earth/Geography"
+   },
+   "topic": {
+    "de": "Mythos: Russland ist größer als Pluto – seit 2015 stimmt's nicht mehr",
+    "en": "Myth: Russia is bigger than Pluto – not since 2015"
+   },
+   "facts": "Russland ≈ 17,1 Mio. km² (CIA Factbook). Alte Schätzung Pluto ≈ 2.300 km → ≈ 16,6 Mio. km²; New Horizons 2015: 2.377 km (NASA) → ≈ 17,7 Mio. km² – Pluto ist größer, Überschuss ≈ Texas. Twist: Plutos geschätzte Masse schrumpfte von ≈ 1 Erdmasse (1930) bis 0,2 % (Charon, 1978); Dessler & Russell witzelten 1980: 1984 verschwunden.",
+   "visualIdea": "Bühnen: Pluto (Herz) neben Russland-Umriss; Pluto-Oberfläche als flächentreue Karte ausgerollt; Sonde New Horizons fliegt vorbei; Russland + Texas = Pluto; Pluto schrumpft neben der Erde, Mond Charon kreist.",
+   "sources": [
+    "https://science.nasa.gov/dwarf-planets/pluto/facts",
+    "https://www.nasa.gov/solar-system/how-big-is-pluto-new-horizons-settles-decades-long-debate/",
+    "https://www.cia.gov/the-world-factbook/countries/russia/summaries",
+    "https://ui.adsabs.harvard.edu/abs/1980Icar...44...12D/abstract",
+    "https://www.nasa.gov/history/45-years-ago-astronomers-discover-plutos-moon-charon",
+    "https://arxiv.org/abs/1504.00630"
+   ],
+   "status": "produced",
+   "date": "2026-12-20",
+   "slot": 2,
+   "time": "15:28"
+  },
+  {
+   "id": "2026-12-21-1",
+   "category": {
+    "de": "Körper",
+    "en": "Body"
+   },
+   "topic": {
+    "de": "Morgens bist du größer als abends",
+    "en": "You're taller in the morning than at night"
+   },
+   "facts": "Tagsüber drückt das Körpergewicht Wasser aus den Bandscheiben: im Mittel ≈ 1,4–1,9 cm (≈ 1 % der Körpergröße) – 54 % davon in der ersten Stunde nach dem Aufstehen, ≈ 70 % kommen in der ersten Nachthälfte zurück (Tyrrell 1985, Spine; Leatt 1986). Astronauten werden im All bis zu ≈ 3 % größer (NASA via Scientific American, CSA).",
+   "visualIdea": "Bühne: Person an der Messlatte schrumpft (übertrieben), goldener Schieber geht mit; Wirbelsäule mit Bandscheiben wird flach + Tropfen, nachts wieder voll; Balken 54 % erste Stunde; Astronaut schwebt im All",
+   "sources": [
+    "https://scilit.com/publications/54cf6a90b28c1186def73df917b79ed6",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC1478354",
+    "https://scientificamerican.com/article/astronauts-get-taller-in-space",
+    "https://www.asc-csa.gc.ca/eng/youth-educators/activities/fun-experiments/astronauts-taller-in-space.asp",
+    "https://www.smithsonianmag.com/smart-news/space-makes-astronauts-grow-taller-and-also-backs-180960922/"
+   ],
+   "status": "produced",
+   "date": "2026-12-21",
+   "slot": 1,
+   "time": "06:54"
+  },
+  {
+   "id": "2026-12-21-2",
+   "category": {
+    "de": "Natur",
+    "en": "Nature"
+   },
+   "topic": {
+    "de": "Eine Schäfchenwolke wiegt so viel wie rund 100 Elefanten",
+    "en": "A fluffy cloud weighs as much as about 100 elephants"
+   },
+   "facts": "Eine typische Cumulus-Wolke (~1 km³) enthält ≈ 0,5 g Wasser pro m³ → ≈ 500 t ≈ 100 Elefanten; sie schwebt, weil die Tröpfchen winzig sind und die Luft darunter noch schwerer ist (vor dem Video mit USGS/NCAR + 2. Quelle prüfen)",
+   "visualIdea": "Bühne: Wolke über einer Wiese, Elefanten-Icons stapeln sich auf einer Waage gegenüber; Tröpfchen-Zoom: winzig + verteilt",
+   "sources": [],
+   "status": "planned",
+   "date": "2026-12-21",
+   "slot": 2,
+   "time": "15:30"
+  },
+  {
+   "id": "2026-12-22-1",
+   "date": "2026-12-22",
+   "slot": 1,
+   "category": {
+    "de": "Essen",
+    "en": "Food"
+   },
+   "topic": {
+    "de": "Erdnüsse sind gar keine Nüsse – sondern Hülsenfrüchte",
+    "en": "Peanuts aren't nuts – they're legumes"
+   },
+   "facts": "Erdnuss = Hülsenfrucht (Fabaceae) wie Erbsen/Bohnen; Blüte senkt sich nach der Befruchtung in die Erde, Hülse reift unterirdisch (bei Produktion mit 2 Quellen prüfen)",
+   "visualIdea": "Bühne: Erdnusspflanze, Blütenstiel bohrt sich in den Boden, Hülse wächst unter der Erde; Vergleich Erbse/Bohne",
+   "sources": [],
+   "status": "planned",
+   "time": "07:00"
+  },
+  {
+   "id": "2026-12-22-2",
+   "date": "2026-12-22",
+   "slot": 2,
+   "category": {
+    "de": "Physik",
+    "en": "Physics"
+   },
+   "topic": {
+    "de": "Schnee ist eigentlich gar nicht weiß – sondern durchsichtig",
+    "en": "Snow isn't actually white – it's clear"
+   },
+   "facts": "Eiskristalle sind durchsichtig; die vielen Kristallflächen streuen alles Licht kreuz und quer zurück → wirkt weiß (bei der Produktion mit 2 Quellen prüfen)",
+   "visualIdea": "Schneeflocke unter der Lupe: klares Eis, Lichtstrahlen prallen an vielen Flächen ab; Alltagsding + Überraschung",
+   "sources": [],
+   "status": "planned",
+   "time": "15:30"
+  },
+  {
+   "id": "2026-12-23-1",
+   "date": "2026-12-23",
+   "slot": 1,
+   "category": {
+    "de": "Tiere",
+    "en": "Animals"
+   },
+   "topic": {
+    "de": "Seeotter halten sich beim Schlafen an den Pfoten, damit sie nicht wegtreiben",
+    "en": "Sea otters hold hands while sleeping so they don't drift apart"
+   },
+   "facts": "Seeotter schlafen auf dem Rücken im Wasser; Gruppen („Rafts“) halten sich teils an den Pfoten oder wickeln sich in Seetang, um nicht abzutreiben (bei Produktion mit 2 Quellen prüfen – wie häufig das Pfotenhalten wirklich ist)",
+   "visualIdea": "Bühne mit Wasser: zwei Otter treiben auf dem Rücken, Pfoten greifen ineinander, Strömungspfeile; Seetang-Variante",
+   "sources": [],
+   "status": "planned",
+   "time": "07:00"
+  },
+  {
+   "id": "2026-12-23-2",
+   "date": "2026-12-23",
+   "slot": 2,
+   "category": {
+    "de": "Weltall",
+    "en": "Space"
+   },
+   "topic": {
+    "de": "Der Mond entfernt sich jedes Jahr rund 3,8 cm von der Erde",
+    "en": "The Moon drifts about 3.8 cm farther from Earth every year"
+   },
+   "facts": "Messung per Laser auf die Apollo-Spiegel (Lunar Laser Ranging) seit 1969: ≈ 3,8 cm/Jahr (etwa so schnell, wie Fingernägel wachsen); Ursache: Gezeitenreibung – die Erde bremst, der Mond gewinnt Bahnenergie; Tage werden dadurch minimal länger (bei Produktion mit 2 Quellen prüfen)",
+   "visualIdea": "Bühne: Erde + Mond (planet earth/moon), Laserstrahl (beam) zur Mondoberfläche und zurück, Mond rückt sichtbar ab (übertrieben, Label); Re-Hook: Fingernagel-Vergleich; Zeitstrahl Tag früher kürzer",
+   "sources": [],
+   "status": "planned",
+   "time": "15:30"
+  },
+  {
+   "id": "2026-12-24-1",
+   "date": "2026-12-24",
+   "slot": 1,
+   "category": {
+    "de": "Geschichte",
+    "en": "History"
+   },
+   "topic": {
+    "de": "Die erste elektrische Lichterkette am Christbaum leuchtete 1882",
+    "en": "The first electric Christmas tree lights glowed in 1882"
+   },
+   "facts": "Edward H. Johnson (Edisons Firma), New York 1882: 80 handverdrahtete rote, weiße und blaue Glühbirnen; vorher echte Kerzen am Baum (beim Produzieren prüfen)",
+   "visualIdea": "Baum mit flackernden Kerzen → Lichterkette schaltet sich ein, Glühbirnen leuchten nacheinander",
+   "sources": [],
+   "status": "planned",
+   "time": "07:00"
+  },
+  {
+   "id": "2026-12-24-2",
+   "date": "2026-12-24",
+   "slot": 2,
+   "category": {
+    "de": "Natur",
+    "en": "Nature"
+   },
+   "topic": {
+    "de": "Ein 2 Meter hoher Weihnachtsbaum ist meist rund 8–10 Jahre alt",
+    "en": "A 2-metre Christmas tree is usually around 8–10 years old"
+   },
+   "facts": "Nordmanntanne/Fichte wachsen anfangs sehr langsam; bis zur typischen Verkaufsgröße (≈ 2 m) vergehen meist 8–12 Jahre – bei der Produktion mit Forst-/Uni-Quellen prüfen",
+   "visualIdea": "Bühne: kleiner Setzling wächst im Zeitraffer zum Weihnachtsbaum, Jahreszahlen-Labels, am Ende Lichterkette",
+   "sources": [],
+   "status": "planned",
+   "time": "15:30"
+  },
+  {
+   "id": "2026-12-25-1",
+   "date": "2026-12-25",
+   "slot": 1,
+   "category": {
+    "de": "Tiere",
+    "en": "Animals"
+   },
+   "topic": {
+    "de": "Auf der Erde leben rund 20 Billiarden Ameisen – etwa 2,5 Millionen pro Mensch",
+    "en": "About 20 quadrillion ants live on Earth – roughly 2.5 million per person"
+   },
+   "facts": "Schultheiss et al. 2022 (PNAS): ≈ 20 × 10^15 Ameisen, Biomasse ≈ 12 Mt Kohlenstoff ≈ 20 % der Menschen-Biomasse (bei Produktion prüfen)",
+   "visualIdea": "Ameisen-Zähler läuft hoch, ein Mensch neben einem riesigen Ameisenhaufen; Waage Ameisen ↔ Menschen",
+   "sources": [],
+   "status": "planned",
+   "time": "07:00"
+  },
+  {
+   "id": "2026-12-25-2",
+   "date": "2026-12-25",
+   "slot": 2,
+   "category": {
+    "de": "Körper",
+    "en": "Body"
+   },
+   "topic": {
+    "de": "Menschen leuchten ganz schwach im Dunkeln – nur zu schwach fürs Auge",
+    "en": "Humans glow faintly in the dark – just too weakly for our eyes"
+   },
+   "facts": "Ultraschwache Biolumineszenz: Japanische Studie (Kobayashi et al. 2009, PLoS ONE) filmte mit hochempfindlicher Kamera – Leuchten ≈ 1000× schwächer, als das Auge sieht, am stärksten mittags/nachmittags, im Gesicht am hellsten; Ursache: Stoffwechsel/freie Radikale (bei Produktion mit 2 Quellen prüfen)",
+   "visualIdea": "Bühne: Person im Dunkeln, Gesicht leuchtet sehr schwach (Kamera-Sicht vs. Auge), Tageskurve des Leuchtens",
+   "sources": [],
+   "status": "planned",
+   "time": "15:30"
+  },
+  {
+   "id": "2026-12-26-2",
+   "date": "2026-12-26",
+   "slot": 1,
+   "category": {
+    "de": "Erde/Geografie",
+    "en": "Earth/Geography"
+   },
+   "topic": {
+    "de": "Der Gipfel, der dem Weltall am nächsten ist, ist nicht der Everest – sondern der Chimborazo",
+    "en": "The peak closest to space isn't Everest – it's Chimborazo"
+   },
+   "facts": "Die Erde ist am Äquator ausgebeult (Äquatorradius ≈ 21 km größer als Polradius). Chimborazo (Ecuador, 6263 m ü. M., fast am Äquator) ist vom Erdmittelpunkt ≈ 6384 km entfernt – rund 2 km weiter als der Everest (8849 m ü. M.). Höchster Berg über dem Meeresspiegel bleibt der Everest (bei Produktion mit 2 Quellen prüfen, z. B. NOAA, Smithsonian)",
+   "visualIdea": "Bühne: Erde als leicht gequetschte Kugel (übertrieben), Everest und Chimborazo als Figuren `mountain`, Linien vom Erdmittelpunkt zu beiden Gipfeln – die Chimborazo-Linie ist länger; Kletterer winkt oben",
+   "sources": [],
+   "status": "planned",
+   "time": "07:00"
+  },
+  {
+   "id": "2026-12-26-2b",
+   "date": "2026-12-26",
+   "slot": 2,
+   "category": {
+    "de": "Physik",
+    "en": "Physics"
+   },
+   "topic": {
+    "de": "Eigentlich müsste der Himmel violett sein – unsere Augen sehen ihn blau",
+    "en": "The sky should really look violet – our eyes see it blue"
+   },
+   "facts": "Luft streut kurzwelliges Licht am stärksten (Rayleigh-Streuung) – Violett noch stärker als Blau. Aber die Sonne strahlt weniger Violett ab, ein Teil wird hoch oben geschluckt, und unsere Augen sind für Blau viel empfindlicher → wir sehen Blau",
+   "visualIdea": "Bühne: Sonnenstrahl trifft Luftteilchen, blaue/violette Lichtpunkte fliegen in alle Richtungen, Auge mit Farb-Empfindlichkeitskurve",
+   "sources": [],
+   "status": "planned",
+   "time": "15:30"
+  },
+  {
+   "id": "2026-12-27-1",
+   "date": "2026-12-27",
+   "slot": 1,
+   "category": {
+    "de": "Tiere",
+    "en": "Animals"
+   },
+   "topic": {
+    "de": "Honigbienen zeigen sich mit einem Tanz den Weg zum Futter",
+    "en": "Honeybees dance to show each other the way to food"
+   },
+   "facts": "Schwänzeltanz: Winkel zur Senkrechten = Winkel zur Sonne, Dauer des Schwänzellaufs = Entfernung; Karl von Frisch, Nobelpreis 1973",
+   "visualIdea": "Bühne: Biene tanzt eine Acht auf der Wabe, Pfeil dreht sich zur Sonne, zweite Biene fliegt los zur Blume",
+   "sources": [],
+   "status": "planned",
+   "time": "07:00"
+  },
+  {
+   "id": "2026-12-27-2",
+   "date": "2026-12-27",
+   "slot": 2,
+   "category": {
+    "de": "Psychologie",
+    "en": "Psychology"
+   },
+   "topic": {
+    "de": "Rund 9 von 10 Menschen haben mindestens einmal pro Woche einen Ohrwurm",
+    "en": "About 9 in 10 people get an earworm at least once a week"
+   },
+   "facts": "Ohrwürmer (unwillkürlich wiederkehrende Musik): Umfragen (u. a. Liikkanen, Univ. Helsinki) – rund 90 % erleben sie mindestens wöchentlich; meist ein kurzer Ausschnitt (Refrain), oft einfache, schnelle Melodien mit überraschenden Intervallen (Jakubowski et al. 2016). Tipps: Lied zu Ende hören, Kaugummi kauen (Reading-Studie 2015), Kopf mit Rätsel beschäftigen.",
+   "visualIdea": "Bühne: Person mit Noten, die im Kopf im Kreis laufen (Schleife); Kaugummi-Trick stoppt die Schleife",
+   "sources": [],
+   "status": "planned",
+   "time": "15:30"
+  },
+  {
+   "id": "2026-12-28-2",
+   "category": {
+    "de": "Geschichte",
+    "en": "History"
+   },
+   "topic": {
+    "de": "Die Freiheitsstatue war früher kupferbraun – grün wurde sie erst mit der Zeit",
+    "en": "The Statue of Liberty used to be copper-brown – it only turned green over time"
+   },
+   "facts": "Kupferhaut glänzte 1886 wie eine neue Münze; Patina machte sie in rund 20–30 Jahren grün; die grüne Schicht schützt das Kupfer (vor dem Video mit 2 Quellen prüfen, z. B. NPS)",
+   "visualIdea": "Bühne: Statue (neue Figur) färbt sich im Zeitraffer von Kupfer zu Grün, Regen + Luft als Partikel; Münze daneben als Vergleich",
+   "sources": [],
+   "status": "planned",
+   "date": "2026-12-28",
+   "slot": 1,
+   "time": "07:00"
+  }
+ ],
+ "ideas": [
+  {
+   "de": "Der Wüstenplanet aus „Dune“ wurde von echten Wanderdünen in Oregon inspiriert",
+   "en": "Dune's desert planet was inspired by real moving dunes in Oregon",
+   "why": {
+    "de": "„Dune: Part Three“ startet am 18.12. im Kino – das Thema ist gerade überall.",
+    "en": "“Dune: Part Three” hits cinemas on Dec 18 – the topic is everywhere right now."
+   },
+   "src": "world",
+   "at": "2026-12-09T16:28:02.000Z"
+  },
+  {
+   "de": "Die Geminiden-Sternschnuppen stammen von einem Asteroiden – nicht von einem Kometen",
+   "en": "The Geminid shooting stars come from an asteroid – not a comet",
+   "why": {
+    "de": "Höhepunkt in der Nacht vom 13. auf den 14.12. – der stärkste Sternschnuppenstrom des Jahres.",
+    "en": "Peak on the night of Dec 13–14 – the strongest meteor shower of the year."
+   },
+   "src": "season",
+   "at": "2026-12-09T16:28:02.000Z"
+  },
+  {
+   "de": "Der früheste Sonnenuntergang ist nicht am kürzesten Tag des Jahres",
+   "en": "The earliest sunset is not on the shortest day of the year",
+   "why": {
+    "de": "Bei uns geht die Sonne Mitte Dezember am frühesten unter – die Wintersonnenwende ist erst am 21.12.",
+    "en": "Here the Sun sets earliest in mid-December – the winter solstice is only on Dec 21."
+   },
+   "src": "season",
+   "at": "2026-12-09T16:28:02.000Z"
+  },
+  "Wie viele Bakterien in deinem Körper leben",
+  "Die kürzeste Kriegsdauer der Geschichte (Anglo-Sansibar-Krieg, ~38 Min.)",
+  "Die Tage werden länger: Zur Zeit der Dinosaurier hatte ein Tag nur rund 23 Stunden",
+  "Koalas haben Fingerabdrücke, die unseren zum Verwechseln ähnlich sind",
+  "Bei Seepferdchen werden die Männchen schwanger und bringen die Jungen zur Welt",
+  "Die Golden Gate Bridge ist gar nicht rot – ihre Farbe heißt „International Orange“"
+ ],
+ "trendsAt": "2026-12-06T09:42:52.050Z",
+ "ideasDoneAt": "2026-12-09T16:37:38.362Z"
 }

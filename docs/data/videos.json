@@ -2874,7 +2874,68 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-21-1",
+      "date": "2026-12-21",
+      "slot": 1,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-21T05:54:56+00:00",
+      "topic": {
+        "de": "Morgens bist du größer als abends",
+        "en": "You're taller in the morning than at night"
+      },
+      "category": {
+        "de": "Körper",
+        "en": "Body"
+      },
+      "summary": {
+        "de": "Über den Tag drückt die Schwerkraft Wasser aus den Bandscheiben – man wird rund 1–2 cm kleiner, gut die Hälfte davon in der ersten Stunde nach dem Aufstehen. Nachts saugen sie sich wieder voll. Im All werden Astronauten bis zu 3 % größer.",
+        "en": "During the day gravity squeezes water out of the spinal discs – you lose about 1–2 cm, more than half of it in the first hour after getting up. At night they soak it back up. In space astronauts grow up to 3 % taller."
+      },
+      "sources": [
+        {
+          "title": "Tyrrell, Reilly & Troup (1985), Spine – Circadian variation in stature and the effects of spinal loading",
+          "url": "https://scilit.com/publications/54cf6a90b28c1186def73df917b79ed6"
+        },
+        {
+          "title": "Leatt, Reilly & Troup (1986), Br J Sports Med – Spinal loading during circuit weight-training and running (PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1478354"
+        },
+        {
+          "title": "Scientific American – Strange but True: Astronauts Get Taller in Space",
+          "url": "https://scientificamerican.com/article/astronauts-get-taller-in-space"
+        },
+        {
+          "title": "Canadian Space Agency – See why astronauts are taller in space",
+          "url": "https://www.asc-csa.gc.ca/eng/youth-educators/activities/fun-experiments/astronauts-taller-in-space.asp"
+        },
+        {
+          "title": "Smithsonian – Space makes astronauts grow taller (Spine study, 2016)",
+          "url": "https://www.smithsonianmag.com/smart-news/space-makes-astronauts-grow-taller-and-also-backs-180960922/"
+        }
+      ],
+      "coverMs": 1400,
+      "script": "content/2026-12-21-1/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-21-1/en.mp4",
+          "cover": "media/2026-12-21-1/cover-en.jpg",
+          "duration": 33.394,
+          "sizeBytes": 3476387,
+          "title": "You're taller in the morning",
+          "caption": "You shrink about 1–2 cm every day – and grow back every night 📏😴 Have you ever measured it?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#humanbody",
+            "#science",
+            "#learnontiktok"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-20T14:28:58+00:00"
+  "updatedAt": "2026-12-21T05:54:56+00:00"
 }
