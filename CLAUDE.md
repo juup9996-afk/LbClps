@@ -381,6 +381,10 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   Wassertröpfchen erscheinen in der ganzen Wolke; Variante `measure` = stattdessen goldene Maßpfeile für Breite + Höhe („1 km“ dazuschreiben)).
   Wolke gegen Elefant auf der `balance`: Wolke `scale` 0.4 sitzt mit der Mitte 0.055 (Bühnenhöhe 760) über der Schalenoberfläche,
   Elefant `scale` 0.48 steht auf der Schale – Beispiel `content/2026-12-21-2`.
+  `peanut` (Erdnuss = Hülsenfrucht): Standard-Variante `plant` (600 × 520) = niedrige Erdnusspflanze mit gelben Blüten über einem
+  Erd-Querschnitt (Erdoberfläche bei 300 von 520, ganze Figur bei `y` ≈ 0.99, `scale` 1.42, `groundLine: false`): **`trail: {at, dur}`** =
+  Blütenstiele bohren sich in die Erde, **`bristle: {at, dur}`** = an ihren Spitzen wachsen Hülsen; Varianten `shell` (geöffnete Schale mit
+  zwei Kernen, 320 × 180) und `pea` (geöffnete Erbsenschote, 340 × 160), beide Mitte-Anker – Beispiel `content/2026-12-22-1`.
   `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),

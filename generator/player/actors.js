@@ -1979,5 +1979,83 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud };
+  /* ---------- peanut (legume): variant `plant` (default, 600 × 520, bottom anchor) = low peanut plant above the ground with
+     yellow flowers and a soil cut-away below (soil line at 300 of 520): `trail: {at, dur}` = the flower stalks ("pegs") grow down
+     into the soil, `bristle: <time> | {at, dur}` = the pods swell at their tips underground; `shell` (320 × 180, centre anchor) =
+     opened peanut shell with two seeds; `pea` (340 × 160, centre anchor) = opened green pea pod – both are legumes. ---------- */
+  function peanut(variant) {
+    const id = 'pnut' + (++n);
+    const SHELL = '#e2b878', SHELLD = '#b98a4c', SEED = '#c9734a', SEEDH = '#e8a07a';
+    const podShape = (cx, cy, rot, s = 1) => `<g transform="translate(${cx} ${cy}) rotate(${rot}) scale(${s})">
+        <path d="M-46 0 C -46 -26, -24 -30, -8 -20 C 0 -16, 4 -16, 12 -21 C 30 -32, 50 -22, 50 0 C 50 22, 30 32, 12 21 C 4 16, 0 16, -8 20 C -24 30, -46 26, -46 0 Z"
+          fill="${SHELL}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M-36 -8 L 38 -8 M-38 6 L 40 6 M-24 -18 L -24 18 M-8 -14 L -8 14 M10 -14 L 10 14 M28 -20 L 28 20" stroke="${SHELLD}" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+      </g>`;
+    if (variant === 'shell') {
+      return {
+        w: 320, h: 180, anchor: 'center', pivots: {},
+        svg: `<svg viewBox="0 0 320 180" width="320" height="180" overflow="visible">
+          <path d="M20 90 C 20 30, 90 22, 130 50 C 150 62, 170 62, 190 50 C 230 22, 300 30, 300 90 C 300 150, 230 158, 190 130 C 170 118, 150 118, 130 130 C 90 158, 20 150, 20 90 Z"
+            fill="${SHELL}" stroke="${O}" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M40 90 C 40 50, 92 46, 126 68 C 148 80, 172 80, 194 68 C 228 46, 280 50, 280 90 C 280 130, 228 134, 194 112 C 172 100, 148 100, 126 112 C 92 134, 40 130, 40 90 Z" fill="#f5dcaa"/>
+          <g stroke="${O}" stroke-width="5"><ellipse cx="88" cy="90" rx="44" ry="34" fill="${SEED}"/><ellipse cx="232" cy="90" rx="44" ry="34" fill="${SEED}"/></g>
+          <ellipse cx="74" cy="78" rx="16" ry="9" fill="${SEEDH}" opacity=".8"/><ellipse cx="218" cy="78" rx="16" ry="9" fill="${SEEDH}" opacity=".8"/>
+          <path d="M120 92 q 6 -4 10 0 M262 92 q 6 -4 10 0" stroke="#8c4a2c" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>`,
+      };
+    }
+    if (variant === 'pea') {
+      let peas = ''; for (let i = 0; i < 5; i++) peas += `<circle cx="${82 + i * 46}" cy="${84 - Math.sin((i + 0.5) / 5 * Math.PI) * 6}" r="21" fill="#7fd36b" stroke="${O}" stroke-width="4"/><circle cx="${76 + i * 46}" cy="${76 - Math.sin((i + 0.5) / 5 * Math.PI) * 6}" r="6" fill="#c4f0b0"/>`;
+      return {
+        w: 340, h: 160, anchor: 'center', pivots: {},
+        svg: `<svg viewBox="0 0 340 160" width="340" height="160" overflow="visible">
+          <path d="M14 70 C 60 150, 280 150, 326 70 C 300 104, 40 104, 14 70 Z" fill="#2fb37a" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M24 74 C 80 40, 260 40, 316 74 C 280 96, 60 96, 24 74 Z" fill="#a8e6a0" stroke="${O}" stroke-width="4"/>
+          ${peas}
+          <path d="M14 70 C 4 60, 6 46, 18 40" stroke="#2fb37a" stroke-width="7" fill="none" stroke-linecap="round"/>
+        </svg>`,
+      };
+    }
+    // plant with soil cut-away
+    const leaflet = (x, y, ang) => `<g transform="translate(${x} ${y}) rotate(${ang})">
+        <path d="M0 0 L 0 -40" stroke="#2a8f5c" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="-16" cy="-22" rx="17" ry="10" transform="rotate(-28 -16 -22)" fill="#3fc283" stroke="${O}" stroke-width="3.5"/>
+        <ellipse cx="16" cy="-22" rx="17" ry="10" transform="rotate(28 16 -22)" fill="#3fc283" stroke="${O}" stroke-width="3.5"/>
+        <ellipse cx="-14" cy="-48" rx="16" ry="10" transform="rotate(-38 -14 -48)" fill="#58d696" stroke="${O}" stroke-width="3.5"/>
+        <ellipse cx="14" cy="-48" rx="16" ry="10" transform="rotate(38 14 -48)" fill="#58d696" stroke="${O}" stroke-width="3.5"/>
+      </g>`;
+    const branches = [[300, 300, 150, 200], [300, 300, 214, 140], [300, 300, 300, 100], [300, 300, 386, 140], [300, 300, 450, 200], [300, 300, 90, 262], [300, 300, 510, 262]];
+    let stems = '', leaves = '';
+    for (const [x0, y0, x1, y1] of branches) {
+      stems += `<path d="M${x0} ${y0} Q ${(x0 + x1) / 2} ${Math.max(y1, y0 - 60)}, ${x1} ${y1}" stroke="${O}" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <path d="M${x0} ${y0} Q ${(x0 + x1) / 2} ${Math.max(y1, y0 - 60)}, ${x1} ${y1}" stroke="#2a8f5c" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+      const ang = Math.atan2(x1 - x0, y0 - y1) * 57.3;
+      leaves += leaflet(x1, y1 + 6, ang * 0.6);
+      const cy = Math.max(y1, y0 - 60), cx = (x0 + x1) / 2, u = 0.55, mx = (1 - u) ** 2 * x0 + 2 * (1 - u) * u * cx + u * u * x1, my = (1 - u) ** 2 * y0 + 2 * (1 - u) * u * cy + u * u * y1;
+      leaves += leaflet(mx, my, ang + (x1 < x0 ? -55 : 55));
+    }
+    const flower = (x, y) => `<g transform="translate(${x} ${y}) scale(1.35)"><ellipse cx="0" cy="-10" rx="17" ry="15" fill="#ffd257" stroke="${O}" stroke-width="3.5"/>
+        <ellipse cx="0" cy="4" rx="10" ry="8" fill="#f59e0b" stroke="${O}" stroke-width="3"/><path d="M-7 -14 L 0 -4 L 7 -14" stroke="#e08a12" stroke-width="2.5" fill="none"/></g>`;
+    const flowers = [[236, 282], [300, 272], [366, 280]];
+    const pegs = [[[236, 296], [206, 448]], [[300, 290], [300, 470]], [[366, 294], [402, 444]]];
+    const tips = [[206, 452, -18], [300, 474, 4], [402, 448, 16]];
+    let specks = '', seed = 11; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    for (let i = 0; i < 46; i++) specks += `<circle cx="${(30 + rnd() * 540).toFixed(0)}" cy="${(318 + rnd() * 190).toFixed(0)}" r="${(2 + rnd() * 3).toFixed(1)}" fill="#8a6644" opacity=".55"/>`;
+    return {
+      w: 600, h: 520, pivots: { body: [300, 300] },
+      bristle: tips.map(([x, y], i) => ({ part: 'pod' + i, pivot: [x, y], scale: [[0.15, 0.15], [1, 1]], op: [0, 1] })),
+      svg: `<svg viewBox="0 0 600 520" width="600" height="520" overflow="visible">
+        <defs><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e4b2f"/><stop offset="1" stop-color="#3f2a1b"/></linearGradient></defs>
+        <rect x="14" y="300" width="572" height="214" rx="34" fill="url(#${id}s)" stroke="${O}" stroke-width="6"/>
+        ${specks}
+        <path d="M14 302 H 586" stroke="#8fd16b" stroke-width="8" stroke-linecap="round"/>
+        <g data-part="body">${stems}${leaves}</g>
+        <g data-part="trail" stroke-dashoffset="1">${pegs.map(([[ax, ay], [bx, by]]) => `<path pathLength="1" stroke-dasharray="1 1" d="M${ax} ${ay} C ${ax} ${ay + 50}, ${bx} ${by - 90}, ${bx} ${by}" fill="none" stroke="#d9f0b8" stroke-width="7" stroke-linecap="round"/>`).join('')}</g>
+        ${tips.map(([x, y, r], i) => `<g data-part="pod${i}" opacity="0">${podShape(x, y, r, 1.1)}</g>`).join('')}
+        <g data-part="flowers">${flowers.map(([x, y]) => flower(x, y)).join('')}</g>
+      </svg>`,
+    };
+  }
+
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut };
 })();

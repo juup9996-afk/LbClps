@@ -1,0 +1,258 @@
+{
+  "id": "2026-12-22-1",
+  "date": "2026-12-22",
+  "slot": 1,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Erdnüsse sind gar keine Nüsse – sondern Hülsenfrüchte",
+    "en": "Peanuts aren't nuts – they're legumes"
+  },
+  "category": {
+    "de": "Essen",
+    "en": "Food"
+  },
+  "summary": {
+    "de": "Erdnüsse sind Hülsenfrüchte wie Erbsen und Bohnen. Die Pflanze blüht über der Erde, dann bohrt sich der Blütenstiel in den Boden – die Hülse reift im Dunkeln. Darum heißen sie auch „Groundnuts“; echte Nüsse wie Haselnüsse wachsen am Baum.",
+    "en": "Peanuts are legumes like peas and beans. The plant flowers above ground, then the flower stalk drills into the soil and the pod ripens in the dark – hence the name groundnut. Real nuts like hazelnuts grow on trees."
+  },
+  "sources": [
+    {
+      "title": "USDA ARS – Peanuts 101: The Basics",
+      "url": "https://www.ars.usda.gov/southeast-area/dawson-ga/national-peanut-research-laboratory/docs/peanuts-101-the-basics/page-5/"
+    },
+    {
+      "title": "Clemson HGIC – Peanut",
+      "url": "https://hgic.clemson.edu/factsheet/peanut/"
+    },
+    {
+      "title": "NC State Extension – Arachis hypogaea",
+      "url": "https://plants.ces.ncsu.edu/plants/arachis-hypogaea/"
+    },
+    {
+      "title": "Live Science – Why aren't peanuts real nuts?",
+      "url": "https://www.livescience.com/what-are-nuts.html"
+    },
+    {
+      "title": "McGill OSS – Cashews and almonds aren't technically nuts",
+      "url": "https://www.mcgill.ca/oss/article/nutrition-did-you-know/cashews-and-almonds-arent-technically-nuts-so-what-are-they"
+    }
+  ],
+  "coverAt": 5.2,
+  "post": {
+    "en": {
+      "title": "Peanuts aren't nuts",
+      "caption": "Peanuts aren't nuts – they're legumes that grow underground 🥜🌱 Did you know this one?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#food",
+        "#peanuts",
+        "#science",
+        "#learnontiktok"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "Peanuts aren't *nuts*"
+      },
+      "height": 640,
+      "ground": 0.8,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "peanut",
+          "variant": "shell",
+          "x": 0.27,
+          "y": 0.38,
+          "scale": 1.5,
+          "enter": 0,
+          "motion": "float",
+          "highlight": {
+            "sentence": 1,
+            "plus": 0.2
+          }
+        },
+        {
+          "actor": "peanut",
+          "variant": "pea",
+          "x": 0.75,
+          "y": 0.38,
+          "scale": 1.35,
+          "enter": {
+            "sentence": 1,
+            "plus": 0.3
+          },
+          "motion": "float",
+          "phase": 1.6
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.27,
+          "y": 0.62,
+          "text": {
+            "en": "peanut"
+          },
+          "at": 0.4
+        },
+        {
+          "x": 0.75,
+          "y": 0.62,
+          "text": {
+            "en": "pea"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.5
+          }
+        },
+        {
+          "x": 0.5,
+          "y": 0.84,
+          "text": {
+            "en": "same family: *legumes*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.9
+          }
+        }
+      ],
+      "say": {
+        "en": "Did you know peanuts aren't nuts at all? They're legumes, family of peas and beans."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Flowers *above* ground"
+      },
+      "height": 760,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "peanut",
+          "x": 0.5,
+          "y": 0.99,
+          "scale": 1.42,
+          "trail": {
+            "sentence": 1,
+            "plus": 0.1,
+            "dur": 2.6
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.62,
+          "text": {
+            "en": "🌼 flowers"
+          },
+          "at": 0.5,
+          "until": {
+            "sentence": 1,
+            "plus": 0.2
+          }
+        },
+        {
+          "x": 0.19,
+          "y": 0.7,
+          "text": {
+            "en": "stalk *drills down*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.6
+          }
+        }
+      ],
+      "say": {
+        "en": "The plant flowers above the ground. Then each flower stalk bends down and drills into the soil."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Pods grow *underground*"
+      },
+      "height": 760,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "peanut",
+          "x": 0.5,
+          "y": 0.99,
+          "scale": 1.42,
+          "trail": {
+            "at": -2,
+            "dur": 0.2
+          },
+          "bristle": {
+            "at": 0.8,
+            "dur": 2.4
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.17,
+          "y": 0.7,
+          "text": {
+            "en": "≈ *5 cm* deep"
+          },
+          "at": 2.2
+        }
+      ],
+      "say": {
+        "en": "Down there, in the dark, the pods and seeds grow, a few centimetres deep."
+      }
+    },
+    {
+      "type": "split",
+      "left": {
+        "visual": "emoji:🌳",
+        "title": {
+          "en": "Real nuts"
+        },
+        "sub": {
+          "en": "hazelnuts grow on trees"
+        }
+      },
+      "right": {
+        "visual": "emoji:🥜",
+        "title": {
+          "en": "Groundnuts"
+        },
+        "sub": {
+          "en": "peanuts grow in the soil"
+        }
+      },
+      "verdict": "right",
+      "verdictSentence": 0,
+      "say": {
+        "en": "That's why they're also called groundnuts. Real nuts, like hazelnuts, grow on trees."
+      }
+    },
+    {
+      "type": "outro",
+      "title": {
+        "en": "Which food *fooled* you?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "visual": "emoji:🥜",
+      "say": {
+        "en": "Which food fooled you the most? Follow for new facts every day."
+      }
+    }
+  ]
+}

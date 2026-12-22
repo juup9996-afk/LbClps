@@ -4,7 +4,7 @@ Pflegt die Tagesroutine (Schritt 2b) aus `app-state:stats.json`. Nur Videos verg
 
 ## Top / Flop
 
-Stand `stats.at` 2026-12-21T08:43Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
+Stand `stats.at` 2026-12-22T00:45Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
 
 | Video | Thema | Kategorie | Länge | Gepostet (Berlin) | Aufrufe (Alter) | Like-Rate | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -39,6 +39,10 @@ Ausgeschlossen: Oktopus + Venus (05.12.) – privat gepostet, 0–1 Aufrufe.
 
 ## Beobachtungen
 
+- (22.12.2026, morgens) `stats.at` 22.12. 00:45Z. Keine neuen veröffentlichten Videos (Konto: 25 Videos, 112 Likes), Eiffelturm weiter 230 / 11.
+  Gestern 16:32 kam das Flamingo-Video in den Posteingang → jetzt **10 Entwürfe** wartend. Neues Video: Erdnüsse sind Hülsenfrüchte
+  (kurz, DYK-Hook, Alltagsding + Überraschung nach dem Muster „Bananen sind Beeren“ = unser bestes Video), neue Figur `peanut`
+  (Pflanze mit Erd-Querschnitt: Blütenstiele bohren sich in den Boden, Hülsen wachsen; Schale; Erbsenschote).
 - (21.12.2026, abends) `stats.at` 21.12. 08:43Z. Eiffelturm nach 18 h unverändert bei 230 / 11 – wieder: **der erste Tag entscheidet**.
   Heute 08:02 kam das Nasen-Video in den Posteingang → jetzt **9 Entwürfe** wartend (Neutronenstern, Mistel, Blitz, Oxford, Ananas,
   Faultier, Starship, Geburtstagsparadox, Nase). Neues Video (Wolke = 100 Elefanten) lang 64,5 s, **DYK-Hook** mit Alltagsding + verblüffender

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T14:27:56Z",
+  "updatedAt": "2026-12-22T05:54:36Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -959,11 +959,17 @@
         "de": "Erdnüsse sind gar keine Nüsse – sondern Hülsenfrüchte",
         "en": "Peanuts aren't nuts – they're legumes"
       },
-      "facts": "Erdnuss = Hülsenfrucht (Fabaceae) wie Erbsen/Bohnen; Blüte senkt sich nach der Befruchtung in die Erde, Hülse reift unterirdisch (bei Produktion mit 2 Quellen prüfen)",
-      "visualIdea": "Bühne: Erdnusspflanze, Blütenstiel bohrt sich in den Boden, Hülse wächst unter der Erde; Vergleich Erbse/Bohne",
-      "sources": [],
-      "status": "planned",
-      "time": "07:00"
+      "facts": "Erdnuss = Hülsenfrucht (Familie der Erbsen/Bohnen), keine echte Nuss; Blüte bestäubt sich selbst, der Blütenstiel („Peg“) wächst ≈ 1–2 Wochen danach in die Erde, die Hülse reift ≈ 5 cm tief im Dunkeln (geprüft: USDA ARS, Clemson, NC State); echte Nüsse z. B. Haselnuss (Live Science, McGill)",
+      "visualIdea": "Bühne: Schale ↔ Erbsenschote (gleiche Familie), Erdnusspflanze mit Erd-Querschnitt – Blütenstiele bohren sich in den Boden, Hülsen wachsen; Vergleich echte Nüsse (Baum) ↔ Groundnuts",
+      "sources": [
+        "https://www.ars.usda.gov/southeast-area/dawson-ga/national-peanut-research-laboratory/docs/peanuts-101-the-basics/page-5/",
+        "https://hgic.clemson.edu/factsheet/peanut/",
+        "https://plants.ces.ncsu.edu/plants/arachis-hypogaea/",
+        "https://www.livescience.com/what-are-nuts.html",
+        "https://www.mcgill.ca/oss/article/nutrition-did-you-know/cashews-and-almonds-arent-technically-nuts-so-what-are-they"
+      ],
+      "status": "produced",
+      "time": "06:54"
     },
     {
       "id": "2026-12-22-2",
@@ -1198,6 +1204,24 @@
       "sources": [],
       "status": "planned",
       "time": "15:30"
+    },
+    {
+      "id": "2026-12-29-1",
+      "date": "2026-12-29",
+      "slot": 1,
+      "category": {
+        "de": "Technik",
+        "en": "Technology"
+      },
+      "topic": {
+        "de": "Die Golden Gate Bridge ist gar nicht rot – ihre Farbe heißt „International Orange“",
+        "en": "The Golden Gate Bridge isn't red – its color is called “International Orange”"
+      },
+      "facts": "Offizielle Farbe „International Orange“; ursprünglich nur Grundierung, gewählt u. a. wegen Sichtbarkeit im Nebel und weil sie zur Landschaft passt (bei der Produktion mit 2 Quellen prüfen)",
+      "visualIdea": "Foto der Brücke (Wikimedia, frei lizenziert) + Farbtafel rot ↔ orange; Nebel zieht durch, die Brücke bleibt sichtbar – bekanntes Ding + Überraschung",
+      "sources": [],
+      "status": "planned",
+      "time": "07:00"
     }
   ],
   "ideas": [
@@ -1236,7 +1260,7 @@
     "Die Tage werden länger: Zur Zeit der Dinosaurier hatte ein Tag nur rund 23 Stunden",
     "Koalas haben Fingerabdrücke, die unseren zum Verwechseln ähnlich sind",
     "Bei Seepferdchen werden die Männchen schwanger und bringen die Jungen zur Welt",
-    "Die Golden Gate Bridge ist gar nicht rot – ihre Farbe heißt „International Orange“"
+    "Die Chinesische Mauer ist vom Weltall aus nicht mit bloßem Auge zu sehen"
   ],
   "trendsAt": "2026-12-06T09:42:52.050Z",
   "ideasDoneAt": "2026-12-09T16:37:38.362Z"

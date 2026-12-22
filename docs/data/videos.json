@@ -3001,7 +3001,69 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-22-1",
+      "date": "2026-12-22",
+      "slot": 1,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-22T05:54:18+00:00",
+      "topic": {
+        "de": "Erdnüsse sind gar keine Nüsse – sondern Hülsenfrüchte",
+        "en": "Peanuts aren't nuts – they're legumes"
+      },
+      "category": {
+        "de": "Essen",
+        "en": "Food"
+      },
+      "summary": {
+        "de": "Erdnüsse sind Hülsenfrüchte wie Erbsen und Bohnen. Die Pflanze blüht über der Erde, dann bohrt sich der Blütenstiel in den Boden – die Hülse reift im Dunkeln. Darum heißen sie auch „Groundnuts“; echte Nüsse wie Haselnüsse wachsen am Baum.",
+        "en": "Peanuts are legumes like peas and beans. The plant flowers above ground, then the flower stalk drills into the soil and the pod ripens in the dark – hence the name groundnut. Real nuts like hazelnuts grow on trees."
+      },
+      "sources": [
+        {
+          "title": "USDA ARS – Peanuts 101: The Basics",
+          "url": "https://www.ars.usda.gov/southeast-area/dawson-ga/national-peanut-research-laboratory/docs/peanuts-101-the-basics/page-5/"
+        },
+        {
+          "title": "Clemson HGIC – Peanut",
+          "url": "https://hgic.clemson.edu/factsheet/peanut/"
+        },
+        {
+          "title": "NC State Extension – Arachis hypogaea",
+          "url": "https://plants.ces.ncsu.edu/plants/arachis-hypogaea/"
+        },
+        {
+          "title": "Live Science – Why aren't peanuts real nuts?",
+          "url": "https://www.livescience.com/what-are-nuts.html"
+        },
+        {
+          "title": "McGill OSS – Cashews and almonds aren't technically nuts",
+          "url": "https://www.mcgill.ca/oss/article/nutrition-did-you-know/cashews-and-almonds-arent-technically-nuts-so-what-are-they"
+        }
+      ],
+      "coverMs": 5200,
+      "script": "content/2026-12-22-1/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-22-1/en.mp4",
+          "cover": "media/2026-12-22-1/cover-en.jpg",
+          "duration": 31.399,
+          "sizeBytes": 3488255,
+          "title": "Peanuts aren't nuts",
+          "caption": "Peanuts aren't nuts – they're legumes that grow underground 🥜🌱 Did you know this one?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#food",
+            "#peanuts",
+            "#science",
+            "#learnontiktok"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-21T14:27:46+00:00"
+  "updatedAt": "2026-12-22T05:54:18+00:00"
 }
