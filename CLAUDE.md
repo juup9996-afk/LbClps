@@ -385,6 +385,14 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   Erd-Querschnitt (Erdoberfläche bei 300 von 520, ganze Figur bei `y` ≈ 0.99, `scale` 1.42, `groundLine: false`): **`trail: {at, dur}`** =
   Blütenstiele bohren sich in die Erde, **`bristle: {at, dur}`** = an ihren Spitzen wachsen Hülsen; Varianten `shell` (geöffnete Schale mit
   zwei Kernen, 320 × 180) und `pea` (geöffnete Erbsenschote, 340 × 160), beide Mitte-Anker – Beispiel `content/2026-12-22-1`.
+  `snow` (Schnee = klares Eis, das weiß wirkt): Standard-Variante `flake` (große gläserne Schneeflocke, Mitte-Anker, 400 × 400, mit `spin`
+  drehen), `pane` (klare Fensterscheibe, Mitte-Anker, 360 × 440; **`bristle`** = zersplittert, die Scherben werden weiß), `pile`
+  (Schnee im Zoom, 760 × 440: winzige Kristalle mit Luft dazwischen; **`trail`** = Lichtstrahl springt im Zickzack von Kristall zu Kristall
+  und wieder hinaus, **`bristle`** = Kristalle hellen weiß auf, rote/grüne/blaue Strahlen treffen sich oben zu Weiß), `hole` (tiefes Loch
+  im Schnee im Querschnitt, 600 × 560, Schneeoberfläche bei 120 – Person bei `scale` 1 darauf: `y` = Boden − 440 px; **`trail`** = Licht
+  läuft hinab und färbt sich von Weiß zu Blau, **`bristle`** = das Loch leuchtet blau) und `berg` (Eisberg, 560 × 520, Wasserlinie bei 200 –
+  mit Bühnen-`water` kombinieren, `level` = (Boden − 320·scale px) / Höhe; **`bristle`** = dickes Eis leuchtet tiefblau) –
+  Beispiel `content/2026-12-22-2`.
   `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),

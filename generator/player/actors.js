@@ -2057,5 +2057,148 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut };
+  /* ---------- snow (snow is clear ice that looks white): variant `flake` (default, 400 × 400, centre anchor) = big glassy
+     six-armed ice crystal (turn it with `spin`); `pane` (360 × 440, centre anchor) = clear window pane – `bristle` = it shatters
+     and the pieces turn white; `pile` (760 × 440, bottom anchor) = zoomed-in snow: tiny crystals with air in between –
+     `trail: {at, dur}` = a light ray zigzags from crystal to crystal and back out, `bristle` = crystals light up white and three
+     colour rays (red, green, blue) merge into one white spot above; `hole` (600 × 560, bottom anchor, snow surface at 120 of 560) =
+     cross-section of a deep hole in the snow – `trail` = light runs down between the walls and turns from white to blue,
+     `bristle` = the hole glows blue from the bottom; `berg` (560 × 520, bottom anchor, water line at 200 – pair it with stage `water`) = iceberg in the sea –
+     `bristle` = the thick ice glows deep blue. ---------- */
+  function snow(variant) {
+    const id = 'snow' + (++n);
+    let seed = 5; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    // small crystal (star or hex plate) at x, y, radius r
+    const tiny = (x, y, r, rot, star) => {
+      if (!star) { let p = ''; for (let k = 0; k < 6; k++) { const a = (k * 60 + rot) * Math.PI / 180; p += `${k ? 'L' : 'M'}${(x + r * Math.cos(a)).toFixed(1)} ${(y + r * Math.sin(a)).toFixed(1)} `; }
+        return `<path d="${p}Z" fill="#cfeeff" fill-opacity=".35" stroke="#e8f7ff" stroke-width="3.5" stroke-linejoin="round"/>`; }
+      let p = ''; for (let k = 0; k < 3; k++) { const a = (k * 60 + rot) * Math.PI / 180, dx = r * Math.cos(a), dy = r * Math.sin(a); p += `M${(x - dx).toFixed(1)} ${(y - dy).toFixed(1)} L${(x + dx).toFixed(1)} ${(y + dy).toFixed(1)} `; }
+      return `<path d="${p}" stroke="#e8f7ff" stroke-width="4" stroke-linecap="round"/>`;
+    };
+    if (variant === 'pane') {
+      const cx = 186, cy = 200, angs = [0, 28, 61, 95, 122, 151, 183, 214, 246, 271, 303, 333];
+      const rings = [0, 34, 96, 170, 420];
+      const P = (r, a) => `${(cx + r * Math.cos(a * Math.PI / 180)).toFixed(1)} ${(cy + r * Math.sin(a * Math.PI / 180)).toFixed(1)}`;
+      const shades = ['#ffffff', '#eef8ff', '#dcefff', '#f6fbff', '#e4f3ff'];
+      let shards = '', cracks = '';
+      for (let i = 0; i < angs.length; i++) {
+        const a0 = angs[i], a1 = angs[(i + 1) % angs.length] + (i === angs.length - 1 ? 360 : 0);
+        for (let j = 0; j < rings.length - 1; j++) {
+          const w0 = rings[j] + (j ? (rnd() - 0.5) * 18 : 0), w1 = rings[j + 1] + (rnd() - 0.5) * 18;
+          shards += `<path d="M${P(w0, a0)} L${P(w0, a1)} L${P(w1, a1)} L${P(w1, a0)} Z" fill="${shades[(i * 3 + j) % shades.length]}"/>`;
+        }
+        cracks += `M${cx} ${cy} L${P(420, a0)} `;
+      }
+      for (const r of rings.slice(1, 4)) { let p = ''; for (let i = 0; i <= angs.length; i++) p += `${i ? 'L' : 'M'}${P(r + ((i * 7) % 5 - 2) * 4, angs[i % angs.length] + (i === angs.length ? 360 : 0))} `; cracks += p; }
+      return {
+        w: 360, h: 440, anchor: 'center', pivots: {},
+        bristle: [{ part: 'shards', op: [0, 0.94] }, { part: 'cracks', op: [0, 1] }, { part: 'clear', op: [1, 0] }],
+        svg: `<svg viewBox="0 0 360 440" width="360" height="440" overflow="visible">
+          <defs><clipPath id="${id}g"><rect x="44" y="44" width="272" height="352" rx="4"/></clipPath></defs>
+          <rect x="20" y="20" width="320" height="400" rx="16" fill="#2f5fb8" stroke="${O}" stroke-width="6"/>
+          <rect x="44" y="44" width="272" height="352" rx="4" fill="#0f2350" stroke="${O}" stroke-width="5"/>
+          <g data-part="clear"><rect x="44" y="44" width="272" height="352" rx="4" fill="#bfe6ff" opacity=".16"/>
+            <path d="M78 120 L 150 60 M82 178 L 206 74 M240 380 L 300 330" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity=".55"/></g>
+          <g clip-path="url(#${id}g)">
+            <g data-part="shards" opacity="0">${shards}</g>
+            <g data-part="cracks" opacity="0"><path d="${cracks}" fill="none" stroke="#7fa8d8" stroke-width="2.5" stroke-linejoin="round"/></g>
+          </g>
+          <rect x="44" y="44" width="272" height="352" rx="4" fill="none" stroke="${O}" stroke-width="5"/>
+        </svg>`,
+      };
+    }
+    if (variant === 'pile') {
+      const bounce = [[150, 160], [300, 118], [250, 262], [420, 318], [392, 180], [548, 246], [598, 132]];
+      let cr = bounce.map(([x, y], i) => tiny(x, y, 30, i * 17, i % 2 === 0)).join('');
+      for (let gx = 0; gx < 9; gx++) for (let gy = 0; gy < 4; gy++) {
+        const x = 70 + gx * 78 + (rnd() - 0.5) * 40, y = 110 + gy * 86 + (rnd() - 0.5) * 34;
+        if (bounce.some(([bx, by]) => Math.hypot(bx - x, by - y) < 62)) continue;
+        cr += tiny(x, y, 16 + rnd() * 14, rnd() * 60, rnd() < 0.5);
+      }
+      const path = `M60 -70 L ${bounce.map(([x, y]) => `${x} ${y}`).join(' L ')} L 640 60 L 700 -40`;
+      return {
+        w: 760, h: 440, anchor: 'bottom', pivots: {},
+        bristle: [{ part: 'haze', op: [0, 0.68] }, { part: 'spectrum', op: [0, 1] }],
+        svg: `<svg viewBox="0 0 760 440" width="760" height="440" overflow="visible">
+          <defs><clipPath id="${id}b"><rect x="10" y="60" width="740" height="372" rx="30"/></clipPath>
+            <radialGradient id="${id}w"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".8"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs>
+          <rect x="10" y="60" width="740" height="372" rx="30" fill="#14295a" stroke="${O}" stroke-width="6"/>
+          <g clip-path="url(#${id}b)">${cr}<rect data-part="haze" x="10" y="60" width="740" height="372" fill="#ffffff" opacity="0"/></g>
+          <rect x="10" y="60" width="740" height="372" rx="30" fill="none" stroke="#e8f7ff" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" opacity=".7"/>
+          <g data-part="trail" stroke-dashoffset="1" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path pathLength="1" stroke-dasharray="1 1" d="${path}" stroke="#ffd257" stroke-width="16" opacity=".3"/>
+            <path pathLength="1" stroke-dasharray="1 1" d="${path}" stroke="#ffe9a0" stroke-width="6"/>
+          </g>
+          <g data-part="spectrum" opacity="0" stroke-width="9" stroke-linecap="round" fill="none">
+            <path d="M200 58 L 380 -96" stroke="#ff6b6b"/><path d="M380 58 L 380 -96" stroke="#46d483"/><path d="M560 58 L 380 -96" stroke="#4aa3ff"/>
+            <circle cx="380" cy="-110" r="62" fill="url(#${id}w)" stroke="none"/>
+          </g>
+        </svg>`,
+      };
+    }
+    if (variant === 'hole') {
+      const hole = 'M226 120 C 236 220, 262 330, 268 470 C 270 506, 330 506, 332 470 C 338 330, 364 220, 374 120 Z';
+      let layers = ''; for (let y = 170; y < 540; y += 46) layers += `<path d="M20 ${y} C 160 ${y - 8}, 440 ${y + 8}, 580 ${y - 2}" stroke="#b9d2ea" stroke-width="3" fill="none" opacity=".7"/>`;
+      return {
+        w: 600, h: 560, anchor: 'bottom', pivots: {},
+        bristle: [{ part: 'glow', op: [0, 1] }],
+        svg: `<svg viewBox="0 0 600 560" width="600" height="560" overflow="visible">
+          <defs><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6fbff"/><stop offset="1" stop-color="#c9ddf0"/></linearGradient>
+            <linearGradient id="${id}d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9bdd2"/><stop offset="1" stop-color="#5d7593"/></linearGradient>
+            <linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eefaff"/><stop offset=".3" stop-color="#9fe4ff"/><stop offset=".62" stop-color="#3aa0f0"/><stop offset="1" stop-color="#0a4fc4"/></linearGradient>
+            <linearGradient id="${id}l" gradientUnits="userSpaceOnUse" x1="0" y1="-60" x2="0" y2="470"><stop offset="0" stop-color="#fff3c2"/><stop offset=".35" stop-color="#e9fbff"/><stop offset=".7" stop-color="#5cc2ff"/><stop offset="1" stop-color="#1f6fff"/></linearGradient></defs>
+          <path d="M10 126 C 90 104, 170 112, 226 120 L 374 120 C 440 110, 520 100, 590 124 L 590 534 Q 590 550 574 550 L 26 550 Q 10 550 10 534 Z" fill="url(#${id}s)" stroke="${O}" stroke-width="6"/>
+          ${layers}
+          <path d="${hole}" fill="url(#${id}d)" stroke="${O}" stroke-width="5"/>
+          <path data-part="glow" opacity="0" d="${hole}" fill="url(#${id}g)" stroke="${O}" stroke-width="5"/>
+          <g data-part="trail" stroke-dashoffset="1" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path pathLength="1" stroke-dasharray="1 1" d="M300 -60 L 246 170 L 350 250 L 268 350 L 322 440" stroke="url(#${id}l)" stroke-width="9"/>
+          </g>
+        </svg>`,
+      };
+    }
+    if (variant === 'berg') {
+      return {
+        w: 560, h: 520, anchor: 'bottom', pivots: {},
+        bristle: [{ part: 'glow', op: [0, 1] }],
+        svg: `<svg viewBox="0 0 560 520" width="560" height="520" overflow="visible">
+          <defs><radialGradient id="${id}r" cx=".5" cy=".55" r=".55"><stop offset="0" stop-color="#2fa8ff"/><stop offset=".7" stop-color="#1a6fe0" stop-opacity=".75"/><stop offset="1" stop-color="#1a6fe0" stop-opacity="0"/></radialGradient></defs>
+          <path d="M92 200 L 150 420 L 300 506 L 466 414 L 506 200 Z" fill="#3a7fd0" stroke="${O}" stroke-width="5" opacity=".85"/>
+          <path d="M116 200 L 196 92 L 258 36 L 322 108 L 404 66 L 470 200 Z" fill="#cfeeff" stroke="${O}" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M258 36 L 286 200 L 196 92 Z M404 66 L 380 200 L 322 108 Z" fill="#8fd0f5"/>
+          <path d="M196 92 L 230 70 L 258 36 L 280 78 L 322 108 L 360 82 L 404 66 L 430 118" stroke="#ffffff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+          <g data-part="glow" opacity="0">
+            <path d="M120 200 L 196 92 L 258 36 L 322 108 L 404 66 L 470 200 Z" fill="url(#${id}r)"/>
+            <path d="M232 112 L 246 150 L 238 190 M350 120 L 340 160 L 352 196" stroke="#0b4fc4" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="M104 210 L 150 400 L 300 486 L 450 400 L 492 210 Z" fill="#0b4fc4" opacity=".55"/>
+          </g>
+          <path d="M116 200 L 196 92 L 258 36 L 322 108 L 404 66 L 470 200" fill="none" stroke="${O}" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M92 200 L 150 420 L 300 506 L 466 414 L 506 200 Z" fill="#1d4f9a" opacity=".4"/>
+          <path d="M84 200 C 120 192, 150 208, 190 200 S 260 192, 300 200 S 370 208, 410 200 S 480 192, 514 200" stroke="#8fd0ff" stroke-width="6" fill="none" stroke-linecap="round"/>
+        </svg>`,
+      };
+    }
+    // flake: big glassy ice crystal
+    let arms = '';
+    for (let k = 0; k < 6; k++) {
+      const a = k * 60;
+      arms += `<g transform="rotate(${a} 200 200)"><path d="M200 200 L 200 38 M200 150 L 170 120 M200 150 L 230 120 M200 98 L 176 74 M200 98 L 224 74" /></g>`;
+    }
+    const hex = (r) => { let p = ''; for (let k = 0; k < 6; k++) { const a = (k * 60 + 30) * Math.PI / 180; p += `${k ? 'L' : 'M'}${(200 + r * Math.cos(a)).toFixed(1)} ${(200 + r * Math.sin(a)).toFixed(1)} `; } return p + 'Z'; };
+    return {
+      w: 400, h: 400, anchor: 'center', pivots: {},
+      svg: `<svg viewBox="0 0 400 400" width="400" height="400" overflow="visible">
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <g stroke="${O}" stroke-width="22">${arms}</g>
+          <g stroke="#bfe6ff" stroke-width="13">${arms}</g>
+          <g stroke="#ffffff" stroke-width="4" opacity=".85">${arms}</g>
+        </g>
+        <path d="${hex(52)}" fill="#bfe6ff" fill-opacity=".35" stroke="${O}" stroke-width="6"/>
+        <path d="${hex(36)}" fill="none" stroke="#ffffff" stroke-width="4" opacity=".8"/>
+        <path d="M176 182 L 196 170" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+      </svg>`,
+    };
+  }
+
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow };
 })();

@@ -3063,7 +3063,65 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-22-2",
+      "date": "2026-12-22",
+      "slot": 2,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-22T14:28:34+00:00",
+      "topic": {
+        "de": "Schnee ist eigentlich gar nicht weiß – sondern durchsichtig",
+        "en": "Snow isn't actually white – it's clear"
+      },
+      "category": {
+        "de": "Physik",
+        "en": "Physics"
+      },
+      "summary": {
+        "de": "Jede Schneeflocke besteht aus klarem Eis. Schnee wirkt weiß, weil das Licht an Millionen winziger Kristallflächen kreuz und quer abprallt und alle Farben gleich stark zurückkommt – wie bei einer zersplitterten Glasscheibe. In einem tiefen Loch im Schnee (und in Gletschern, Eisbergen) leuchtet es dagegen blau: Eis schluckt ein wenig rotes Licht, und auf einem langen Weg durchs Eis bleibt nur Blau übrig.",
+        "en": "Every snowflake is made of clear ice. Snow looks white because light bounces around between millions of tiny crystal faces and all colours come back out equally – like a shattered window pane. A deep hole in the snow (and glaciers, icebergs) glows blue instead: ice absorbs a little red light, and over a long path through the ice only blue is left."
+      },
+      "sources": [
+        {
+          "title": "Live Science – Why is snow white? (Kenneth Libbrecht, Caltech)",
+          "url": "https://www.livescience.com/why-is-snow-white.html"
+        },
+        {
+          "title": "University of Alaska Fairbanks, Geophysical Institute – Blue snow and ice",
+          "url": "https://www.gi.alaska.edu/alaska-science-forum/blue-snow-and-ice"
+        },
+        {
+          "title": "USGS – Why is glacier ice blue?",
+          "url": "https://www.usgs.gov/faqs/why-glacier-ice-blue"
+        },
+        {
+          "title": "Woods Hole Oceanographic Institution – Why is glacier ice blue?",
+          "url": "https://www.whoi.edu/know-your-ocean/did-you-know/why-is-glacier-ice-blue"
+        }
+      ],
+      "coverMs": 4000,
+      "script": "content/2026-12-22-2/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-22-2/en.mp4",
+          "cover": "media/2026-12-22-2/cover-en.jpg",
+          "duration": 65.372,
+          "sizeBytes": 6441434,
+          "title": "Snow isn't white",
+          "caption": "Snow is made of clear ice – it only looks white ❄️💙 Did you know it can glow blue?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#science",
+            "#snow",
+            "#winter",
+            "#learnontiktok"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-22T05:54:18+00:00"
+  "updatedAt": "2026-12-22T14:28:34+00:00"
 }

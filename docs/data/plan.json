@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T05:54:36Z",
+  "updatedAt": "2026-12-22T14:28:47Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -983,11 +983,16 @@
         "de": "Schnee ist eigentlich gar nicht weiß – sondern durchsichtig",
         "en": "Snow isn't actually white – it's clear"
       },
-      "facts": "Eiskristalle sind durchsichtig; die vielen Kristallflächen streuen alles Licht kreuz und quer zurück → wirkt weiß (bei der Produktion mit 2 Quellen prüfen)",
-      "visualIdea": "Schneeflocke unter der Lupe: klares Eis, Lichtstrahlen prallen an vielen Flächen ab; Alltagsding + Überraschung",
-      "sources": [],
-      "status": "planned",
-      "time": "15:30"
+      "facts": "Jede Schneeflocke ist klares Eis; Schnee wirkt weiß, weil Licht an Millionen Kristallflächen kreuz und quer abprallt und alle Farben gleich stark zurückkommen (wie zersplittertes Glas). Tiefes Loch im Schnee, Gletscher, Eisberge leuchten blau: Eis schluckt etwas Rot, auf langem Weg bleibt nur Blau.",
+      "visualIdea": "Neue Figur `snow`: gläserne Schneeflocke, Fensterscheibe (klar → zersplittert weiß), Schnee im Zoom mit Zickzack-Lichtstrahl + RGB → Weiß, Schneeloch leuchtet blau, Eisberg; Re-Hook bei 29 s",
+      "sources": [
+        "https://www.livescience.com/why-is-snow-white.html",
+        "https://www.gi.alaska.edu/alaska-science-forum/blue-snow-and-ice",
+        "https://www.usgs.gov/faqs/why-glacier-ice-blue",
+        "https://www.whoi.edu/know-your-ocean/did-you-know/why-is-glacier-ice-blue"
+      ],
+      "status": "produced",
+      "time": "15:28"
     },
     {
       "id": "2026-12-23-1",
@@ -1222,6 +1227,24 @@
       "sources": [],
       "status": "planned",
       "time": "07:00"
+    },
+    {
+      "id": "2026-12-29-2",
+      "date": "2026-12-29",
+      "slot": 2,
+      "category": {
+        "de": "Erde/Geografie",
+        "en": "Earth/Geography"
+      },
+      "topic": {
+        "de": "Die Chinesische Mauer ist vom Weltall aus nicht mit bloßem Auge zu sehen",
+        "en": "You can't see the Great Wall of China from space with the naked eye"
+      },
+      "facts": "Mythos: Die Mauer ist zwar sehr lang, aber nur rund 6–9 m breit und hat fast die Farbe der Umgebung – aus rund 400 km Höhe (ISS) kaum oder gar nicht mit bloßem Auge zu erkennen; Astronauten bestätigen das (bei der Produktion mit 2 Quellen prüfen, z. B. NASA)",
+      "visualIdea": "Erde von oben, Zoom in mehreren Stufen auf eine dünne Linie; Vergleich: Haar aus 3 km Entfernung; Alltags-Mythos + Überraschung",
+      "sources": [],
+      "status": "planned",
+      "time": "15:30"
     }
   ],
   "ideas": [
@@ -1260,7 +1283,7 @@
     "Die Tage werden länger: Zur Zeit der Dinosaurier hatte ein Tag nur rund 23 Stunden",
     "Koalas haben Fingerabdrücke, die unseren zum Verwechseln ähnlich sind",
     "Bei Seepferdchen werden die Männchen schwanger und bringen die Jungen zur Welt",
-    "Die Chinesische Mauer ist vom Weltall aus nicht mit bloßem Auge zu sehen"
+    "Eisbären haben schwarze Haut – und ihr Fell ist gar nicht weiß, sondern durchsichtig"
   ],
   "trendsAt": "2026-12-06T09:42:52.050Z",
   "ideasDoneAt": "2026-12-09T16:37:38.362Z"

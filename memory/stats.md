@@ -4,7 +4,7 @@ Pflegt die Tagesroutine (Schritt 2b) aus `app-state:stats.json`. Nur Videos verg
 
 ## Top / Flop
 
-Stand `stats.at` 2026-12-22T00:45Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
+Stand `stats.at` 2026-12-22T07:02Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
 
 | Video | Thema | Kategorie | Länge | Gepostet (Berlin) | Aufrufe (Alter) | Like-Rate | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -39,6 +39,10 @@ Ausgeschlossen: Oktopus + Venus (05.12.) – privat gepostet, 0–1 Aufrufe.
 
 ## Beobachtungen
 
+- (22.12.2026, abends) `stats.at` 22.12. 07:02Z. Wieder nichts Neues veröffentlicht (Konto 25 Videos, 112 Likes), Eiffelturm bleibt 230 / 11.
+  Heute 08:02 kam das Zwiebel-Video in den Posteingang → **11 Entwürfe** warten. Neues Video: Schnee ist durchsichtig (lang, 65 s,
+  DYK-Hook, Alltagsding + Überraschung wie „Bananen sind Beeren“, Re-Hook „blaues Loch im Schnee“ bei 29 s), neue Figur `snow`
+  (Flocke, Fensterscheibe, Schnee im Zoom mit Lichtstrahl, Schneeloch, Eisberg).
 - (22.12.2026, morgens) `stats.at` 22.12. 00:45Z. Keine neuen veröffentlichten Videos (Konto: 25 Videos, 112 Likes), Eiffelturm weiter 230 / 11.
   Gestern 16:32 kam das Flamingo-Video in den Posteingang → jetzt **10 Entwürfe** wartend. Neues Video: Erdnüsse sind Hülsenfrüchte
   (kurz, DYK-Hook, Alltagsding + Überraschung nach dem Muster „Bananen sind Beeren“ = unser bestes Video), neue Figur `peanut`

@@ -1,0 +1,471 @@
+{
+  "id": "2026-12-22-2",
+  "date": "2026-12-22",
+  "slot": 2,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Schnee ist eigentlich gar nicht weiß – sondern durchsichtig",
+    "en": "Snow isn't actually white – it's clear"
+  },
+  "category": {
+    "de": "Physik",
+    "en": "Physics"
+  },
+  "summary": {
+    "de": "Jede Schneeflocke besteht aus klarem Eis. Schnee wirkt weiß, weil das Licht an Millionen winziger Kristallflächen kreuz und quer abprallt und alle Farben gleich stark zurückkommt – wie bei einer zersplitterten Glasscheibe. In einem tiefen Loch im Schnee (und in Gletschern, Eisbergen) leuchtet es dagegen blau: Eis schluckt ein wenig rotes Licht, und auf einem langen Weg durchs Eis bleibt nur Blau übrig.",
+    "en": "Every snowflake is made of clear ice. Snow looks white because light bounces around between millions of tiny crystal faces and all colours come back out equally – like a shattered window pane. A deep hole in the snow (and glaciers, icebergs) glows blue instead: ice absorbs a little red light, and over a long path through the ice only blue is left."
+  },
+  "sources": [
+    {
+      "title": "Live Science – Why is snow white? (Kenneth Libbrecht, Caltech)",
+      "url": "https://www.livescience.com/why-is-snow-white.html"
+    },
+    {
+      "title": "University of Alaska Fairbanks, Geophysical Institute – Blue snow and ice",
+      "url": "https://www.gi.alaska.edu/alaska-science-forum/blue-snow-and-ice"
+    },
+    {
+      "title": "USGS – Why is glacier ice blue?",
+      "url": "https://www.usgs.gov/faqs/why-glacier-ice-blue"
+    },
+    {
+      "title": "Woods Hole Oceanographic Institution – Why is glacier ice blue?",
+      "url": "https://www.whoi.edu/know-your-ocean/did-you-know/why-is-glacier-ice-blue"
+    }
+  ],
+  "coverAt": 4.0,
+  "post": {
+    "en": {
+      "title": "Snow isn't white",
+      "caption": "Snow is made of clear ice – it only looks white ❄️💙 Did you know it can glow blue?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#science",
+        "#snow",
+        "#winter",
+        "#learnontiktok"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "groundLine": false,
+      "minDuration": 4.2,
+      "actors": [
+        {
+          "actor": "snow",
+          "variant": "flake",
+          "x": 0.5,
+          "y": 0.45,
+          "scale": 1.7,
+          "shadow": false,
+          "motion": "float",
+          "spin": 9
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "visual": "emoji:❄️",
+          "x": 0.5,
+          "y": 0.02,
+          "fall": true,
+          "rise": 420,
+          "every": 0.35,
+          "spread": 900,
+          "size": 0.6,
+          "life": 3
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.9,
+          "text": {
+            "en": "100 % clear *ice*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.2
+          }
+        }
+      ],
+      "say": {
+        "en": "Did you know snow isn't actually white? Every single flake is made of clear ice."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "One piece of ice = *clear*"
+      },
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "snow",
+          "variant": "pane",
+          "x": 0.5,
+          "y": 0.46,
+          "scale": 1.15,
+          "shadow": false
+        }
+      ],
+      "fx": [
+        {
+          "type": "beam",
+          "x1": 0.04,
+          "y1": 0.46,
+          "x2": 0.96,
+          "y2": 0.46,
+          "at": {
+            "sentence": 1
+          },
+          "dur": 1.3,
+          "repeat": 0.6,
+          "tone": "sun"
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.92,
+          "text": {
+            "en": "light goes *straight through*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.3
+          }
+        }
+      ],
+      "say": {
+        "en": "One piece of ice is as clear as a window. Light passes straight through it."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Snow, *zoomed in*"
+      },
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "snow",
+          "variant": "pile",
+          "x": 0.5,
+          "y": 0.95,
+          "scale": 1.15,
+          "shadow": false,
+          "trail": {
+            "at": {
+              "sentence": 1
+            },
+            "dur": 3.2
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.17,
+          "text": {
+            "en": "tiny crystals + *air*"
+          },
+          "at": 0.6
+        }
+      ],
+      "say": {
+        "en": "But snow is millions of tiny crystals with air in between. Light bounces from one to the next."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "All colours = *white*"
+      },
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "snow",
+          "variant": "pile",
+          "x": 0.5,
+          "y": 0.97,
+          "scale": 1.1,
+          "shadow": false,
+          "bristle": {
+            "at": 0.4,
+            "dur": 1.4
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.2,
+          "y": 0.2,
+          "text": {
+            "en": "🔴 🟢 🔵 out"
+          },
+          "at": 0.8
+        },
+        {
+          "x": 0.8,
+          "y": 0.2,
+          "text": {
+            "en": "mixed = *white*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.3
+          }
+        }
+      ],
+      "say": {
+        "en": "All colours bounce back out equally. And all colours mixed together look white."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Like a *smashed* window"
+      },
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "snow",
+          "variant": "pane",
+          "x": 0.5,
+          "y": 0.46,
+          "scale": 1.15,
+          "shadow": false,
+          "bristle": {
+            "at": {
+              "sentence": 0,
+              "plus": 0.9
+            },
+            "dur": 0.35
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.92,
+          "text": {
+            "en": "clear glass → *white*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.2
+          }
+        }
+      ],
+      "say": {
+        "en": "It's like smashing a window. The clear pieces suddenly look white."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Here's the *twist*"
+      },
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "snow",
+          "variant": "hole",
+          "x": 0.5,
+          "y": 0.99,
+          "scale": 1.0,
+          "shadow": false,
+          "bristle": {
+            "at": {
+              "sentence": 2
+            },
+            "dur": 1.2
+          }
+        },
+        {
+          "actor": "person",
+          "variant": "b",
+          "x": 0.32,
+          "y": 0.41,
+          "scale": 0.75,
+          "point": {
+            "at": {
+              "sentence": 1,
+              "plus": 0.4
+            },
+            "side": "right"
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.8,
+          "y": 0.62,
+          "text": {
+            "en": "*blue!*"
+          },
+          "at": {
+            "sentence": 2,
+            "plus": 0.4
+          }
+        }
+      ],
+      "say": {
+        "en": "But here's the twist. Dig a deep hole in clean snow and look inside. It glows blue!"
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Ice swallows *red* light"
+      },
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "snow",
+          "variant": "hole",
+          "x": 0.5,
+          "y": 0.99,
+          "scale": 1.0,
+          "shadow": false,
+          "bristle": {
+            "at": -3,
+            "dur": 0.1
+          },
+          "trail": {
+            "at": 0.3,
+            "dur": 4.2
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.21,
+          "y": 0.62,
+          "text": {
+            "en": "a bit of *red* gone"
+          },
+          "at": 0.8
+        },
+        {
+          "x": 0.8,
+          "y": 0.8,
+          "text": {
+            "en": "deeper = *bluer*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.3
+          }
+        }
+      ],
+      "say": {
+        "en": "Ice swallows a tiny bit of red light. The deeper the light travels, the more red disappears."
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "en": "Only *blue* makes it back out"
+      },
+      "visual": "eye",
+      "say": {
+        "en": "Deep down, only the blue makes it back out."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Glaciers & *icebergs*"
+      },
+      "groundLine": false,
+      "water": {
+        "level": 0.422
+      },
+      "actors": [
+        {
+          "actor": "snow",
+          "variant": "berg",
+          "x": 0.5,
+          "y": 0.97,
+          "scale": 1.3,
+          "shadow": false,
+          "bristle": {
+            "at": {
+              "sentence": 0,
+              "plus": 1.2
+            },
+            "dur": 1.6
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.93,
+          "text": {
+            "en": "thick ice = *deep blue*"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.8
+          }
+        }
+      ],
+      "say": {
+        "en": "That's also why thick glacier ice and icebergs glow such a deep blue."
+      }
+    },
+    {
+      "type": "list",
+      "title": {
+        "en": "So snow is…"
+      },
+      "sync": true,
+      "items": [
+        {
+          "visual": "emoji:🧊",
+          "text": {
+            "en": "really clear *ice*"
+          }
+        },
+        {
+          "visual": "emoji:❄️",
+          "text": {
+            "en": "*white* from many crystals"
+          }
+        },
+        {
+          "visual": "emoji:💙",
+          "text": {
+            "en": "*blue* deep down"
+          }
+        }
+      ],
+      "say": {
+        "en": "So snow is really clear ice. Many crystals make it look white. And deep down, it's blue."
+      }
+    },
+    {
+      "type": "outro",
+      "title": {
+        "en": "White or *blue*?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "visual": "snowflake",
+      "say": {
+        "en": "Which fact surprised you more? Follow for new facts every day."
+      }
+    }
+  ]
+}
