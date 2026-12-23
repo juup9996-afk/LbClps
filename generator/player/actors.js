@@ -2292,5 +2292,89 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter };
+  /* ---------- reflector: Apollo laser retroreflector (a panel of glass corner-cubes on a little stand, tilted up towards Earth),
+     300 × 190, bottom anchor. Goes on the Moon (`land: true`) next to the `lander`; a laser = `fx beam` down to the panel
+     and back up. ---------- */
+  function reflector() {
+    const cubes = [];
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 9; c++) {
+      const x = 52 + c * 22 + 11, y = 72 + r * 20 + 10;
+      cubes.push(`<circle cx="${x}" cy="${y}" r="8.5" fill="#4fb3ff" stroke="${O}" stroke-width="2.5"/><path d="M${x - 4} ${y - 2} l 4 -4" stroke="#d9f1ff" stroke-width="2.5" stroke-linecap="round"/>`);
+    }
+    return {
+      w: 300, h: 190, pivots: {},
+      svg: `<svg viewBox="0 0 300 190" width="300" height="190" overflow="visible">
+        <ellipse cx="150" cy="182" rx="118" ry="9" fill="#0a1838" opacity=".28"/>
+        <path d="M108 180 L 128 132 M 192 180 L 172 132" stroke="${O}" stroke-width="11" stroke-linecap="round"/>
+        <path d="M108 180 L 128 132 M 192 180 L 172 132" stroke="#cbd8ee" stroke-width="5" stroke-linecap="round"/>
+        <rect x="78" y="172" width="144" height="12" rx="4" fill="#94a3b8" stroke="${O}" stroke-width="4"/>
+        <g transform="rotate(-12 150 112)">
+          <rect x="40" y="60" width="220" height="104" rx="8" fill="#dfe7f3" stroke="${O}" stroke-width="5"/>
+          <rect x="50" y="70" width="200" height="84" rx="4" fill="#1d3a6e"/>
+          ${cubes.join('')}
+        </g>
+      </svg>`,
+    };
+  }
+
+  /* ---------- tides: Earth seen from ABOVE the North Pole (spins anticlockwise) – variant `earth` (Mitte-Anker, 340 × 340;
+     turn it with `spin: -20`) and variant `bulge` (the ocean tide bulge, a see-through blue ellipse, Mitte-Anker, 600 × 420 –
+     put it on the same x/y BEHIND the Earth with a lower `z`). `bristle` on the bulge = Earth's spin drags it ahead
+     (turns ≈ 28° anticlockwise, so its tip runs in front of a Moon placed to the right). ---------- */
+  function tides(variant) {
+    if (variant === 'bulge') return {
+      w: 600, h: 420, anchor: 'center', pivots: {},
+      bristle: [{ part: 'bulge', pivot: [300, 210], rot: [0, -28] }],
+      svg: `<svg viewBox="0 0 600 420" width="600" height="420" overflow="visible">
+        <g data-part="bulge">
+          <ellipse cx="300" cy="210" rx="290" ry="196" fill="#4fb3ff" opacity=".22"/>
+          <ellipse cx="300" cy="210" rx="290" ry="196" fill="none" stroke="#8fd0ff" stroke-width="5" stroke-dasharray="22 14" opacity=".8"/>
+          <path d="M556 170 q 22 40 0 80 M 44 170 q -22 40 0 80" fill="none" stroke="#8fd0ff" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+        </g>
+      </svg>`,
+    };
+    const id = 'td' + (++n);
+    return {
+      w: 340, h: 340, anchor: 'center', pivots: {},
+      svg: `<svg viewBox="0 0 340 340" width="340" height="340" overflow="visible">
+        <defs><clipPath id="${id}c"><circle cx="170" cy="170" r="150"/></clipPath>
+          <radialGradient id="${id}g" cx="50%" cy="50%" r="55%"><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs>
+        <circle cx="170" cy="170" r="150" fill="#2f7fe0"/>
+        <g clip-path="url(#${id}c)">
+          <path d="M150 40 c 40 -14 90 4 104 36 c 10 24 -14 34 -34 30 c -30 -6 -40 14 -70 8 c -26 -6 -34 -30 -20 -50 c 4 -8 10 -18 20 -24z" fill="#3fbf86"/>
+          <path d="M262 150 c 26 4 44 34 34 66 c -8 26 -34 40 -52 30 c -18 -10 -6 -34 -16 -54 c -8 -18 6 -46 34 -42z" fill="#3fbf86"/>
+          <path d="M60 120 c 24 -12 50 4 52 26 c 2 20 -22 26 -26 46 c -4 22 -30 34 -46 18 c -16 -16 -10 -40 -6 -58 c 3 -14 12 -26 26 -32z" fill="#3fbf86"/>
+          <path d="M140 250 c 24 -8 50 6 54 26 c 4 20 -20 36 -46 34 c -24 -2 -36 -20 -30 -38 c 3 -10 10 -18 22 -22z" fill="#3fbf86"/>
+          <path d="M100 60 q 40 -10 70 0 M 220 230 q 30 -10 50 6" stroke="#e9f4ff" stroke-width="8" stroke-linecap="round" fill="none" opacity=".55"/>
+        </g>
+        <path d="M170 136 c 16 -2 30 10 36 22 c 8 16 -2 30 -14 40 c -12 10 -30 12 -44 4 c -14 -8 -22 -24 -16 -40 c 6 -14 22 -24 38 -26z" fill="#f2f7ff" opacity=".92"/>
+        <circle cx="170" cy="170" r="150" fill="url(#${id}g)"/>
+        <circle cx="170" cy="170" r="150" fill="none" stroke="${O}" stroke-width="6"/>
+      </svg>`,
+    };
+  }
+
+  /* ---------- shell: fossil rudist clam (Cretaceous, ≈ 70 million years old) cut open – a tall cone with daily growth
+     layers and a lid, 300 × 440, bottom anchor. `build: {at, dur}` = the layers b0 … b10 grow one after another from the tip
+     up (b10 = the lid); `build.upto` = stop early. ---------- */
+  function shell() {
+    const top = 104, tip = 428, N = 10, wAt = y => 34 + (tip - y) / (tip - top) * 214;
+    const bands = [];
+    for (let i = 0; i < N; i++) {
+      const y0 = tip - i * (tip - top) / N, y1 = tip - (i + 1) * (tip - top) / N;
+      const w0 = i === 0 ? 0 : wAt(y0), w1 = wAt(y1), sag = 7 + i * 0.6;
+      const fill = i % 2 ? '#c9a873' : '#e3cc9c';
+      const d = i === 0
+        ? `M150 ${tip + 6} L ${150 - w1 / 2} ${y1} Q 150 ${y1 + sag} ${150 + w1 / 2} ${y1} Z`
+        : `M${150 - w0 / 2} ${y0} Q 150 ${y0 + sag - 0.6} ${150 + w0 / 2} ${y0} L ${150 + w1 / 2} ${y1} Q 150 ${y1 + sag} ${150 - w1 / 2} ${y1} Z`;
+      const lines = [0.3, 0.55, 0.8].map(f => { const yy = y0 + (y1 - y0) * f, ww = (i === 0 ? wAt(yy) * 0.8 : wAt(yy)) - 14; return `<path d="M${150 - ww / 2} ${yy.toFixed(1)} Q 150 ${(yy + sag).toFixed(1)} ${150 + ww / 2} ${yy.toFixed(1)}" fill="none" stroke="#9a7a4c" stroke-width="1.6" opacity=".7"/>`; }).join('');
+      bands.push(`<g data-part="b${i}"><path d="${d}" fill="${fill}" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>${lines}</g>`);
+    }
+    const wt = wAt(top);
+    bands.push(`<g data-part="b${N}"><path d="M${150 - wt / 2 - 6} ${top} C ${150 - wt / 2 + 10} ${top - 62}, ${150 + wt / 2 - 10} ${top - 62}, ${150 + wt / 2 + 6} ${top} Q 150 ${top + 10} ${150 - wt / 2 - 6} ${top} Z" fill="#b8925e" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M${150 - wt / 2 + 26} ${top - 20} q ${wt / 2 - 26} -26 ${wt - 52} 0" fill="none" stroke="#e3cc9c" stroke-width="5" stroke-linecap="round" opacity=".7"/></g>`);
+    return { w: 300, h: 440, pivots: {}, svg: `<svg viewBox="0 0 300 440" width="300" height="440" overflow="visible">${bands.join('')}</svg>` };
+  }
+
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell };
 })();

@@ -3187,7 +3187,73 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-23-2",
+      "date": "2026-12-23",
+      "slot": 2,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-23T14:28:00+00:00",
+      "topic": {
+        "de": "Der Mond entfernt sich jedes Jahr rund 3,8 cm von der Erde",
+        "en": "The Moon drifts about 3.8 cm farther from Earth every year"
+      },
+      "category": {
+        "de": "Weltall",
+        "en": "Space"
+      },
+      "summary": {
+        "de": "Seit Apollo 11 (1969) stehen Laser-Spiegel auf dem Mond. Observatorien schießen Laserpulse darauf und messen, wie lange das Licht hin und zurück braucht (≈ 2,5 s) – auf Millimeter genau. Ergebnis: Der Mond entfernt sich jedes Jahr um etwa 3,8 cm, ungefähr so schnell, wie Fingernägel wachsen. Ursache sind die Gezeiten: Die Erddrehung zieht den Flutberg ein Stück vor den Mond, der zieht den Mond nach vorn auf eine weitere Bahn – und die Erde wird dabei langsamer. Ein Tag wird pro Jahrhundert rund 2 Millisekunden länger. Vor 70 Millionen Jahren, zur Zeit der Dinosaurier, dauerte ein Tag nur etwa 23,5 Stunden – das zeigen die Tages-Wachstumsschichten einer fossilen Muschel (372 pro Jahr).",
+        "en": "Since Apollo 11 (1969) there are laser mirrors on the Moon. Observatories fire laser pulses at them and time the light's round trip (≈ 2.5 s) – to the millimeter. Result: the Moon moves about 3.8 cm farther away every year, roughly as fast as fingernails grow. The cause is the tides: Earth's spin drags the tidal bulge ahead of the Moon, its pull nudges the Moon forward into a wider orbit – and Earth slows down. A day gets about 2 milliseconds longer per century. 70 million years ago, in the age of dinosaurs, a day lasted only about 23.5 hours – shown by the daily growth layers of a fossil clam (372 per year)."
+      },
+      "sources": [
+        {
+          "title": "NASA Goddard – Measuring the Moon's Distance (Apollo laser ranging)",
+          "url": "https://eclipse.gsfc.nasa.gov/help/ApolloLaser.html"
+        },
+        {
+          "title": "NASA JPL – Earth-Moon system",
+          "url": "https://www.jpl.nasa.gov/news/earth-moon-system/"
+        },
+        {
+          "title": "EarthSky – The Moon is receding from Earth",
+          "url": "https://earthsky.org/tonight/wayward-moon-receding-from-earth/"
+        },
+        {
+          "title": "Scientific American – Fact or Fiction: The Days Are Getting Longer",
+          "url": "https://www.scientificamerican.com/article/earth-rotation-summer-solstice/"
+        },
+        {
+          "title": "AGU – Ancient shell shows days were half-hour shorter 70 million years ago",
+          "url": "https://news.agu.org/press-release/ancient-shell-shows-days-were-half-hour-shorter-70-million-years-ago/"
+        },
+        {
+          "title": "Battat et al. – Fifteen years of millimeter accuracy lunar laser ranging with APOLLO",
+          "url": "https://arxiv.org/abs/2304.11128"
+        }
+      ],
+      "coverMs": 2800,
+      "script": "content/2026-12-23-2/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-23-2/en.mp4",
+          "cover": "media/2026-12-23-2/cover-en.jpg",
+          "duration": 65.485,
+          "sizeBytes": 6406144,
+          "title": "The Moon is leaving",
+          "caption": "The Moon drifts 3.8 cm farther from Earth every year – and it's making our days longer 🌙🌍 Would you want a 25-hour day?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#space",
+            "#moon",
+            "#science",
+            "#learnontiktok"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-23T05:55:39+00:00"
+  "updatedAt": "2026-12-23T14:28:00+00:00"
 }

@@ -1,0 +1,639 @@
+{
+  "id": "2026-12-23-2",
+  "date": "2026-12-23",
+  "slot": 2,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Der Mond entfernt sich jedes Jahr rund 3,8 cm von der Erde",
+    "en": "The Moon drifts about 3.8 cm farther from Earth every year"
+  },
+  "category": {
+    "de": "Weltall",
+    "en": "Space"
+  },
+  "summary": {
+    "de": "Seit Apollo 11 (1969) stehen Laser-Spiegel auf dem Mond. Observatorien schießen Laserpulse darauf und messen, wie lange das Licht hin und zurück braucht (≈ 2,5 s) – auf Millimeter genau. Ergebnis: Der Mond entfernt sich jedes Jahr um etwa 3,8 cm, ungefähr so schnell, wie Fingernägel wachsen. Ursache sind die Gezeiten: Die Erddrehung zieht den Flutberg ein Stück vor den Mond, der zieht den Mond nach vorn auf eine weitere Bahn – und die Erde wird dabei langsamer. Ein Tag wird pro Jahrhundert rund 2 Millisekunden länger. Vor 70 Millionen Jahren, zur Zeit der Dinosaurier, dauerte ein Tag nur etwa 23,5 Stunden – das zeigen die Tages-Wachstumsschichten einer fossilen Muschel (372 pro Jahr).",
+    "en": "Since Apollo 11 (1969) there are laser mirrors on the Moon. Observatories fire laser pulses at them and time the light's round trip (≈ 2.5 s) – to the millimeter. Result: the Moon moves about 3.8 cm farther away every year, roughly as fast as fingernails grow. The cause is the tides: Earth's spin drags the tidal bulge ahead of the Moon, its pull nudges the Moon forward into a wider orbit – and Earth slows down. A day gets about 2 milliseconds longer per century. 70 million years ago, in the age of dinosaurs, a day lasted only about 23.5 hours – shown by the daily growth layers of a fossil clam (372 per year)."
+  },
+  "sources": [
+    {
+      "title": "NASA Goddard – Measuring the Moon's Distance (Apollo laser ranging)",
+      "url": "https://eclipse.gsfc.nasa.gov/help/ApolloLaser.html"
+    },
+    {
+      "title": "NASA JPL – Earth-Moon system",
+      "url": "https://www.jpl.nasa.gov/news/earth-moon-system/"
+    },
+    {
+      "title": "EarthSky – The Moon is receding from Earth",
+      "url": "https://earthsky.org/tonight/wayward-moon-receding-from-earth/"
+    },
+    {
+      "title": "Scientific American – Fact or Fiction: The Days Are Getting Longer",
+      "url": "https://www.scientificamerican.com/article/earth-rotation-summer-solstice/"
+    },
+    {
+      "title": "AGU – Ancient shell shows days were half-hour shorter 70 million years ago",
+      "url": "https://news.agu.org/press-release/ancient-shell-shows-days-were-half-hour-shorter-70-million-years-ago/"
+    },
+    {
+      "title": "Battat et al. – Fifteen years of millimeter accuracy lunar laser ranging with APOLLO",
+      "url": "https://arxiv.org/abs/2304.11128"
+    }
+  ],
+  "coverAt": 2.8,
+  "post": {
+    "en": {
+      "title": "The Moon is leaving",
+      "caption": "The Moon drifts 3.8 cm farther from Earth every year – and it's making our days longer 🌙🌍 Would you want a 25-hour day?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#space",
+        "#moon",
+        "#science",
+        "#learnontiktok"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "The Moon is *leaving* us"
+      },
+      "titleSize": "sm",
+      "height": 700,
+      "groundLine": false,
+      "minDuration": 4.2,
+      "actors": [
+        {
+          "actor": "planet",
+          "variant": "earth",
+          "x": 0.24,
+          "y": 0.52,
+          "scale": 0.95,
+          "rotate": 8,
+          "enter": -1
+        },
+        {
+          "actor": "planet",
+          "variant": "moon",
+          "x": 0.6,
+          "y": 0.5,
+          "scale": 0.42,
+          "rotate": 14,
+          "enter": -1,
+          "moves": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 1.0
+              },
+              "x": 0.85,
+              "dur": 2.6
+            }
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "type": "ring",
+          "cx": 0.24,
+          "cy": 0.52,
+          "r": 370,
+          "ry": 120,
+          "at": 0
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.72,
+          "y": 0.16,
+          "text": {
+            "en": "drifting *away* →"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.2
+          }
+        },
+        {
+          "x": 0.72,
+          "y": 0.88,
+          "text": {
+            "en": "(exaggerated)"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 2.0
+          }
+        }
+      ],
+      "say": {
+        "en": "Did you know that the Moon is drifting away from us?"
+      }
+    },
+    {
+      "type": "counter",
+      "value": 3.8,
+      "from": 0,
+      "decimals": 1,
+      "prefix": "+",
+      "suffix": " cm",
+      "visual": "ruler",
+      "label": {
+        "en": "farther away – *every year*"
+      },
+      "sub": {
+        "en": "≈ as fast as your fingernails grow 💅"
+      },
+      "say": {
+        "en": "Every year, it moves about {3.8|three point eight} centimeters farther away – roughly as fast as your fingernails grow."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Apollo left *mirrors* up there"
+      },
+      "titleSize": "sm",
+      "height": 760,
+      "ground": 0.9,
+      "land": true,
+      "actors": [
+        {
+          "actor": "planet",
+          "variant": "earth",
+          "x": 0.84,
+          "y": 0.18,
+          "scale": 0.3,
+          "rotate": 6,
+          "enter": -1
+        },
+        {
+          "actor": "lander",
+          "x": 0.26,
+          "y": 0.9,
+          "scale": 0.72,
+          "enter": -1
+        },
+        {
+          "actor": "reflector",
+          "x": 0.64,
+          "y": 0.9,
+          "scale": 1.0,
+          "enter": 0.2,
+          "highlight": {
+            "sentence": 1,
+            "plus": 0.6
+          }
+        }
+      ],
+      "fx": [
+        {
+          "type": "beam",
+          "x1": 0.82,
+          "y1": 0.22,
+          "x2": 0.65,
+          "y2": 0.76,
+          "at": {
+            "sentence": 1,
+            "plus": 2.2
+          },
+          "dur": 1.0,
+          "repeat": 1.3
+        },
+        {
+          "type": "beam",
+          "x1": 0.65,
+          "y1": 0.76,
+          "x2": 0.82,
+          "y2": 0.22,
+          "at": {
+            "sentence": 1,
+            "plus": 3.35
+          },
+          "dur": 1.0,
+          "repeat": 1.3,
+          "tone": "sun"
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.6,
+          "y": 0.5,
+          "text": {
+            "en": "🪞 laser *mirror*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.6
+          }
+        },
+        {
+          "x": 0.26,
+          "y": 0.42,
+          "text": {
+            "en": "Apollo 11 · 1969"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.2
+          }
+        }
+      ],
+      "say": {
+        "en": "How do we know? Apollo astronauts left mirrors on the Moon, and scientists fire lasers at them."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "There and back: *2.5 seconds*"
+      },
+      "titleSize": "sm",
+      "height": 640,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "planet",
+          "variant": "earth",
+          "x": 0.15,
+          "y": 0.52,
+          "scale": 0.72,
+          "rotate": 8,
+          "enter": -1
+        },
+        {
+          "actor": "planet",
+          "variant": "moon",
+          "x": 0.87,
+          "y": 0.52,
+          "scale": 0.36,
+          "rotate": 14,
+          "enter": -1
+        }
+      ],
+      "fx": [
+        {
+          "type": "beam",
+          "x1": 0.25,
+          "y1": 0.5,
+          "x2": 0.8,
+          "y2": 0.5,
+          "at": 0.3,
+          "dur": 1.25,
+          "repeat": 1.35
+        },
+        {
+          "type": "beam",
+          "x1": 0.8,
+          "y1": 0.54,
+          "x2": 0.25,
+          "y2": 0.54,
+          "at": 1.6,
+          "dur": 1.25,
+          "repeat": 1.35,
+          "tone": "sun"
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.2,
+          "text": {
+            "en": "⏱ ≈ 2.5 s round trip"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 0.8
+          }
+        },
+        {
+          "x": 0.5,
+          "y": 0.84,
+          "text": {
+            "en": "accurate to the *millimeter*"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 2.6
+          }
+        }
+      ],
+      "say": {
+        "en": "The light returns in about two and a half seconds, revealing the distance to the millimeter."
+      }
+    },
+    {
+      "type": "text",
+      "visual": "emoji:🌍",
+      "text": {
+        "en": "But here's the *twist*…"
+      },
+      "sub": {
+        "en": "Earth pays for it"
+      },
+      "say": {
+        "en": "But here's the twist: Earth pays for it."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Tides push the Moon *away*"
+      },
+      "titleSize": "sm",
+      "height": 760,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "tides",
+          "variant": "bulge",
+          "x": 0.37,
+          "y": 0.55,
+          "scale": 0.95,
+          "z": 1,
+          "enter": 0.2,
+          "bristle": {
+            "at": {
+              "sentence": 1,
+              "plus": 0.2
+            },
+            "dur": 1.8
+          }
+        },
+        {
+          "actor": "tides",
+          "variant": "earth",
+          "x": 0.37,
+          "y": 0.55,
+          "scale": 0.95,
+          "z": 2,
+          "spin": -16,
+          "enter": -1
+        },
+        {
+          "actor": "planet",
+          "variant": "moon",
+          "x": 0.86,
+          "y": 0.55,
+          "scale": 0.3,
+          "rotate": 14,
+          "z": 3,
+          "enter": -1,
+          "moves": [
+            {
+              "at": {
+                "sentence": 1,
+                "plus": 1.6
+              },
+              "x": 0.9,
+              "y": 0.4,
+              "dur": 2.4
+            }
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "type": "beam",
+          "x1": 0.62,
+          "y1": 0.36,
+          "x2": 0.86,
+          "y2": 0.44,
+          "at": {
+            "sentence": 1,
+            "plus": 1.6
+          },
+          "dur": 0.9,
+          "repeat": 0.5,
+          "tone": "sun"
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.37,
+          "y": 0.13,
+          "text": {
+            "en": "🌊 tidal *bulge*"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 0.8
+          }
+        },
+        {
+          "x": 0.4,
+          "y": 0.95,
+          "text": {
+            "en": "↺ spin drags it *ahead*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.2
+          }
+        },
+        {
+          "x": 0.83,
+          "y": 0.2,
+          "text": {
+            "en": "Moon pulled *out*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 2.2
+          }
+        }
+      ],
+      "say": {
+        "en": "The Moon pulls Earth's oceans into a bulge. Earth's spin drags it ahead, and its pull nudges the Moon outward."
+      }
+    },
+    {
+      "type": "counter",
+      "value": 2,
+      "from": 0,
+      "prefix": "+",
+      "suffix": " ms",
+      "visual": "clock",
+      "label": {
+        "en": "longer day – *every century*"
+      },
+      "sub": {
+        "en": "Earth's spin is slowly braking"
+      },
+      "say": {
+        "en": "In return, Earth's spin slows down. Every century, our day gets about two milliseconds longer."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Dinosaur days were *shorter*"
+      },
+      "titleSize": "sm",
+      "height": 760,
+      "ground": 0.74,
+      "land": "earth",
+      "actors": [
+        {
+          "actor": "sun",
+          "x": 0.78,
+          "y": 0.42,
+          "scale": 0.42,
+          "behind": true,
+          "enter": -1,
+          "moves": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 1.0
+              },
+              "y": 0.87,
+              "dur": 4.2
+            }
+          ],
+          "exit": {
+            "sentence": 0,
+            "plus": 5.3
+          }
+        },
+        {
+          "actor": "tree",
+          "variant": "fern",
+          "x": 0.14,
+          "y": 0.74,
+          "scale": 0.62,
+          "enter": -1
+        },
+        {
+          "actor": "tree",
+          "variant": "fern",
+          "x": 0.3,
+          "y": 0.74,
+          "scale": 0.45,
+          "enter": -1,
+          "phase": 1.3
+        },
+        {
+          "actor": "pterosaur",
+          "variant": "teal",
+          "x": 0.48,
+          "y": 0.54,
+          "scale": 0.5,
+          "motion": "float",
+          "flapSpeed": 5,
+          "shadow": false,
+          "from": "left",
+          "enter": 0,
+          "walk": 2.0,
+          "z": 4
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.1,
+          "text": {
+            "en": "70 million years ago"
+          },
+          "at": 0.3
+        },
+        {
+          "x": 0.5,
+          "y": 0.22,
+          "text": {
+            "en": "1 day ≈ *23½ hours*"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 3.0
+          }
+        }
+      ],
+      "say": {
+        "en": "When dinosaurs lived, {70 million|seventy million} years ago, a day lasted only about {23 and a half|twenty-three and a half} hours."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "A fossil clam *counted* the days"
+      },
+      "titleSize": "sm",
+      "height": 760,
+      "ground": 0.94,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "shell",
+          "x": 0.3,
+          "y": 0.94,
+          "scale": 1.3,
+          "enter": -1,
+          "build": {
+            "at": 0.2,
+            "dur": 4.6
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.72,
+          "y": 0.3,
+          "text": {
+            "en": "1 layer = *1 day*"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.0
+          }
+        },
+        {
+          "x": 0.72,
+          "y": 0.5,
+          "text": {
+            "en": "372 layers = *1 year*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 1.2
+          }
+        },
+        {
+          "x": 0.72,
+          "y": 0.7,
+          "text": {
+            "en": "→ days of *23½ h*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 2.4
+          }
+        }
+      ],
+      "say": {
+        "en": "Fossil clams prove it: they grew one layer a day – {372|three hundred seventy-two} in a single year."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "emoji:🌙",
+      "title": {
+        "en": "Would you want a *25-hour* day?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "say": {
+        "en": "Would you want a 25-hour day? Follow for new facts every day."
+      }
+    }
+  ]
+}

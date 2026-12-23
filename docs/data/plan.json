@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T05:55:45Z",
+  "updatedAt": "2026-12-23T14:28:13Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -1030,11 +1030,18 @@
         "de": "Der Mond entfernt sich jedes Jahr rund 3,8 cm von der Erde",
         "en": "The Moon drifts about 3.8 cm farther from Earth every year"
       },
-      "facts": "Messung per Laser auf die Apollo-Spiegel (Lunar Laser Ranging) seit 1969: ≈ 3,8 cm/Jahr (etwa so schnell, wie Fingernägel wachsen); Ursache: Gezeitenreibung – die Erde bremst, der Mond gewinnt Bahnenergie; Tage werden dadurch minimal länger (bei Produktion mit 2 Quellen prüfen)",
-      "visualIdea": "Bühne: Erde + Mond (planet earth/moon), Laserstrahl (beam) zur Mondoberfläche und zurück, Mond rückt sichtbar ab (übertrieben, Label); Re-Hook: Fingernagel-Vergleich; Zeitstrahl Tag früher kürzer",
-      "sources": [],
-      "status": "planned",
-      "time": "15:30"
+      "facts": "Laser auf die Apollo-Spiegel (seit 1969, heute millimetergenau): Mond entfernt sich ≈ 3,8 cm/Jahr (NASA: so schnell wie Fingernägel wachsen); Ursache Gezeiten – Erddrehung zieht den Flutberg vor, der zieht den Mond auf eine weitere Bahn; Erde bremst, Tag pro Jahrhundert ≈ 2 ms länger; vor 70 Mio. Jahren Tag ≈ 23,5 h (fossile Rudisten-Muschel, 372 Tagesschichten pro Jahr)",
+      "visualIdea": "Bühnen: Mond driftet weg, Mondfähre + neuer Laser-Spiegel (reflector) mit Strahl, Erde–Mond Laser hin/zurück, Erde von oben mit Flutberg (neue Figur tides), Sonnenuntergang mit Flugsaurier, fossile Muschel wächst Schicht für Schicht (neue Figur shell)",
+      "sources": [
+        "https://eclipse.gsfc.nasa.gov/help/ApolloLaser.html",
+        "https://www.jpl.nasa.gov/news/earth-moon-system/",
+        "https://earthsky.org/tonight/wayward-moon-receding-from-earth/",
+        "https://www.scientificamerican.com/article/earth-rotation-summer-solstice/",
+        "https://news.agu.org/press-release/ancient-shell-shows-days-were-half-hour-shorter-70-million-years-ago/",
+        "https://arxiv.org/abs/2304.11128"
+      ],
+      "status": "produced",
+      "time": "15:28"
     },
     {
       "id": "2026-12-24-1",
@@ -1269,6 +1276,24 @@
       "sources": [],
       "status": "planned",
       "time": "07:00"
+    },
+    {
+      "id": "2026-12-30-2",
+      "date": "2026-12-30",
+      "slot": 2,
+      "category": {
+        "de": "Körper",
+        "en": "Body"
+      },
+      "topic": {
+        "de": "In dir leben ungefähr so viele Bakterien wie du Körperzellen hast",
+        "en": "You carry about as many bacteria as human cells"
+      },
+      "facts": "Neuere Schätzung (Sender, Fuchs & Milo 2016, Weizmann-Institut): ≈ 38 Billionen Bakterien vs. ≈ 30 Billionen Körperzellen – Verhältnis etwa 1:1, die alte Zahl „10:1“ war ein Mythos; zusammen nur ≈ 0,2 kg; die meisten im Dickdarm (bei Produktion mit 2 Quellen prüfen, z. B. Nature News, NIH)",
+      "visualIdea": "Waage: Körperzellen vs. Bakterien fast im Gleichgewicht; Mythos 10:1 wird durchgestrichen; Bühne gut (Darm-Figur gut wiederverwendbar) mit wimmelnden Bakterien (particles)",
+      "sources": [],
+      "status": "planned",
+      "time": "15:30"
     }
   ],
   "ideas": [
@@ -1303,11 +1328,11 @@
       "at": "2026-12-09T16:28:02.000Z"
     },
     "Krähen erkennen menschliche Gesichter – und merken sich jahrelang, wer sie geärgert hat",
-    "Wie viele Bakterien in deinem Körper leben",
     "Die kürzeste Kriegsdauer der Geschichte (Anglo-Sansibar-Krieg, ~38 Min.)",
-    "Die Tage werden länger: Zur Zeit der Dinosaurier hatte ein Tag nur rund 23 Stunden",
     "Koalas haben Fingerabdrücke, die unseren zum Verwechseln ähnlich sind",
-    "Eisbären haben schwarze Haut – und ihr Fell ist gar nicht weiß, sondern durchsichtig"
+    "Eisbären haben schwarze Haut – und ihr Fell ist gar nicht weiß, sondern durchsichtig",
+    "Saturn ist so leicht, dass er in einer riesigen Badewanne schwimmen würde",
+    "Gerade jetzt brechen auf der Erde rund 20 Vulkane aus"
   ],
   "trendsAt": "2026-12-06T09:42:52.050Z",
   "ideasDoneAt": "2026-12-09T16:37:38.362Z"

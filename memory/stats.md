@@ -4,7 +4,7 @@ Pflegt die Tagesroutine (Schritt 2b) aus `app-state:stats.json`. Nur Videos verg
 
 ## Top / Flop
 
-Stand `stats.at` 2026-12-23T00:48Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
+Stand `stats.at` 2026-12-23T06:37Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
 
 | Video | Thema | Kategorie | Länge | Gepostet (Berlin) | Aufrufe (Alter) | Like-Rate | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -32,8 +32,8 @@ Stand `stats.at` 2026-12-23T00:48Z. Alter in Klammern. 7-Tage-Werte aus `history
 | 2026-12-13-1 | Wombats machen würfelförmigen Kot | Tiere | kurz | 18.12. 16:00 | 92 (82 h) | **0 %** | Bühne (Wombat, Darm), DYK |
 | 2026-12-13-2 | Eiffelturm wächst/neigt sich | Technik | lang | 20.12. 15:54 | 230 (58 h) | 4,8 % | Bühne (Turm), DYK, Sonntag |
 
-Noch nicht vergleichbar (< 48 h) – alle drei am 22.12. um 14:36–14:38 Berlin vom Besitzer gepostet, Werte nach ≈ 11 h:
-  **Neutronenstern** (14-1, kurz, DYK) 227 / 6 (2,6 %) + 1 Kommentar · **Mistelzweig** (15-2c, lang, Bühne Ast/Mistel) 247 / **23 (9,3 %)** ·
+Noch nicht vergleichbar (< 48 h) – alle drei am 22.12. um 14:36–14:38 Berlin vom Besitzer gepostet, Werte nach ≈ 17 h:
+  **Neutronenstern** (14-1, kurz, DYK) 227 / 6 (2,6 %) + 1 Kommentar · **Mistelzweig** (15-2c, lang, Bühne Ast/Mistel) 248 / **23 (9,3 %)** ·
   **Zwiebel** (17-1, kurz, Bühne Zwiebel/Auge, DYK) 252 / 16 (6,3 %).
 Gepostet-Zeit = wann der Besitzer den
 Entwurf im Posteingang fertigstellt (Upload „inbox“), nicht die Upload-Zeit.

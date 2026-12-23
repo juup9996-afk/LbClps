@@ -399,6 +399,12 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   `kelp` (Otter mit Seetang-Blättern, 360 × 460; **`trail`** = ein Seetang-Band legt sich quer über den Bauch wie ein Gurt) und
   `sea` (Wasser von oben als Hintergrund, Mitte-Anker, 1000 × 760 – mit `enter: -1`, `z: 0` dahinterlegen; **`flow`** = Strömungslinien
   ziehen vorbei). Schlaf-„💤“ mit `fx particles` – Beispiel `content/2026-12-23-1`.
+  `reflector` (Apollo-Laser-Spiegel: Platte aus Glas-Tripelspiegeln auf kleinem Ständer, 300 × 190 – auf den Mond (`land: true`) neben
+  die `lander`, Laser = zwei `fx beam` hin und zurück), `tides` (Erde **von oben** über dem Nordpol): Variante `earth` (Mitte-Anker,
+  340 × 340, mit `spin: -16` gegen den Uhrzeigersinn drehen) + Variante `bulge` (Flutberg = durchsichtige Wasser-Ellipse, Mitte-Anker,
+  600 × 420, gleiche x/y, niedrigeres `z`; **`bristle`** = die Erddrehung zieht den Flutberg ≈ 28° voraus) und `shell` (fossile
+  Rudisten-Muschel aufgeschnitten, Kegel mit Tages-Wachstumsschichten, 300 × 440; **`build: {at, dur}`** = Schichten wachsen von der
+  Spitze nach oben, zuletzt der Deckel) – Beispiel `content/2026-12-23-2`.
   `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),
