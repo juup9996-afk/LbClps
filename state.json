@@ -765,6 +765,36 @@
       },
       "queuedAt": "2026-12-17T13:19:46.512Z",
       "retryAt": "2026-12-18T14:58:09.465Z"
+    },
+    "2026-12-21-2": {
+      "status": "queued",
+      "decidedAt": "2026-12-23T11:09:42.390Z",
+      "updatedAt": "2026-12-23T11:09:42.390Z",
+      "post": {
+        "lang": "en",
+        "description": "One fluffy cloud holds about 500 tonnes of water – as much as 100 elephants ☁️🐘 What does the sky above you look like right now?",
+        "hashtags": [
+          "#didyouknow",
+          "#facts",
+          "#clouds",
+          "#weather",
+          "#science",
+          "#learnontiktok"
+        ],
+        "privacy": "PUBLIC_TO_EVERYONE",
+        "allowComments": true,
+        "allowDuet": true,
+        "allowStitch": true,
+        "aigc": true,
+        "disclose": false,
+        "yourBrand": false,
+        "branded": false,
+        "coverMs": 2800,
+        "mode": "inbox",
+        "scheduleAt": "2026-12-23T15:30:00.000Z",
+        "text": "One fluffy cloud holds about 500 tonnes of water – as much as 100 elephants ☁️🐘 What does the sky above you look like right now?\n\n#didyouknow #facts #clouds #weather #science #learnontiktok"
+      },
+      "queuedAt": "2026-12-23T11:09:42.390Z"
     }
   },
   "settings": {
@@ -875,7 +905,7 @@
       "at": "2026-12-09T16:56:09.477Z"
     }
   ],
-  "updatedAt": "2026-12-18T14:58:11.528Z",
+  "updatedAt": "2026-12-23T11:09:42.646Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
