@@ -825,6 +825,36 @@
         "text": "Peanuts aren't nuts – they're legumes that grow underground 🥜🌱 Did you know this one?\n\n#didyouknow #facts #food #peanuts #science #learnontiktok"
       },
       "queuedAt": "2026-12-23T11:10:14.712Z"
+    },
+    "2026-12-22-2": {
+      "status": "queued",
+      "decidedAt": "2026-12-23T11:11:19.819Z",
+      "updatedAt": "2026-12-23T11:11:19.819Z",
+      "post": {
+        "lang": "en",
+        "description": "Snow is made of clear ice – it only looks white ❄️💙 Did you know it can glow blue?",
+        "hashtags": [
+          "#didyouknow",
+          "#facts",
+          "#science",
+          "#snow",
+          "#winter",
+          "#learnontiktok"
+        ],
+        "privacy": "PUBLIC_TO_EVERYONE",
+        "allowComments": true,
+        "allowDuet": true,
+        "allowStitch": true,
+        "aigc": true,
+        "disclose": false,
+        "yourBrand": false,
+        "branded": false,
+        "coverMs": 4000,
+        "mode": "inbox",
+        "scheduleAt": "2026-12-24T15:30:00.000Z",
+        "text": "Snow is made of clear ice – it only looks white ❄️💙 Did you know it can glow blue?\n\n#didyouknow #facts #science #snow #winter #learnontiktok"
+      },
+      "queuedAt": "2026-12-23T11:11:19.819Z"
     }
   },
   "settings": {
@@ -935,7 +965,7 @@
       "at": "2026-12-09T16:56:09.477Z"
     }
   ],
-  "updatedAt": "2026-12-23T11:10:14.996Z",
+  "updatedAt": "2026-12-23T11:11:20.150Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
