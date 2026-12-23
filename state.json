@@ -855,6 +855,36 @@
         "text": "Snow is made of clear ice – it only looks white ❄️💙 Did you know it can glow blue?\n\n#didyouknow #facts #science #snow #winter #learnontiktok"
       },
       "queuedAt": "2026-12-23T11:11:19.819Z"
+    },
+    "2026-12-23-1": {
+      "status": "queued",
+      "decidedAt": "2026-12-23T11:11:51.922Z",
+      "updatedAt": "2026-12-23T11:11:51.922Z",
+      "post": {
+        "lang": "en",
+        "description": "Sea otters sometimes hold paws while they sleep so the current can't pull them apart 🦦💤 Who would you hold hands with?",
+        "hashtags": [
+          "#didyouknow",
+          "#facts",
+          "#animals",
+          "#seaotter",
+          "#otters",
+          "#learnontiktok"
+        ],
+        "privacy": "PUBLIC_TO_EVERYONE",
+        "allowComments": true,
+        "allowDuet": true,
+        "allowStitch": true,
+        "aigc": true,
+        "disclose": false,
+        "yourBrand": false,
+        "branded": false,
+        "coverMs": 2600,
+        "mode": "inbox",
+        "scheduleAt": "2026-12-25T07:00:00.000Z",
+        "text": "Sea otters sometimes hold paws while they sleep so the current can't pull them apart 🦦💤 Who would you hold hands with?\n\n#didyouknow #facts #animals #seaotter #otters #learnontiktok"
+      },
+      "queuedAt": "2026-12-23T11:11:51.922Z"
     }
   },
   "settings": {
@@ -965,7 +995,7 @@
       "at": "2026-12-09T16:56:09.477Z"
     }
   ],
-  "updatedAt": "2026-12-23T11:11:20.150Z",
+  "updatedAt": "2026-12-23T11:11:52.465Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
