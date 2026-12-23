@@ -393,6 +393,12 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   läuft hinab und färbt sich von Weiß zu Blau, **`bristle`** = das Loch leuchtet blau) und `berg` (Eisberg, 560 × 520, Wasserlinie bei 200 –
   mit Bühnen-`water` kombinieren, `level` = (Boden − 320·scale px) / Höhe; **`bristle`** = dickes Eis leuchtet tiefblau) –
   Beispiel `content/2026-12-22-2`.
+  `otter` (Seeotter, schläft auf dem Rücken treibend, **von oben** gesehen, Kopf oben, Augen zu): Standard-Variante `solo` (Mitte-Anker,
+  240 × 440; treiben lassen mit `moves` + `walk: false`, leicht drehen mit `spin` ±5), `pair` (zwei Otter nebeneinander, Mitte-Anker,
+  560 × 460; **`bristle`** = die inneren Pfoten greifen sich, ein Herz erscheint; schon haltend starten mit `{at: -3, dur: 0.2}`),
+  `kelp` (Otter mit Seetang-Blättern, 360 × 460; **`trail`** = ein Seetang-Band legt sich quer über den Bauch wie ein Gurt) und
+  `sea` (Wasser von oben als Hintergrund, Mitte-Anker, 1000 × 760 – mit `enter: -1`, `z: 0` dahinterlegen; **`flow`** = Strömungslinien
+  ziehen vorbei). Schlaf-„💤“ mit `fx particles` – Beispiel `content/2026-12-23-1`.
   `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),

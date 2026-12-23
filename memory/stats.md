@@ -4,7 +4,7 @@ Pflegt die Tagesroutine (Schritt 2b) aus `app-state:stats.json`. Nur Videos verg
 
 ## Top / Flop
 
-Stand `stats.at` 2026-12-22T07:02Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
+Stand `stats.at` 2026-12-23T00:48Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
 
 | Video | Thema | Kategorie | Länge | Gepostet (Berlin) | Aufrufe (Alter) | Like-Rate | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -30,15 +30,25 @@ Stand `stats.at` 2026-12-22T07:02Z. Alter in Klammern. 7-Tage-Werte aus `history
 | 2026-12-13-1b-r2 | Gänsehaut (Rev.) | Körper | kurz 26 s | 16.12. 11:56 | 73 (75 h) | 6,8 % | Bühne (Haut, Katze), DYK |
 | 2026-12-13-2b | Handy vs. Apollo-Computer | Technik | lang | 17.12. 15:24 | 79 (69 h) | **0 %** | Bühne (Rakete, Fähre, Seilspeicher), DYK |
 | 2026-12-13-1 | Wombats machen würfelförmigen Kot | Tiere | kurz | 18.12. 16:00 | 92 (82 h) | **0 %** | Bühne (Wombat, Darm), DYK |
+| 2026-12-13-2 | Eiffelturm wächst/neigt sich | Technik | lang | 20.12. 15:54 | 230 (58 h) | 4,8 % | Bühne (Turm), DYK, Sonntag |
 
-Noch nicht vergleichbar (< 48 h): **Eiffelturm wächst/neigt sich** (13.12-2, lang, Bühne Turm, DYK „Did you know that the Eiffel Tower changes size with the weather?“),
-  gepostet 20.12. 15:54 Berlin (Sonntag): **230 Aufrufe / 11 Likes (4,8 %) nach 11 h**, nach 18 h unverändert – bester Start seit dem 06.12.
+Noch nicht vergleichbar (< 48 h) – alle drei am 22.12. um 14:36–14:38 Berlin vom Besitzer gepostet, Werte nach ≈ 11 h:
+  **Neutronenstern** (14-1, kurz, DYK) 227 / 6 (2,6 %) + 1 Kommentar · **Mistelzweig** (15-2c, lang, Bühne Ast/Mistel) 247 / **23 (9,3 %)** ·
+  **Zwiebel** (17-1, kurz, Bühne Zwiebel/Auge, DYK) 252 / 16 (6,3 %).
 Gepostet-Zeit = wann der Besitzer den
 Entwurf im Posteingang fertigstellt (Upload „inbox“), nicht die Upload-Zeit.
 Ausgeschlossen: Oktopus + Venus (05.12.) – privat gepostet, 0–1 Aufrufe.
 
 ## Beobachtungen
 
+- (23.12.2026, morgens) `stats.at` 23.12. 00:48Z. Der Besitzer hat gestern 14:36 Berlin **3 Entwürfe auf einmal** gepostet (Neutronenstern,
+  Mistelzweig, Zwiebel) → je **227–252 Aufrufe nach ≈ 11 h**, danach flach. Zusammen mit dem Eiffelturm (230) heißt das: seit dem 20.12. startet
+  **jedes** neue Video bei ≈ 230–250 – das ist eher der neue Grundwert des Kontos (Testpublikum) als ein Themen-Effekt; die Theorie
+  „weltbekanntes Ding“ (21.12.) ist damit abgeschwächt. Unterscheiden tun sie sich bei den Likes: Mistel 9,3 % (Bühne mit Wasserfluss
+  im Ast + Weihnachts-Bezug), Zwiebel 6,3 % (Alltagsding), Neutronenstern 2,6 % (Riesenzahl, abstrakt) – aber erst 3 Videos, noch keine Regel.
+  Konto: 28 Videos, 157 Likes. Posteingang: noch ≈ 9 Entwürfe (Blitz, Oxford, Ananas, Faultier, Starship, Geburtstagsparadox, Nase,
+  Flamingo, Russland/Pluto). Neues Video: Seeotter halten Pfoten (kurz, 30,3 s, **kein DYK** – die letzten 4 begannen alle mit DYK),
+  niedliches Tier + Alltagsbild (Händchenhalten), neue Figur `otter`.
 - (22.12.2026, abends) `stats.at` 22.12. 07:02Z. Wieder nichts Neues veröffentlicht (Konto 25 Videos, 112 Likes), Eiffelturm bleibt 230 / 11.
   Heute 08:02 kam das Zwiebel-Video in den Posteingang → **11 Entwürfe** warten. Neues Video: Schnee ist durchsichtig (lang, 65 s,
   DYK-Hook, Alltagsding + Überraschung wie „Bananen sind Beeren“, Re-Hook „blaues Loch im Schnee“ bei 29 s), neue Figur `snow`

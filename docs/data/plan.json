@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T14:28:47Z",
+  "updatedAt": "2026-12-23T05:55:45Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -1006,11 +1006,17 @@
         "de": "Seeotter halten sich beim Schlafen an den Pfoten, damit sie nicht wegtreiben",
         "en": "Sea otters hold hands while sleeping so they don't drift apart"
       },
-      "facts": "Seeotter schlafen auf dem Rücken im Wasser; Gruppen („Rafts“) halten sich teils an den Pfoten oder wickeln sich in Seetang, um nicht abzutreiben (bei Produktion mit 2 Quellen prüfen – wie häufig das Pfotenhalten wirklich ist)",
-      "visualIdea": "Bühne mit Wasser: zwei Otter treiben auf dem Rücken, Pfoten greifen ineinander, Strömungspfeile; Seetang-Variante",
-      "sources": [],
-      "status": "planned",
-      "time": "07:00"
+      "facts": "Seeotter schlafen auf dem Rücken treibend. Pfotenhalten ist belegt, vor allem bei Mutter und Jungem und in Aquarien (Vancouver), in freier Wildbahn eher selten – dort wickeln sie sich meist in Seetang als Anker. Fell: 600.000 bis 1 Mio. Haare pro Quadratzoll (UC Davis, NPS, Guinness: dichtestes Fell aller Tiere); ein ganzer Menschenkopf hat ≈ 100.000 Haare.",
+      "visualIdea": "Neue Figur `otter`: Paar auf dem Rücken von oben, Pfoten greifen zu + Herz; zwei Otter treiben in der Strömung auseinander; Seetang-Gurt; Zähler 1.000.000",
+      "sources": [
+        "https://www.discovermagazine.com/sea-otters-hold-hands-while-sleeping-and-they-even-cuddle-46115",
+        "https://whc.vetmed.ucdavis.edu/node/1111",
+        "https://www.georgiaaquarium.org/animal/southern-sea-otter/",
+        "https://www.nps.gov/chis/learn/nature/sea-otter.htm",
+        "https://www.guinnessworldrecords.com/world-records/77983-densest-fur"
+      ],
+      "status": "produced",
+      "time": "06:55"
     },
     {
       "id": "2026-12-23-2",
@@ -1245,6 +1251,24 @@
       "sources": [],
       "status": "planned",
       "time": "15:30"
+    },
+    {
+      "id": "2026-12-30-1",
+      "date": "2026-12-30",
+      "slot": 1,
+      "category": {
+        "de": "Tiere",
+        "en": "Animals"
+      },
+      "topic": {
+        "de": "Bei Seepferdchen werden die Männchen schwanger und bringen die Jungen zur Welt",
+        "en": "Seahorse dads get pregnant and give birth"
+      },
+      "facts": "Das Weibchen legt die Eier in die Bruttasche des Männchens; er befruchtet, versorgt und trägt sie ≈ 2–4 Wochen und presst dann hunderte bis über 1.000 Junge heraus (bei Produktion mit 2 Quellen prüfen, z. B. Smithsonian, National Geographic)",
+      "visualIdea": "Neue Figur Seepferdchen: Bauchtasche füllt sich mit Eiern (bristle), Geburt = Mini-Seepferdchen strömen heraus (particles)",
+      "sources": [],
+      "status": "planned",
+      "time": "07:00"
     }
   ],
   "ideas": [
@@ -1278,11 +1302,11 @@
       "src": "season",
       "at": "2026-12-09T16:28:02.000Z"
     },
+    "Krähen erkennen menschliche Gesichter – und merken sich jahrelang, wer sie geärgert hat",
     "Wie viele Bakterien in deinem Körper leben",
     "Die kürzeste Kriegsdauer der Geschichte (Anglo-Sansibar-Krieg, ~38 Min.)",
     "Die Tage werden länger: Zur Zeit der Dinosaurier hatte ein Tag nur rund 23 Stunden",
     "Koalas haben Fingerabdrücke, die unseren zum Verwechseln ähnlich sind",
-    "Bei Seepferdchen werden die Männchen schwanger und bringen die Jungen zur Welt",
     "Eisbären haben schwarze Haut – und ihr Fell ist gar nicht weiß, sondern durchsichtig"
   ],
   "trendsAt": "2026-12-06T09:42:52.050Z",

@@ -1,10 +1,17 @@
 {
-  "updatedAt": "2026-12-22T14:25:42Z",
+  "updatedAt": "2026-12-23T05:54:39Z",
   "summary": {
-    "de": "Bestes neues Video: der Eiffelturm – 230 Aufrufe und 11 Likes am ersten Tag, danach kein Zuwachs mehr (wie bei allen Videos entscheidet der erste Tag). Vorn liegen weiter „Bananen sind Beeren“ (616) und „Schachpartien“ (585). Alle drei zeigen ein weltbekanntes Ding mit einer überraschenden Eigenschaft.",
-    "en": "Best new video: the Eiffel Tower – 230 views and 11 likes on day one, then no more growth (as with every video, the first day decides). “Bananas are berries” (616) and “Chess games” (585) still lead. All three show a world-famous thing with a surprising property."
+    "de": "Seit dem 20.12. startet jedes neue Video bei rund 230–250 Aufrufen am ersten Tag (Eiffelturm 230, Neutronenstern 227, Mistelzweig 247, Zwiebel 252) – fast 3× so viel wie früher. Das ist eher der neue Grundwert des Kontos als ein Themen-Effekt. Die Videos unterscheiden sich bei den Likes: Mistelzweig 9,3 %, Zwiebel 6,3 %, Neutronenstern 2,6 %. Vorn liegen weiter „Bananen“ (616) und „Schach“ (585).",
+    "en": "Since 20 Dec every new video starts at about 230–250 views on day one (Eiffel Tower 230, neutron star 227, mistletoe 247, onion 252) – almost 3× more than before. That looks like the account's new baseline rather than a topic effect. The videos differ in likes: mistletoe 9.3 %, onion 6.3 %, neutron star 2.6 %. “Bananas” (616) and “Chess” (585) still lead."
   },
   "insights": [
+    {
+      "at": "2026-12-23",
+      "text": {
+        "de": "Du hast gestern 3 Entwürfe auf einmal gepostet: Neutronenstern 227, Mistelzweig 247, Zwiebel 252 Aufrufe nach ≈ 11 Stunden. Weil alle vier Videos seit dem 20.12. fast gleich starten, hängt der erste Schub wohl am Konto, nicht am Thema. Die Like-Rate trennt sie: Mistel (Animation mit Wasserfluss, Weihnachtsbezug) 9,3 %, Zwiebel (Alltagsding) 6,3 %, Neutronenstern (abstrakte Riesenzahl) 2,6 %. Heute früh: Seeotter halten Pfoten – niedliches Tier, Animation ab der ersten Sekunde und bewusst ohne „Did you know“ (die letzten 4 Videos hatten es alle).",
+        "en": "Yesterday you posted 3 drafts at once: neutron star 227, mistletoe 247, onion 252 views after about 11 hours. Since all four videos since 20 Dec start almost the same, the first push seems to come from the account, not the topic. Like rate separates them: mistletoe (animation with flowing water, Christmas link) 9.3 %, onion (everyday thing) 6.3 %, neutron star (abstract huge number) 2.6 %. This morning: sea otters hold paws – cute animal, animation from second one and deliberately without “Did you know” (the last 4 videos all had it)."
+      }
+    },
     {
       "at": "2026-12-21",
       "text": {
@@ -81,23 +88,16 @@
         "de": "Spät-Test erledigt: Die Hai-Überarbeitung ging um 23:43 Uhr online und hat nach 11 Stunden 82 Aufrufe (9,8 % Likes) – genauso viel wie zu jeder anderen Uhrzeit. Die Uhrzeit ist also nicht der Grund für die Deckelung; die Posting-Zeiten bleiben, wie sie sind. Everest bleibt nach einem Tag bei 84.",
         "en": "Late test done: the shark revision went live at 23:43 and has 82 views after 11 hours (9.8% likes) – the same as at any other time. So the time of day isn't why reach is capped; posting times stay as they are. Everest stays at 84 after a day."
       }
-    },
-    {
-      "at": "2026-12-14",
-      "text": {
-        "de": "Everest wurde als erstes Video mittags (11:46) fertiggestellt: 84 Aufrufe nach 10 Stunden, aber die bisher beste Like-Rate (9,5 %). Morgens, mittags und nachmittags bringen damit alle gleich viel – ungetestet ist nur noch spät abends (21–22 Uhr), wo die beiden 500+-Videos liefen.",
-        "en": "Everest was the first video finished at midday (11:46): 84 views after 10 hours, but the best like rate so far (9.5%). Morning, midday and afternoon all perform the same – only late evening (21:00–22:00), where both 500+ videos ran, is still untested."
-      }
     }
   ],
   "next": [
     {
-      "de": "Bitte die 11 Entwürfe im TikTok-Posteingang fertigstellen (oder löschen) – seit dem Eiffelturm (20.12.) ist nichts Neues veröffentlicht, und nur gepostete Videos bringen Zahlen.",
-      "en": "Please finish (or delete) the 11 drafts in the TikTok inbox – nothing new has been published since the Eiffel Tower (20.12.), and only posted videos bring numbers."
+      "de": "Bitte die 9 übrigen Entwürfe im TikTok-Posteingang nach und nach posten (Blitz, Oxford, Ananas, Faultier, Starship, Geburtstagsparadox, Nase, Flamingo, Russland/Pluto) – gestern hat das sofort je ≈ 250 Aufrufe gebracht. Am besten einzeln über den Tag verteilt, dann lässt sich vergleichen, was besser läuft.",
+      "en": "Please post the remaining 9 drafts in the TikTok inbox bit by bit (lightning, Oxford, pineapple, sloth, Starship, birthday paradox, nose, flamingo, Russia/Pluto) – yesterday that brought about 250 views each right away. Ideally one at a time spread over the day, so we can compare what works better."
     },
     {
-      "de": "Mehr „bekanntes Ding + Überraschung“: Wahrzeichen, Alltagsdinge und der eigene Körper (heute: Erdnüsse sind keine Nüsse und Schnee ist eigentlich durchsichtig – wie „Bananen sind Beeren“, unser bestes Video; geplant: gemischtes Kartenspiel, Golden Gate Bridge, Chinesische Mauer) – Abwechslung bleibt.",
-      "en": "More “famous thing + surprise”: landmarks, everyday things and your own body (today: peanuts aren't nuts and snow is actually clear – like “bananas are berries”, our best video; planned: shuffled deck of cards, Golden Gate Bridge, Great Wall of China) – variety stays."
+      "de": "Mehr Animation, die ein Gefühl oder einen Alltagsmoment zeigt (Mistel: Wasser fließt in den Zweig, 9,3 % Likes; heute: Otter halten Pfoten) statt abstrakter Riesenzahlen – plus weiter „bekanntes Ding + Überraschung“ (geplant: Kartenspiel, Golden Gate Bridge, Chinesische Mauer, Seepferdchen-Väter).",
+      "en": "More animation that shows a feeling or an everyday moment (mistletoe: water flowing into the twig, 9.3 % likes; today: otters holding paws) rather than abstract huge numbers – plus more “famous thing + surprise” (planned: deck of cards, Golden Gate Bridge, Great Wall, seahorse dads)."
     },
     {
       "de": "Einstieg testen: „Mythos entlarvt“ (Faultier, Russland/Pluto) und „Mach mit“ (Nase) gegen „Did you know“ – sobald die Zahlen da sind, vergleichen.",

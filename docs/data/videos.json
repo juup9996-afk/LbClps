@@ -3121,7 +3121,73 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-23-1",
+      "date": "2026-12-23",
+      "slot": 1,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-23T05:55:39+00:00",
+      "topic": {
+        "de": "Seeotter halten sich beim Schlafen an den Pfoten, damit sie nicht wegtreiben",
+        "en": "Sea otters hold hands while sleeping so they don't drift apart"
+      },
+      "category": {
+        "de": "Tiere",
+        "en": "Animals"
+      },
+      "summary": {
+        "de": "Seeotter schlafen auf dem Rücken im Wasser. Manchmal halten sie sich dabei an den Pfoten (vor allem Mutter und Junges), damit die Strömung sie nicht trennt. In freier Wildbahn wickeln sie sich öfter in Seetang – wie ein Sicherheitsgurt. Warm hält sie das dichteste Fell der Welt: bis zu eine Million Haare pro Quadratzoll.",
+        "en": "Sea otters sleep floating on their backs. Sometimes they hold paws (especially mothers and pups) so the current can't pull them apart. In the wild they more often wrap themselves in kelp, like a seatbelt. They stay warm thanks to the densest fur on Earth: up to a million hairs per square inch."
+      },
+      "sources": [
+        {
+          "title": "Discover Magazine – Sea otters hold hands while sleeping",
+          "url": "https://www.discovermagazine.com/sea-otters-hold-hands-while-sleeping-and-they-even-cuddle-46115"
+        },
+        {
+          "title": "UC Davis Wildlife Health Center – Sea Otter Facts",
+          "url": "https://whc.vetmed.ucdavis.edu/node/1111"
+        },
+        {
+          "title": "Georgia Aquarium – Southern sea otter",
+          "url": "https://www.georgiaaquarium.org/animal/southern-sea-otter/"
+        },
+        {
+          "title": "National Park Service – Sea otter",
+          "url": "https://www.nps.gov/chis/learn/nature/sea-otter.htm"
+        },
+        {
+          "title": "Guinness World Records – Densest fur",
+          "url": "https://www.guinnessworldrecords.com/world-records/77983-densest-fur"
+        },
+        {
+          "title": "Seattle Aquarium – The densest fur of any animal on Earth",
+          "url": "https://www.seattleaquarium.org/stories/the-densest-fur-of-any-animal-on-earth-all-about-sea-otters/"
+        }
+      ],
+      "coverMs": 2600,
+      "script": "content/2026-12-23-1/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-23-1/en.mp4",
+          "cover": "media/2026-12-23-1/cover-en.jpg",
+          "duration": 30.282,
+          "sizeBytes": 3522730,
+          "title": "Otters hold hands",
+          "caption": "Sea otters sometimes hold paws while they sleep so the current can't pull them apart 🦦💤 Who would you hold hands with?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#animals",
+            "#seaotter",
+            "#otters",
+            "#learnontiktok"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-22T14:28:34+00:00"
+  "updatedAt": "2026-12-23T05:55:39+00:00"
 }

@@ -2200,5 +2200,97 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow };
+  /* ---------- otter: sea otter floating on its back, seen from above (head up), sleeping (eyes shut). Variants:
+     `solo` (default, centre anchor, 240 × 440), `pair` (two otters side by side, centre anchor, 560 × 460 – `bristle` = their inner
+     paws reach out and hold, a heart appears), `kelp` (solo otter, 360 × 460 – `trail` = a kelp strand wraps across its belly like a
+     seatbelt) and `sea` (water seen from above, centre anchor, 1000 × 760 – put it behind with `enter: -1`; `flow` = current lines). ---------- */
+  function otter(variant) {
+    const C = { fur: '#7a4e33', dark: '#5b3823', belly: '#9c6b48', head: '#dcc6a4', face: '#f0e2c6', paw: '#3f2716', nose: '#2a1a12' };
+    const stroke = (d, w, col) => `<path d="${d}" fill="none" stroke="${O}" stroke-width="${w + 10}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    // one otter in local coordinates 240 × 440 (centre x 120); `armPart` = name for its right arm (reaches to the right when extended)
+    const one = (o = {}) => {
+      const head = o.head || C.head, ripple = o.ripple !== false;
+      const restArm = (sx, px) => `${stroke(`M${sx} 168 Q ${(sx + px) / 2} 206 ${px} 204`, 22, C.fur)}<ellipse cx="${px}" cy="204" rx="17" ry="14" fill="${C.paw}" stroke="${O}" stroke-width="4"/>`;
+      const reachArm = `${stroke('M165 166 Q 200 186 230 190', 22, C.fur)}<ellipse cx="234" cy="190" rx="17" ry="14" fill="${C.paw}" stroke="${O}" stroke-width="4"/>`;
+      return `${ripple ? `<ellipse cx="120" cy="236" rx="104" ry="178" fill="none" stroke="#8fd0ff" stroke-width="4" stroke-dasharray="26 18" opacity=".32"/>` : ''}
+        <g data-part="${o.tailPart || 'x-tail'}"><path d="M120 340 C 96 360, 98 420, 120 432 C 142 420, 144 360, 120 340 Z" fill="${C.dark}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/></g>
+        <path d="M84 330 C 50 338, 34 376, 46 396 C 64 404, 88 380, 98 352 Z" fill="${C.paw}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M156 330 C 190 338, 206 376, 194 396 C 176 404, 152 380, 142 352 Z" fill="${C.paw}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M52 384 l 10 -8 M62 394 l 8 -10 M188 384 l -10 -8 M178 394 l -8 -10" stroke="#6a4630" stroke-width="3" stroke-linecap="round"/>
+        <g data-part="${o.bodyPart || 'x-body'}">
+          <ellipse cx="120" cy="236" rx="74" ry="126" fill="${C.fur}" stroke="${O}" stroke-width="5"/>
+          <ellipse cx="120" cy="246" rx="48" ry="96" fill="${C.belly}" opacity=".9"/>
+          <path d="M92 210 q 10 12 4 26 M146 230 q -8 12 -2 26 M104 290 q 8 10 2 22 M138 300 q -8 10 -2 22" fill="none" stroke="${C.dark}" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+        </g>
+        ${o.between || ''}
+        ${restArm(76, 108)}
+        ${o.reach ? `<g data-part="${o.reach}">${reachArm}</g>` : restArm(164, 134)}
+        <g data-part="${o.headPart || 'x-head'}">
+          <circle cx="78" cy="58" r="14" fill="${head}" stroke="${O}" stroke-width="4"/><circle cx="162" cy="58" r="14" fill="${head}" stroke="${O}" stroke-width="4"/>
+          <circle cx="120" cy="96" r="58" fill="${head}" stroke="${O}" stroke-width="5"/>
+          <ellipse cx="120" cy="112" rx="40" ry="30" fill="${C.face}"/>
+          <path d="M88 86 q 12 10 24 0 M128 86 q 12 10 24 0" fill="none" stroke="${O}" stroke-width="5" stroke-linecap="round"/>
+          <path d="M108 104 q 12 -6 24 0 q -2 12 -12 14 q -10 -2 -12 -14 Z" fill="${C.nose}"/>
+          <path d="M120 118 v 8 M120 126 q -9 8 -16 2 M120 126 q 9 8 16 2" fill="none" stroke="${O}" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M98 116 l -34 -6 M98 122 l -32 4 M142 116 l 34 -6 M142 122 l 32 4" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".75"/>
+          <circle cx="86" cy="110" r="8" fill="#ff8fab" opacity=".35"/><circle cx="154" cy="110" r="8" fill="#ff8fab" opacity=".35"/>
+        </g>`;
+    };
+    if (variant === 'sea') {
+      const id = 'sea' + (++n);
+      const waves = [110, 250, 400, 540, 670].map((y, i) => `<path d="M${40 + (i % 2) * 60} ${y} q 40 -18 80 0 t 80 0 M${560 + (i % 2) * 70} ${y + 30} q 40 -18 80 0 t 80 0" fill="none" stroke="#9fd6ff" stroke-width="5" stroke-linecap="round" opacity=".22"/>`).join('');
+      const cur = [150, 330, 520, 640].map((y, i) => `<path d="M-20 ${y} C 200 ${y - 40}, 420 ${y + 40}, 640 ${y} S 900 ${y - 30}, 1020 ${y}" fill="none" stroke="#c8ecff" stroke-width="6" stroke-linecap="round" stroke-dasharray="40 46" opacity="${i % 2 ? 0.5 : 0.7}"/>`).join('');
+      return {
+        w: 1000, h: 760, anchor: 'center', pivots: {},
+        svg: `<svg viewBox="0 0 1000 760" width="1000" height="760" overflow="visible">
+          <defs><radialGradient id="${id}" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#2369b8"/><stop offset=".7" stop-color="#174d92"/><stop offset="1" stop-color="#0f2f63" stop-opacity="0"/></radialGradient></defs>
+          <rect x="0" y="0" width="1000" height="760" rx="60" fill="url(#${id})"/>
+          ${waves}
+          <g data-part="flow" style="opacity:0">${cur}</g>
+        </svg>`,
+      };
+    }
+    if (variant === 'pair') {
+      return {
+        w: 560, h: 460, anchor: 'center',
+        pivots: {},
+        bristle: [
+          { part: 'pawA', pivot: [165, 166], rot: [112, 0] },
+          { part: 'pawB', pivot: [165, 166], rot: [112, 0] },
+          { part: 'love', pivot: [280, 120], scale: [[0.3, 0.3], [1, 1]], op: [0, 1] },
+        ],
+        svg: `<svg viewBox="0 0 560 460" width="560" height="460" overflow="visible">
+          <g transform="translate(50 14)">${one({ reach: 'pawA' })}</g>
+          <g transform="translate(510 14) scale(-1 1)">${one({ reach: 'pawB', head: '#e6d3b4' })}</g>
+          <g data-part="love" style="opacity:0"><path d="M280 140 C 250 116, 252 86, 272 86 C 280 86, 280 94, 280 98 C 280 94, 280 86, 288 86 C 308 86, 310 116, 280 140 Z" fill="#ff7aa2" stroke="${O}" stroke-width="5" stroke-linejoin="round"/></g>
+        </svg>`,
+      };
+    }
+    if (variant === 'kelp') {
+      const kelpBand = 'M-10 262 C 60 214, 120 292, 180 250 C 230 214, 270 262, 300 296 C 330 330, 350 384, 372 446';
+      const blade = (x, y, r) => `<path d="M${x} ${y} c 18 -30 52 -36 70 -24 c -14 26 -44 36 -70 24 Z" fill="#3fae6a" stroke="${O}" stroke-width="4" stroke-linejoin="round" transform="rotate(${r} ${x} ${y})"/><circle cx="${x}" cy="${y}" r="9" fill="#c9a43a" stroke="${O}" stroke-width="3.5"/>`;
+      return {
+        w: 360, h: 460, anchor: 'center',
+        pivots: { body: [180, 250], head: [180, 150], tail: [180, 360] },
+        svg: `<svg viewBox="0 0 360 460" width="360" height="460" overflow="visible">
+          ${blade(22, 120, -20)}${blade(320, 90, 160)}${blade(330, 200, 200)}${blade(18, 400, 30)}
+          <g transform="translate(60 10)">${one({
+            bodyPart: 'body', headPart: 'head', tailPart: 'tail',
+            between: `<g transform="translate(-60 -10)"><g data-part="trail">
+              <path d="${kelpBand}" pathLength="1" stroke-dasharray="1 1" fill="none" stroke="${O}" stroke-width="34" stroke-linecap="round"/>
+              <path d="${kelpBand}" pathLength="1" stroke-dasharray="1 1" fill="none" stroke="#3fae6a" stroke-width="24" stroke-linecap="round"/>
+              <path d="${kelpBand}" pathLength="1" stroke-dasharray="1 1" fill="none" stroke="#7fdc9a" stroke-width="5" stroke-linecap="round"/>
+            </g></g>`,
+          })}</g>
+        </svg>`,
+      };
+    }
+    return {
+      w: 240, h: 440, anchor: 'center',
+      pivots: { body: [120, 236], head: [120, 140], tail: [120, 340] },
+      svg: `<svg viewBox="0 0 240 440" width="240" height="440" overflow="visible">${one({ bodyPart: 'body', headPart: 'head', tailPart: 'tail' })}</svg>`,
+    };
+  }
+
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter };
 })();
