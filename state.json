@@ -885,6 +885,36 @@
         "text": "Sea otters sometimes hold paws while they sleep so the current can't pull them apart 🦦💤 Who would you hold hands with?\n\n#didyouknow #facts #animals #seaotter #otters #learnontiktok"
       },
       "queuedAt": "2026-12-23T11:11:51.922Z"
+    },
+    "2026-12-23-2": {
+      "status": "queued",
+      "decidedAt": "2026-12-23T22:27:45.405Z",
+      "updatedAt": "2026-12-23T22:27:45.405Z",
+      "post": {
+        "lang": "en",
+        "description": "The Moon drifts 3.8 cm farther from Earth every year – and it's making our days longer 🌙🌍 Would you want a 25-hour day?",
+        "hashtags": [
+          "#didyouknow",
+          "#facts",
+          "#space",
+          "#moon",
+          "#science",
+          "#learnontiktok"
+        ],
+        "privacy": "PUBLIC_TO_EVERYONE",
+        "allowComments": true,
+        "allowDuet": true,
+        "allowStitch": true,
+        "aigc": true,
+        "disclose": false,
+        "yourBrand": false,
+        "branded": false,
+        "coverMs": 2800,
+        "mode": "inbox",
+        "scheduleAt": "2026-12-25T15:30:00.000Z",
+        "text": "The Moon drifts 3.8 cm farther from Earth every year – and it's making our days longer 🌙🌍 Would you want a 25-hour day?\n\n#didyouknow #facts #space #moon #science #learnontiktok"
+      },
+      "queuedAt": "2026-12-23T22:27:45.405Z"
     }
   },
   "settings": {
@@ -995,7 +1025,7 @@
       "at": "2026-12-09T16:56:09.477Z"
     }
   ],
-  "updatedAt": "2026-12-23T11:11:52.465Z",
+  "updatedAt": "2026-12-23T22:27:45.695Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
