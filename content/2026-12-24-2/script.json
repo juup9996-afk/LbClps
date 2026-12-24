@@ -1,0 +1,567 @@
+{
+ "id": "2026-12-24-2",
+ "date": "2026-12-24",
+ "slot": 2,
+ "version": 1,
+ "revisionOf": null,
+ "topic": {
+  "de": "Ein 2 Meter hoher Weihnachtsbaum ist meist rund 10 Jahre alt",
+  "en": "A 2-metre Christmas tree is usually about 10 years old"
+ },
+ "category": {
+  "de": "Natur",
+  "en": "Nature"
+ },
+ "summary": {
+  "de": "Ein Weihnachtsbaum beginnt als Samen in einer Baumschule und wächst dort die ersten Jahre kaum. Dann kommt er aufs Feld und braucht im Schnitt noch etwa 7 Jahre bis zur typischen Verkaufsgröße von rund 2 m – insgesamt meist um die 10 Jahre, manche Bäume (z. B. Nordmanntannen) auch bis zu 15. Die perfekte Kegelform ist nicht natürlich: Die Bauern schneiden jeden Baum Jahr für Jahr von Hand zurecht, oft mit langen, scharfen Messern – alles, was über einen gedachten Kegel hinausragt, kommt ab. Das macht die Zweige dichter. Für jeden gefällten Baum werden im Frühjahr 1 bis 3 neue Setzlinge gepflanzt.",
+  "en": "A Christmas tree starts as a seed in a tree nursery and barely grows for the first few years. Then it is planted in a field and needs about 7 more years on average to reach the typical sales height of around 2 m – roughly 10 years in total, some trees (e.g. Nordmann firs) up to 15. The perfect cone shape is not natural: farmers trim every tree by hand year after year, often with long, sharp knives, cutting off everything that sticks out beyond an imaginary cone. That makes the branches denser. For every tree that is cut, 1 to 3 new seedlings are planted the following spring."
+ },
+ "sources": [
+  {
+   "title": "National Christmas Tree Association – Quick Tree Facts",
+   "url": "https://realchristmastrees.org/education/quick-tree-facts/"
+  },
+  {
+   "title": "Farmers' Almanac – How Long Does It Take to Grow a Christmas Tree?",
+   "url": "https://www.farmersalmanac.com/how-long-to-grow-christmas-tree"
+  },
+  {
+   "title": "NFU – British-grown Christmas tree at Downing Street (6 ft tree ≈ 10 years)",
+   "url": "https://www.nfuonline.com/news/british-christmas-tree-growers-at-downing-street/"
+  },
+  {
+   "title": "NC State Extension – A Christmas tree's journey home",
+   "url": "https://christmastrees.ces.ncsu.edu/christmastrees-journey-home/"
+  },
+  {
+   "title": "UNH Extension – Pruning and Shearing Christmas Trees",
+   "url": "https://extension.unh.edu/resource/pruning-and-shearing-christmas-trees-fact-sheet"
+  },
+  {
+   "title": "Michigan State University – Real Christmas trees: history, facts and environmental impacts",
+   "url": "https://www.canr.msu.edu/news/real_christmas_trees_history_facts_and_environmental_impacts"
+  }
+ ],
+ "coverAt": 2.4,
+ "post": {
+  "en": {
+   "title": "Your tree is 10 years old",
+   "caption": "A 2-metre Christmas tree has usually been growing for about 10 years – with a haircut every year 🎄✂️ How old did you think yours was?",
+   "hashtags": [
+    "#didyouknow",
+    "#facts",
+    "#christmastree",
+    "#christmas",
+    "#nature",
+    "#learnontiktok"
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "type": "stage",
+   "title": {
+    "en": "Your tree is about *10 years* old"
+   },
+   "titleSize": "sm",
+   "height": 760,
+   "groundLine": false,
+   "actors": [
+    {
+     "actor": "xmastree",
+     "variant": "lights",
+     "x": 0.36,
+     "y": 0.92,
+     "scale": 1.22,
+     "enter": 0,
+     "trail": {
+      "at": -3,
+      "dur": 0.1
+     },
+     "glow": {
+      "at": -3,
+      "dur": 0.1
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "particles",
+     "visual": "emoji:✨",
+     "x": 0.36,
+     "y": 0.4,
+     "at": 0.4,
+     "every": 0.6,
+     "life": 2.0,
+     "spread": 160,
+     "size": 0.45,
+     "rise": 60
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.78,
+     "y": 0.34,
+     "text": {
+      "en": "🎂 ≈ *10* years"
+     },
+     "at": 0.9
+    },
+    {
+     "x": 0.78,
+     "y": 0.5,
+     "text": {
+      "en": "≈ 2 m tall"
+     },
+     "at": 1.6
+    }
+   ],
+   "say": {
+    "en": "Did you know your Christmas tree is probably about ten years old?"
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "It starts in a tree *nursery*"
+   },
+   "titleSize": "sm",
+   "height": 760,
+   "land": "earth",
+   "actors": [
+    {
+     "actor": "person",
+     "variant": "c",
+     "x": 0.18,
+     "y": 0.9,
+     "scale": 1.25,
+     "enter": 0,
+     "point": {
+      "at": 1.2,
+      "side": "right"
+     }
+    },
+    {
+     "actor": "xmastree",
+     "variant": "field",
+     "x": 0.42,
+     "y": 0.9,
+     "scale": 0.12,
+     "enter": 0.3
+    },
+    {
+     "actor": "xmastree",
+     "variant": "field",
+     "x": 0.54,
+     "y": 0.9,
+     "scale": 0.15,
+     "enter": 0.45
+    },
+    {
+     "actor": "xmastree",
+     "variant": "field",
+     "x": 0.66,
+     "y": 0.9,
+     "scale": 0.105,
+     "enter": 0.6
+    },
+    {
+     "actor": "xmastree",
+     "variant": "field",
+     "x": 0.78,
+     "y": 0.9,
+     "scale": 0.135,
+     "enter": 0.75
+    },
+    {
+     "actor": "xmastree",
+     "variant": "field",
+     "x": 0.9,
+     "y": 0.9,
+     "scale": 0.12,
+     "enter": 0.9
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.66,
+     "y": 0.3,
+     "text": {
+      "en": "🌱 Years *1–3*"
+     },
+     "at": 0.8
+    },
+    {
+     "x": 0.66,
+     "y": 0.46,
+     "text": {
+      "en": "barely grows"
+     },
+     "at": {
+      "sentence": 1,
+      "plus": 0.3
+     }
+    }
+   ],
+   "say": {
+    "en": "It starts as a tiny seed in a tree nursery, next to thousands of others. For the first few years, it barely grows."
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "Then: years in a *field*"
+   },
+   "titleSize": "sm",
+   "height": 760,
+   "land": "earth",
+   "actors": [
+    {
+     "actor": "xmastree",
+     "variant": "field",
+     "x": 0.36,
+     "y": 0.9,
+     "scale": 0.17,
+     "enter": 0,
+     "moves": [
+      {
+       "at": 0.8,
+       "scale": 6.5,
+       "dur": 5.6
+      }
+     ]
+    },
+    {
+     "actor": "person",
+     "variant": "a",
+     "x": 0.76,
+     "y": 0.9,
+     "scale": 1.3,
+     "face": "left",
+     "enter": 0.2
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.76,
+     "y": 0.13,
+     "text": {
+      "en": "Year *3* · planted"
+     },
+     "at": 0.3,
+     "until": 2.3
+    },
+    {
+     "x": 0.76,
+     "y": 0.13,
+     "text": {
+      "en": "Year *6*"
+     },
+     "at": 2.9,
+     "until": 4.6
+    },
+    {
+     "x": 0.76,
+     "y": 0.13,
+     "text": {
+      "en": "Year *10* · ≈ 2 m"
+     },
+     "at": 5.2
+    }
+   ],
+   "say": {
+    "en": "Then it's planted in a field, where it needs about seven more years to reach two metres. That's taller than most adults."
+   }
+  },
+  {
+   "type": "counter",
+   "value": 10,
+   "from": 0,
+   "suffix": " years",
+   "visual": "emoji:🎄",
+   "label": {
+    "en": "for one *2-metre* tree"
+   },
+   "sub": {
+    "en": "some need up to 15"
+   },
+   "say": {
+    "en": "That's around ten years in total. Some trees even need fifteen years."
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "But that *cone* isn't natural"
+   },
+   "titleSize": "sm",
+   "height": 760,
+   "land": "earth",
+   "actors": [
+    {
+     "actor": "xmastree",
+     "variant": "wild",
+     "x": 0.5,
+     "y": 0.9,
+     "scale": 1.0,
+     "enter": 0,
+     "motion": "sway"
+    }
+   ],
+   "say": {
+    "en": "But here's the twist. That perfect cone shape isn't natural."
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "Trimmed by *hand* – every year"
+   },
+   "titleSize": "sm",
+   "height": 760,
+   "land": "earth",
+   "actors": [
+    {
+     "actor": "xmastree",
+     "variant": "wild",
+     "x": 0.5,
+     "y": 0.9,
+     "scale": 1.0,
+     "enter": 0,
+     "bristle": {
+      "sentence": 0,
+      "plus": 0.9,
+      "dur": 3.2
+     }
+    },
+    {
+     "visual": "emoji:🔪",
+     "size": 110,
+     "x": 0.82,
+     "y": 0.3,
+     "enter": 0.2,
+     "motion": "float",
+     "moves": [
+      {
+       "at": {
+        "sentence": 0,
+        "plus": 0.9
+       },
+       "x": 0.3,
+       "y": 0.45,
+       "dur": 1.1
+      },
+      {
+       "at": {
+        "sentence": 0,
+        "plus": 2.0
+       },
+       "x": 0.72,
+       "y": 0.6,
+       "dur": 1.1
+      },
+      {
+       "at": {
+        "sentence": 0,
+        "plus": 3.1
+       },
+       "x": 0.5,
+       "y": 0.12,
+       "dur": 1.0
+      },
+      {
+       "at": {
+        "sentence": 1,
+        "plus": 0.2
+       },
+       "x": 0.85,
+       "y": 0.4,
+       "dur": 1.0
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "particles",
+     "visual": "emoji:🌿",
+     "x": 0.5,
+     "y": 0.45,
+     "at": {
+      "sentence": 0,
+      "plus": 1.0
+     },
+     "until": {
+      "sentence": 1,
+      "plus": 0.6
+     },
+     "every": 0.22,
+     "life": 1.6,
+     "spread": 220,
+     "size": 0.35,
+     "fall": true
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.16,
+     "y": 0.78,
+     "text": {
+      "en": "✂ year after *year*"
+     },
+     "at": {
+      "sentence": 0,
+      "plus": 1.6
+     }
+    }
+   ],
+   "say": {
+    "en": "Farmers trim every tree by hand, year after year, often with long, sharp knives. They cut off every branch that sticks out of the cone."
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "Trimming = *thicker* branches"
+   },
+   "titleSize": "sm",
+   "height": 760,
+   "land": "earth",
+   "actors": [
+    {
+     "actor": "xmastree",
+     "variant": "wild",
+     "x": 0.27,
+     "y": 0.9,
+     "scale": 0.8,
+     "enter": 0
+    },
+    {
+     "actor": "xmastree",
+     "variant": "field",
+     "x": 0.73,
+     "y": 0.9,
+     "scale": 0.8,
+     "enter": 0.3,
+     "highlight": {
+      "sentence": 0,
+      "plus": 0.8
+     }
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.27,
+     "y": 0.1,
+     "text": {
+      "en": "wild & *patchy*"
+     },
+     "at": {
+      "sentence": 1,
+      "plus": 0.2
+     }
+    },
+    {
+     "x": 0.73,
+     "y": 0.1,
+     "text": {
+      "en": "*thick* & pointy"
+     },
+     "at": 0.6
+    }
+   ],
+   "say": {
+    "en": "Trimming makes the branches grow thicker. Without it, most trees would look wild and patchy."
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "1 tree cut → *1–3* new ones"
+   },
+   "titleSize": "sm",
+   "height": 760,
+   "land": "earth",
+   "actors": [
+    {
+     "actor": "xmastree",
+     "variant": "field",
+     "x": 0.5,
+     "y": 0.9,
+     "scale": 0.9,
+     "enter": 0,
+     "exit": 0.9
+    },
+    {
+     "actor": "xmastree",
+     "variant": "field",
+     "x": 0.32,
+     "y": 0.9,
+     "scale": 0.16,
+     "enter": 1.4,
+     "motion": "hop"
+    },
+    {
+     "actor": "xmastree",
+     "variant": "field",
+     "x": 0.5,
+     "y": 0.9,
+     "scale": 0.18,
+     "enter": 1.8,
+     "motion": "hop"
+    },
+    {
+     "actor": "xmastree",
+     "variant": "field",
+     "x": 0.68,
+     "y": 0.9,
+     "scale": 0.15,
+     "enter": 2.2,
+     "motion": "hop"
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.5,
+     "y": 0.3,
+     "text": {
+      "en": "🌱 planted the next *spring*"
+     },
+     "at": 2.4
+    }
+   ],
+   "say": {
+    "en": "For every tree that's cut, growers plant one to three new seedlings the next spring."
+   }
+  },
+  {
+   "type": "text",
+   "visual": "emoji:✂️",
+   "text": {
+    "en": "≈ *10 years* + lots of haircuts"
+   },
+   "sub": {
+    "en": "in every Christmas tree"
+   },
+   "say": {
+    "en": "So your tree took about ten years, and a whole lot of haircuts."
+   }
+  },
+  {
+   "type": "outro",
+   "visual": "emoji:🎄",
+   "title": {
+    "en": "How old did you *think* it was?"
+   },
+   "sub": {
+    "en": "New facts every day"
+   },
+   "cta": {
+    "en": "Follow"
+   },
+   "say": {
+    "en": "How old did you think it was? Follow for new facts every day."
+   }
+  }
+ ]
+}

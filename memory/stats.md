@@ -4,7 +4,7 @@ Pflegt die Tagesroutine (Schritt 2b) aus `app-state:stats.json`. Nur Videos verg
 
 ## Top / Flop
 
-Stand `stats.at` 2026-12-24T00:27Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
+Stand `stats.at` 2026-12-24T06:38Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
 
 | Video | Thema | Kategorie | Länge | Gepostet (Berlin) | Aufrufe (Alter) | Like-Rate | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -32,17 +32,22 @@ Stand `stats.at` 2026-12-24T00:27Z. Alter in Klammern. 7-Tage-Werte aus `history
 | 2026-12-13-1 | Wombats machen würfelförmigen Kot | Tiere | kurz | 18.12. 16:00 | 92 (82 h) | **0 %** | Bühne (Wombat, Darm), DYK |
 | 2026-12-13-2 | Eiffelturm wächst/neigt sich | Technik | lang | 20.12. 15:54 | 230 (82 h) | 4,8 % | Bühne (Turm), DYK, Sonntag |
 
-Noch nicht vergleichbar (< 48 h) – Werte vom 24.12. 01:27 Berlin:
-  22.12. 14:36 gepostet (≈ 35 h): **Neutronenstern** (14-1, kurz, DYK) 227 / 7 (3,1 %) + 1 Kommentar · **Mistelzweig** (15-2c, lang,
-  Bühne Ast/Mistel) 250 / **24 (9,6 %)** · **Zwiebel** (17-1, kurz, Bühne Zwiebel/Auge, DYK) 252 / 17 (6,7 %).
-  23.12. 12:07 gepostet (≈ 13 h): **Blitz** (14-2, kurz, Bühne Gewitter, DYK) 234 / 3 (1,3 %).
-  23.12. 23:27 gepostet (≈ 1 h): **Oxford/Azteken** (15-1, lang, Bühne Gebäude) 144 / 6.
+Noch nicht vergleichbar (< 48 h) – Werte vom 24.12. 07:38 Berlin:
+  22.12. 14:36 gepostet (≈ 41 h): **Neutronenstern** (14-1, kurz, DYK) 227 / 7 (3,1 %) + 1 Kommentar · **Mistelzweig** (15-2c, lang,
+  Bühne Ast/Mistel) 251 / **24 (9,6 %)** · **Zwiebel** (17-1, kurz, Bühne Zwiebel/Auge, DYK) 252 / 17 (6,7 %).
+  23.12. 12:07 gepostet (≈ 19 h): **Blitz** (14-2, kurz, Bühne Gewitter, DYK) 236 / 3 (1,3 %).
+  23.12. 23:27 gepostet (≈ 7 h): **Oxford/Azteken** (15-1, lang, Bühne Gebäude) 243 / 8 (3,3 %) + **1 Share** (erster seit Langem).
 Gepostet-Zeit = wann der Besitzer den
 Entwurf im Posteingang fertigstellt (Upload „inbox“), nicht die Upload-Zeit.
 Ausgeschlossen: Oktopus + Venus (05.12.) – privat gepostet, 0–1 Aufrufe.
 
 ## Beobachtungen
 
+- (24.12.2026, abends) `stats.at` 24.12. 06:38Z. **Oxford/Azteken** ist nach ≈ 7 h bei 243 Aufrufen, 8 Likes (3,3 %) und dem ersten
+  Share seit Langem – damit das **siebte** Video in Folge bei ≈ 230–250. Sonst kaum Bewegung (Blitz 236, Mistel 251). Konto: 30 Videos,
+  171 Likes, 1 Follower. Like-Rate bleibt die Trennlinie (Mistel 9,6 % > Zwiebel 6,7 % > Oxford 3,3 % ≈ Neutronenstern 3,1 % > Blitz 1,3 %).
+  Neues Video: Weihnachtsbaum ≈ 10 Jahre alt (lang, 64,6 s, DYK, Weihnachts-Bezug wie Mistel/Lichterkette), Bühnen zeigen Vorgänge
+  (Baum wächst neben einer Person, wilder Baum wird von Hand in Kegelform geschnitten) – neue Varianten `xmastree` `field`/`wild`.
 - (24.12.2026, morgens) `stats.at` 24.12. 00:27Z. Der Besitzer hat gestern 2 weitere Entwürfe gepostet: **Blitz** (12:07) → 234 Aufrufe
   nach 13 h, aber nur 3 Likes (1,3 %); **Oxford/Azteken** (23:27) → schon 144 nach ≈ 1 h. Damit startet das **sechste** Video in Folge bei
   ≈ 230–250 Aufrufen – die Like-Rate trennt: Mistel 9,6 % und Zwiebel 6,7 % (Bühne zeigt einen Vorgang) vs. Neutronenstern 3,1 % und

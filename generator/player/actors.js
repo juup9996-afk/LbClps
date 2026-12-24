@@ -2394,6 +2394,39 @@ window.ACTORS = (() => {
       <rect x="164" y="420" width="32" height="56" fill="#6f5a48" stroke="${O}" stroke-width="5"/>
       <rect x="118" y="470" width="124" height="44" rx="6" fill="#2c5aa0" stroke="${O}" stroke-width="5"/>
       <path d="M130 484 H 230" stroke="#4fb3ff" stroke-width="4" opacity=".6"/>`;
+    if (variant === 'field' || variant === 'wild') {
+      // farm tree: no stand/decor; 'wild' = unsheared (branches stick out, long leader) – bristle = sheared into a dense cone
+      const farm = `<ellipse cx="180" cy="516" rx="112" ry="8" fill="#0a1838" opacity=".28"/>
+        <rect x="164" y="420" width="32" height="96" fill="#6f5a48" stroke="${O}" stroke-width="5"/>`;
+      const tufts = [[180, 120, 64], [140, 182, 28], [222, 178, 30], [180, 250, 70], [118, 280, 36], [244, 276, 38], [150, 350, 52], [212, 352, 50], [96, 392, 30], [266, 390, 32], [180, 396, 46]]
+        .map(([x, y, w]) => `<path d="M${x - w / 2} ${y + 10} Q ${x} ${y - 14} ${x + w / 2} ${y + 10}" fill="none" stroke="#5fd3a6" stroke-width="6" stroke-linecap="round" opacity=".75"/>`).join('');
+      if (variant === 'field') return { w: 360, h: 520, pivots: {}, svg: `<svg viewBox="0 0 360 520" width="360" height="520" overflow="visible">${farm}${tree}${tufts}</svg>` };
+      const lens = [46, 30, 62, 38, 54, 26, 70, 44, 34, 58, 40, 66];
+      let tips = '', n = 0;
+      for (const [y0, y1, hw] of [[214, 428, 150], [130, 318, 118], [48, 208, 84]]) {
+        const H = y1 - y0, L = Math.hypot(H, hw);
+        for (const side of [-1, 1]) {
+          const dx = side * hw / L, dy = H / L, nx = side * H / L, ny = -hw / L;
+          for (const t of [0.36, 0.56, 0.76, 0.96]) {
+            const len = lens[n++ % lens.length] * (side > 0 ? 1.9 : 1.45), w = 16;
+            const px = 180 + side * hw * t, py = y0 + H * t, tx = px + nx * len + dx * len * 0.5, ty = py + ny * len + dy * len * 0.5;
+            tips += `<path d="M${(px - dx * w).toFixed(1)} ${(py - dy * w).toFixed(1)} L ${tx.toFixed(1)} ${ty.toFixed(1)} L ${(px + dx * w).toFixed(1)} ${(py + dy * w).toFixed(1)} Z" fill="#1f8f6c" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M${px.toFixed(1)} ${py.toFixed(1)} L ${((px + tx) / 2 + dx * 6).toFixed(1)} ${((py + ty) / 2 + dy * 6).toFixed(1)}" stroke="#36b88e" stroke-width="4" stroke-linecap="round" opacity=".7"/>`;
+          }
+        }
+        for (const [bx, len] of [[180 - hw * 0.6, 26], [180 + hw * 0.25, 34]]) tips += `<path d="M${bx - 16} ${y1 + 4} L ${bx + 4} ${y1 + len} L ${bx + 18} ${y1 + 4} Z" fill="#1f8f6c" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>`;
+      }
+      tips += `<path d="M180 60 C 178 20, 186 -10, 190 -46" stroke="${O}" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M180 60 C 178 20, 186 -10, 190 -46" stroke="#1f8f6c" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M184 10 L 166 -4 M186 -14 L 204 -26 M183 22 L 200 12" stroke="#1f8f6c" stroke-width="5" stroke-linecap="round"/>`;
+      const gaps = [[150, 170, 16, 12], [214, 266, 22, 14], [128, 300, 18, 12], [238, 372, 24, 15], [130, 396, 20, 12], [190, 330, 14, 10]]
+        .map(([x, y, rx, ry]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#0c3f3a" stroke="${O}" stroke-width="3"/>`).join('');
+      return {
+        w: 360, h: 520, pivots: {},
+        bristle: [{ part: 'tips', pivot: [180, 300], scale: [[1, 1], [0.86, 0.86]], op: [1, 0] }, { part: 'gaps', pivot: [180, 300], op: [1, 0] },
+          { part: 'dense', pivot: [180, 300], scale: [[0.9, 0.9], [1, 1]], op: [0, 1] }],
+        svg: `<svg viewBox="0 0 360 520" width="360" height="520" overflow="visible">${farm}<g data-part="tips">${tips}</g>${tree}<g data-part="gaps">${gaps}</g><g data-part="dense" style="opacity:0">${tufts}</g></svg>`,
+      };
+    }
     if (!lights) {
       const spots = [[128, 202], [232, 202], [180, 196], [96, 312], [152, 306], [210, 306], [266, 312], [62, 422], [122, 416], [180, 414], [240, 416], [300, 422]];
       const flame = (x, y, s = 1) => `<g data-flick="${x} ${y}"><circle cx="${x}" cy="${y - 10 * s}" r="${16 * s}" fill="#ffc94a" opacity=".28"/>

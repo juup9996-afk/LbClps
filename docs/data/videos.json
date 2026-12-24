@@ -3319,7 +3319,73 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-24-2",
+      "date": "2026-12-24",
+      "slot": 2,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-24T14:27:58+00:00",
+      "topic": {
+        "de": "Ein 2 Meter hoher Weihnachtsbaum ist meist rund 10 Jahre alt",
+        "en": "A 2-metre Christmas tree is usually about 10 years old"
+      },
+      "category": {
+        "de": "Natur",
+        "en": "Nature"
+      },
+      "summary": {
+        "de": "Ein Weihnachtsbaum beginnt als Samen in einer Baumschule und wächst dort die ersten Jahre kaum. Dann kommt er aufs Feld und braucht im Schnitt noch etwa 7 Jahre bis zur typischen Verkaufsgröße von rund 2 m – insgesamt meist um die 10 Jahre, manche Bäume (z. B. Nordmanntannen) auch bis zu 15. Die perfekte Kegelform ist nicht natürlich: Die Bauern schneiden jeden Baum Jahr für Jahr von Hand zurecht, oft mit langen, scharfen Messern – alles, was über einen gedachten Kegel hinausragt, kommt ab. Das macht die Zweige dichter. Für jeden gefällten Baum werden im Frühjahr 1 bis 3 neue Setzlinge gepflanzt.",
+        "en": "A Christmas tree starts as a seed in a tree nursery and barely grows for the first few years. Then it is planted in a field and needs about 7 more years on average to reach the typical sales height of around 2 m – roughly 10 years in total, some trees (e.g. Nordmann firs) up to 15. The perfect cone shape is not natural: farmers trim every tree by hand year after year, often with long, sharp knives, cutting off everything that sticks out beyond an imaginary cone. That makes the branches denser. For every tree that is cut, 1 to 3 new seedlings are planted the following spring."
+      },
+      "sources": [
+        {
+          "title": "National Christmas Tree Association – Quick Tree Facts",
+          "url": "https://realchristmastrees.org/education/quick-tree-facts/"
+        },
+        {
+          "title": "Farmers' Almanac – How Long Does It Take to Grow a Christmas Tree?",
+          "url": "https://www.farmersalmanac.com/how-long-to-grow-christmas-tree"
+        },
+        {
+          "title": "NFU – British-grown Christmas tree at Downing Street (6 ft tree ≈ 10 years)",
+          "url": "https://www.nfuonline.com/news/british-christmas-tree-growers-at-downing-street/"
+        },
+        {
+          "title": "NC State Extension – A Christmas tree's journey home",
+          "url": "https://christmastrees.ces.ncsu.edu/christmastrees-journey-home/"
+        },
+        {
+          "title": "UNH Extension – Pruning and Shearing Christmas Trees",
+          "url": "https://extension.unh.edu/resource/pruning-and-shearing-christmas-trees-fact-sheet"
+        },
+        {
+          "title": "Michigan State University – Real Christmas trees: history, facts and environmental impacts",
+          "url": "https://www.canr.msu.edu/news/real_christmas_trees_history_facts_and_environmental_impacts"
+        }
+      ],
+      "coverMs": 2400,
+      "script": "content/2026-12-24-2/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-24-2/en.mp4",
+          "cover": "media/2026-12-24-2/cover-en.jpg",
+          "duration": 64.642,
+          "sizeBytes": 6180458,
+          "title": "Your tree is 10 years old",
+          "caption": "A 2-metre Christmas tree has usually been growing for about 10 years – with a haircut every year 🎄✂️ How old did you think yours was?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#christmastree",
+            "#christmas",
+            "#nature",
+            "#learnontiktok"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-24T05:54:48+00:00"
+  "updatedAt": "2026-12-24T14:27:58+00:00"
 }

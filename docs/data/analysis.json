@@ -1,10 +1,17 @@
 {
-  "updatedAt": "2026-12-24T06:20:00Z",
+  "updatedAt": "2026-12-24T14:50:00Z",
   "summary": {
-    "de": "Seit dem 20.12. startet jedes neue Video bei rund 230–250 Aufrufen am ersten Tag – inzwischen sechs in Folge (Eiffelturm 230, Neutronenstern 227, Mistelzweig 250, Zwiebel 252, Blitz 234; Oxford schon 144 nach 1 Stunde). Das ist der neue Grundwert des Kontos. Unterschiede gibt es bei den Likes: Mistelzweig 9,6 % und Zwiebel 6,7 % (Animation zeigt einen Vorgang) gegen Neutronenstern 3,1 % und Blitz 1,3 % (abstrakte Zahl/Naturgewalt).",
-    "en": "Since 20 Dec every new video starts at about 230–250 views on day one – six in a row now (Eiffel Tower 230, neutron star 227, mistletoe 250, onion 252, lightning 234; Oxford already 144 after 1 hour). That is the account's new baseline. The difference is in likes: mistletoe 9.6 % and onion 6.7 % (animation shows a process) versus neutron star 3.1 % and lightning 1.3 % (abstract number/force of nature)."
+    "de": "Seit dem 20.12. startet jedes neue Video bei rund 230–250 Aufrufen am ersten Tag – inzwischen sieben in Folge (Eiffelturm 230, Neutronenstern 227, Mistelzweig 251, Zwiebel 252, Blitz 236, Oxford 243 nach 7 Stunden). Das ist der neue Grundwert des Kontos. Unterschiede gibt es bei den Likes: Mistelzweig 9,6 % und Zwiebel 6,7 % (Animation zeigt einen Vorgang) gegen Oxford 3,3 %, Neutronenstern 3,1 % und Blitz 1,3 %.",
+    "en": "Since 20 Dec every new video starts at about 230–250 views on day one – seven in a row now (Eiffel Tower 230, neutron star 227, mistletoe 251, onion 252, lightning 236, Oxford 243 after 7 hours). That is the account's new baseline. The difference is in likes: mistletoe 9.6 % and onion 6.7 % (animation shows a process) versus Oxford 3.3 %, neutron star 3.1 % and lightning 1.3 %."
   },
   "insights": [
+    {
+      "at": "2026-12-24",
+      "text": {
+        "de": "Oxford/Azteken hat nach 7 Stunden 243 Aufrufe, 8 Likes (3,3 %) und den ersten Share seit Langem – das siebte Video in Folge bei ≈ 230–250. Heute Abend: Weihnachtsbaum ≈ 10 Jahre alt (lang, 64,6 s) mit Animationen, die Vorgänge zeigen: der Baum wächst neben einer Person, ein wilder Baum wird von Hand in Kegelform geschnitten.",
+        "en": "Oxford/Aztecs has 243 views, 8 likes (3.3 %) and the first share in a long time after 7 hours – the seventh video in a row at ≈ 230–250. Tonight: a Christmas tree is ≈ 10 years old (long, 64.6 s) with animations that show a process: the tree grows next to a person, a wild tree is trimmed into a cone by hand."
+      }
+    },
     {
       "at": "2026-12-24",
       "text": {
@@ -80,13 +87,6 @@
       "text": {
         "de": "Erste 7-Tage-Werte: Merkur, Hunger Games und Tripelpunkt haben nach einer Woche praktisch genauso viele Aufrufe wie nach dem ersten Tag (höchstens +1). Später kommt nichts mehr dazu – ob ein Video läuft, entscheiden die ersten Stunden und damit die ersten 2 Sekunden. Das heutige Blitz-Video zeigt den Blitz deshalb schon in der ersten Sekunde.",
         "en": "First 7-day numbers: Mercury, Hunger Games and Triple point have practically the same views after a week as after day one (+1 at most). Nothing comes later – the first hours, and so the first 2 seconds, decide everything. That's why today's lightning video shows the strike in the very first second."
-      }
-    },
-    {
-      "at": "2026-12-15",
-      "text": {
-        "de": "Auch das zweite Spät-Posting (Pinguin, 23:13 Uhr) liegt nach 9 Stunden bei 67 Aufrufen – damit 12 Videos in Folge im 60–85-Band. Die Hai-Überarbeitung hat inzwischen 11 % Likes, die beste Quote bisher. Das heutige Mistel-Video ist saisonal (Weihnachten) und wieder ein Alltagsding mit Überraschung wie die Bananen.",
-        "en": "The second late-night post (Penguin, 23:13) is at 67 views after 9 hours – that makes 12 videos in a row in the 60–85 band. The Shark revision is now at 11% likes, the best rate so far. Today's mistletoe video is seasonal (Christmas) and again an everyday thing with a surprise, like the bananas."
       }
     }
   ],

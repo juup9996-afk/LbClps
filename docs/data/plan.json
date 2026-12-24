@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T05:54:54Z",
+  "updatedAt": "2026-12-24T14:34:30Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -1077,14 +1077,21 @@
         "en": "Nature"
       },
       "topic": {
-        "de": "Ein 2 Meter hoher Weihnachtsbaum ist meist rund 8–10 Jahre alt",
-        "en": "A 2-metre Christmas tree is usually around 8–10 years old"
+        "de": "Ein 2 Meter hoher Weihnachtsbaum ist meist rund 10 Jahre alt",
+        "en": "A 2-metre Christmas tree is usually about 10 years old"
       },
-      "facts": "Nordmanntanne/Fichte wachsen anfangs sehr langsam; bis zur typischen Verkaufsgröße (≈ 2 m) vergehen meist 8–12 Jahre – bei der Produktion mit Forst-/Uni-Quellen prüfen",
-      "visualIdea": "Bühne: kleiner Setzling wächst im Zeitraffer zum Weihnachtsbaum, Jahreszahlen-Labels, am Ende Lichterkette",
-      "sources": [],
-      "status": "planned",
-      "time": "15:30"
+      "facts": "Samen in der Baumschule, wächst die ersten Jahre kaum; danach im Schnitt ≈ 7 Jahre auf dem Feld bis ≈ 2 m (NCTA), Nordmanntanne ≈ 8–10 Jahre (NFU: 6-ft-Baum ≈ 10 Jahre), insgesamt ≈ 10, manche bis 15. Kegelform kommt vom Schnitt: jedes Jahr von Hand, oft mit langen Messern, alles außerhalb eines gedachten Kegels ab (UNH Extension) → dichtere Zweige. Pro gefälltem Baum 1–3 neue Setzlinge im nächsten Frühjahr (NCTA).",
+      "visualIdea": "Bühnen: geschmückter Baum (≈ 10 Jahre), Baumschule mit Setzlingen, Baum wächst neben einer Person (Jahr 3/6/10), wilder Baum wird mit Messer in Kegelform geschnitten (neue Varianten xmastree field/wild), wild vs. geschnitten, 3 neue Setzlinge",
+      "sources": [
+        "https://realchristmastrees.org/education/quick-tree-facts/",
+        "https://www.farmersalmanac.com/how-long-to-grow-christmas-tree",
+        "https://www.nfuonline.com/news/british-christmas-tree-growers-at-downing-street/",
+        "https://christmastrees.ces.ncsu.edu/christmastrees-journey-home/",
+        "https://extension.unh.edu/resource/pruning-and-shearing-christmas-trees-fact-sheet",
+        "https://www.canr.msu.edu/news/real_christmas_trees_history_facts_and_environmental_impacts"
+      ],
+      "status": "produced",
+      "time": "15:27"
     },
     {
       "id": "2026-12-25-1",
@@ -1323,6 +1330,27 @@
       ],
       "status": "planned",
       "time": "07:00"
+    },
+    {
+      "id": "2026-12-31-2",
+      "date": "2026-12-31",
+      "slot": 2,
+      "category": {
+        "de": "Geschichte",
+        "en": "History"
+      },
+      "topic": {
+        "de": "Dass das Jahr am 1. Januar beginnt, haben die Römer festgelegt",
+        "en": "The Romans decided the year starts on 1 January"
+      },
+      "facts": "Römische Konsuln traten ab 153 v. Chr. am 1. Januar ihr Amt an; Julius Caesars Julianischer Kalender (45 v. Chr.) machte den 1. Januar zum Jahresanfang; Januar nach Janus, Gott mit zwei Gesichtern (zurück + nach vorn). Im Mittelalter begann das Jahr vielerorts am 25. März o. Ä. (Britannica, History.com – bei Produktion prüfen). Passt zu Silvester.",
+      "visualIdea": "Bühne: Kalenderblätter fliegen, Janus-Kopf als Icon schaut zurück und nach vorn, Zeitstrahl 153 v. Chr. → 45 v. Chr. → heute",
+      "sources": [
+        "https://www.britannica.com/topic/New-Years-Day",
+        "https://www.history.com/topics/holidays/new-years"
+      ],
+      "status": "planned",
+      "time": "15:30"
     }
   ],
   "ideas": [

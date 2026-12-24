@@ -409,6 +409,11 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   (jedes Element mit `data-flick="x y"` flackert – auch für neue Figuren), **`bristle`** = ein Zweig in der Mitte fängt Feuer;
   Variante `lights` = Lichterkette rot/weiß/blau: **`trail: {at, dur}`** zeichnet den Draht, **`glow: {at, dur}`** = Birnen gehen
   nacheinander an (schon an: beides `{at: -3, dur: 0.1}`; `glow` geht für jede Figur mit Teil `glow`) – Beispiel `content/2026-12-24-1`.
+  Ohne Ständer/Schmuck (Baum auf dem Feld, Stamm bis zum Boden): Variante `field` = sauber geschnittener, dichter Kegel (klein = Setzling,
+  z. B. `scale` 0.12; wachsen lassen mit `moves: [{at, scale, dur}]`; bei `scale` 1.1 ≈ 2 m neben `person` mit `scale` 1.3) und `wild` =
+  ungeschnitten (Zweige stehen weit heraus, lange Spitze, Lücken); **`bristle: {at, dur}`** = wird in Kegelform geschnitten (Zweige
+  verschwinden, Lücken füllen sich, wird dicht) – Messer als `visual: "emoji:🔪"` mit `moves`, Schnittgut mit `fx particles` +
+  `fall: true` – Beispiel `content/2026-12-24-2`.
   `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),
