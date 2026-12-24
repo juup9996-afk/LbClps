@@ -4,7 +4,7 @@ Pflegt die Tagesroutine (Schritt 2b) aus `app-state:stats.json`. Nur Videos verg
 
 ## Top / Flop
 
-Stand `stats.at` 2026-12-23T06:37Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
+Stand `stats.at` 2026-12-24T00:27Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
 
 | Video | Thema | Kategorie | Länge | Gepostet (Berlin) | Aufrufe (Alter) | Like-Rate | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -30,17 +30,26 @@ Stand `stats.at` 2026-12-23T06:37Z. Alter in Klammern. 7-Tage-Werte aus `history
 | 2026-12-13-1b-r2 | Gänsehaut (Rev.) | Körper | kurz 26 s | 16.12. 11:56 | 73 (75 h) | 6,8 % | Bühne (Haut, Katze), DYK |
 | 2026-12-13-2b | Handy vs. Apollo-Computer | Technik | lang | 17.12. 15:24 | 79 (69 h) | **0 %** | Bühne (Rakete, Fähre, Seilspeicher), DYK |
 | 2026-12-13-1 | Wombats machen würfelförmigen Kot | Tiere | kurz | 18.12. 16:00 | 92 (82 h) | **0 %** | Bühne (Wombat, Darm), DYK |
-| 2026-12-13-2 | Eiffelturm wächst/neigt sich | Technik | lang | 20.12. 15:54 | 230 (58 h) | 4,8 % | Bühne (Turm), DYK, Sonntag |
+| 2026-12-13-2 | Eiffelturm wächst/neigt sich | Technik | lang | 20.12. 15:54 | 230 (82 h) | 4,8 % | Bühne (Turm), DYK, Sonntag |
 
-Noch nicht vergleichbar (< 48 h) – alle drei am 22.12. um 14:36–14:38 Berlin vom Besitzer gepostet, Werte nach ≈ 17 h:
-  **Neutronenstern** (14-1, kurz, DYK) 227 / 6 (2,6 %) + 1 Kommentar · **Mistelzweig** (15-2c, lang, Bühne Ast/Mistel) 248 / **23 (9,3 %)** ·
-  **Zwiebel** (17-1, kurz, Bühne Zwiebel/Auge, DYK) 252 / 16 (6,3 %).
+Noch nicht vergleichbar (< 48 h) – Werte vom 24.12. 01:27 Berlin:
+  22.12. 14:36 gepostet (≈ 35 h): **Neutronenstern** (14-1, kurz, DYK) 227 / 7 (3,1 %) + 1 Kommentar · **Mistelzweig** (15-2c, lang,
+  Bühne Ast/Mistel) 250 / **24 (9,6 %)** · **Zwiebel** (17-1, kurz, Bühne Zwiebel/Auge, DYK) 252 / 17 (6,7 %).
+  23.12. 12:07 gepostet (≈ 13 h): **Blitz** (14-2, kurz, Bühne Gewitter, DYK) 234 / 3 (1,3 %).
+  23.12. 23:27 gepostet (≈ 1 h): **Oxford/Azteken** (15-1, lang, Bühne Gebäude) 144 / 6.
 Gepostet-Zeit = wann der Besitzer den
 Entwurf im Posteingang fertigstellt (Upload „inbox“), nicht die Upload-Zeit.
 Ausgeschlossen: Oktopus + Venus (05.12.) – privat gepostet, 0–1 Aufrufe.
 
 ## Beobachtungen
 
+- (24.12.2026, morgens) `stats.at` 24.12. 00:27Z. Der Besitzer hat gestern 2 weitere Entwürfe gepostet: **Blitz** (12:07) → 234 Aufrufe
+  nach 13 h, aber nur 3 Likes (1,3 %); **Oxford/Azteken** (23:27) → schon 144 nach ≈ 1 h. Damit startet das **sechste** Video in Folge bei
+  ≈ 230–250 Aufrufen – die Like-Rate trennt: Mistel 9,6 % und Zwiebel 6,7 % (Bühne zeigt einen Vorgang) vs. Neutronenstern 3,1 % und
+  Blitz 1,3 % (abstrakte Zahl/Naturgewalt). Weiter Tendenz, noch keine Regel. Konto: 30 Videos, 169 Likes, 1 Follower. Posteingang:
+  ≈ 9 Entwürfe (Ananas, Faultier, Starship, Geburtstagsparadox, Nase, Flamingo, Russland/Pluto, Größe, Wolke/Elefant). Neues Video:
+  erste elektrische Lichterkette 1882 (kurz, 33 s, DYK, Weihnachts-Bezug wie die Mistel), neue Figur `xmastree` (Kerzen flackern,
+  Zweig fängt Feuer → Lichterkette, Birnen gehen nacheinander an).
 - (23.12.2026, morgens) `stats.at` 23.12. 00:48Z. Der Besitzer hat gestern 14:36 Berlin **3 Entwürfe auf einmal** gepostet (Neutronenstern,
   Mistelzweig, Zwiebel) → je **227–252 Aufrufe nach ≈ 11 h**, danach flach. Zusammen mit dem Eiffelturm (230) heißt das: seit dem 20.12. startet
   **jedes** neue Video bei ≈ 230–250 – das ist eher der neue Grundwert des Kontos (Testpublikum) als ein Themen-Effekt; die Theorie

@@ -529,6 +529,20 @@
             A.parts.flame.style.opacity = on.toFixed(3);
             A.parts.flame.setAttribute('transform', `translate(${fx0} ${fy0}) scale(${(0.92 + 0.08 * fl).toFixed(3)} ${Math.max(0.001, on * fl).toFixed(3)}) translate(${-fx0} ${-fy0})`);
           }
+          // candle flames: every element with `data-flick="x y"` flickers around that point (xmastree candles)
+          if (A.flk === undefined) A.flk = [...A.el.querySelectorAll('[data-flick]')].map(e => [e, ...e.dataset.flick.split(' ').map(Number)]);
+          A.flk.forEach(([e, fx0, fy0], i) => {
+            const sy = 1 + 0.14 * Math.sin(t * 13 + i * 1.7 + A.ph) + 0.07 * Math.sin(t * 21.7 + i * 2.3), sx = 1 - 0.05 * Math.sin(t * 11 + i);
+            e.setAttribute('transform', `translate(${fx0} ${fy0}) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) translate(${-fx0} ${-fy0})`);
+          });
+          // glow: `glow: {at, dur}` = the children of part `glow` (bulbs) switch on one after another, then twinkle softly
+          if (A.parts.glow) {
+            const gw = a.glow, kg = gw != null ? prog(t, T(gw.at ?? gw) ?? 0, gw.dur || 2) : 0, gs = A.parts.glow.children;
+            for (let i = 0; i < gs.length; i++) {
+              const v = clamp(kg * gs.length - i);
+              gs[i].style.opacity = (v * (0.86 + 0.14 * Math.sin(t * 3.1 + i * 1.3))).toFixed(3);
+            }
+          }
           // lander: warning lamp blinks + small shake – `alarm: {at, until}`
           if (A.parts.alarm) {
             const al = list(a.alarm).some(c => { const c0 = T(c.at ?? c) ?? 0, c1 = c.until != null ? T(c.until) : 1e9; return t >= c0 && t < c1; });

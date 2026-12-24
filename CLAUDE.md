@@ -405,6 +405,10 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   600 × 420, gleiche x/y, niedrigeres `z`; **`bristle`** = die Erddrehung zieht den Flutberg ≈ 28° voraus) und `shell` (fossile
   Rudisten-Muschel aufgeschnitten, Kegel mit Tages-Wachstumsschichten, 300 × 440; **`build: {at, dur}`** = Schichten wachsen von der
   Spitze nach oben, zuletzt der Deckel) – Beispiel `content/2026-12-23-2`.
+  `xmastree` (Christbaum auf blauem Ständer, 360 × 520): Variante `candles` (Standard) = echte Kerzen mit flackernden Flammen
+  (jedes Element mit `data-flick="x y"` flackert – auch für neue Figuren), **`bristle`** = ein Zweig in der Mitte fängt Feuer;
+  Variante `lights` = Lichterkette rot/weiß/blau: **`trail: {at, dur}`** zeichnet den Draht, **`glow: {at, dur}`** = Birnen gehen
+  nacheinander an (schon an: beides `{at: -3, dur: 0.1}`; `glow` geht für jede Figur mit Teil `glow`) – Beispiel `content/2026-12-24-1`.
   `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),

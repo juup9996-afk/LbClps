@@ -1,0 +1,311 @@
+{
+ "id": "2026-12-24-1",
+ "date": "2026-12-24",
+ "slot": 1,
+ "version": 1,
+ "revisionOf": null,
+ "topic": {
+  "de": "Die erste elektrische Lichterkette am Christbaum leuchtete 1882",
+  "en": "The first electric Christmas tree lights glowed in 1882"
+ },
+ "category": {
+  "de": "Geschichte",
+  "en": "History"
+ },
+ "summary": {
+  "de": "Früher steckte man echte brennende Kerzen auf trockene Tannenzweige – viele Häuser fingen Feuer. Am 22.12.1882 verdrahtete Edward H. Johnson, ein Manager von Thomas Edisons Firma, in New York 80 Glühbirnen in Rot, Weiß und Blau von Hand an seinem Baum; der Baum drehte sich sogar etwa sechsmal pro Minute. Trotzdem blieben die meisten Familien noch jahrzehntelang bei Kerzen.",
+  "en": "Christmas trees used to be lit with real burning candles on dry branches – many homes caught fire. On 22 December 1882 Edward H. Johnson, an executive at Thomas Edison's company, hand-wired 80 red, white and blue bulbs onto his tree in New York; the tree even turned about six times a minute. Still, most families kept using candles for decades."
+ },
+ "sources": [
+  {
+   "title": "Library of Congress – Who invented electric Christmas lights?",
+   "url": "https://blogs.loc.gov/loc/2017/12/trending-who-invented-electric-christmas-lights/"
+  },
+  {
+   "title": "History.com – The first electric Christmas tree lights",
+   "url": "https://www.history.com/articles/electric-christmas-tree-lights"
+  },
+  {
+   "title": "Guinness World Records – First electric Christmas tree lights",
+   "url": "https://guinnessworldrecords.com/world-records/720033-first-electric-christmas-tree-lights"
+  },
+  {
+   "title": "IEEE Spectrum – History of electric Christmas lights",
+   "url": "https://spectrum.ieee.org/history-electric-christmas-lights"
+  },
+  {
+   "title": "The Henry Ford – Candlelit Christmas trees",
+   "url": "https://www.thehenryford.org/collections/explore/articles/candlelit-christmas-trees"
+  },
+  {
+   "title": "Smithsonian Magazine – Untangling the history of Christmas lights",
+   "url": "https://www.smithsonianmag.com/history/untangling-history-christmas-lights-180961140/"
+  }
+ ],
+ "coverAt": 2.6,
+ "post": {
+  "en": {
+   "title": "Christmas trees were on fire",
+   "caption": "Before 1882, Christmas trees were lit with real burning candles 🕯️🎄 Candles or lights – which would you pick?",
+   "hashtags": [
+    "#didyouknow",
+    "#facts",
+    "#christmas",
+    "#history",
+    "#christmaslights",
+    "#learnontiktok"
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "type": "stage",
+   "title": {
+    "en": "Christmas trees once glowed with *real fire*"
+   },
+   "titleSize": "sm",
+   "height": 760,
+   "groundLine": false,
+   "minDuration": 3.6,
+   "actors": [
+    {
+     "actor": "xmastree",
+     "variant": "candles",
+     "x": 0.5,
+     "y": 0.92,
+     "scale": 1.3,
+     "enter": 0
+    }
+   ],
+   "say": {
+    "en": "Did you know Christmas trees used to glow with real fire?"
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "Burning candles on *dry* branches"
+   },
+   "titleSize": "sm",
+   "height": 760,
+   "groundLine": false,
+   "actors": [
+    {
+     "actor": "xmastree",
+     "variant": "candles",
+     "x": 0.33,
+     "y": 0.92,
+     "scale": 1.22,
+     "enter": 0,
+     "bristle": {
+      "sentence": 1,
+      "plus": 0.1,
+      "dur": 1.3
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "particles",
+     "visual": "emoji:💨",
+     "x": 0.33,
+     "y": 0.5,
+     "at": {
+      "sentence": 1,
+      "plus": 0.8
+     },
+     "every": 0.5,
+     "life": 2.2,
+     "spread": 60,
+     "size": 0.5,
+     "rise": 200
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.76,
+     "y": 0.34,
+     "text": {
+      "en": "🕯 open *flames*"
+     },
+     "at": 0.4
+    },
+    {
+     "x": 0.76,
+     "y": 0.56,
+     "text": {
+      "en": "🔥 house *fires*"
+     },
+     "at": {
+      "sentence": 1,
+      "plus": 0.6
+     }
+    }
+   ],
+   "say": {
+    "en": "People clipped burning candles onto dry branches. Many homes caught fire."
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "1882: the first *electric* tree"
+   },
+   "titleSize": "sm",
+   "height": 760,
+   "groundLine": false,
+   "actors": [
+    {
+     "actor": "xmastree",
+     "variant": "lights",
+     "x": 0.33,
+     "y": 0.92,
+     "scale": 1.22,
+     "enter": 0,
+     "trail": {
+      "at": 0.3,
+      "dur": 1.5
+     },
+     "glow": {
+      "sentence": 0,
+      "plus": 1.8,
+      "dur": 3.4
+     }
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.76,
+     "y": 0.24,
+     "text": {
+      "en": "New York · 1882"
+     },
+     "at": 0.4
+    },
+    {
+     "x": 0.76,
+     "y": 0.42,
+     "text": {
+      "en": "*80* bulbs"
+     },
+     "at": {
+      "sentence": 0,
+      "plus": 2.6
+     }
+    },
+    {
+     "x": 0.76,
+     "y": 0.54,
+     "text": {
+      "en": "wired by *hand*"
+     },
+     "at": {
+      "sentence": 0,
+      "plus": 3.4
+     }
+    },
+    {
+     "x": 0.76,
+     "y": 0.72,
+     "text": {
+      "en": "red · white · blue"
+     },
+     "at": {
+      "sentence": 1,
+      "plus": 0.1
+     }
+    }
+   ],
+   "say": {
+    "en": "In {1882|eighteen eighty-two}, Edward Johnson, who worked for Thomas Edison, wired {80|eighty} bulbs by hand. Red, white and blue."
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "His tree even *spun*"
+   },
+   "titleSize": "sm",
+   "height": 760,
+   "groundLine": false,
+   "actors": [
+    {
+     "actor": "xmastree",
+     "variant": "lights",
+     "x": 0.36,
+     "y": 0.92,
+     "scale": 1.22,
+     "enter": 0,
+     "trail": {
+      "at": -3,
+      "dur": 0.1
+     },
+     "glow": {
+      "at": -3,
+      "dur": 0.1
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "ring",
+     "cx": 0.36,
+     "cy": 0.885,
+     "r": 165,
+     "ry": 26,
+     "at": 0.3
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.77,
+     "y": 0.4,
+     "text": {
+      "en": "↻ turning *stand*"
+     },
+     "at": 0.5
+    },
+    {
+     "x": 0.77,
+     "y": 0.54,
+     "text": {
+      "en": "≈ 6 turns a minute"
+     },
+     "at": 1.3
+    }
+   ],
+   "say": {
+    "en": "His tree even turned on a spinning stand."
+   }
+  },
+  {
+   "type": "text",
+   "visual": "emoji:🕯️",
+   "text": {
+    "en": "Most families kept *candles* for decades"
+   },
+   "sub": {
+    "en": "Lights took over around the 1930s"
+   },
+   "say": {
+    "en": "Still, most families kept candles for decades."
+   }
+  },
+  {
+   "type": "outro",
+   "visual": "emoji:🎄",
+   "title": {
+    "en": "Candles or *lights*?"
+   },
+   "sub": {
+    "en": "New facts every day"
+   },
+   "cta": {
+    "en": "Follow"
+   },
+   "say": {
+    "en": "Candles or lights? Follow for new facts every day."
+   }
+  }
+ ]
+}

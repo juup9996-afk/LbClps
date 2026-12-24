@@ -2376,5 +2376,59 @@ window.ACTORS = (() => {
     return { w: 300, h: 440, pivots: {}, svg: `<svg viewBox="0 0 300 440" width="300" height="440" overflow="visible">${bands.join('')}</svg>` };
   }
 
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell };
+  /* ---------- xmastree: Christmas tree (fir) on a little stand, 360 × 520, stands on its base. Variant `candles` (default) =
+     real candles with flickering flames (every element with `data-flick="x y"` flickers around that point), `bristle` = a branch
+     catches fire (flames grow on the middle tier); variant `lights` = electric bulbs red/white/blue on a wire – `trail: {at, dur}`
+     draws the wire, **`glow: {at, dur}`** = bulbs switch on one after another (already lit: `{at: -3, dur: 0.1}`). ---------- */
+  function xmastree(variant) {
+    const lights = variant === 'lights';
+    const tier = (y0, y1, hw) => {
+      const n = 5, pts = [];
+      for (let i = 0; i <= n; i++) { const x = 180 - hw + (2 * hw) * i / n; pts.push(`${i ? 'Q' : 'L'} ${i ? (x - hw / n).toFixed(1) + ' ' + (y1 + 14) + ' ' : ''}${x.toFixed(1)} ${y1}`); }
+      return `<path d="M180 ${y0} ${pts.join(' ').replace(/^L/, 'L')} Z" fill="#1f8f6c" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M180 ${y0 + 16} L ${180 - hw * 0.55} ${y1 - 8}" stroke="#36b88e" stroke-width="7" stroke-linecap="round" opacity=".7"/>`;
+    };
+    const tree = tier(214, 428, 150) + tier(130, 318, 118) + tier(48, 208, 84);
+    const star = (() => { let d = ''; for (let i = 0; i < 10; i++) { const r = i % 2 ? 11 : 26, a = -Math.PI / 2 + i * Math.PI / 5; d += `${i ? 'L' : 'M'}${(180 + r * Math.cos(a)).toFixed(1)} ${(42 + r * Math.sin(a)).toFixed(1)} `; } return `<path d="${d}Z" fill="#ffc94a" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>`; })();
+    const base = `<ellipse cx="180" cy="514" rx="120" ry="8" fill="#0a1838" opacity=".28"/>
+      <rect x="164" y="420" width="32" height="56" fill="#6f5a48" stroke="${O}" stroke-width="5"/>
+      <rect x="118" y="470" width="124" height="44" rx="6" fill="#2c5aa0" stroke="${O}" stroke-width="5"/>
+      <path d="M130 484 H 230" stroke="#4fb3ff" stroke-width="4" opacity=".6"/>`;
+    if (!lights) {
+      const spots = [[128, 202], [232, 202], [180, 196], [96, 312], [152, 306], [210, 306], [266, 312], [62, 422], [122, 416], [180, 414], [240, 416], [300, 422]];
+      const flame = (x, y, s = 1) => `<g data-flick="${x} ${y}"><circle cx="${x}" cy="${y - 10 * s}" r="${16 * s}" fill="#ffc94a" opacity=".28"/>
+        <path d="M${x} ${y - 24 * s} C ${x + 8 * s} ${y - 12 * s}, ${x + 7 * s} ${y - 2 * s}, ${x} ${y} C ${x - 7 * s} ${y - 2 * s}, ${x - 8 * s} ${y - 12 * s}, ${x} ${y - 24 * s} Z" fill="#ffb02e" stroke="${O}" stroke-width="2.5"/>
+        <path d="M${x} ${y - 13 * s} C ${x + 3 * s} ${y - 7 * s}, ${x + 3 * s} ${y - 3 * s}, ${x} ${y - 1 * s} C ${x - 3 * s} ${y - 3 * s}, ${x - 3 * s} ${y - 7 * s}, ${x} ${y - 13 * s} Z" fill="#fff3c4"/></g>`;
+      const candles = spots.map(([x, y]) => `<rect x="${x - 5}" y="${y - 22}" width="10" height="24" rx="2" fill="#f4f8ff" stroke="${O}" stroke-width="3"/>${flame(x, y - 24)}`).join('');
+      const burn = [[148, 302, 2.2], [178, 294, 3.0], [208, 302, 2.3], [124, 308, 1.5], [232, 308, 1.6]].map(([x, y, s]) => flame(x, y, s)).join('');
+      return {
+        w: 360, h: 520, pivots: {},
+        bristle: [{ part: 'burn', pivot: [178, 304], scale: [[0.15, 0.15], [1, 1]], op: [0, 1] }],
+        svg: `<svg viewBox="0 0 360 520" width="360" height="520" overflow="visible">${base}${tree}${candles}<g data-part="burn" style="opacity:0">${burn}</g>${star}</svg>`,
+      };
+    }
+    const sags = [[[112, 186], [180, 226], [248, 186]], [[272, 296], [180, 340], [88, 296]], [[56, 404], [180, 452], [304, 404]]];
+    const wire = `M112 186 Q 180 226 248 186 L 272 296 Q 180 340 88 296 L 56 404 Q 180 452 304 404`;
+    const cols = ['#ff5a5a', '#f4f8ff', '#4fb3ff'];
+    const bulbs = [], glows = [];
+    let n = 0;
+    for (const [[ax, ay], [cx, cy], [bx, by]] of sags) {
+      const m = ax < 100 || bx < 100 ? 9 : 7;
+      for (let i = 0; i < m; i++) {
+        const k = (i + 0.5) / m, x = (1 - k) ** 2 * ax + 2 * (1 - k) * k * cx + k * k * bx, y = (1 - k) ** 2 * ay + 2 * (1 - k) * k * cy + k * k * by;
+        const c = cols[n % 3], X = x.toFixed(1), Y = (y + 9).toFixed(1);
+        bulbs.push(`<rect x="${(x - 4).toFixed(1)}" y="${(y - 2).toFixed(1)}" width="8" height="6" fill="#55657f" stroke="${O}" stroke-width="2"/><ellipse cx="${X}" cy="${Y}" rx="7" ry="9" fill="#3a4a6a" stroke="${O}" stroke-width="2.5"/>`);
+        glows.push(`<g><circle cx="${X}" cy="${Y}" r="20" fill="${c}" opacity=".32"/><ellipse cx="${X}" cy="${Y}" rx="7" ry="9" fill="${c}" stroke="${O}" stroke-width="2.5"/><circle cx="${(x - 2).toFixed(1)}" cy="${(y + 6).toFixed(1)}" r="2.2" fill="#fff" opacity=".85"/></g>`);
+        n++;
+      }
+    }
+    return {
+      w: 360, h: 520, pivots: {},
+      svg: `<svg viewBox="0 0 360 520" width="360" height="520" overflow="visible">${base}${tree}
+        <path data-part="trail" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="${wire}" fill="none" stroke="#0a1838" stroke-width="4" stroke-linecap="round"/>
+        <g data-part="bulbs">${bulbs.join('')}</g><g data-part="glow">${glows.join('')}</g>${star}</svg>`,
+    };
+  }
+
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree };
 })();

@@ -3253,7 +3253,73 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-24-1",
+      "date": "2026-12-24",
+      "slot": 1,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-24T05:54:48+00:00",
+      "topic": {
+        "de": "Die erste elektrische Lichterkette am Christbaum leuchtete 1882",
+        "en": "The first electric Christmas tree lights glowed in 1882"
+      },
+      "category": {
+        "de": "Geschichte",
+        "en": "History"
+      },
+      "summary": {
+        "de": "Früher steckte man echte brennende Kerzen auf trockene Tannenzweige – viele Häuser fingen Feuer. Am 22.12.1882 verdrahtete Edward H. Johnson, ein Manager von Thomas Edisons Firma, in New York 80 Glühbirnen in Rot, Weiß und Blau von Hand an seinem Baum; der Baum drehte sich sogar etwa sechsmal pro Minute. Trotzdem blieben die meisten Familien noch jahrzehntelang bei Kerzen.",
+        "en": "Christmas trees used to be lit with real burning candles on dry branches – many homes caught fire. On 22 December 1882 Edward H. Johnson, an executive at Thomas Edison's company, hand-wired 80 red, white and blue bulbs onto his tree in New York; the tree even turned about six times a minute. Still, most families kept using candles for decades."
+      },
+      "sources": [
+        {
+          "title": "Library of Congress – Who invented electric Christmas lights?",
+          "url": "https://blogs.loc.gov/loc/2017/12/trending-who-invented-electric-christmas-lights/"
+        },
+        {
+          "title": "History.com – The first electric Christmas tree lights",
+          "url": "https://www.history.com/articles/electric-christmas-tree-lights"
+        },
+        {
+          "title": "Guinness World Records – First electric Christmas tree lights",
+          "url": "https://guinnessworldrecords.com/world-records/720033-first-electric-christmas-tree-lights"
+        },
+        {
+          "title": "IEEE Spectrum – History of electric Christmas lights",
+          "url": "https://spectrum.ieee.org/history-electric-christmas-lights"
+        },
+        {
+          "title": "The Henry Ford – Candlelit Christmas trees",
+          "url": "https://www.thehenryford.org/collections/explore/articles/candlelit-christmas-trees"
+        },
+        {
+          "title": "Smithsonian Magazine – Untangling the history of Christmas lights",
+          "url": "https://www.smithsonianmag.com/history/untangling-history-christmas-lights-180961140/"
+        }
+      ],
+      "coverMs": 2600,
+      "script": "content/2026-12-24-1/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-24-1/en.mp4",
+          "cover": "media/2026-12-24-1/cover-en.jpg",
+          "duration": 33.07,
+          "sizeBytes": 3388216,
+          "title": "Christmas trees were on fire",
+          "caption": "Before 1882, Christmas trees were lit with real burning candles 🕯️🎄 Candles or lights – which would you pick?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#christmas",
+            "#history",
+            "#christmaslights",
+            "#learnontiktok"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-23T14:28:00+00:00"
+  "updatedAt": "2026-12-24T05:54:48+00:00"
 }
