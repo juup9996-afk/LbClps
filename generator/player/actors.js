@@ -2554,5 +2554,73 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree, ant };
+  /* ---------- bust: a person's head + shoulders from the front (body glow, thermal view, the camera that films it).
+     Variants: `dark` (default, 360 × 420) = barely visible in a pitch-black room; part `aura` = soft glow on forehead, cheeks, neck
+     (face brightest) + part `sparks` = single specks of light (photons) that twinkle – brightness with `shine` (0–1, number or
+     `{at, to, dur, from?}` / list; start `shineFrom`, default 1); `thermal` (360 × 420) = the same person through a thermal camera
+     (yellow = warm face, purple = cooler shoulders); `camera` (260 × 300) = super-sensitive camera on a tripod, lens to the right
+     (`face: "left"` = to the left); `room` (1000 × 760, centre anchor) = pitch-black room as a backdrop (`enter: -1`, `z: 0`). ---------- */
+  function bust(variant) {
+    const id = 'bust' + (++n);
+    if (variant === 'room') {
+      return { w: 1000, h: 760, anchor: 'center', pivots: {}, svg: `<svg viewBox="0 0 1000 760" width="1000" height="760" overflow="visible">
+        <defs><radialGradient id="${id}r" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#07112a"/><stop offset="1" stop-color="#02060f"/></radialGradient></defs>
+        <rect x="0" y="0" width="1000" height="760" rx="40" fill="url(#${id}r)" stroke="#1d3463" stroke-width="4"/></svg>` };
+    }
+    if (variant === 'camera') {
+      return { w: 260, h: 300, pivots: {}, svg: `<svg viewBox="0 0 260 300" width="260" height="300" overflow="visible">
+        <path d="M120 176 L 54 298 M128 176 L 128 298 M136 176 L 206 298" stroke="#7d93bf" stroke-width="8" stroke-linecap="round"/>
+        <rect x="104" y="166" width="48" height="18" rx="6" fill="#5b7bb5" stroke="${O}" stroke-width="4"/>
+        <g>${[0, 1, 2, 3].map(i => `<rect x="${20 + i * 11}" y="82" width="6" height="76" rx="3" fill="#8fb0e6" stroke="${O}" stroke-width="3"/>`).join('')}</g>
+        <rect x="58" y="68" width="136" height="104" rx="18" fill="#4f74b8" stroke="${O}" stroke-width="5"/>
+        <rect x="72" y="82" width="62" height="14" rx="7" fill="#8fb0e6" opacity=".7"/>
+        <circle cx="168" cy="88" r="6" fill="#ff5d6c" stroke="${O}" stroke-width="3"/>
+        <rect x="192" y="92" width="44" height="56" rx="8" fill="#3b5a99" stroke="${O}" stroke-width="5"/>
+        <circle cx="236" cy="120" r="26" fill="#1e3a74" stroke="${O}" stroke-width="5"/>
+        <circle cx="236" cy="120" r="15" fill="#0b1f4d" stroke="#f5c542" stroke-width="4"/>
+        <circle cx="230" cy="114" r="4" fill="#bfe8ff" opacity=".8"/></svg>` };
+    }
+    const shape = (f, s, sw) => `
+      <path d="M14 420 C 14 340, 62 302, 132 294 L 150 290 L 210 290 L 228 294 C 298 302, 346 340, 346 420 Z" fill="${f.body}" stroke="${s}" stroke-width="${sw}" stroke-linejoin="round"/>
+      <path d="M146 220 L 146 298 Q 180 314 214 298 L 214 220 Z" fill="${f.neck}" stroke="${s}" stroke-width="${sw}" stroke-linejoin="round"/>
+      <ellipse cx="102" cy="160" rx="14" ry="24" fill="${f.ear}" stroke="${s}" stroke-width="${sw}"/><ellipse cx="258" cy="160" rx="14" ry="24" fill="${f.ear}" stroke="${s}" stroke-width="${sw}"/>
+      <ellipse cx="180" cy="150" rx="80" ry="96" fill="${f.face}" stroke="${s}" stroke-width="${sw}"/>
+      <path d="M100 136 C 92 64, 140 40, 180 42 C 222 40, 270 62, 260 136 C 250 104, 232 90, 206 86 C 176 94, 132 92, 112 104 C 106 112, 102 124, 100 136 Z" fill="${f.hair}" stroke="${s}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+    const feat = (c, w, eye) => `
+      <path d="M140 158 q 12 ${eye ? -12 : 7} 24 0 M196 158 q 12 ${eye ? -12 : 7} 24 0" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>
+      <path d="M180 166 L 172 196 Q 180 202 190 196" fill="none" stroke="${c}" stroke-width="${w * 0.8}" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M160 218 q 20 12 40 0" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+    if (variant === 'thermal') {
+      return { w: 360, h: 420, pivots: {}, svg: `<svg viewBox="0 0 360 420" width="360" height="420" overflow="visible">
+        <defs><radialGradient id="${id}h" cx="50%" cy="58%" r="58%"><stop offset="0" stop-color="#fff3a6"/><stop offset=".38" stop-color="#ffc83d"/><stop offset=".72" stop-color="#ff7a2f"/><stop offset="1" stop-color="#e0384f"/></radialGradient>
+          <linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0384f"/><stop offset=".45" stop-color="#9d2f86"/><stop offset="1" stop-color="#4b2a8f"/></linearGradient>
+          <linearGradient id="${id}n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a2f"/><stop offset="1" stop-color="#e0384f"/></linearGradient>
+          <filter id="${id}f" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+        <g filter="url(#${id}f)">${shape({ body: `url(#${id}b)`, neck: `url(#${id}n)`, ear: '#e0384f', face: `url(#${id}h)`, hair: '#6a2f9a' }, 'none', 0)}
+          <ellipse cx="180" cy="196" rx="12" ry="9" fill="#ff8a3a"/><ellipse cx="152" cy="156" rx="16" ry="8" fill="#fffbe0"/><ellipse cx="208" cy="156" rx="16" ry="8" fill="#fffbe0"/></g>
+        ${feat('#7a1f3f', 5, true)}</svg>` };
+    }
+    // dark: in the dark room – a faint silhouette; the glow sits on top, the face lines stay visible above it
+    let seed = 11 + (n % 53) * 97; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    const spots = [];
+    for (let i = 0; i < 26; i++) { const a = rnd() * 6.283, r = Math.sqrt(rnd()); spots.push([180 + Math.cos(a) * r * 70, 150 + Math.sin(a) * r * 86, 2.6 + rnd() * 2.2]); }
+    for (let i = 0; i < 8; i++) spots.push([152 + rnd() * 56, 232 + rnd() * 64, 2.4 + rnd() * 1.8]);
+    for (let i = 0; i < 8; i++) spots.push([50 + rnd() * 260, 330 + rnd() * 80, 2 + rnd() * 1.6]);
+    const g = (cx, cy, rx, ry, o) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#${id}g)" opacity="${o}"/>`;
+    return {
+      w: 360, h: 420, pivots: {},
+      svg: `<svg viewBox="0 0 360 420" width="360" height="420" overflow="visible">
+        <defs><radialGradient id="${id}g"><stop offset="0" stop-color="#e6f6ff" stop-opacity=".95"/><stop offset=".5" stop-color="#9fd8ff" stop-opacity=".5"/><stop offset="1" stop-color="#5fb4ff" stop-opacity="0"/></radialGradient>
+          <filter id="${id}f" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+        ${shape({ body: '#14244a', neck: '#172a55', ear: '#172a55', face: '#182c58', hair: '#0e1b3a' }, '#2f4a86', 4)}
+        <g data-part="aura" opacity="0"><g filter="url(#${id}f)">
+          ${g(180, 150, 128, 148, 0.35)}${g(180, 92, 70, 44, 0.95)}${g(132, 182, 40, 36, 0.9)}${g(228, 182, 40, 36, 0.9)}
+          ${g(180, 160, 54, 70, 0.6)}${g(180, 262, 48, 46, 0.8)}${g(180, 370, 160, 60, 0.32)}</g></g>
+        ${feat('#3f5f9e', 4.5, false)}
+        <g data-part="sparks">${spots.map(([x, y, r]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#eefaff" opacity="0"/>`).join('')}</g>
+      </svg>`,
+    };
+  }
+
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree, ant, bust };
 })();

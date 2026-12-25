@@ -4,7 +4,7 @@ Pflegt die Tagesroutine (Schritt 2b) aus `app-state:stats.json`. Nur Videos verg
 
 ## Top / Flop
 
-Stand `stats.at` 2026-12-25T00:19Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
+Stand `stats.at` 2026-12-25T14:13Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
 
 | Video | Thema | Kategorie | Länge | Gepostet (Berlin) | Aufrufe (Alter) | Like-Rate | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -30,22 +30,29 @@ Stand `stats.at` 2026-12-25T00:19Z. Alter in Klammern. 7-Tage-Werte aus `history
 | 2026-12-13-1b-r2 | Gänsehaut (Rev.) | Körper | kurz 26 s | 16.12. 11:56 | 73 (75 h) | 6,8 % | Bühne (Haut, Katze), DYK |
 | 2026-12-13-2b | Handy vs. Apollo-Computer | Technik | lang | 17.12. 15:24 | 79 (69 h) | **0 %** | Bühne (Rakete, Fähre, Seilspeicher), DYK |
 | 2026-12-13-1 | Wombats machen würfelförmigen Kot | Tiere | kurz | 18.12. 16:00 | 92 (82 h) | **0 %** | Bühne (Wombat, Darm), DYK |
-| 2026-12-13-2 | Eiffelturm wächst/neigt sich | Technik | lang | 20.12. 15:54 | 230 (105 h) | 4,8 % | Bühne (Turm), DYK, Sonntag |
-| 2026-12-14-1 | Neutronenstern: Teelöffel = Berg | Weltall | kurz | 22.12. 14:36 | 227 (59 h) | 3,1 % | Bühne (Waage), DYK, 1 Kommentar |
-| 2026-12-15-2c | Mistelzweig ist ein Schmarotzer | Natur | lang | 22.12. 14:36 | 258 (59 h) | **9,3 %** | Bühne (Ast/Mistel zeigt Vorgang), Weihnachten |
-| 2026-12-17-1 | Zwiebeln: warum wir weinen | Essen | kurz | 22.12. 14:38 | 252 (59 h) | 6,7 % | Bühne (Zwiebel/Auge zeigt Vorgang), DYK |
+| 2026-12-13-2 | Eiffelturm wächst/neigt sich | Technik | lang | 20.12. 15:54 | 230 (119 h) | 4,8 % | Bühne (Turm), DYK, Sonntag |
+| 2026-12-14-1 | Neutronenstern: Teelöffel = Berg | Weltall | kurz | 22.12. 14:36 | 227 (73 h) | 3,1 % | Bühne (Waage), DYK, 1 Kommentar |
+| 2026-12-15-2c | Mistelzweig ist ein Schmarotzer | Natur | lang | 22.12. 14:36 | 261 (73 h) | **9,2 %** | Bühne (Ast/Mistel zeigt Vorgang), Weihnachten |
+| 2026-12-17-1 | Zwiebeln: warum wir weinen | Essen | kurz | 22.12. 14:38 | 252 (73 h) | 6,7 % | Bühne (Zwiebel/Auge zeigt Vorgang), DYK |
+| 2026-12-14-2 | Blitz: heißer als die Sonne | Physik | kurz | 23.12. 12:07 | 236 (51 h) | **1,3 %** | Bühne (Gewitter), DYK |
 
-Noch nicht vergleichbar (< 48 h) – Werte vom 25.12. 01:19 Berlin:
-  23.12. 12:07 gepostet (≈ 37 h): **Blitz** (14-2, kurz, Bühne Gewitter, DYK) 236 / 3 (1,3 %).
-  23.12. 23:27 gepostet (≈ 26 h): **Oxford/Azteken** (15-1, lang, Bühne Gebäude) 251 / 8 (3,2 %) + 1 Share.
-  24.12. 10:00 gepostet (≈ 15 h): **Ananas** (17-1b, kurz, Bühne Pflanze wächst) 222 / 4 (1,8 %).
-  24.12. 19:12 gepostet (≈ 6 h): **Schnee** (22-2, lang, Bühne Licht im Schnee) 204 / 1 (0,5 %) · **Wolke/Elefant** (21-2, lang, Waage) 137 / 2.
+Noch nicht vergleichbar (< 48 h) – Werte vom 25.12. 15:13 Berlin:
+  23.12. 23:27 gepostet (≈ 40 h): **Oxford/Azteken** (15-1, lang, Bühne Gebäude) 251 / 8 (3,2 %) + 1 Share.
+  24.12. 10:00 gepostet (≈ 29 h): **Ananas** (17-1b, kurz, Bühne Pflanze wächst) 222 / 4 (1,8 %).
+  24.12. 19:12 gepostet (≈ 20 h): **Wolke/Elefant** (21-2, lang, Waage) 236 / 6 (2,5 %) · **Schnee** (22-2, lang, Bühne Licht im Schnee) 221 / 1 (0,5 %).
 Gepostet-Zeit = wann der Besitzer den
 Entwurf im Posteingang fertigstellt (Upload „inbox“), nicht die Upload-Zeit.
 Ausgeschlossen: Oktopus + Venus (05.12.) – privat gepostet, 0–1 Aufrufe.
 
 ## Beobachtungen
 
+- (25.12.2026, abends) `stats.at` 25.12. 14:13Z. **Blitz** ist jetzt ≥ 48 h online: 236 Aufrufe, aber nur 1,3 % Like-Rate (Platz 2 von unten
+  unter den neuen). Seit gestern ist nichts neu gepostet – im Posteingang warten **9 Entwürfe** (Faultier, Starship, Geburtstag, Nase, Flamingo,
+  Russland/Pluto, Größe, Erdnuss, Seeotter). **Wolke/Elefant** hat auf 236 / 2,5 %
+  aufgeholt, **Schnee** bleibt bei 0,5 %. Damit starten **zehn** Videos in Folge bei ≈ 220–260 Aufrufen – die Reichweite ist stabil, die Like-Rate
+  entscheidet. Oben: Mistel 9,2 %, Zwiebel 6,7 %, Eiffelturm 4,8 % – alle mit einem **Bezug zum eigenen Alltag/Körper**. Unten: Schnee, Blitz,
+  Ananas (reine Natur-Erklärung). Konto: 33 Videos, 181 Likes, 1 Follower. Neues Video: Menschen leuchten im Dunkeln (lang, Körper, DYK, „du“-Hook
+  über den eigenen Körper), neue Figur `bust` (Person im Dunkeln leuchtet, Kamera, Tagesrhythmus mit drei Köpfen, Wärmebild).
 - (25.12.2026, morgens) `stats.at` 25.12. 00:19Z. Drei Videos sind jetzt ≥ 48 h online und kommen in die Tabelle: **Mistel** 258 / 9,3 %,
   **Zwiebel** 252 / 6,7 %, **Neutronenstern** 227 / 3,1 % – nach dem ersten Tag kaum Zuwachs. Gestern hat der Besitzer 3 weitere Entwürfe
   gepostet: **Ananas** (222 nach 15 h, 1,8 %), **Schnee** (204 nach 6 h, 0,5 %), **Wolke/Elefant** (137 nach 6 h). Damit starten jetzt

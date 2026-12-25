@@ -1,10 +1,17 @@
 {
-  "updatedAt": "2026-12-25T06:30:00Z",
+  "updatedAt": "2026-12-25T14:55:00Z",
   "summary": {
-    "de": "Seit dem 20.12. startet jedes neue Video bei rund 200–260 Aufrufen am ersten Tag – inzwischen neun in Folge (zuletzt Ananas 222, Schnee 204 nach 6 Stunden). Das ist der Grundwert des Kontos. Unterschiede gibt es bei den Likes: Mistelzweig 9,3 % und Zwiebel 6,7 % gegen Neutronenstern 3,1 %, Ananas 1,8 % und Blitz 1,3 % – am besten laufen Themen mit Alltags- oder Weihnachtsbezug.",
-    "en": "Since 20 Dec every new video starts at about 200–260 views on day one – nine in a row now (latest: pineapple 222, snow 204 after 6 hours). That is the account's baseline. The difference is in likes: mistletoe 9.3 % and onion 6.7 % versus neutron star 3.1 %, pineapple 1.8 % and lightning 1.3 % – topics with an everyday or Christmas link do best."
+    "de": "Seit dem 20.12. startet jedes neue Video bei rund 220–260 Aufrufen am ersten Tag – inzwischen zehn in Folge. Das ist der Grundwert des Kontos. Unterschiede gibt es bei den Likes: Mistelzweig 9,2 %, Zwiebel 6,7 % und Eiffelturm 4,8 % gegen Ananas 1,8 %, Blitz 1,3 % und Schnee 0,5 % – am besten laufen Themen mit Bezug zum eigenen Alltag oder Körper.",
+    "en": "Since 20 Dec every new video starts at about 220–260 views on day one – ten in a row now. That is the account's baseline. The difference is in likes: mistletoe 9.2 %, onion 6.7 % and Eiffel Tower 4.8 % versus pineapple 1.8 %, lightning 1.3 % and snow 0.5 % – topics linked to your own everyday life or body do best."
   },
   "insights": [
+    {
+      "at": "2026-12-25",
+      "text": {
+        "de": "Abends: Der Blitz ist jetzt über 48 Stunden online – 236 Aufrufe, aber nur 1,3 % Likes. Wolke/Elefant hat auf 236 Aufrufe (2,5 %) aufgeholt, Schnee bleibt bei 0,5 %. Reine Natur-Erklärungen (Schnee, Blitz, Ananas) holen die wenigsten Likes, Themen über den eigenen Alltag oder Körper die meisten. Darum heute Abend: „Dein Körper leuchtet im Dunkeln“ (lang, 67 s, Körper) – mit einer neuen Figur, die im dunklen Raum aufleuchtet, und einem Wärmebild-Vergleich.",
+        "en": "Evening: lightning has now been online for over 48 hours – 236 views but only 1.3 % likes. Cloud/elephant caught up to 236 views (2.5 %), snow stays at 0.5 %. Pure nature explainers (snow, lightning, pineapple) get the fewest likes, topics about your own everyday life or body the most. So tonight: “Your body glows in the dark” (long, 67 s, body) – with a new figure that lights up in a dark room and a thermal-camera comparison."
+      }
+    },
     {
       "at": "2026-12-25",
       "text": {
@@ -81,23 +88,16 @@
         "de": "Upload-Problem gelöst: TikTok meldet bei Entwürfen seit dem 15.12. dauerhaft „wird verarbeitet“, obwohl sie in der App ankommen. Die Webseite zeigt sie jetzt als Entwurf mit „Text kopieren“ und „Ist angekommen“ – es wird nichts mehr doppelt hochgeladen. Neues Faultier-Video testet einen Mythos-Einstieg statt „Did you know“.",
         "en": "Upload problem solved: since 15 Dec TikTok keeps saying “processing” for drafts although they arrive in the app. The site now shows them as drafts with “Copy text” and “It arrived” – nothing is uploaded twice any more. The new sloth video tests a myth-busting hook instead of “Did you know”."
       }
-    },
-    {
-      "at": "2026-12-17",
-      "text": {
-        "de": "Upload-Problem: TikTok nimmt die Videos seit dem 15.12. abends an, verarbeitet sie aber nicht fertig (Status „PROCESSING_UPLOAD“) – im Posteingang kommt nichts an. Zusätzlich brachen die Posting-Läufe ab dem 16.12. nach 20 Minuten ab; das ist repariert. Die Zahlen von Pinguin (68) und Gänsehaut (73) bestätigen das gewohnte Band.",
-        "en": "Upload problem: since the evening of Dec 15, TikTok accepts the videos but never finishes processing them (status \"PROCESSING_UPLOAD\") – nothing arrives in the inbox. On top of that, posting runs timed out after 20 minutes from Dec 16; that is fixed. Penguin (68) and Goosebumps (73) confirm the usual band."
-      }
     }
   ],
   "next": [
     {
-      "de": "Bitte die übrigen Entwürfe im TikTok-Posteingang weiter einzeln posten (u. a. Faultier, Starship, Geburtstagsparadox, Nase, Flamingo, Russland/Pluto, Größe) – jeder bringt sofort ≈ 200–250 Aufrufe, und einzeln lässt sich die Like-Rate vergleichen.",
-      "en": "Please keep posting the remaining drafts in the TikTok inbox one at a time (sloth, Starship, birthday paradox, nose, flamingo, Russia/Pluto, height and more) – each brings ≈ 200–250 views right away, and one at a time we can compare like rates."
+      "de": "Im TikTok-Posteingang warten 9 Entwürfe (Faultier, Starship, Geburtstagsparadox, Nase, Flamingo, Russland/Pluto, Größe, Erdnuss, Seeotter) – bitte weiter einzeln posten: jeder bringt sofort ≈ 220–260 Aufrufe, und einzeln lässt sich die Like-Rate vergleichen.",
+      "en": "9 drafts are waiting in the TikTok inbox (sloth, Starship, birthday paradox, nose, flamingo, Russia/Pluto, height, peanut, sea otters) – please keep posting them one at a time: each brings ≈ 220–260 views right away, and one at a time we can compare like rates."
     },
     {
-      "de": "Mehr Animation, die ein Gefühl oder einen Alltagsmoment zeigt (Mistel: Wasser fließt in den Zweig, 9,3 % Likes; heute: Otter halten Pfoten) statt abstrakter Riesenzahlen – plus weiter „bekanntes Ding + Überraschung“ (geplant: Kartenspiel, Golden Gate Bridge, Chinesische Mauer, Seepferdchen-Väter).",
-      "en": "More animation that shows a feeling or an everyday moment (mistletoe: water flowing into the twig, 9.3 % likes; today: otters holding paws) rather than abstract huge numbers – plus more “famous thing + surprise” (planned: deck of cards, Golden Gate Bridge, Great Wall, seahorse dads)."
+      "de": "Mehr Themen über „dich“: den eigenen Körper und Alltag (heute: du leuchtest im Dunkeln; geplant: Neujahr = 940 Mio. km um die Sonne) statt reiner Natur-Erklärungen – und die Animation zeigt den Vorgang.",
+      "en": "More topics about “you”: your own body and everyday life (today: you glow in the dark; planned: New Year = 940 million km around the Sun) rather than pure nature explainers – with animation that shows the process."
     },
     {
       "de": "Einstieg testen: „Mythos entlarvt“ (Faultier, Russland/Pluto) und „Mach mit“ (Nase) gegen „Did you know“ – sobald die Zahlen da sind, vergleichen.",

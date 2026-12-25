@@ -1,0 +1,544 @@
+{
+  "id": "2026-12-25-2",
+  "date": "2026-12-25",
+  "slot": 2,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Menschen leuchten ganz schwach im Dunkeln – nur zu schwach fürs Auge",
+    "en": "Humans glow faintly in the dark – just too weakly for our eyes"
+  },
+  "category": {
+    "de": "Körper",
+    "en": "Body"
+  },
+  "summary": {
+    "de": "Der menschliche Körper gibt ständig ein winziges bisschen sichtbares Licht ab – etwa 1000-mal zu schwach für unsere Augen. Japanische Forscher (Kobayashi u. a., PLoS ONE 2009) filmten fünf Freiwillige in völliger Dunkelheit mit einer extrem empfindlichen, tiefgekühlten Kamera: Das Gesicht leuchtete am stärksten. Das Leuchten folgt einem Tagesrhythmus – am schwächsten um 10 Uhr, am stärksten gegen 16 Uhr, abends wieder schwächer. Vermutete Ursache ist der Stoffwechsel: Dabei entstehen freie Radikale, und bei ihren Reaktionen wird ein winziger Teil der Energie als Licht frei. Es ist keine Wärmestrahlung – die gibt es zusätzlich: Körperwärme leuchtet als Infrarot, das Wärmebildkameras sehen. Die Studie war klein (5 Männer).",
+    "en": "The human body constantly gives off a tiny amount of visible light – about 1,000 times too weak for our eyes. Japanese researchers (Kobayashi et al., PLoS ONE 2009) filmed five volunteers in total darkness with an extremely sensitive, cooled camera: the face glowed the most. The glow follows a daily rhythm – weakest around 10 am, strongest around 4 pm, dimmer again in the evening. The likely cause is metabolism: it produces free radicals, and when they react, a tiny part of the energy is released as light. It is not heat radiation – that comes on top: body heat shines as infrared, which thermal cameras can see. The study was small (5 men)."
+  },
+  "sources": [
+    {
+      "title": "Kobayashi, Kikuchi & Okamura (2009) – Imaging of ultraweak spontaneous photon emission from human body displaying diurnal rhythm, PLoS ONE (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19606225/"
+    },
+    {
+      "title": "Volltext der Studie (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2707605/"
+    },
+    {
+      "title": "National Geographic – Photographing the glow of the human body",
+      "url": "https://www.nationalgeographic.com/science/article/photographing-the-glow-of-the-human-body"
+    },
+    {
+      "title": "NBC News / LiveScience – Humans glow in visible light",
+      "url": "https://www.nbcnews.com/id/wbna32090918"
+    },
+    {
+      "title": "NASA Science – Infrared Waves",
+      "url": "https://science.nasa.gov/ems/07_infraredwaves"
+    }
+  ],
+  "coverAt": 2.4,
+  "post": {
+    "en": {
+      "title": "Your body glows in the dark ✨",
+      "caption": "You're giving off real light right now – just 1,000× too faint to see ✨ Did you know this?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#humanbody",
+        "#science",
+        "#learnontiktok",
+        "#bioluminescence"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "Your body *glows* in the dark"
+      },
+      "titleSize": "sm",
+      "height": 760,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "bust",
+          "variant": "room",
+          "x": 0.5,
+          "y": 0.5,
+          "enter": -1,
+          "z": 0,
+          "shadow": false
+        },
+        {
+          "actor": "bust",
+          "variant": "dark",
+          "x": 0.5,
+          "y": 0.98,
+          "scale": 1.4,
+          "enter": 0,
+          "z": 2,
+          "shadow": false,
+          "shineFrom": 0,
+          "shine": {
+            "at": 0.3,
+            "to": 0.9,
+            "dur": 1.6
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.84,
+          "y": 0.2,
+          "text": {
+            "en": "✨ real light"
+          },
+          "at": 2.2
+        }
+      ],
+      "say": {
+        "en": "Did you know that your body glows in the dark? Right now, you're giving off light."
+      }
+    },
+    {
+      "type": "counter",
+      "value": 1000,
+      "from": 1,
+      "suffix": "×",
+      "visual": "eye-off",
+      "label": {
+        "en": "too *faint* for your eyes"
+      },
+      "sub": {
+        "en": "but real, visible light"
+      },
+      "say": {
+        "en": "It's real, visible light. But it's about a thousand times too weak for your eyes."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Filmed in *total darkness*"
+      },
+      "titleSize": "sm",
+      "height": 760,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "bust",
+          "variant": "room",
+          "x": 0.5,
+          "y": 0.5,
+          "enter": -1,
+          "z": 0,
+          "shadow": false
+        },
+        {
+          "actor": "bust",
+          "variant": "camera",
+          "x": 0.2,
+          "y": 0.9,
+          "scale": 1.15,
+          "enter": 0,
+          "z": 3,
+          "shadow": false
+        },
+        {
+          "actor": "bust",
+          "variant": "dark",
+          "x": 0.68,
+          "y": 0.98,
+          "scale": 1.15,
+          "enter": 0.2,
+          "z": 2,
+          "shadow": false,
+          "shineFrom": 0.15,
+          "shine": {
+            "at": {
+              "sentence": 1,
+              "plus": 0.2
+            },
+            "to": 0.75,
+            "dur": 3.0
+          }
+        }
+      ],
+      "fx": [
+        {
+          "type": "beam",
+          "x1": 0.62,
+          "y1": 0.58,
+          "x2": 0.34,
+          "y2": 0.63,
+          "at": {
+            "sentence": 1,
+            "plus": 0.4
+          },
+          "dur": 0.6,
+          "repeat": 0.45
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.1,
+          "text": {
+            "en": "Japan · *2009*"
+          },
+          "at": 0.3
+        },
+        {
+          "x": 0.27,
+          "y": 0.3,
+          "text": {
+            "en": "counts single *specks*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.6
+          }
+        }
+      ],
+      "say": {
+        "en": "In 2009, Japanese researchers put five volunteers in a pitch-black room. A super-sensitive camera counted single specks of light."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Brightest: the *face*"
+      },
+      "titleSize": "sm",
+      "height": 760,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "bust",
+          "variant": "room",
+          "x": 0.5,
+          "y": 0.5,
+          "enter": -1,
+          "z": 0,
+          "shadow": false
+        },
+        {
+          "actor": "bust",
+          "variant": "dark",
+          "x": 0.46,
+          "y": 1.0,
+          "scale": 1.5,
+          "enter": -1,
+          "z": 2,
+          "shadow": false,
+          "shineFrom": 0.55,
+          "shine": {
+            "at": 0.3,
+            "to": 1,
+            "dur": 1.4
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.82,
+          "y": 0.3,
+          "text": {
+            "en": "face: *brightest*"
+          },
+          "at": 0.8
+        },
+        {
+          "x": 0.82,
+          "y": 0.62,
+          "text": {
+            "en": "body: dimmer"
+          },
+          "at": 1.8
+        }
+      ],
+      "say": {
+        "en": "Their faces glowed the most, more than the body."
+      }
+    },
+    {
+      "type": "text",
+      "visual": "clock",
+      "text": {
+        "en": "But here's the *twist*…"
+      },
+      "sub": {
+        "en": "it follows a daily rhythm"
+      },
+      "say": {
+        "en": "But here's the twist: the glow follows a daily rhythm."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Your glow follows the *clock*"
+      },
+      "titleSize": "sm",
+      "height": 760,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "bust",
+          "variant": "room",
+          "x": 0.5,
+          "y": 0.5,
+          "enter": -1,
+          "z": 0,
+          "shadow": false
+        },
+        {
+          "actor": "bust",
+          "variant": "dark",
+          "x": 0.19,
+          "y": 0.84,
+          "scale": 0.78,
+          "enter": 0.2,
+          "z": 2,
+          "shadow": false,
+          "shine": 0.05
+        },
+        {
+          "actor": "bust",
+          "variant": "dark",
+          "x": 0.5,
+          "y": 0.84,
+          "scale": 0.78,
+          "enter": {
+            "sentence": 0,
+            "plus": 2.4
+          },
+          "z": 2,
+          "shadow": false,
+          "shineFrom": 0.3,
+          "shine": {
+            "at": {
+              "sentence": 0,
+              "plus": 2.6
+            },
+            "to": 1,
+            "dur": 1.2
+          },
+          "highlight": {
+            "sentence": 0,
+            "plus": 2.8
+          }
+        },
+        {
+          "actor": "bust",
+          "variant": "dark",
+          "x": 0.81,
+          "y": 0.84,
+          "scale": 0.78,
+          "enter": {
+            "sentence": 0,
+            "plus": 4.6
+          },
+          "z": 2,
+          "shadow": false,
+          "shine": 0.22
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.19,
+          "y": 0.3,
+          "text": {
+            "en": "🌅 10 am"
+          },
+          "at": 0.2
+        },
+        {
+          "x": 0.19,
+          "y": 0.92,
+          "text": {
+            "en": "dimmest"
+          },
+          "at": 0.8
+        },
+        {
+          "x": 0.5,
+          "y": 0.3,
+          "text": {
+            "en": "☀️ 4 pm"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 2.4
+          }
+        },
+        {
+          "x": 0.5,
+          "y": 0.92,
+          "text": {
+            "en": "*brightest*"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 3.0
+          }
+        },
+        {
+          "x": 0.81,
+          "y": 0.3,
+          "text": {
+            "en": "🌙 10 pm"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 4.6
+          }
+        },
+        {
+          "x": 0.81,
+          "y": 0.92,
+          "text": {
+            "en": "dimmer"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 5.1
+          }
+        }
+      ],
+      "say": {
+        "en": "It's dimmest around ten in the morning, brightest around four in the afternoon, and fades again in the evening."
+      }
+    },
+    {
+      "type": "list",
+      "sync": true,
+      "title": {
+        "en": "Why do we *glow*?"
+      },
+      "items": [
+        {
+          "visual": "flame",
+          "text": {
+            "en": "Cells *burn* energy"
+          }
+        },
+        {
+          "visual": "zap",
+          "text": {
+            "en": "*Free radicals* form"
+          }
+        },
+        {
+          "visual": "sparkles",
+          "text": {
+            "en": "Tiny flashes of *light*"
+          }
+        }
+      ],
+      "say": {
+        "en": "Scientists think it comes from metabolism. Burning energy makes unstable molecules called free radicals. When they react, tiny bits of energy escape as light."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "And you glow a *second* way"
+      },
+      "titleSize": "sm",
+      "height": 760,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "bust",
+          "variant": "room",
+          "x": 0.5,
+          "y": 0.5,
+          "enter": -1,
+          "z": 0,
+          "shadow": false
+        },
+        {
+          "actor": "bust",
+          "variant": "dark",
+          "x": 0.27,
+          "y": 0.92,
+          "scale": 1.0,
+          "enter": 0,
+          "z": 2,
+          "shadow": false,
+          "shine": 0.6
+        },
+        {
+          "actor": "bust",
+          "variant": "thermal",
+          "x": 0.73,
+          "y": 0.92,
+          "scale": 1.0,
+          "enter": {
+            "sentence": 1,
+            "plus": 0.2
+          },
+          "z": 2,
+          "shadow": false
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.27,
+          "y": 0.26,
+          "text": {
+            "en": "visible light"
+          },
+          "at": 0.3
+        },
+        {
+          "x": 0.73,
+          "y": 0.26,
+          "text": {
+            "en": "*infrared* heat"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.5
+          }
+        }
+      ],
+      "say": {
+        "en": "You also glow a second way. Your body heat shines as infrared, which thermal cameras can see."
+      }
+    },
+    {
+      "type": "text",
+      "visual": "sparkles",
+      "text": {
+        "en": "You're *never* really dark"
+      },
+      "sub": {
+        "en": "even in total darkness"
+      },
+      "say": {
+        "en": "So even in total darkness, you're never really dark."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "sparkles",
+      "title": {
+        "en": "Would you want to *see* your glow?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "say": {
+        "en": "Would you want to see your glow? Follow for new facts every day."
+      }
+    }
+  ]
+}

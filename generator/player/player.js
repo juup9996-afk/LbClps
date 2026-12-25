@@ -549,6 +549,19 @@
               for (const [l, sg, hx, hy] of legs) l.setAttribute('transform', `rotate(${(sg * sw).toFixed(1)} ${hx} ${hy})`);
             });
           }
+          // aura (bust): `shine: 0..1 | {from?, to, at, dur} | [...]` = brightness of the soft glow (part `aura`) and the twinkling
+          // light specks (part `sparks`); changes run in order, start value `shineFrom` (default 1)
+          if (A.parts.aura) {
+            const at0 = v => T(v && typeof v === 'object' && 'at' in v ? v.at : v) ?? 0;
+            let sh = typeof a.shine === 'number' ? a.shine : (a.shineFrom ?? 1);
+            for (const c of list(a.shine).filter(c => c && typeof c === 'object').map(c => ({ ...c, t0: at0(c) })).sort((u, v) => u.t0 - v.t0)) {
+              if (t < c.t0) break; sh = lerp(c.from ?? sh, c.to ?? 1, ease.inOut(prog(t, c.t0, c.dur || 2)));
+            }
+            sh = clamp(sh);
+            A.parts.aura.style.opacity = (sh * (0.93 + 0.07 * Math.sin(t * 2.3 + A.ph))).toFixed(3);
+            if (A.parts.sparks) { const sp = A.parts.sparks.children;
+              for (let i = 0; i < sp.length; i++) sp[i].style.opacity = (Math.min(1, sh * 1.3) * clamp(Math.sin(t * (1.7 + (i % 7) * 0.41) + i * 2.7) * 1.8 - 0.7)).toFixed(3); }
+          }
           // glow: `glow: {at, dur}` = the children of part `glow` (bulbs) switch on one after another, then twinkle softly
           if (A.parts.glow) {
             const gw = a.glow, kg = gw != null ? prog(t, T(gw.at ?? gw) ?? 0, gw.dur || 2) : 0, gs = A.parts.glow.children;

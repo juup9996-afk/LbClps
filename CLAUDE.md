@@ -421,6 +421,12 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   `data-x`, Beine mit `data-leg`); `heap` (260 × 120) = Haufen aus Ameisen (z. B. auf der `balance`, `scale` 0.8); `nest` (800 × 560) =
   Ameisennest im Erd-Querschnitt (Oberfläche bei 110, Hügel mit Eingang, Gänge, Kammern; oben Ameisen); **`bristle: {at, dur}`** = die
   tiefen Kammern füllen sich mit Ameisen – Beispiel `content/2026-12-25-1`.
+  `bust` (Person von vorn, Kopf + Schultern, 360 × 420): Variante `dark` (Standard) = kaum sichtbar im Dunkeln, darauf ein weiches
+  Leuchten (Stirn, Wangen, Hals am hellsten) und funkelnde Lichtpünktchen (Photonen); **`shine: 0..1 | {at, to, dur, from?} | [...]`** =
+  Helligkeit (läuft der Reihe nach, Start `shineFrom`, Standard 1; geht für jede Figur mit Teil `aura` + `sparks`); `thermal` = dieselbe
+  Person im Wärmebild (gelb = warmes Gesicht, lila = kühlere Schultern); `camera` (260 × 300) = hochempfindliche Kamera auf Stativ,
+  Objektiv rechts (bei `scale` 1.15 und x 0.2 sitzt die Linse bei ≈ 0.32/0.63); `room` (1000 × 760, Mitte-Anker) = stockdunkler Raum als
+  Hintergrund (`x`/`y` 0.5, `enter: -1`, `z: 0`, `groundLine: false`) – Beispiel `content/2026-12-25-2`.
   `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),

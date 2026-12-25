@@ -3447,7 +3447,69 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-25-2",
+      "date": "2026-12-25",
+      "slot": 2,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-25T14:42:06+00:00",
+      "topic": {
+        "de": "Menschen leuchten ganz schwach im Dunkeln – nur zu schwach fürs Auge",
+        "en": "Humans glow faintly in the dark – just too weakly for our eyes"
+      },
+      "category": {
+        "de": "Körper",
+        "en": "Body"
+      },
+      "summary": {
+        "de": "Der menschliche Körper gibt ständig ein winziges bisschen sichtbares Licht ab – etwa 1000-mal zu schwach für unsere Augen. Japanische Forscher (Kobayashi u. a., PLoS ONE 2009) filmten fünf Freiwillige in völliger Dunkelheit mit einer extrem empfindlichen, tiefgekühlten Kamera: Das Gesicht leuchtete am stärksten. Das Leuchten folgt einem Tagesrhythmus – am schwächsten um 10 Uhr, am stärksten gegen 16 Uhr, abends wieder schwächer. Vermutete Ursache ist der Stoffwechsel: Dabei entstehen freie Radikale, und bei ihren Reaktionen wird ein winziger Teil der Energie als Licht frei. Es ist keine Wärmestrahlung – die gibt es zusätzlich: Körperwärme leuchtet als Infrarot, das Wärmebildkameras sehen. Die Studie war klein (5 Männer).",
+        "en": "The human body constantly gives off a tiny amount of visible light – about 1,000 times too weak for our eyes. Japanese researchers (Kobayashi et al., PLoS ONE 2009) filmed five volunteers in total darkness with an extremely sensitive, cooled camera: the face glowed the most. The glow follows a daily rhythm – weakest around 10 am, strongest around 4 pm, dimmer again in the evening. The likely cause is metabolism: it produces free radicals, and when they react, a tiny part of the energy is released as light. It is not heat radiation – that comes on top: body heat shines as infrared, which thermal cameras can see. The study was small (5 men)."
+      },
+      "sources": [
+        {
+          "title": "Kobayashi, Kikuchi & Okamura (2009) – Imaging of ultraweak spontaneous photon emission from human body displaying diurnal rhythm, PLoS ONE (PubMed)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19606225/"
+        },
+        {
+          "title": "Volltext der Studie (PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2707605/"
+        },
+        {
+          "title": "National Geographic – Photographing the glow of the human body",
+          "url": "https://www.nationalgeographic.com/science/article/photographing-the-glow-of-the-human-body"
+        },
+        {
+          "title": "NBC News / LiveScience – Humans glow in visible light",
+          "url": "https://www.nbcnews.com/id/wbna32090918"
+        },
+        {
+          "title": "NASA Science – Infrared Waves",
+          "url": "https://science.nasa.gov/ems/07_infraredwaves"
+        }
+      ],
+      "coverMs": 2400,
+      "script": "content/2026-12-25-2/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-25-2/en.mp4",
+          "cover": "media/2026-12-25-2/cover-en.jpg",
+          "duration": 67.257,
+          "sizeBytes": 5830692,
+          "title": "Your body glows in the dark ✨",
+          "caption": "You're giving off real light right now – just 1,000× too faint to see ✨ Did you know this?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#humanbody",
+            "#science",
+            "#learnontiktok",
+            "#bioluminescence"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-25T05:56:47+00:00"
+  "updatedAt": "2026-12-25T14:42:06+00:00"
 }

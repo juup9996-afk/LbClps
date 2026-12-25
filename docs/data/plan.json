@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T06:05:40Z",
+  "updatedAt": "2026-12-25T14:47:42Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -1129,11 +1129,17 @@
         "de": "Menschen leuchten ganz schwach im Dunkeln – nur zu schwach fürs Auge",
         "en": "Humans glow faintly in the dark – just too weakly for our eyes"
       },
-      "facts": "Ultraschwache Biolumineszenz: Japanische Studie (Kobayashi et al. 2009, PLoS ONE) filmte mit hochempfindlicher Kamera – Leuchten ≈ 1000× schwächer, als das Auge sieht, am stärksten mittags/nachmittags, im Gesicht am hellsten; Ursache: Stoffwechsel/freie Radikale (bei Produktion mit 2 Quellen prüfen)",
-      "visualIdea": "Bühne: Person im Dunkeln, Gesicht leuchtet sehr schwach (Kamera-Sicht vs. Auge), Tageskurve des Leuchtens",
-      "sources": [],
-      "status": "planned",
-      "time": "15:30"
+      "facts": "Ultraschwache Photonen-Emission (Kobayashi, Kikuchi & Okamura, PLoS ONE 2009): 5 gesunde Männer, völlige Dunkelheit, tiefgekühlte CCD-Kamera, alle 3 h von 10 bis 22 Uhr; Licht ≈ 1000× schwächer als die Empfindlichkeit des Auges, sichtbarer Bereich; Gesicht heller als der Körper; Minimum ≈ 10 Uhr, Maximum ≈ 16 Uhr, abends schwächer; Ursache vermutlich freie Radikale aus dem Energiestoffwechsel; keine Wärmestrahlung – zusätzlich leuchtet Körperwärme als Infrarot (NASA). Kleine Studie (5 Personen).",
+      "visualIdea": "Neue Figur `bust`: Person im dunklen Raum leuchtet auf (Lichtpünktchen), Kamera zählt einzelne Photonen, Gesicht am hellsten, drei Köpfe 10/16/22 Uhr, Vergleich sichtbares Leuchten ↔ Wärmebild",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/19606225/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC2707605/",
+        "https://www.nationalgeographic.com/science/article/photographing-the-glow-of-the-human-body",
+        "https://www.nbcnews.com/id/wbna32090918",
+        "https://science.nasa.gov/ems/07_infraredwaves"
+      ],
+      "status": "produced",
+      "time": "15:42"
     },
     {
       "id": "2026-12-26-2",
@@ -1378,6 +1384,27 @@
       ],
       "status": "planned",
       "time": "07:00"
+    },
+    {
+      "id": "2027-01-01-2",
+      "date": "2027-01-01",
+      "slot": 2,
+      "category": {
+        "de": "Weltall",
+        "en": "Space"
+      },
+      "topic": {
+        "de": "Seit letztem Neujahr bist du rund 940 Millionen Kilometer um die Sonne gereist",
+        "en": "Since last New Year you've travelled about 940 million km around the Sun"
+      },
+      "facts": "Erde umrundet die Sonne mit ≈ 29,8 km/s ≈ 107.000 km/h; Bahnumfang ≈ 2π × 149,6 Mio. km ≈ 940 Mio. km pro Jahr; Neujahr = eine Runde geschafft (bei Produktion mit 2 Quellen prüfen; evtl. Re-Hook: Sonne selbst kreist mit ≈ 230 km/s um die Milchstraße)",
+      "visualIdea": "Bühne: Erde (`globe`/`planet`) kreist um die Sonne, Person steht auf der Erde, Tacho zählt Kilometer bis 940 Mio., Feuerwerk zu Neujahr",
+      "sources": [
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+        "https://spaceplace.nasa.gov/years-on-other-planets/en/"
+      ],
+      "status": "planned",
+      "time": "15:30"
     }
   ],
   "ideas": [
