@@ -2463,5 +2463,96 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree };
+  /* ---------- ant: worker ant from the side, rust-red. Variant `worker` (default, 240 × 130) = one big ant facing right, six legs
+     walking in the real alternating tripod gait (walks with `from`/`moves` like the cow), elbowed antennae (part `ear`).
+     `column` (1100 × 40) = a long line of small ants marching to the right (part `march`; `march: {at, until?, speed?}` or
+     `false`; runs from the start by default, ants fade in/out at the ends – wide like the stage, use a few rows at different `y`/`scale`
+     for a busy ground). `heap` (260 × 120) = a mound made of ants (for the `balance`), `nest` (800 × 560) = ant nest in a soil
+     cross-section: mound + entrance at the top (surface at 110), tunnels and chambers; ants in the upper chambers;
+     **`bristle: {at, dur}`** = the deep chambers fill with ants (they were hardly counted). ---------- */
+  function ant(variant) {
+    const R = '#d8653a', RD = '#9c3f22', RL = '#f59a6a';
+    const mini = (x, y, k = 1, i = 0, leg = false) => {
+      const lg = (d, s) => leg ? `<g data-leg="${s}" data-hip="${d[0]} ${d[1]}"><path d="M${d[0]} ${d[1]} L ${d[2]} ${d[3]} L ${d[4]} 0" fill="none" stroke="${O}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>`
+        : `<path d="M${d[0]} ${d[1]} L ${d[2]} ${d[3]} L ${d[4]} 0" fill="none" stroke="${O}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+      return `<g transform="translate(${x} ${y}) scale(${k})">
+        ${lg([0, -8, -6, -5, -10], 1)}${lg([2, -8, 3, -4, 1], -1)}${lg([4, -8, 10, -5, 13], 1)}
+        <path d="M13 -14 L 17 -21 L 23 -19" fill="none" stroke="${O}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="-12" cy="-10" rx="9" ry="6.5" fill="${R}" stroke="${O}" stroke-width="2.2"/>
+        <circle cx="-4.5" cy="-9.5" r="2.4" fill="${RD}" stroke="${O}" stroke-width="1.6"/>
+        <ellipse cx="2.5" cy="-10" rx="5.5" ry="3.8" fill="${R}" stroke="${O}" stroke-width="2.2"/>
+        <circle cx="12" cy="-11.5" r="5" fill="${R}" stroke="${O}" stroke-width="2.2"/>
+        <circle cx="13.6" cy="-12.6" r="1.4" fill="${O}"/></g>`;
+    };
+    let seed = 7 + (++n % 97) * 131; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    if (variant === 'column') {
+      let ants = '';
+      for (let i = 0; i < 12; i++) ants += `<g data-x="${(i * 94 + rnd() * 30).toFixed(0)}">${mini(0, 0, 2.2 + rnd() * 0.2, i, true)}</g>`;
+      return { w: 1100, h: 60, pivots: {}, svg: `<svg viewBox="0 0 1100 60" width="1100" height="60" overflow="visible"><g transform="translate(0 60)"><g data-part="march">${ants}</g></g></svg>` };
+    }
+    if (variant === 'heap') {
+      let ants = '';
+      const rows = [[30, 230, 104, 9], [52, 208, 84, 8], [74, 186, 64, 6], [98, 162, 44, 4], [118, 142, 26, 2]];
+      for (const [x0, x1, y, m] of rows) for (let j = 0; j < m; j++) ants += mini(x0 + (x1 - x0) * (j + 0.5) / m + (rnd() - 0.5) * 8, y + (rnd() - 0.5) * 6, 1.15, 0);
+      return { w: 260, h: 120, pivots: {},
+        svg: `<svg viewBox="0 0 260 120" width="260" height="120" overflow="visible">
+          <path d="M14 118 C 40 60, 90 14, 130 12 C 170 14, 220 60, 246 118 Z" fill="${RD}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+          ${ants}</svg>` };
+    }
+    if (variant === 'nest') {
+      let specks = '';
+      for (let i = 0; i < 60; i++) specks += `<circle cx="${(30 + rnd() * 740).toFixed(0)}" cy="${(130 + rnd() * 410).toFixed(0)}" r="${(2 + rnd() * 3).toFixed(1)}" fill="#8a6644" opacity=".5"/>`;
+      const T = '#1d130c';
+      const tunnels = 'M400 96 C 398 140, 380 160, 330 190 M400 96 C 404 150, 440 190, 500 230 M330 190 C 290 230, 260 280, 250 330 M500 230 C 540 290, 560 340, 570 390 M250 330 C 240 390, 220 430, 180 470 M570 390 C 560 430, 560 460, 600 490 M330 190 C 360 250, 390 300, 400 360 M400 360 C 400 410, 380 450, 380 480';
+      const chambers = [[300, 196, 62, 26], [520, 236, 66, 26], [244, 336, 70, 28], [580, 396, 68, 28], [400, 364, 60, 24], [170, 476, 76, 30], [610, 494, 70, 28], [380, 486, 64, 26]];
+      let ch = '', top = '', deep = '';
+      chambers.forEach(([x, y, rx, ry], i) => {
+        ch += `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${T}" stroke="${O}" stroke-width="4"/>`;
+        const m = i < 2 ? 3 : 5;
+        let a = '';
+        for (let j = 0; j < m; j++) a += mini(x - rx * 0.62 + (rx * 1.24) * (j + 0.5) / m, y + ry * 0.55 - (j % 2) * 6, 1.25, 0);
+        if (i < 2) top += a; else deep += a;
+      });
+      return { w: 800, h: 560, pivots: {},
+        bristle: [{ part: 'deep', pivot: [400, 420], scale: [[0.92, 0.92], [1, 1]], op: [0, 1] }],
+        svg: `<svg viewBox="0 0 800 560" width="800" height="560" overflow="visible">
+          <defs><linearGradient id="antsoil${++n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e4b2f"/><stop offset="1" stop-color="#3a2618"/></linearGradient></defs>
+          <rect x="10" y="110" width="780" height="446" rx="34" fill="url(#antsoil${n})" stroke="${O}" stroke-width="6"/>
+          ${specks}
+          <path d="M318 112 C 340 60, 370 40, 400 38 C 430 40, 460 60, 482 112 Z" fill="#8a5a36" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M10 112 H 318 M482 112 H 790" stroke="#8fd16b" stroke-width="8" stroke-linecap="round"/>
+          <path d="${tunnels}" fill="none" stroke="${O}" stroke-width="26" stroke-linecap="round"/>
+          <path d="${tunnels}" fill="none" stroke="${T}" stroke-width="17" stroke-linecap="round"/>
+          <ellipse cx="400" cy="70" rx="14" ry="10" fill="${T}" stroke="${O}" stroke-width="4"/>
+          <path d="M400 70 L 400 100" stroke="${T}" stroke-width="16"/>
+          ${ch}${top}${mini(372, 52, 1.3)}${mini(440, 82, 1.3)}
+          <g data-part="deep" style="opacity:0">${deep}</g></svg>` };
+    }
+    // worker: one big ant, feet on the ground at y 130
+    const leg = (part, d, c, w) => `<g data-part="${part}"><path d="${d}" fill="none" stroke="${O}" stroke-width="${w + 5}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+    const far = (part, d) => leg(part, d, RD, 4), near = (part, d) => leg(part, d, R, 5);
+    return {
+      w: 240, h: 130,
+      pivots: { legNF: [150, 78], legNB: [138, 80], legFB: [126, 78], legFF: [158, 76], legL: [146, 78], legR: [134, 76], ear: [200, 36], body: [120, 70] },
+      svg: `<svg viewBox="0 0 240 130" width="240" height="130" overflow="visible">
+        ${far('legFF', 'M158 76 L 186 92 L 204 128')}${far('legL', 'M146 78 L 156 100 L 150 128')}${far('legR', 'M134 76 L 112 92 L 98 128')}
+        <g data-part="ear"><path d="M200 38 L 210 10 L 236 22" fill="none" stroke="${O}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M190 36 L 196 8 L 220 14" fill="none" stroke="${O}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/></g>
+        <g data-part="body">
+          <ellipse cx="66" cy="68" rx="48" ry="33" fill="${R}" stroke="${O}" stroke-width="5"/>
+          <path d="M40 50 C 56 42, 78 42, 92 50" fill="none" stroke="${RL}" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+          <path d="M60 38 C 64 56, 64 82, 58 100 M84 40 C 88 58, 88 80, 82 98" fill="none" stroke="${RD}" stroke-width="3" opacity=".6"/>
+          <ellipse cx="116" cy="72" rx="9" ry="11" fill="${R}" stroke="${O}" stroke-width="4.5"/>
+          <ellipse cx="144" cy="68" rx="28" ry="17" transform="rotate(-10 144 68)" fill="${R}" stroke="${O}" stroke-width="5"/>
+          <path d="M128 60 C 138 54, 150 54, 158 58" fill="none" stroke="${RL}" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+          <ellipse cx="194" cy="54" rx="27" ry="23" fill="${R}" stroke="${O}" stroke-width="5"/>
+          <path d="M216 64 C 228 66, 234 72, 230 78 C 224 76, 218 72, 212 72" fill="${RD}" stroke="${O}" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle cx="204" cy="47" r="6.5" fill="${O}"/><circle cx="206" cy="45" r="2.2" fill="#fff"/>
+        </g>
+        ${near('legNF', 'M150 78 L 178 98 L 192 128')}${near('legNB', 'M138 80 L 140 104 L 128 128')}${near('legFB', 'M126 78 L 100 96 L 84 128')}
+      </svg>`,
+    };
+  }
+
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree, ant };
 })();

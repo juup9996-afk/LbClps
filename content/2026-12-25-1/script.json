@@ -1,0 +1,334 @@
+{
+  "id": "2026-12-25-1",
+  "date": "2026-12-25",
+  "slot": 1,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Auf der Erde leben rund 20 Billiarden Ameisen – etwa 2,5 Millionen pro Mensch",
+    "en": "About 20 quadrillion ants live on Earth – roughly 2.5 million per person"
+  },
+  "category": {
+    "de": "Tiere",
+    "en": "Animals"
+  },
+  "summary": {
+    "de": "Forschende haben rund 500 Ameisen-Studien aus aller Welt zusammengerechnet: mindestens 20 Billiarden Ameisen, etwa 2,5 Millionen pro Mensch. Zusammen wiegen sie mehr als alle wilden Vögel und wilden Säugetiere – und die Zahl ist vorsichtig, weil Ameisen tief im Boden kaum gezählt wurden.",
+    "en": "Researchers combined about 500 ant studies from around the world: at least 20 quadrillion ants, roughly 2.5 million per person. Together they outweigh all wild birds and wild mammals – and the number is cautious, because ants deep underground were barely counted."
+  },
+  "sources": [
+    {
+      "title": "PNAS – Schultheiss et al. 2022: The abundance, biomass, and distribution of ants on Earth",
+      "url": "https://www.pnas.org/doi/10.1073/pnas.2201550119"
+    },
+    {
+      "title": "Universität Würzburg – Wie viele Ameisen gibt es eigentlich?",
+      "url": "https://www.uni-wuerzburg.de/en/news-and-events/news/detail/news/wie-viele-ameisen-gibt-es-eigentlich/"
+    },
+    {
+      "title": "The Conversation – Earth harbours 20,000,000,000,000,000 ants",
+      "url": "https://theconversation.com/earth-harbours-20-000-000-000-000-000-ants-and-they-weigh-more-than-wild-birds-and-mammals-combined-190831"
+    },
+    {
+      "title": "NPR – Scientists estimated how many ants are on the Earth",
+      "url": "https://www.npr.org/2022/09/20/1124008578/scientists-estimated-how-many-ants-are-on-the-earth-and-you-dont-want-to-know-th"
+    },
+    {
+      "title": "Mongabay – How many ants live on Earth? At least 20 quadrillion",
+      "url": "https://news.mongabay.com/2022/12/how-many-ants-live-on-earth-at-least-20-quadrillion-scientists-say/"
+    }
+  ],
+  "coverAt": 2.2,
+  "post": {
+    "en": {
+      "title": "2.5 million ants per person",
+      "caption": "There are about 2.5 million ants for every person on Earth – and together they outweigh all wild birds and mammals 🐜🌍 How many live near you?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#ants",
+        "#animals",
+        "#nature",
+        "#learnontiktok"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "For every person: *2.5 million* ants"
+      },
+      "titleSize": "sm",
+      "land": "earth",
+      "actors": [
+        {
+          "actor": "ant",
+          "variant": "column",
+          "x": 0.5,
+          "y": 0.7,
+          "scale": 0.7,
+          "z": 1,
+          "march": {
+            "speed": 50
+          }
+        },
+        {
+          "actor": "ant",
+          "variant": "column",
+          "x": 0.5,
+          "y": 0.79,
+          "scale": 0.82,
+          "z": 1,
+          "march": {
+            "speed": 64
+          }
+        },
+        {
+          "actor": "person",
+          "variant": "c",
+          "x": 0.22,
+          "scale": 1.3,
+          "z": 3,
+          "wave": {
+            "at": 0.3,
+            "dur": 1.6
+          }
+        },
+        {
+          "actor": "ant",
+          "variant": "column",
+          "x": 0.5,
+          "y": 0.885,
+          "scale": 0.95,
+          "z": 4,
+          "march": {
+            "speed": 78
+          }
+        },
+        {
+          "actor": "ant",
+          "variant": "worker",
+          "x": 0.62,
+          "y": 0.99,
+          "scale": 1.2,
+          "z": 5,
+          "from": "left",
+          "enter": 0,
+          "walk": 3.2
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.22,
+          "y": 0.2,
+          "text": {
+            "en": "1 person"
+          },
+          "at": 0.4
+        },
+        {
+          "x": 0.64,
+          "y": 0.54,
+          "text": {
+            "en": "🐜 × *2.5 million*"
+          },
+          "at": 1.6
+        }
+      ],
+      "say": {
+        "en": "For every person on Earth, there are about two and a half million ants."
+      }
+    },
+    {
+      "type": "counter",
+      "value": 20,
+      "from": 0,
+      "suffix": " quadrillion",
+      "visual": "emoji:🐜",
+      "label": {
+        "en": "ants on *Earth*"
+      },
+      "sub": {
+        "en": "= 20,000,000,000,000,000"
+      },
+      "say": {
+        "en": "Scientists combined about five hundred ant studies from around the world. Their estimate: twenty quadrillion ants."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "All ants vs. all wild *birds & mammals*"
+      },
+      "titleSize": "sm",
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "balance",
+          "x": 0.5,
+          "scale": 1.12,
+          "shadow": false,
+          "tiltFrom": 10,
+          "tilt": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 1.6
+              },
+              "deg": -10,
+              "dur": 1.4
+            }
+          ]
+        },
+        {
+          "actor": "ant",
+          "variant": "heap",
+          "x": 0.2022,
+          "y": 0.5805,
+          "scale": 0.8,
+          "shadow": false,
+          "enter": 0.4,
+          "moves": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 1.6
+              },
+              "y": 0.7186,
+              "dur": 1.4,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "elephant",
+          "variant": "grey",
+          "x": 0.7978,
+          "y": 0.7186,
+          "scale": 0.4,
+          "shadow": false,
+          "z": 3,
+          "moves": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 1.6
+              },
+              "y": 0.5805,
+              "dur": 1.4,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "bird",
+          "variant": "blue",
+          "x": 0.79,
+          "y": 0.6,
+          "scale": 0.32,
+          "flap": 0,
+          "shadow": false,
+          "z": 4,
+          "moves": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 1.6
+              },
+              "y": 0.4619,
+              "dur": 1.4,
+              "walk": false
+            }
+          ]
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.2,
+          "y": 0.2,
+          "text": {
+            "en": "all *ants*"
+          },
+          "at": 0.4
+        },
+        {
+          "x": 0.78,
+          "y": 0.2,
+          "text": {
+            "en": "wild birds + mammals"
+          },
+          "at": 0.6
+        }
+      ],
+      "say": {
+        "en": "Weighed together, all those ants are heavier than every wild bird and wild mammal combined."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "And that's a *cautious* guess"
+      },
+      "titleSize": "sm",
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "ant",
+          "variant": "nest",
+          "x": 0.5,
+          "y": 0.92,
+          "scale": 1.0,
+          "shadow": false,
+          "bristle": {
+            "at": {
+              "sentence": 1,
+              "plus": 0.3
+            },
+            "dur": 1.6
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.8,
+          "y": 0.4,
+          "text": {
+            "en": "counted ✓"
+          },
+          "at": 0.5
+        },
+        {
+          "x": 0.5,
+          "y": 0.97,
+          "text": {
+            "en": "deep down: *barely* counted"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.3
+          }
+        }
+      ],
+      "say": {
+        "en": "And that's a cautious estimate. Ants deep underground were barely counted."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "emoji:🐜",
+      "title": {
+        "en": "How many ants live *near you*?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "say": {
+        "en": "How many ants live near you? Follow for new facts every day."
+      }
+    }
+  ]
+}

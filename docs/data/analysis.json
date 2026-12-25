@@ -1,10 +1,17 @@
 {
-  "updatedAt": "2026-12-24T14:50:00Z",
+  "updatedAt": "2026-12-25T06:30:00Z",
   "summary": {
-    "de": "Seit dem 20.12. startet jedes neue Video bei rund 230–250 Aufrufen am ersten Tag – inzwischen sieben in Folge (Eiffelturm 230, Neutronenstern 227, Mistelzweig 251, Zwiebel 252, Blitz 236, Oxford 243 nach 7 Stunden). Das ist der neue Grundwert des Kontos. Unterschiede gibt es bei den Likes: Mistelzweig 9,6 % und Zwiebel 6,7 % (Animation zeigt einen Vorgang) gegen Oxford 3,3 %, Neutronenstern 3,1 % und Blitz 1,3 %.",
-    "en": "Since 20 Dec every new video starts at about 230–250 views on day one – seven in a row now (Eiffel Tower 230, neutron star 227, mistletoe 251, onion 252, lightning 236, Oxford 243 after 7 hours). That is the account's new baseline. The difference is in likes: mistletoe 9.6 % and onion 6.7 % (animation shows a process) versus Oxford 3.3 %, neutron star 3.1 % and lightning 1.3 %."
+    "de": "Seit dem 20.12. startet jedes neue Video bei rund 200–260 Aufrufen am ersten Tag – inzwischen neun in Folge (zuletzt Ananas 222, Schnee 204 nach 6 Stunden). Das ist der Grundwert des Kontos. Unterschiede gibt es bei den Likes: Mistelzweig 9,3 % und Zwiebel 6,7 % gegen Neutronenstern 3,1 %, Ananas 1,8 % und Blitz 1,3 % – am besten laufen Themen mit Alltags- oder Weihnachtsbezug.",
+    "en": "Since 20 Dec every new video starts at about 200–260 views on day one – nine in a row now (latest: pineapple 222, snow 204 after 6 hours). That is the account's baseline. The difference is in likes: mistletoe 9.3 % and onion 6.7 % versus neutron star 3.1 %, pineapple 1.8 % and lightning 1.3 % – topics with an everyday or Christmas link do best."
   },
   "insights": [
+    {
+      "at": "2026-12-25",
+      "text": {
+        "de": "Mistelzweig (9,3 %), Zwiebel (6,7 %) und Neutronenstern (3,1 %) sind jetzt über 48 Stunden online – nach dem ersten Tag kamen kaum Aufrufe dazu. Gestern gepostet: Ananas 222 Aufrufe nach 15 Stunden (1,8 % Likes), Schnee 204 und Wolke/Elefant 137 nach 6 Stunden. Die Ananas zeigt: eine Animation mit Vorgang allein reicht nicht – Mistel und Zwiebel haben zusätzlich einen Alltags- bzw. Weihnachtsbezug. Heute: 2,5 Millionen Ameisen pro Mensch (kurz, 31,7 s), ausnahmsweise ohne „Did you know“, mit marschierenden Ameisen-Kolonnen und einer Waage Ameisen gegen Elefant + Vogel.",
+        "en": "Mistletoe (9.3 %), onion (6.7 %) and neutron star (3.1 %) have now been online for over 48 hours – hardly any views came in after day one. Posted yesterday: pineapple 222 views after 15 hours (1.8 % likes), snow 204 and cloud/elephant 137 after 6 hours. The pineapple shows that an animation of a process alone is not enough – mistletoe and onion also had an everyday or Christmas link. Today: 2.5 million ants per person (short, 31.7 s), without “Did you know” for once, with marching ant columns and a scale weighing ants against an elephant + bird."
+      }
+    },
     {
       "at": "2026-12-24",
       "text": {
@@ -81,19 +88,12 @@
         "de": "Upload-Problem: TikTok nimmt die Videos seit dem 15.12. abends an, verarbeitet sie aber nicht fertig (Status „PROCESSING_UPLOAD“) – im Posteingang kommt nichts an. Zusätzlich brachen die Posting-Läufe ab dem 16.12. nach 20 Minuten ab; das ist repariert. Die Zahlen von Pinguin (68) und Gänsehaut (73) bestätigen das gewohnte Band.",
         "en": "Upload problem: since the evening of Dec 15, TikTok accepts the videos but never finishes processing them (status \"PROCESSING_UPLOAD\") – nothing arrives in the inbox. On top of that, posting runs timed out after 20 minutes from Dec 16; that is fixed. Penguin (68) and Goosebumps (73) confirm the usual band."
       }
-    },
-    {
-      "at": "2026-12-16",
-      "text": {
-        "de": "Erste 7-Tage-Werte: Merkur, Hunger Games und Tripelpunkt haben nach einer Woche praktisch genauso viele Aufrufe wie nach dem ersten Tag (höchstens +1). Später kommt nichts mehr dazu – ob ein Video läuft, entscheiden die ersten Stunden und damit die ersten 2 Sekunden. Das heutige Blitz-Video zeigt den Blitz deshalb schon in der ersten Sekunde.",
-        "en": "First 7-day numbers: Mercury, Hunger Games and Triple point have practically the same views after a week as after day one (+1 at most). Nothing comes later – the first hours, and so the first 2 seconds, decide everything. That's why today's lightning video shows the strike in the very first second."
-      }
     }
   ],
   "next": [
     {
-      "de": "Bitte die übrigen ≈ 9 Entwürfe im TikTok-Posteingang weiter einzeln posten (Ananas, Faultier, Starship, Geburtstagsparadox, Nase, Flamingo, Russland/Pluto, Größe, Wolke/Elefant) – jeder bringt sofort ≈ 230–250 Aufrufe, und einzeln lässt sich die Like-Rate vergleichen.",
-      "en": "Please keep posting the remaining ≈ 9 drafts in the TikTok inbox one at a time (pineapple, sloth, Starship, birthday paradox, nose, flamingo, Russia/Pluto, height, cloud/elephant) – each brings ≈ 230–250 views right away, and one at a time we can compare like rates."
+      "de": "Bitte die übrigen Entwürfe im TikTok-Posteingang weiter einzeln posten (u. a. Faultier, Starship, Geburtstagsparadox, Nase, Flamingo, Russland/Pluto, Größe) – jeder bringt sofort ≈ 200–250 Aufrufe, und einzeln lässt sich die Like-Rate vergleichen.",
+      "en": "Please keep posting the remaining drafts in the TikTok inbox one at a time (sloth, Starship, birthday paradox, nose, flamingo, Russia/Pluto, height and more) – each brings ≈ 200–250 views right away, and one at a time we can compare like rates."
     },
     {
       "de": "Mehr Animation, die ein Gefühl oder einen Alltagsmoment zeigt (Mistel: Wasser fließt in den Zweig, 9,3 % Likes; heute: Otter halten Pfoten) statt abstrakter Riesenzahlen – plus weiter „bekanntes Ding + Überraschung“ (geplant: Kartenspiel, Golden Gate Bridge, Chinesische Mauer, Seepferdchen-Väter).",

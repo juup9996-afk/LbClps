@@ -535,6 +535,20 @@
             const sy = 1 + 0.14 * Math.sin(t * 13 + i * 1.7 + A.ph) + 0.07 * Math.sin(t * 21.7 + i * 2.3), sx = 1 - 0.05 * Math.sin(t * 11 + i);
             e.setAttribute('transform', `translate(${fx0} ${fy0}) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) translate(${-fx0} ${-fy0})`);
           });
+          // march: children of part `march` (each with data-x) walk to the right in a loop and fade at both ends;
+          // their `[data-leg]` legs swing (tripod gait) – ant columns. `march: false` stops them, {at, until, speed} = when/how fast
+          if (A.parts.march) {
+            const mc = a.march, m0 = mc === false ? 1e9 : (T(mc?.at) ?? 0), m1 = mc?.until != null ? T(mc.until) : 1e9, sp = mc?.speed ?? 70;
+            const el = Math.max(0, Math.min(t, m1) - m0), on = t > m0 && t < m1, L = (A.def.w || 1100) + 60;
+            if (A.mch === undefined) A.mch = [...A.parts.march.children].map(g => [g, +g.dataset.x || 0, [...g.querySelectorAll('[data-leg]')].map(l => [l, +l.dataset.leg, ...l.dataset.hip.split(' ').map(Number)])]);
+            A.mch.forEach(([g, x0, legs], i) => {
+              const x = ((x0 + sp * el) % L + L) % L - 30;
+              g.setAttribute('transform', `translate(${x.toFixed(1)} 0)`);
+              g.style.opacity = (clamp((x + 30) / 70) * clamp((L - 60 - x) / 70)).toFixed(3);
+              const sw = on ? Math.sin(t * 15 + i * 1.9) * 24 : 0;
+              for (const [l, sg, hx, hy] of legs) l.setAttribute('transform', `rotate(${(sg * sw).toFixed(1)} ${hx} ${hy})`);
+            });
+          }
           // glow: `glow: {at, dur}` = the children of part `glow` (bulbs) switch on one after another, then twinkle softly
           if (A.parts.glow) {
             const gw = a.glow, kg = gw != null ? prog(t, T(gw.at ?? gw) ?? 0, gw.dur || 2) : 0, gs = A.parts.glow.children;

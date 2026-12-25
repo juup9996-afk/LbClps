@@ -414,6 +414,13 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   ungeschnitten (Zweige stehen weit heraus, lange Spitze, Lücken); **`bristle: {at, dur}`** = wird in Kegelform geschnitten (Zweige
   verschwinden, Lücken füllen sich, wird dicht) – Messer als `visual: "emoji:🔪"` mit `moves`, Schnittgut mit `fx particles` +
   `fall: true` – Beispiel `content/2026-12-24-2`.
+  `ant` (Ameise, rostrot): Variante `worker` (Standard, 240 × 130) = große Ameise von der Seite, läuft mit `from`/`moves` im echten
+  Dreifuß-Gang (6 Beine), Fühler zucken; `column` (1100 × 60) = lange Reihe kleiner Ameisen, die nach rechts marschieren
+  (**`march: {at?, until?, speed?}`**, Standard: läuft ab Start, Tempo 70; an den Enden blenden sie ein/aus) – mit `x: 0.5` über die ganze
+  Bühne, mehrere Reihen mit verschiedenem `y`/`scale`/`speed` = wimmelnder Boden (geht für jede Figur mit Teil `march`, Kinder mit
+  `data-x`, Beine mit `data-leg`); `heap` (260 × 120) = Haufen aus Ameisen (z. B. auf der `balance`, `scale` 0.8); `nest` (800 × 560) =
+  Ameisennest im Erd-Querschnitt (Oberfläche bei 110, Hügel mit Eingang, Gänge, Kammern; oben Ameisen); **`bristle: {at, dur}`** = die
+  tiefen Kammern füllen sich mit Ameisen – Beispiel `content/2026-12-25-1`.
   `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),

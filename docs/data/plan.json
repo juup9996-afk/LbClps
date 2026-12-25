@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T14:34:30Z",
+  "updatedAt": "2026-12-25T06:05:40Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -1105,11 +1105,17 @@
         "de": "Auf der Erde leben rund 20 Billiarden Ameisen – etwa 2,5 Millionen pro Mensch",
         "en": "About 20 quadrillion ants live on Earth – roughly 2.5 million per person"
       },
-      "facts": "Schultheiss et al. 2022 (PNAS): ≈ 20 × 10^15 Ameisen, Biomasse ≈ 12 Mt Kohlenstoff ≈ 20 % der Menschen-Biomasse (bei Produktion prüfen)",
-      "visualIdea": "Ameisen-Zähler läuft hoch, ein Mensch neben einem riesigen Ameisenhaufen; Waage Ameisen ↔ Menschen",
-      "sources": [],
-      "status": "planned",
-      "time": "07:00"
+      "facts": "Schultheiss et al. 2022 (PNAS, ≈ 500 Studien): mindestens 20 × 10^15 Ameisen ≈ 2,5 Mio. pro Mensch; Biomasse ≈ 12 Mt Kohlenstoff – mehr als alle wilden Vögel und wilden Säugetiere zusammen, ≈ 20 % der Menschen; vorsichtige Schätzung, Ameisen im Boden kaum erfasst",
+      "visualIdea": "Ameisen-Kolonnen marschieren an einer Person vorbei, große Ameise läuft ins Bild; Zähler 20 Billiarden; Waage Ameisen-Haufen gegen Elefant + Vogel; Ameisennest im Querschnitt, tiefe Kammern füllen sich",
+      "sources": [
+        "https://www.pnas.org/doi/10.1073/pnas.2201550119",
+        "https://www.uni-wuerzburg.de/en/news-and-events/news/detail/news/wie-viele-ameisen-gibt-es-eigentlich/",
+        "https://theconversation.com/earth-harbours-20-000-000-000-000-000-ants-and-they-weigh-more-than-wild-birds-and-mammals-combined-190831",
+        "https://www.npr.org/2022/09/20/1124008578/scientists-estimated-how-many-ants-are-on-the-earth-and-you-dont-want-to-know-th",
+        "https://news.mongabay.com/2022/12/how-many-ants-live-on-earth-at-least-20-quadrillion-scientists-say/"
+      ],
+      "status": "produced",
+      "time": "06:56"
     },
     {
       "id": "2026-12-25-2",
@@ -1351,6 +1357,27 @@
       ],
       "status": "planned",
       "time": "15:30"
+    },
+    {
+      "id": "2027-01-01-1",
+      "date": "2027-01-01",
+      "slot": 1,
+      "category": {
+        "de": "Essen",
+        "en": "Food"
+      },
+      "topic": {
+        "de": "In einer Sektflasche herrscht rund dreimal so viel Druck wie in einem Autoreifen",
+        "en": "A bottle of bubbly holds about three times the pressure of a car tyre"
+      },
+      "facts": "Gekühlt ≈ 5–6 bar (warm bis 7–8 bar), Autoreifen ≈ 2–2,5 bar; Korken kann mit ≈ 40–50 km/h herausschießen (bei Produktion prüfen)",
+      "visualIdea": "Sektflasche im Querschnitt mit Druck-Pfeilen neben einem Autoreifen + Manometer; Korken fliegt, Bläschen steigen",
+      "sources": [
+        "https://www.sciencefocus.com/science/how-much-pressure-is-there-in-a-champagne-bottle",
+        "https://www.winespectator.com/articles/does-the-size-of-a-champagne-bottle-make-a-difference-in-the-pressure-inside-47211"
+      ],
+      "status": "planned",
+      "time": "07:00"
     }
   ],
   "ideas": [

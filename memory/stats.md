@@ -4,7 +4,7 @@ Pflegt die Tagesroutine (Schritt 2b) aus `app-state:stats.json`. Nur Videos verg
 
 ## Top / Flop
 
-Stand `stats.at` 2026-12-24T06:38Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
+Stand `stats.at` 2026-12-25T00:19Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
 
 | Video | Thema | Kategorie | Länge | Gepostet (Berlin) | Aufrufe (Alter) | Like-Rate | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -30,19 +30,30 @@ Stand `stats.at` 2026-12-24T06:38Z. Alter in Klammern. 7-Tage-Werte aus `history
 | 2026-12-13-1b-r2 | Gänsehaut (Rev.) | Körper | kurz 26 s | 16.12. 11:56 | 73 (75 h) | 6,8 % | Bühne (Haut, Katze), DYK |
 | 2026-12-13-2b | Handy vs. Apollo-Computer | Technik | lang | 17.12. 15:24 | 79 (69 h) | **0 %** | Bühne (Rakete, Fähre, Seilspeicher), DYK |
 | 2026-12-13-1 | Wombats machen würfelförmigen Kot | Tiere | kurz | 18.12. 16:00 | 92 (82 h) | **0 %** | Bühne (Wombat, Darm), DYK |
-| 2026-12-13-2 | Eiffelturm wächst/neigt sich | Technik | lang | 20.12. 15:54 | 230 (82 h) | 4,8 % | Bühne (Turm), DYK, Sonntag |
+| 2026-12-13-2 | Eiffelturm wächst/neigt sich | Technik | lang | 20.12. 15:54 | 230 (105 h) | 4,8 % | Bühne (Turm), DYK, Sonntag |
+| 2026-12-14-1 | Neutronenstern: Teelöffel = Berg | Weltall | kurz | 22.12. 14:36 | 227 (59 h) | 3,1 % | Bühne (Waage), DYK, 1 Kommentar |
+| 2026-12-15-2c | Mistelzweig ist ein Schmarotzer | Natur | lang | 22.12. 14:36 | 258 (59 h) | **9,3 %** | Bühne (Ast/Mistel zeigt Vorgang), Weihnachten |
+| 2026-12-17-1 | Zwiebeln: warum wir weinen | Essen | kurz | 22.12. 14:38 | 252 (59 h) | 6,7 % | Bühne (Zwiebel/Auge zeigt Vorgang), DYK |
 
-Noch nicht vergleichbar (< 48 h) – Werte vom 24.12. 07:38 Berlin:
-  22.12. 14:36 gepostet (≈ 41 h): **Neutronenstern** (14-1, kurz, DYK) 227 / 7 (3,1 %) + 1 Kommentar · **Mistelzweig** (15-2c, lang,
-  Bühne Ast/Mistel) 251 / **24 (9,6 %)** · **Zwiebel** (17-1, kurz, Bühne Zwiebel/Auge, DYK) 252 / 17 (6,7 %).
-  23.12. 12:07 gepostet (≈ 19 h): **Blitz** (14-2, kurz, Bühne Gewitter, DYK) 236 / 3 (1,3 %).
-  23.12. 23:27 gepostet (≈ 7 h): **Oxford/Azteken** (15-1, lang, Bühne Gebäude) 243 / 8 (3,3 %) + **1 Share** (erster seit Langem).
+Noch nicht vergleichbar (< 48 h) – Werte vom 25.12. 01:19 Berlin:
+  23.12. 12:07 gepostet (≈ 37 h): **Blitz** (14-2, kurz, Bühne Gewitter, DYK) 236 / 3 (1,3 %).
+  23.12. 23:27 gepostet (≈ 26 h): **Oxford/Azteken** (15-1, lang, Bühne Gebäude) 251 / 8 (3,2 %) + 1 Share.
+  24.12. 10:00 gepostet (≈ 15 h): **Ananas** (17-1b, kurz, Bühne Pflanze wächst) 222 / 4 (1,8 %).
+  24.12. 19:12 gepostet (≈ 6 h): **Schnee** (22-2, lang, Bühne Licht im Schnee) 204 / 1 (0,5 %) · **Wolke/Elefant** (21-2, lang, Waage) 137 / 2.
 Gepostet-Zeit = wann der Besitzer den
 Entwurf im Posteingang fertigstellt (Upload „inbox“), nicht die Upload-Zeit.
 Ausgeschlossen: Oktopus + Venus (05.12.) – privat gepostet, 0–1 Aufrufe.
 
 ## Beobachtungen
 
+- (25.12.2026, morgens) `stats.at` 25.12. 00:19Z. Drei Videos sind jetzt ≥ 48 h online und kommen in die Tabelle: **Mistel** 258 / 9,3 %,
+  **Zwiebel** 252 / 6,7 %, **Neutronenstern** 227 / 3,1 % – nach dem ersten Tag kaum Zuwachs. Gestern hat der Besitzer 3 weitere Entwürfe
+  gepostet: **Ananas** (222 nach 15 h, 1,8 %), **Schnee** (204 nach 6 h, 0,5 %), **Wolke/Elefant** (137 nach 6 h). Damit starten jetzt
+  **neun** Videos in Folge bei ≈ 200–260 Aufrufen. Die Like-Rate trennt weiter, aber nicht sauber nach „Bühne zeigt Vorgang“: die Ananas
+  (Pflanze wächst im Zeitraffer) liegt bei nur 1,8 %. Eher hilft ein **Alltags-Bezug mit Gefühl** (Weihnachten, Tränen beim Zwiebelschneiden).
+  Konto: 33 Videos, 177 Likes, 1 Follower. Neues Video: 2,5 Millionen Ameisen pro Mensch (kurz, 31,7 s, **ohne** DYK – die letzten drei
+  begannen alle damit), neue Figur `ant` (Ameisen-Kolonnen marschieren, große Ameise läuft im Dreifuß-Gang, Ameisen-Haufen auf der Waage
+  gegen Elefant + Vogel, Nest im Querschnitt füllt sich in der Tiefe).
 - (24.12.2026, abends) `stats.at` 24.12. 06:38Z. **Oxford/Azteken** ist nach ≈ 7 h bei 243 Aufrufen, 8 Likes (3,3 %) und dem ersten
   Share seit Langem – damit das **siebte** Video in Folge bei ≈ 230–250. Sonst kaum Bewegung (Blitz 236, Mistel 251). Konto: 30 Videos,
   171 Likes, 1 Follower. Like-Rate bleibt die Trennlinie (Mistel 9,6 % > Zwiebel 6,7 % > Oxford 3,3 % ≈ Neutronenstern 3,1 % > Blitz 1,3 %).
