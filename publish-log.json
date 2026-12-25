@@ -625,9 +625,21 @@
       "tiktokStatus": null,
       "at": "2026-12-25T07:02:37+00:00",
       "publishId": "v_inbox_file~v2.7723133339582072854"
+    },
+    "2026-12-23-2": {
+      "status": "inbox",
+      "lang": "en",
+      "mode": "inbox",
+      "error": null,
+      "attempts": 1,
+      "unconfirmed": false,
+      "confirmedBy": null,
+      "tiktokStatus": null,
+      "at": "2026-12-25T15:32:40+00:00",
+      "publishId": "v_inbox_file~v2.7723264739287009302"
     }
   },
-  "updatedAt": "2026-12-25T07:02:37+00:00",
+  "updatedAt": "2026-12-25T15:32:40+00:00",
   "slots": {
     "2026-12-06 16:30": "2026-12-08-1-r2",
     "2026-12-09 08:00": "2026-12-09-2",
