@@ -3509,7 +3509,65 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-26-2",
+      "date": "2026-12-26",
+      "slot": 1,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-26T05:58:55+00:00",
+      "topic": {
+        "de": "Der Gipfel, der dem Weltall am nächsten ist, ist nicht der Everest – sondern der Chimborazo",
+        "en": "The peak closest to space isn't Everest – it's Chimborazo"
+      },
+      "category": {
+        "de": "Erde/Geografie",
+        "en": "Earth/Geography"
+      },
+      "summary": {
+        "de": "Die Erde dreht sich und ist darum am Äquator ausgebeult – dort liegt die Oberfläche rund 21 km weiter vom Erdmittelpunkt entfernt als an den Polen. Der Chimborazo in Ecuador steht fast genau auf dem Äquator: Sein Gipfel ist etwa 2 km weiter vom Erdmittelpunkt entfernt als der des Everest, obwohl der Everest über dem Meeresspiegel rund 2,6 km höher ist.",
+        "en": "Earth spins, so it bulges at the equator – the surface there is about 21 km farther from the centre than at the poles. Ecuador's Chimborazo sits almost on the equator: its summit is about 2 km farther from Earth's centre than Everest's, even though Everest is about 2.6 km higher above sea level."
+      },
+      "sources": [
+        {
+          "title": "NOAA National Ocean Service – What is the highest point on Earth as measured from Earth's center?",
+          "url": "https://oceanservice.noaa.gov/facts/highestpoint.html"
+        },
+        {
+          "title": "Guinness World Records – Farthest mountain peak from Earth's centre",
+          "url": "https://www.guinnessworldrecords.com/world-records/66663-mountain-with-peak-farthest-from-earths-centre"
+        },
+        {
+          "title": "Library of Congress – Extremities of the Earth: Farthest Point from the Center of the Earth",
+          "url": "https://blogs.loc.gov/maps/2020/11/extremities-of-the-earth-farthest-point-from-the-center-of-the-earth/"
+        },
+        {
+          "title": "NASA – Earth Fact Sheet (equatorial vs. polar radius)",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+        }
+      ],
+      "coverMs": 2200,
+      "script": "content/2026-12-26-2/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-26-2/en.mp4",
+          "cover": "media/2026-12-26-2/cover-en.jpg",
+          "duration": 33.173,
+          "sizeBytes": 3329704,
+          "title": "Everest isn't the top of this list 🌍",
+          "caption": "Everest is the highest above the sea – but Chimborazo reaches farther from Earth's center 🏔️ Which peak would you climb?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#learnontiktok",
+            "#geography",
+            "#everest",
+            "#science"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-25T14:42:06+00:00"
+  "updatedAt": "2026-12-26T05:58:55+00:00"
 }

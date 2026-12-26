@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T14:47:42Z",
+  "updatedAt": "2026-12-26T06:01:58Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -1153,11 +1153,16 @@
         "de": "Der Gipfel, der dem Weltall am nächsten ist, ist nicht der Everest – sondern der Chimborazo",
         "en": "The peak closest to space isn't Everest – it's Chimborazo"
       },
-      "facts": "Die Erde ist am Äquator ausgebeult (Äquatorradius ≈ 21 km größer als Polradius). Chimborazo (Ecuador, 6263 m ü. M., fast am Äquator) ist vom Erdmittelpunkt ≈ 6384 km entfernt – rund 2 km weiter als der Everest (8849 m ü. M.). Höchster Berg über dem Meeresspiegel bleibt der Everest (bei Produktion mit 2 Quellen prüfen, z. B. NOAA, Smithsonian)",
-      "visualIdea": "Bühne: Erde als leicht gequetschte Kugel (übertrieben), Everest und Chimborazo als Figuren `mountain`, Linien vom Erdmittelpunkt zu beiden Gipfeln – die Chimborazo-Linie ist länger; Kletterer winkt oben",
-      "sources": [],
-      "status": "planned",
-      "time": "07:00"
+      "facts": "Die Erde dreht sich und ist am Äquator ausgebeult (Äquatorradius ≈ 6378 km, Polradius ≈ 6357 km, Unterschied ≈ 21 km). Der Chimborazo (Ecuador, 6263 m ü. M., ≈ 1,5° südlich des Äquators) ist vom Erdmittelpunkt ≈ 2 km weiter entfernt als der Everest (8849 m ü. M.) – NOAA: rund 2072 m. Höchster Berg über dem Meeresspiegel bleibt der Everest.",
+      "visualIdea": "Bühne 1: Everest + Chimborazo nebeneinander (Everest größer). Bühne 2: neue Figur `geoid` – runde Erde dreht sich und wird zur Ellipse gequetscht (+21 km, übertrieben). Bühne 3/4: gequetschte Erde mit beiden Gipfeln, Zoom auf den Rand, Linien vom Erdmittelpunkt, goldener Kreis durch den Everest-Gipfel – der Chimborazo ragt darüber hinaus („du, hier oben“). Danach Gegenüberstellung: über dem Meer gewinnt der Everest, vom Mittelpunkt aus der Chimborazo.",
+      "sources": [
+        "https://oceanservice.noaa.gov/facts/highestpoint.html",
+        "https://www.guinnessworldrecords.com/world-records/66663-mountain-with-peak-farthest-from-earths-centre",
+        "https://blogs.loc.gov/maps/2020/11/extremities-of-the-earth-farthest-point-from-the-center-of-the-earth/",
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+      ],
+      "status": "produced",
+      "time": "06:58"
     },
     {
       "id": "2026-12-26-2b",
@@ -1405,6 +1410,27 @@
       ],
       "status": "planned",
       "time": "15:30"
+    },
+    {
+      "id": "2027-01-02-1",
+      "date": "2027-01-02",
+      "slot": 1,
+      "category": {
+        "de": "Körper",
+        "en": "Body"
+      },
+      "topic": {
+        "de": "Du kannst dich nicht selbst kitzeln – dein Gehirn sagt die Berührung voraus",
+        "en": "You can't tickle yourself – your brain predicts the touch"
+      },
+      "facts": "Das Kleinhirn sagt die Folgen eigener Bewegungen voraus und dämpft das Gefühl (Blakemore, Wolpert & Frith 1998: Hirnregionen für Kitzeln weniger aktiv beim Selbstkitzeln). Mit einem Roboter und kleiner Verzögerung kitzelt es wieder. Die Erklärung ist verbreitet, aber nicht ganz unumstritten (Monash 2013) – ehrlich formulieren.",
+      "visualIdea": "Bühne: Person kitzelt sich selbst (Feder) – Gehirn-Icon zeigt „vorhergesagt ✓“, Gefühl bleibt klein; dann kitzelt eine zweite Person – Signal-Ausschlag groß; Roboterarm mit Verzögerung.",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/10943682/",
+        "https://www.ucl.ac.uk/news/headlines/2016/sep/why-cant-i-tickle-myself"
+      ],
+      "status": "planned",
+      "time": "07:00"
     }
   ],
   "ideas": [

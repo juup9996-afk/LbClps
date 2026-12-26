@@ -1,0 +1,328 @@
+{
+  "id": "2026-12-26-2",
+  "date": "2026-12-26",
+  "slot": 1,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Der Gipfel, der dem Weltall am nächsten ist, ist nicht der Everest – sondern der Chimborazo",
+    "en": "The peak closest to space isn't Everest – it's Chimborazo"
+  },
+  "category": {
+    "de": "Erde/Geografie",
+    "en": "Earth/Geography"
+  },
+  "summary": {
+    "de": "Die Erde dreht sich und ist darum am Äquator ausgebeult – dort liegt die Oberfläche rund 21 km weiter vom Erdmittelpunkt entfernt als an den Polen. Der Chimborazo in Ecuador steht fast genau auf dem Äquator: Sein Gipfel ist etwa 2 km weiter vom Erdmittelpunkt entfernt als der des Everest, obwohl der Everest über dem Meeresspiegel rund 2,6 km höher ist.",
+    "en": "Earth spins, so it bulges at the equator – the surface there is about 21 km farther from the centre than at the poles. Ecuador's Chimborazo sits almost on the equator: its summit is about 2 km farther from Earth's centre than Everest's, even though Everest is about 2.6 km higher above sea level."
+  },
+  "sources": [
+    {
+      "title": "NOAA National Ocean Service – What is the highest point on Earth as measured from Earth's center?",
+      "url": "https://oceanservice.noaa.gov/facts/highestpoint.html"
+    },
+    {
+      "title": "Guinness World Records – Farthest mountain peak from Earth's centre",
+      "url": "https://www.guinnessworldrecords.com/world-records/66663-mountain-with-peak-farthest-from-earths-centre"
+    },
+    {
+      "title": "Library of Congress – Extremities of the Earth: Farthest Point from the Center of the Earth",
+      "url": "https://blogs.loc.gov/maps/2020/11/extremities-of-the-earth-farthest-point-from-the-center-of-the-earth/"
+    },
+    {
+      "title": "NASA – Earth Fact Sheet (equatorial vs. polar radius)",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+    }
+  ],
+  "coverAt": 2.2,
+  "post": {
+    "en": {
+      "title": "Everest isn't the top of this list 🌍",
+      "caption": "Everest is the highest above the sea – but Chimborazo reaches farther from Earth's center 🏔️ Which peak would you climb?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#learnontiktok",
+        "#geography",
+        "#everest",
+        "#science"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "Not *Everest*?"
+      },
+      "land": "earth",
+      "actors": [
+        {
+          "actor": "mountain",
+          "variant": "everest",
+          "x": 0.32,
+          "scale": 1.0,
+          "marker": true,
+          "z": 2
+        },
+        {
+          "actor": "mountain",
+          "variant": "dusk",
+          "x": 0.76,
+          "scale": 0.68,
+          "z": 1,
+          "enter": 0.6,
+          "highlight": {
+            "sentence": 0,
+            "plus": 2.0
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.33,
+          "y": 0.33,
+          "text": {
+            "en": "Everest · 8,849 m"
+          },
+          "at": 0.4
+        },
+        {
+          "x": 0.77,
+          "y": 0.49,
+          "text": {
+            "en": "Chimborazo · 6,263 m"
+          },
+          "at": 1.0
+        }
+      ],
+      "say": {
+        "en": "Did you know that Everest isn't the peak farthest from Earth's center?"
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Earth *bulges*"
+      },
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "geoid",
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 0.95,
+          "shadow": false,
+          "rotate": 7,
+          "bristle": {
+            "at": {
+              "sentence": 0,
+              "plus": 1.0
+            },
+            "dur": 2.2
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.09,
+          "y": 0.36,
+          "text": {
+            "en": "equator"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.6
+          }
+        },
+        {
+          "x": 0.9,
+          "y": 0.36,
+          "text": {
+            "en": "+21 km"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 2.4
+          }
+        },
+        {
+          "x": 0.5,
+          "y": 0.95,
+          "text": {
+            "en": "(exaggerated)"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 2.4
+          }
+        }
+      ],
+      "say": {
+        "en": "Earth spins, so it bulges at the equator, by about 21 kilometers."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Right on the *bulge*"
+      },
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "geoid",
+          "variant": "peaks",
+          "x": 0.4,
+          "y": 0.5,
+          "scale": 1.2,
+          "shadow": false
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.88,
+          "y": 0.22,
+          "text": {
+            "en": "Everest"
+          },
+          "at": 0.3
+        },
+        {
+          "x": 0.86,
+          "y": 0.62,
+          "text": {
+            "en": "Chimborazo"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 0.8
+          }
+        }
+      ],
+      "say": {
+        "en": "And Chimborazo in Ecuador sits almost right on the equator."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Farthest from the *center*"
+      },
+      "titleSize": "sm",
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "geoid",
+          "variant": "peaks",
+          "x": 0.4,
+          "y": 0.5,
+          "scale": 1.0,
+          "shadow": false,
+          "moves": [
+            {
+              "at": 0.2,
+              "x": -0.373,
+              "y": 0.753,
+              "scale": 3,
+              "dur": 1.8,
+              "walk": false
+            }
+          ],
+          "trail": {
+            "at": 1.7,
+            "dur": 1.4
+          },
+          "glow": {
+            "at": 3.0,
+            "dur": 1.2
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.68,
+          "y": 0.2,
+          "text": {
+            "en": "Everest"
+          },
+          "at": 2.0
+        },
+        {
+          "x": 0.17,
+          "y": 0.55,
+          "text": {
+            "en": "from Earth's center"
+          },
+          "at": 2.2
+        },
+        {
+          "x": 0.8,
+          "y": 0.66,
+          "text": {
+            "en": "🙋 you, up here"
+          },
+          "at": 3.0
+        },
+        {
+          "x": 0.8,
+          "y": 0.88,
+          "text": {
+            "en": "*+2 km* farther"
+          },
+          "at": 3.8
+        },
+        {
+          "x": 0.2,
+          "y": 0.93,
+          "text": {
+            "en": "(exaggerated)"
+          },
+          "at": 2.2
+        }
+      ],
+      "say": {
+        "en": "Stand on its peak, and you're about two kilometers farther from the center than on Everest."
+      }
+    },
+    {
+      "type": "split",
+      "left": {
+        "visual": "emoji:🌊",
+        "title": {
+          "en": "Above the *sea*"
+        },
+        "sub": {
+          "en": "Everest wins"
+        }
+      },
+      "right": {
+        "visual": "emoji:🌍",
+        "title": {
+          "en": "From the *center*"
+        },
+        "sub": {
+          "en": "Chimborazo wins"
+        }
+      },
+      "say": {
+        "en": "Everest still wins above the sea. But Chimborazo reaches farther out."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "emoji:🏔️",
+      "title": {
+        "en": "Which peak would *you* climb?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "say": {
+        "en": "Which peak would you climb? Follow for new facts every day."
+      }
+    }
+  ]
+}

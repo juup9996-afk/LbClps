@@ -427,6 +427,13 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   Person im Wärmebild (gelb = warmes Gesicht, lila = kühlere Schultern); `camera` (260 × 300) = hochempfindliche Kamera auf Stativ,
   Objektiv rechts (bei `scale` 1.15 und x 0.2 sitzt die Linse bei ≈ 0.32/0.63); `room` (1000 × 760, Mitte-Anker) = stockdunkler Raum als
   Hintergrund (`x`/`y` 0.5, `enter: -1`, `z: 0`, `groundLine: false`) – Beispiel `content/2026-12-25-2`.
+  `geoid` (Erde mit Äquator-Wulst, übertrieben, Mitte-Anker, 700 × 700, Erdmittelpunkt = 350/350): Variante `round` (Standard) = runde
+  Kugel, dreht sich mit `rotate` (Sekunden pro Umdrehung), gestrichelter Umriss „perfekte Kugel“; **`bristle: {at, dur}`** = wird zur
+  dicken Ellipse gequetscht (breiter am Äquator, flacher an den Polen), goldene Pfeile drücken nach außen. Variante `peaks` = schon
+  gequetscht, mit zwei Gipfeln rechts: Everest (≈ 28° N, größer) und Chimborazo (am Äquator, kleiner); **`trail`** = Linien vom
+  Erdmittelpunkt zu beiden Gipfeln, **`glow`** = goldener gestrichelter Kreis durch den Everest-Gipfel (gleicher Abstand zum Mittelpunkt),
+  danach die Klammer, wo der Chimborazo darüber hinausragt. Gipfel in SVG-Koordinaten: Everest ≈ 626/220, Chimborazo ≈ 666/356 –
+  zum Heranzoomen `moves: [{at, x, y, scale: 3, walk: false}]` (Bühnen-Position = x·1000 + (sx − 350)·scale) – Beispiel `content/2026-12-26-2`.
   `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),

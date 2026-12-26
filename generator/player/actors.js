@@ -2622,5 +2622,85 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree, ant, bust };
+  /* ---------- geoid: Earth bulging at the equator (exaggerated), centre anchor, 700 × 700, Earth's centre = (350, 350).
+     'round' (default) = a round ball that spins (`rotate` = seconds per turn) with a dashed "perfect ball" outline;
+       `bristle: {at, dur}` = it squashes into a fat ellipse (wider at the equator, flatter at the poles), gold arrows push out.
+     'peaks' = the squashed Earth with two summits on the right: Everest (≈ 28° N, taller spike) and Chimborazo (on the
+       equator, smaller spike). `trail: {at, dur}` = lines from Earth's centre to both summits; `glow: {at, dur}` = a gold
+       dashed circle through Everest's summit (same distance from the centre) appears, then the "+" bracket where
+       Chimborazo sticks out past it. Summits (SVG): Everest ≈ (626, 220), Chimborazo ≈ (666, 356). ---------- */
+  function geoid(variant) {
+    const id = 'geo' + (++n), C = 350, R = 250, A = 292, B = 212, c = PLANET.earth;
+    const land = ox => `
+        <path d="M${ox + 60} 150 c 40 -40 120 -30 140 20 c 14 36 -20 56 -6 96 c 10 30 -40 52 -70 26 c -30 -26 -80 -40 -70 -92 c 4 -22 -4 -36 6 -50z" fill="${c.dark}"/>
+        <path d="M${ox + 260} 110 c 44 -10 96 14 90 54 c -6 34 -50 30 -66 62 c -12 26 -46 14 -44 -22 c 2 -38 -14 -86 20 -94z" fill="${c.dark}"/>
+        <path d="M${ox + 220} 330 c 40 -10 84 10 78 44 c -6 28 -64 34 -86 14 c -16 -16 -12 -50 8 -58z" fill="${c.dark}"/>
+        <path d="M${ox + 120} 420 c 30 -8 64 4 60 26 c -4 18 -46 22 -62 8 c -12 -10 -10 -28 2 -34z" fill="${c.dark}"/>
+        <path d="M${ox + 30} 260 q 60 -16 120 0" stroke="${c.light}" stroke-width="12" stroke-linecap="round" fill="none" opacity=".55"/>
+        <path d="M${ox + 300} 250 q 60 -16 110 6" stroke="${c.light}" stroke-width="11" stroke-linecap="round" fill="none" opacity=".5"/>`;
+    const shade = `<radialGradient id="${id}g" cx="36%" cy="32%" r="78%"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>`;
+    if (variant !== 'peaks') {
+      const arrow = s => `<path d="M${C + s * (A + 8)} ${C} h ${s * 46}" stroke="#ffc94d" stroke-width="10" stroke-linecap="round"/>
+          <path d="M${C + s * (A + 66)} ${C} l ${-s * 22} -16 v 32 z" fill="#ffc94d" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>`;
+      return {
+        w: 700, h: 700, anchor: 'center', surfaceW: 2 * R,
+        pivots: { surface: [C, C] },
+        bristle: [{ part: 'ball', pivot: [C, C], scale: [[1, 1], [A / R, B / R]] }, { part: 'push', op: [0, 1] }],
+        svg: `<svg viewBox="0 0 700 700" width="700" height="700" overflow="visible">
+          <defs><clipPath id="${id}c"><circle cx="${C}" cy="${C}" r="${R}"/></clipPath>${shade}</defs>
+          <g data-part="ball">
+            <circle cx="${C}" cy="${C}" r="${R}" fill="${c.base}"/>
+            <g clip-path="url(#${id}c)"><g transform="translate(${C - R} ${C - R})"><g data-part="surface">${land(0)}${land(2 * R)}</g></g></g>
+            <circle cx="${C}" cy="${C}" r="${R}" fill="url(#${id}g)"/>
+            <line x1="${C - R}" y1="${C}" x2="${C + R}" y2="${C}" stroke="#ffc94d" stroke-width="5" stroke-dasharray="14 10" opacity=".9"/>
+            <circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="${O}" stroke-width="6"/>
+            <line x1="${C}" y1="${C - R - 40}" x2="${C}" y2="${C - R}" stroke="#e9f4ff" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+            <line x1="${C}" y1="${C + R}" x2="${C}" y2="${C + R + 40}" stroke="#e9f4ff" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+            <path d="M${C - 46} ${C - R - 30} a 46 13 0 1 0 92 0" fill="none" stroke="#ffc94d" stroke-width="6" stroke-linecap="round"/>
+            <path d="M${C + 46} ${C - R - 30} l 2 -20 l 14 16 z" fill="#ffc94d" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>
+          </g>
+          <circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="#e9f4ff" stroke-width="4" stroke-dasharray="10 12" opacity=".55"/>
+          <g data-part="push" opacity="0">${arrow(1)}${arrow(-1)}</g>
+        </svg>`,
+      };
+    }
+    // squashed Earth with summits; a summit = triangle on the ellipse at parameter angle t (deg, + = north), apex h px out from the centre
+    const at = t => [C + A * Math.cos(t * Math.PI / 180), C - B * Math.sin(t * Math.PI / 180)];
+    const peak = (t, h, half) => {
+      const [bx, by] = at(t), d = Math.hypot(bx - C, by - C), ux = (bx - C) / d, uy = (by - C) / d;
+      const [lx, ly] = at(t + half), [rx, ry] = at(t - half), ax = bx + ux * h, ay = by + uy * h;
+      const cap = 0.42, s1 = [ax + (lx - ax) * cap, ay + (ly - ay) * cap], s2 = [ax + (rx - ax) * cap, ay + (ry - ay) * cap];
+      return { apex: [ax, ay], dist: d + h,
+        svg: `<path d="M${lx.toFixed(1)} ${ly.toFixed(1)} L${ax.toFixed(1)} ${ay.toFixed(1)} L${rx.toFixed(1)} ${ry.toFixed(1)} A ${A} ${B} 0 0 0 ${lx.toFixed(1)} ${ly.toFixed(1)} Z" fill="#8a9bc4" stroke="${O}" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M${s1[0].toFixed(1)} ${s1[1].toFixed(1)} L${ax.toFixed(1)} ${ay.toFixed(1)} L${s2[0].toFixed(1)} ${s2[1].toFixed(1)} Z" fill="#eef5ff" stroke="${O}" stroke-width="2.5" stroke-linejoin="round"/>` };
+    };
+    const ev = peak(33, 34, 3.6), ch = peak(-1.5, 24, 3);
+    const r = ev.dist, a0 = -40 * Math.PI / 180, a1 = 12 * Math.PI / 180;  // gold reference arc (centre-distance of Everest's summit)
+    const arc = `M${(C + r * Math.cos(a0)).toFixed(1)} ${(C + r * Math.sin(a0)).toFixed(1)} A ${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${(C + r * Math.cos(a1)).toFixed(1)} ${(C + r * Math.sin(a1)).toFixed(1)}`;
+    const [cx2, cy2] = ch.apex, ang = Math.atan2(cy2 - C, cx2 - C), bx0 = C + r * Math.cos(ang), by0 = C + r * Math.sin(ang);
+    const nx = -Math.sin(ang) * 14, ny = Math.cos(ang) * 14;
+    return {
+      w: 700, h: 700, anchor: 'center', pivots: {},
+      svg: `<svg viewBox="0 0 700 700" width="700" height="700" overflow="visible">
+        <defs><clipPath id="${id}c"><ellipse cx="${C}" cy="${C}" rx="${A}" ry="${B}"/></clipPath>${shade}</defs>
+        <ellipse cx="${C}" cy="${C}" rx="${A}" ry="${B}" fill="${c.base}"/>
+        <g clip-path="url(#${id}c)"><g transform="translate(${C - A} ${C - B}) scale(${(A / R).toFixed(4)} ${(B / R).toFixed(4)})">${land(0)}</g></g>
+        <ellipse cx="${C}" cy="${C}" rx="${A}" ry="${B}" fill="url(#${id}g)"/>
+        <line x1="${C - A}" y1="${C}" x2="${C + A}" y2="${C}" stroke="#ffc94d" stroke-width="4" stroke-dasharray="14 10" opacity=".85"/>
+        <ellipse cx="${C}" cy="${C}" rx="${A}" ry="${B}" fill="none" stroke="${O}" stroke-width="6"/>
+        <g data-part="trail" stroke-dashoffset="1">
+          <path pathLength="1" stroke-dasharray="1 1" d="M${C} ${C} L${ev.apex[0].toFixed(1)} ${ev.apex[1].toFixed(1)}" stroke="#e9f4ff" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <path pathLength="1" stroke-dasharray="1 1" d="M${C} ${C} L${cx2.toFixed(1)} ${cy2.toFixed(1)}" stroke="#ffc94d" stroke-width="5" stroke-linecap="round" fill="none"/>
+        </g>
+        ${ev.svg}${ch.svg}
+        <circle cx="${C}" cy="${C}" r="9" fill="#ffc94d" stroke="${O}" stroke-width="3"/>
+        <g data-part="glow">
+          <path d="${arc}" fill="none" stroke="#ffc94d" stroke-width="3" stroke-dasharray="8 7" opacity="0"/>
+          <path d="M${(bx0 + nx).toFixed(1)} ${(by0 + ny).toFixed(1)} L${(bx0 - nx).toFixed(1)} ${(by0 - ny).toFixed(1)} M${(bx0 + nx).toFixed(1)} ${(by0 + ny).toFixed(1)} L${(cx2 + nx).toFixed(1)} ${(cy2 + ny).toFixed(1)} M${(cx2 + nx * 0.6).toFixed(1)} ${(cy2 + ny * 0.6).toFixed(1)} L${(cx2 + nx * 1.4).toFixed(1)} ${(cy2 + ny * 1.4).toFixed(1)}" stroke="#ffc94d" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0"/>
+        </g>
+      </svg>`,
+    };
+  }
+
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree, ant, bust, geoid };
 })();
