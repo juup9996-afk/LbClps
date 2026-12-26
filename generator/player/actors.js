@@ -2702,5 +2702,145 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree, ant, bust, geoid };
+  // sky: why the sky is blue – `scatter` (default, 900 × 640, sunlight = rainbow beam hits air molecules; `trail` draws the beam,
+  //   `glow` = blue waves scatter in all directions, `bristle` = even shorter violet waves burst out farther), `eye` (900 × 560,
+  //   blue + violet light into an eye; `trail` draws the rays, `bristle` = violet fades, blue glows), `path` (900 × 640, curved Earth +
+  //   atmosphere: short noon ray vs long sunset ray; `trail` draws both, `glow` = blue scatters off the sunset ray), and sky windows
+  //   `earth` / `violet` / `mars` (400 × 500; `bristle` = sunset: Earth turns orange, Mars glows blue around the sun; violet = sky turns violet)
+  function sky(variant) {
+    const id = 'sky' + (++n), f = v => v.toFixed(1);
+    const COL = { red: '#ff5a5a', orange: '#ff9a3d', yellow: '#ffd84d', green: '#5fd38a', blue: '#4aa8ff', violet: '#a77bff' };
+    const wave = (cx, cy, ang, r0, r1, lam, amp) => {
+      const a = ang * Math.PI / 180, ux = Math.cos(a), uy = Math.sin(a), px = -uy, py = ux; let d = '';
+      for (let s = r0; s <= r1 + 0.01; s += 3) { const o = amp * Math.sin((s - r0) / lam * 2 * Math.PI); d += (d ? ' L' : 'M') + f(cx + ux * s + px * o) + ' ' + f(cy + uy * s + py * o); }
+      return d;
+    };
+    const head = (cx, cy, ang, r, sz, col) => {
+      const a = ang * Math.PI / 180, ux = Math.cos(a), uy = Math.sin(a), px = -uy, py = ux, bx = cx + ux * r, by = cy + uy * r;
+      return `<path d="M${f(bx + ux * sz)} ${f(by + uy * sz)} L${f(bx + px * sz * 0.7)} ${f(by + py * sz * 0.7)} L${f(bx - px * sz * 0.7)} ${f(by - py * sz * 0.7)}Z" fill="${col}" stroke="${O}" stroke-width="2"/>`;
+    };
+    const ray = (cx, cy, ang, r0, r1, lam, amp, col, w, hs = 15) => `<g><path d="${wave(cx, cy, ang, r0, r1, lam, amp)}" fill="none" stroke="${O}" stroke-width="${w + 4}" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/><path d="${wave(cx, cy, ang, r0, r1, lam, amp)}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>${head(cx, cy, ang, r1, hs, col)}</g>`;
+    const sunDisc = (x, y, r, col) => `<g>${[...Array(8)].map((_, i) => { const a = i * Math.PI / 4; return `<line x1="${f(x + Math.cos(a) * (r + 8))}" y1="${f(y + Math.sin(a) * (r + 8))}" x2="${f(x + Math.cos(a) * (r + 20))}" y2="${f(y + Math.sin(a) * (r + 20))}" stroke="${col}" stroke-width="6" stroke-linecap="round"/>`; }).join('')}<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="${O}" stroke-width="5"/></g>`;
+
+    if (!variant || variant === 'scatter') {
+      const W = 900, H = 640, cx = 450, cy = 320, x0 = 95, cut = (cx - x0) / (W - x0);
+      const order = ['red', 'orange', 'yellow', 'green', 'blue', 'violet'];
+      const grads = order.map(k => { const keep = k === 'blue' || k === 'violet' ? 0.22 : k === 'green' ? 0.7 : 1;
+        return `<linearGradient id="${id}-${k}" gradientUnits="userSpaceOnUse" x1="${x0}" y1="0" x2="${W}" y2="0"><stop offset="0" stop-color="${COL[k]}"/><stop offset="${(cut - 0.03).toFixed(3)}" stop-color="${COL[k]}"/><stop offset="${(cut + 0.1).toFixed(3)}" stop-color="${COL[k]}" stop-opacity="${keep}"/><stop offset="1" stop-color="${COL[k]}" stop-opacity="${keep * 0.8}"/></linearGradient>`; }).join('');
+      const beam = order.map((k, i) => `<path pathLength="1" stroke-dasharray="1 1" d="M${x0} ${f(cy + (i - 2.5) * 9)} L${W} ${f(cy + (i - 2.5) * 9)}" stroke="url(#${id}-${k})" stroke-width="8" fill="none"/>`).join('');
+      const mol = [[0, 0], [-46, -30], [40, -38], [52, 24], [-38, 40], [8, -62], [-6, 58], [-66, 4], [68, -6]].map(([dx, dy], i) => {
+        const a = ((i * 47) % 180) * Math.PI / 180, ox = Math.cos(a) * 9, oy = Math.sin(a) * 9, x = cx + dx, y = cy + dy;
+        return `<circle cx="${f(x - ox)}" cy="${f(y - oy)}" r="11" fill="#cfe3ff" stroke="${O}" stroke-width="3"/><circle cx="${f(x + ox)}" cy="${f(y + oy)}" r="11" fill="#cfe3ff" stroke="${O}" stroke-width="3"/>`; }).join('');
+      const blue = [-150, -105, -60, -25, 25, 60, 105, 150].map(a => ray(cx, cy, a, 92, 222, 24, 7, COL.blue, 6)).join('');
+      const violet = [-128, -83, -42, 42, 83, 128].map(a => ray(cx, cy, a, 92, 292, 16, 7, COL.violet, 6, 17)).join('');
+      return {
+        w: W, h: H, anchor: 'center', pivots: {},
+        bristle: [{ part: 'violet', pivot: [cx, cy], scale: [[0.45, 0.45], [1, 1]], op: [0, 1] }],
+        svg: `<svg viewBox="0 0 ${W} ${H}" overflow="visible"><defs>${grads}</defs>
+          ${sunDisc(50, cy, 36, '#ffc94d')}
+          <rect x="${x0 - 4}" y="${cy - 30}" width="${W - x0 + 4}" height="60" rx="8" fill="#ffffff" opacity="0.06"/>
+          <g data-part="trail" stroke-dashoffset="1">${beam}</g>
+          <g>${mol}</g>
+          <g data-part="glow">${blue}</g>
+          <g data-part="violet">${violet}</g>
+        </svg>`,
+      };
+    }
+
+    if (variant === 'eye') {
+      const W = 900, H = 560, ex = 640, ey = 280;
+      const rays = [[140, 'violet'], [196, 'blue'], [252, 'violet'], [308, 'blue'], [364, 'violet'], [420, 'blue']].map(([y, k]) => {
+        const x1 = ex - 70, y1 = ey + (y - ey) * 0.22, ang = Math.atan2(y1 - y, x1 - 40) * 180 / Math.PI, len = Math.hypot(x1 - 40, y1 - y);
+        return { k, d: wave(40, y, ang, 0, len, k === 'violet' ? 16 : 24, 7) };
+      });
+      const pth = (r, w, extra = '') => `<path ${extra} d="${r.d}" fill="none" stroke="${COL[r.k]}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+      const almond = `M${ex - 178} ${ey} Q${ex} ${ey - 176} ${ex + 178} ${ey} Q${ex} ${ey + 176} ${ex - 178} ${ey}Z`;
+      return {
+        w: W, h: H, anchor: 'center', pivots: {},
+        bristle: [{ part: 'violet', op: [1, 0.16] }, { part: 'seen', op: [0, 1] }, { part: 'bright', op: [0, 1] }],
+        svg: `<svg viewBox="0 0 ${W} ${H}" overflow="visible"><defs><clipPath id="${id}-c"><path d="${almond}"/></clipPath>
+            <radialGradient id="${id}-h"><stop offset="0" stop-color="#8cc8ff" stop-opacity="0.75"/><stop offset="0.6" stop-color="#6fb4ff" stop-opacity="0.3"/><stop offset="1" stop-color="#6fb4ff" stop-opacity="0"/></radialGradient></defs>
+          <g data-part="seen"><ellipse cx="${ex}" cy="${ey}" rx="270" ry="210" fill="url(#${id}-h)"/></g>
+          <g data-part="trail" stroke-dashoffset="1">
+            <g data-part="violet">${rays.filter(r => r.k === 'violet').map(r => pth(r, 7, 'pathLength="1" stroke-dasharray="1 1"')).join('')}</g>
+            <g>${rays.filter(r => r.k === 'blue').map(r => pth(r, 7, 'pathLength="1" stroke-dasharray="1 1"')).join('')}</g>
+          </g>
+          <g data-part="bright">${rays.filter(r => r.k === 'blue').map(r => `<path d="${r.d}" fill="none" stroke="#bfe2ff" stroke-width="12" stroke-linecap="round" opacity="0.45"/>` + pth(r, 8)).join('')}</g>
+          <path d="${almond}" fill="#f4f8ff"/>
+          <g clip-path="url(#${id}-c)">
+            <circle cx="${ex}" cy="${ey}" r="80" fill="#3a78c8" stroke="${O}" stroke-width="5"/>
+            <circle cx="${ex}" cy="${ey}" r="56" fill="none" stroke="#6fa8e8" stroke-width="5" opacity="0.7"/>
+            <circle cx="${ex}" cy="${ey}" r="36" fill="${O}"/>
+            <circle cx="${ex - 22}" cy="${ey - 24}" r="13" fill="#ffffff"/>
+          </g>
+          <path d="${almond}" fill="none" stroke="${O}" stroke-width="7" stroke-linejoin="round"/>
+          <path d="M${ex - 150} ${ey - 92} Q${ex} ${ey - 214} ${ex + 150} ${ey - 92}" fill="none" stroke="${O}" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+        </svg>`,
+      };
+    }
+
+    if (variant === 'path') {
+      const W = 900, H = 640, ox = 450, oy = 352, R = 900, cyE = oy + R, c = PLANET.earth, x0 = 78;
+      const blue = [[105, -62], [150, -118], [195, -74], [240, -106], [285, -58], [330, -122], [375, -82]].map(([x, a]) => ray(x, oy, a, 14, 74, 16, 5, COL.blue, 5, 11)).join('');
+      return {
+        w: W, h: H, anchor: 'center', pivots: {},
+        svg: `<svg viewBox="0 0 ${W} ${H}" overflow="visible"><defs><clipPath id="${id}-c"><rect x="0" y="0" width="${W}" height="${H}" rx="28"/></clipPath>
+            <linearGradient id="${id}-g" gradientUnits="userSpaceOnUse" x1="${x0}" y1="0" x2="${ox - 26}" y2="0"><stop offset="0" stop-color="#fff6d8"/><stop offset="0.45" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff7a3d"/></linearGradient></defs>
+          <g clip-path="url(#${id}-c)">
+            <circle cx="${ox}" cy="${cyE}" r="${R + 150}" fill="#7fb7ff" opacity="0.22"/>
+            <circle cx="${ox}" cy="${cyE}" r="${R + 150}" fill="none" stroke="#9fd0ff" stroke-width="3" stroke-dasharray="10 8" opacity="0.7"/>
+            <circle cx="${ox}" cy="${cyE}" r="${R}" fill="${c.base}" stroke="${O}" stroke-width="6"/>
+            <path d="M${ox - 300} ${oy + 120} c 60 -40 150 -50 210 -40 c 50 8 80 40 40 70 c -60 40 -200 40 -250 -30z" fill="${c.dark}" stroke="${O}" stroke-width="4" opacity="0.9"/>
+            <path d="M${ox + 120} ${oy + 60} c 50 -26 130 -24 170 4 c 30 22 0 50 -50 52 c -60 2 -150 -20 -120 -56z" fill="${c.dark}" stroke="${O}" stroke-width="4" opacity="0.9"/>
+          </g>
+          ${sunDisc(ox, 50, 28, '#ffd84d')}
+          ${sunDisc(36, oy, 26, '#ff9a3d')}
+          <g data-part="trail" stroke-dashoffset="1">
+            <path pathLength="1" stroke-dasharray="1 1" d="M${ox} 92 L${ox} ${oy - 44}" stroke="#fff3c4" stroke-width="9" stroke-linecap="round" fill="none"/>
+            <path pathLength="1" stroke-dasharray="1 1" d="M${x0} ${oy} L${ox - 26} ${oy}" stroke="url(#${id}-g)" stroke-width="10" stroke-linecap="round" fill="none"/>
+          </g>
+          <g data-part="glow">${blue}</g>
+          <g stroke="${O}" stroke-width="4" stroke-linecap="round">
+            <line x1="${ox}" y1="${oy - 14}" x2="${ox}" y2="${oy + 6}" stroke="#ffc94d" stroke-width="9"/>
+            <circle cx="${ox}" cy="${oy - 28}" r="11" fill="#ffc94d"/>
+          </g>
+        </svg>`,
+      };
+    }
+
+    // sky windows: earth / violet / mars
+    const W = 400, H = 500, gy = 382, mars = variant === 'mars', vio = variant === 'violet';
+    const day = mars ? ['#a8724c', '#e6bd8c'] : ['#2f7fe0', '#a8d6ff'];
+    const dusk = mars ? ['#241d2c', '#4a3c46', '#6b5150'] : vio ? ['#4a2bb0', '#8b62f0', '#c3a6ff'] : ['#1d2560', '#c8506a', '#ffb35c'];
+    const [sx, sy, sr] = mars ? [270, 112, 20] : [270, 112, 30], [tx, ty] = [190, gy + 4];
+    const ground = mars
+      ? `<path d="M0 ${gy + 14} C 70 ${gy - 18} 150 ${gy + 2} 210 ${gy - 6} C 280 ${gy - 16} 340 ${gy + 10} 400 ${gy - 4} L400 ${H} L0 ${H}Z" fill="#b5532f" stroke="${O}" stroke-width="5"/>
+         <path d="M0 ${gy + 60} C 120 ${gy + 40} 260 ${gy + 70} 400 ${gy + 46} L400 ${H} L0 ${H}Z" fill="#8e3f24"/>
+         <ellipse cx="90" cy="${gy + 34}" rx="20" ry="10" fill="#7a3420"/><ellipse cx="300" cy="${gy + 26}" rx="14" ry="7" fill="#7a3420"/><ellipse cx="230" cy="${gy + 84}" rx="26" ry="11" fill="#6b2c1a"/>`
+      : `<path d="M0 ${gy + 10} C 80 ${gy - 30} 160 ${gy - 8} 220 ${gy} C 290 ${gy + 8} 340 ${gy - 22} 400 ${gy - 6} L400 ${H} L0 ${H}Z" fill="#3fbf86" stroke="${O}" stroke-width="5"/>
+         <path d="M0 ${gy + 64} C 130 ${gy + 36} 250 ${gy + 76} 400 ${gy + 50} L400 ${H} L0 ${H}Z" fill="#2e9a6a"/>`;
+    return {
+      w: W, h: H, anchor: 'center', pivots: {},
+      bristle: vio ? [{ part: 'dusk', op: [0, 1] }]
+        : [{ part: 'sun', shift: [[0, 0], [tx - sx, ty - sy]] }, { part: 'dusk', op: [0, 1] }, { part: 'sunred', op: [0, 1] }],
+      svg: `<svg viewBox="0 0 ${W} ${H}" overflow="visible"><defs><clipPath id="${id}-c"><rect x="0" y="0" width="${W}" height="${H}" rx="30"/></clipPath>
+          <linearGradient id="${id}-d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${day[0]}"/><stop offset="1" stop-color="${day[1]}"/></linearGradient>
+          <linearGradient id="${id}-n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${dusk[0]}"/><stop offset="0.55" stop-color="${dusk[1]}"/><stop offset="1" stop-color="${dusk[2]}"/></linearGradient>
+          <radialGradient id="${id}-b"><stop offset="0" stop-color="#d8f0ff" stop-opacity="0.95"/><stop offset="0.35" stop-color="#7fc0ff" stop-opacity="0.75"/><stop offset="1" stop-color="#4a8fe0" stop-opacity="0"/></radialGradient></defs>
+        <g clip-path="url(#${id}-c)">
+          <rect x="0" y="0" width="${W}" height="${H}" fill="url(#${id}-d)"/>
+          <g data-part="dusk"><rect x="0" y="0" width="${W}" height="${H}" fill="url(#${id}-n)"/>${mars ? `<ellipse cx="${tx}" cy="${ty - 10}" rx="170" ry="140" fill="url(#${id}-b)"/>` : ''}</g>
+          <g data-part="sun">
+            <circle cx="${sx}" cy="${sy}" r="${sr * 1.8}" fill="#ffffff" opacity="0.22"/>
+            <circle cx="${sx}" cy="${sy}" r="${sr}" fill="${mars ? '#fff6ea' : '#fff4c2'}" stroke="${O}" stroke-width="4"/>
+            ${mars || vio ? '' : `<g data-part="sunred"><circle cx="${sx}" cy="${sy}" r="${sr * 1.9}" fill="#ff9a3d" opacity="0.35"/><circle cx="${sx}" cy="${sy}" r="${sr + 4}" fill="#ff8a3d" stroke="${O}" stroke-width="4"/></g>`}
+          </g>
+          ${ground}
+        </g>
+        <rect x="0" y="0" width="${W}" height="${H}" rx="30" fill="none" stroke="${O}" stroke-width="7"/>
+      </svg>`,
+    };
+  }
+
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree, ant, bust, geoid, sky };
 })();

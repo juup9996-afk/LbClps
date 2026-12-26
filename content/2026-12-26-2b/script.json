@@ -1,0 +1,492 @@
+{
+  "id": "2026-12-26-2b",
+  "date": "2026-12-26",
+  "slot": 2,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Eigentlich müsste der Himmel violett sein – unsere Augen sehen ihn blau",
+    "en": "The sky should really look violet – our eyes see it blue"
+  },
+  "category": {
+    "de": "Physik",
+    "en": "Physics"
+  },
+  "summary": {
+    "de": "Sonnenlicht enthält alle Regenbogenfarben. Die Luftmoleküle streuen kurzwelliges Licht am stärksten – Violett sogar noch mehr als Blau. Trotzdem sehen wir den Himmel blau: Die Sonne strahlt weniger Violett ab, und unsere Augen sind für Blau viel empfindlicher. Beim Sonnenuntergang läuft das Licht durch viel mehr Luft, das Blau wird weggestreut und Orange/Rot bleibt übrig. Auf dem Mars ist es umgekehrt: rötlich-staubiger Himmel am Tag, blaue Sonnenuntergänge.",
+    "en": "Sunlight contains every colour of the rainbow. Air molecules scatter short wavelengths the most – violet even more than blue. Yet we see a blue sky: the sun emits less violet, and our eyes are far more sensitive to blue. At sunset the light crosses much more air, the blue is scattered away and orange/red remain. On Mars it's the other way round: a dusty reddish sky by day and blue sunsets."
+  },
+  "sources": [
+    {
+      "title": "Met Office – Why is the sky blue?",
+      "url": "https://www.metoffice.gov.uk/learning/optics/why-is-the-sky-blue"
+    },
+    {
+      "title": "National Weather Service – Why is the sky blue?",
+      "url": "https://www.weather.gov/fgz/SkyBlue"
+    },
+    {
+      "title": "UC Riverside Physics FAQ – Why is the sky blue?",
+      "url": "https://math.ucr.edu/home/baez/physics/General/BlueSky/blue_sky.html"
+    },
+    {
+      "title": "NASA JPL – Curiosity rover views serene sundown on Mars",
+      "url": "https://www.jpl.nasa.gov/news/nasas-curiosity-rover-views-serene-sundown-on-mars/"
+    }
+  ],
+  "coverAt": 1.4,
+  "post": {
+    "en": {
+      "title": "The sky should be violet 💜",
+      "caption": "Physics says the sky should look violet – your eyes are why you see blue 💙 Which sunset would you rather watch, Earth's or Mars's?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#learnontiktok",
+        "#science",
+        "#physics",
+        "#sky"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "The sky should be *violet*"
+      },
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "sky",
+          "variant": "violet",
+          "x": 0.5,
+          "y": 0.47,
+          "scale": 1.22,
+          "bristle": {
+            "at": 0.3,
+            "dur": 0.9,
+            "until": {
+              "sentence": 1,
+              "plus": 0.2
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.96,
+          "text": {
+            "en": "👀 what you see: *blue*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.4
+          }
+        }
+      ],
+      "say": {
+        "en": "The sky should actually be violet. You just see it as blue."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "White light = *all* colors"
+      },
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "sky",
+          "variant": "scatter",
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 1.05,
+          "trail": {
+            "at": 0.2,
+            "dur": 2.2
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.13,
+          "y": 0.2,
+          "text": {
+            "en": "☀️ sunlight"
+          },
+          "at": 0.2
+        },
+        {
+          "x": 0.75,
+          "y": 0.27,
+          "text": {
+            "en": "red · orange · yellow"
+          },
+          "at": 1.6
+        },
+        {
+          "x": 0.75,
+          "y": 0.73,
+          "text": {
+            "en": "green · blue · violet"
+          },
+          "at": 1.9
+        }
+      ],
+      "say": {
+        "en": "Sunlight looks white, but it's really a mix of all the rainbow's colors."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Air *scatters* blue"
+      },
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "sky",
+          "variant": "scatter",
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 1.05,
+          "trail": {
+            "at": -3,
+            "dur": 0.1
+          },
+          "glow": {
+            "at": {
+              "sentence": 0,
+              "plus": 0.8
+            },
+            "dur": 2.2
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.06,
+          "text": {
+            "en": "tiny air molecules"
+          },
+          "at": 0.2
+        }
+      ],
+      "say": {
+        "en": "When sunlight hits the air, tiny molecules scatter the short blue waves in every direction."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Violet scatters *most*"
+      },
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "sky",
+          "variant": "scatter",
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 1.05,
+          "trail": {
+            "at": -3,
+            "dur": 0.1
+          },
+          "glow": {
+            "at": -3,
+            "dur": 0.1
+          },
+          "bristle": {
+            "at": {
+              "sentence": 0,
+              "plus": 0.6
+            },
+            "dur": 1.4
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.82,
+          "y": 0.1,
+          "text": {
+            "en": "*even shorter* waves"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.4
+          }
+        }
+      ],
+      "say": {
+        "en": "And violet waves are even shorter, so violet gets scattered the most."
+      }
+    },
+    {
+      "type": "list",
+      "sync": true,
+      "title": {
+        "en": "So why *blue*?"
+      },
+      "items": [
+        {
+          "visual": "emoji:☀️",
+          "text": {
+            "en": "The sun sends *less violet*"
+          }
+        },
+        {
+          "visual": "emoji:👁️",
+          "text": {
+            "en": "Your eyes see *blue* far better"
+          }
+        }
+      ],
+      "say": {
+        "en": "So why isn't the sky violet? The sun sends out less violet than blue. And your eyes are far better at seeing blue."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Your eyes *pick* blue"
+      },
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "sky",
+          "variant": "eye",
+          "x": 0.52,
+          "y": 0.5,
+          "scale": 1.0,
+          "trail": {
+            "at": 0.1,
+            "dur": 1.6
+          },
+          "bristle": {
+            "at": 1.9,
+            "dur": 1.3
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.2,
+          "y": 0.12,
+          "text": {
+            "en": "violet: barely seen"
+          },
+          "at": 2.2
+        },
+        {
+          "x": 0.66,
+          "y": 0.92,
+          "text": {
+            "en": "= *sky blue*"
+          },
+          "at": 2.6
+        }
+      ],
+      "say": {
+        "en": "Your eyes and brain blend it all into the pale blue you see every day."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Sunset = a *long* path"
+      },
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "sky",
+          "variant": "path",
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 1.05,
+          "trail": {
+            "at": {
+              "sentence": 1,
+              "plus": 0.0
+            },
+            "dur": 1.8
+          },
+          "glow": {
+            "at": {
+              "sentence": 2,
+              "plus": 0.0
+            },
+            "dur": 2.2
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.64,
+          "y": 0.1,
+          "text": {
+            "en": "noon: short"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.3
+          }
+        },
+        {
+          "x": 0.2,
+          "y": 0.73,
+          "text": {
+            "en": "sunset: *long*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 1.0
+          }
+        },
+        {
+          "x": 0.6,
+          "y": 0.61,
+          "text": {
+            "en": "🙋 you"
+          },
+          "at": 0.3
+        },
+        {
+          "x": 0.84,
+          "y": 0.95,
+          "text": {
+            "en": "(exaggerated)"
+          },
+          "at": 0.3
+        }
+      ],
+      "say": {
+        "en": "Here's the twist. At sunset, the light crosses much more air. Most of the blue gets scattered away, so orange and red reach you."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "On Mars, it's *flipped*"
+      },
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "sky",
+          "variant": "earth",
+          "x": 0.27,
+          "y": 0.5,
+          "scale": 0.98,
+          "bristle": {
+            "at": {
+              "sentence": 1,
+              "plus": 0.0
+            },
+            "dur": 2.2
+          }
+        },
+        {
+          "actor": "sky",
+          "variant": "mars",
+          "x": 0.73,
+          "y": 0.5,
+          "scale": 0.98,
+          "bristle": {
+            "at": {
+              "sentence": 1,
+              "plus": 0.0
+            },
+            "dur": 2.2
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.27,
+          "y": 0.1,
+          "text": {
+            "en": "🌍 Earth"
+          },
+          "at": 0.1
+        },
+        {
+          "x": 0.73,
+          "y": 0.1,
+          "text": {
+            "en": "🔴 Mars"
+          },
+          "at": 0.1
+        },
+        {
+          "x": 0.27,
+          "y": 0.92,
+          "text": {
+            "en": "sunset: *orange*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 1.6
+          }
+        },
+        {
+          "x": 0.73,
+          "y": 0.92,
+          "text": {
+            "en": "sunset: *blue*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 1.6
+          }
+        }
+      ],
+      "say": {
+        "en": "And on Mars, it's flipped. Its dusty sky looks reddish by day, but its sunsets glow blue. NASA's Curiosity rover even photographed one."
+      }
+    },
+    {
+      "type": "split",
+      "left": {
+        "visual": "wind",
+        "title": {
+          "en": "The *air*"
+        },
+        "sub": {
+          "en": "scatters violet + blue"
+        }
+      },
+      "right": {
+        "visual": "emoji:👁️",
+        "title": {
+          "en": "Your *eyes*"
+        },
+        "sub": {
+          "en": "turn it into blue"
+        }
+      },
+      "say": {
+        "en": "So the blue sky isn't just physics. It's also your eyes."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "sunset",
+      "title": {
+        "en": "Earth's sunset or *Mars's*?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "say": {
+        "en": "Which sunset would you rather watch, Earth's or Mars's? Follow for new facts every day."
+      }
+    }
+  ]
+}

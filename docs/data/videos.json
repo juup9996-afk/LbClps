@@ -3567,7 +3567,65 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-26-2b",
+      "date": "2026-12-26",
+      "slot": 2,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-26T14:29:54+00:00",
+      "topic": {
+        "de": "Eigentlich müsste der Himmel violett sein – unsere Augen sehen ihn blau",
+        "en": "The sky should really look violet – our eyes see it blue"
+      },
+      "category": {
+        "de": "Physik",
+        "en": "Physics"
+      },
+      "summary": {
+        "de": "Sonnenlicht enthält alle Regenbogenfarben. Die Luftmoleküle streuen kurzwelliges Licht am stärksten – Violett sogar noch mehr als Blau. Trotzdem sehen wir den Himmel blau: Die Sonne strahlt weniger Violett ab, und unsere Augen sind für Blau viel empfindlicher. Beim Sonnenuntergang läuft das Licht durch viel mehr Luft, das Blau wird weggestreut und Orange/Rot bleibt übrig. Auf dem Mars ist es umgekehrt: rötlich-staubiger Himmel am Tag, blaue Sonnenuntergänge.",
+        "en": "Sunlight contains every colour of the rainbow. Air molecules scatter short wavelengths the most – violet even more than blue. Yet we see a blue sky: the sun emits less violet, and our eyes are far more sensitive to blue. At sunset the light crosses much more air, the blue is scattered away and orange/red remain. On Mars it's the other way round: a dusty reddish sky by day and blue sunsets."
+      },
+      "sources": [
+        {
+          "title": "Met Office – Why is the sky blue?",
+          "url": "https://www.metoffice.gov.uk/learning/optics/why-is-the-sky-blue"
+        },
+        {
+          "title": "National Weather Service – Why is the sky blue?",
+          "url": "https://www.weather.gov/fgz/SkyBlue"
+        },
+        {
+          "title": "UC Riverside Physics FAQ – Why is the sky blue?",
+          "url": "https://math.ucr.edu/home/baez/physics/General/BlueSky/blue_sky.html"
+        },
+        {
+          "title": "NASA JPL – Curiosity rover views serene sundown on Mars",
+          "url": "https://www.jpl.nasa.gov/news/nasas-curiosity-rover-views-serene-sundown-on-mars/"
+        }
+      ],
+      "coverMs": 1400,
+      "script": "content/2026-12-26-2b/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-26-2b/en.mp4",
+          "cover": "media/2026-12-26-2b/cover-en.jpg",
+          "duration": 67.63,
+          "sizeBytes": 6439871,
+          "title": "The sky should be violet 💜",
+          "caption": "Physics says the sky should look violet – your eyes are why you see blue 💙 Which sunset would you rather watch, Earth's or Mars's?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#learnontiktok",
+            "#science",
+            "#physics",
+            "#sky"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-26T05:58:55+00:00"
+  "updatedAt": "2026-12-26T14:29:54+00:00"
 }

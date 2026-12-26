@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T06:01:58Z",
+  "updatedAt": "2026-12-26T14:30:06Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -1176,11 +1176,16 @@
         "de": "Eigentlich müsste der Himmel violett sein – unsere Augen sehen ihn blau",
         "en": "The sky should really look violet – our eyes see it blue"
       },
-      "facts": "Luft streut kurzwelliges Licht am stärksten (Rayleigh-Streuung) – Violett noch stärker als Blau. Aber die Sonne strahlt weniger Violett ab, ein Teil wird hoch oben geschluckt, und unsere Augen sind für Blau viel empfindlicher → wir sehen Blau",
-      "visualIdea": "Bühne: Sonnenstrahl trifft Luftteilchen, blaue/violette Lichtpunkte fliegen in alle Richtungen, Auge mit Farb-Empfindlichkeitskurve",
-      "sources": [],
-      "status": "planned",
-      "time": "15:30"
+      "facts": "Luft streut kurzwelliges Licht am stärksten (Rayleigh-Streuung) – Violett noch stärker als Blau. Die Sonne strahlt aber weniger Violett ab und unsere Augen sind für Blau viel empfindlicher → wir sehen ein helles Blau. Beim Sonnenuntergang läuft das Licht durch viel mehr Luft, Blau wird weggestreut, Orange/Rot bleibt. Auf dem Mars umgekehrt: rötlich-staubiger Tageshimmel, blaue Sonnenuntergänge (Curiosity, 2015).",
+      "visualIdea": "Neue Figur „Himmel“: Himmel wird violett und wieder blau; Regenbogen-Strahl trifft Luftmoleküle, blaue und dann violette Wellen fliegen heraus; Wellen laufen ins Auge, Violett verblasst; gekrümmte Erde mit kurzem Mittags- und langem Abend-Strahl; Erde- und Mars-Fenster beim Sonnenuntergang nebeneinander",
+      "sources": [
+        "https://www.metoffice.gov.uk/learning/optics/why-is-the-sky-blue",
+        "https://www.weather.gov/fgz/SkyBlue",
+        "https://math.ucr.edu/home/baez/physics/General/BlueSky/blue_sky.html",
+        "https://www.jpl.nasa.gov/news/nasas-curiosity-rover-views-serene-sundown-on-mars/"
+      ],
+      "status": "produced",
+      "time": "15:29"
     },
     {
       "id": "2026-12-27-1",
@@ -1431,6 +1436,27 @@
       ],
       "status": "planned",
       "time": "07:00"
+    },
+    {
+      "id": "2027-01-02-2",
+      "date": "2027-01-02",
+      "slot": 2,
+      "category": {
+        "de": "Tiere",
+        "en": "Animals"
+      },
+      "topic": {
+        "de": "Krähen erkennen dein Gesicht – und merken es sich jahrelang",
+        "en": "Crows can recognize your face – and remember it for years"
+      },
+      "facts": "Uni Washington (Marzluff, ab 2006): Forscher mit „gefährlicher“ Maske fingen 7 Krähen – danach schimpften die Krähen auf dem Campus jahrelang jeden mit dieser Maske an, auch wenn sie verkehrt herum oder mit Hut getragen wurde; eine neutrale Maske ließen sie in Ruhe. Auch Krähen, die nie gefangen wurden, machten mit (wohl voneinander gelernt).",
+      "visualIdea": "Bühne: Krähe auf einem Ast, Person mit Maske läuft vorbei → Krähe schimpft, andere Krähen kommen dazu; Kalender blättert Jahre weiter",
+      "sources": [
+        "https://www.allaboutbirds.org/news/?p=177",
+        "https://nwf.org/Magazines/National-Wildlife/2020/June-July/Conservation/Crow-Smarts"
+      ],
+      "status": "planned",
+      "time": "15:30"
     }
   ],
   "ideas": [
@@ -1464,12 +1490,12 @@
       "src": "season",
       "at": "2026-12-09T16:28:02.000Z"
     },
-    "Krähen erkennen menschliche Gesichter – und merken sich jahrelang, wer sie geärgert hat",
     "Die kürzeste Kriegsdauer der Geschichte (Anglo-Sansibar-Krieg, ~38 Min.)",
     "Koalas haben Fingerabdrücke, die unseren zum Verwechseln ähnlich sind",
     "Eisbären haben schwarze Haut – und ihr Fell ist gar nicht weiß, sondern durchsichtig",
     "Saturn ist so leicht, dass er in einer riesigen Badewanne schwimmen würde",
-    "Gerade jetzt brechen auf der Erde rund 20 Vulkane aus"
+    "Gerade jetzt brechen auf der Erde rund 20 Vulkane aus",
+    "Dein Herz schlägt rund 100.000-mal am Tag – über 2,5 Milliarden Mal im Leben"
   ],
   "trendsAt": "2026-12-06T09:42:52.050Z",
   "ideasDoneAt": "2026-12-09T16:37:38.362Z"

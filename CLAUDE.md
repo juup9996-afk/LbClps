@@ -434,6 +434,16 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   Erdmittelpunkt zu beiden Gipfeln, **`glow`** = goldener gestrichelter Kreis durch den Everest-Gipfel (gleicher Abstand zum Mittelpunkt),
   danach die Klammer, wo der Chimborazo darüber hinausragt. Gipfel in SVG-Koordinaten: Everest ≈ 626/220, Chimborazo ≈ 666/356 –
   zum Heranzoomen `moves: [{at, x, y, scale: 3, walk: false}]` (Bühnen-Position = x·1000 + (sx − 350)·scale) – Beispiel `content/2026-12-26-2`.
+  `sky` (Licht & Himmelsfarben, alle Mitte-Anker): Standard-Variante `scatter` (900 × 640) = Sonne links, Sonnenlicht als
+  Regenbogen-Strahl trifft auf Luftmoleküle in der Mitte (Blau/Violett werden dahinter schwächer); **`trail`** zeichnet den Strahl,
+  **`glow`** = blaue Wellen fliegen in alle Richtungen, **`bristle`** = noch kürzere violette Wellen schießen weiter hinaus.
+  `eye` (900 × 560) = blaue + violette Lichtwellen laufen in ein großes Auge (**`trail`**), **`bristle`** = Violett verblasst, Blau
+  leuchtet, das Auge bekommt einen himmelblauen Schein. `path` (900 × 640) = gekrümmte Erde mit Lufthülle (übertrieben), Beobachter
+  oben in der Mitte: kurzer Mittags-Strahl von oben, langer Abend-Strahl von links (weiß → orange); **`trail`** zeichnet beide,
+  **`glow`** = blaue Wellen werden unterwegs aus dem Abend-Strahl gestreut. Himmels-Fenster (400 × 500): `earth` (blauer Tag;
+  **`bristle`** = Sonnenuntergang: Sonne sinkt und wird orange, Himmel rot-orange), `mars` (staubig-rötlicher Tag; **`bristle`** =
+  Sonne sinkt, blauer Schein um die Sonne), `violet` (**`bristle`** = Himmel wird violett, mit `until` wieder blau) –
+  Beispiel `content/2026-12-26-2b`.
   `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),

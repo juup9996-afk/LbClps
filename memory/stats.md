@@ -4,7 +4,7 @@ Pflegt die Tagesroutine (Schritt 2b) aus `app-state:stats.json`. Nur Videos verg
 
 ## Top / Flop
 
-Stand `stats.at` 2026-12-26T03:27Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
+Stand `stats.at` 2026-12-26T10:32Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
 
 | Video | Thema | Kategorie | Länge | Gepostet (Berlin) | Aufrufe (Alter) | Like-Rate | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -31,21 +31,27 @@ Stand `stats.at` 2026-12-26T03:27Z. Alter in Klammern. 7-Tage-Werte aus `history
 | 2026-12-13-2b | Handy vs. Apollo-Computer | Technik | lang | 17.12. 15:24 | 79 (205 h) | **0 %** | Bühne (Rakete, Fähre, Seilspeicher), DYK |
 | 2026-12-13-1 | Wombats machen würfelförmigen Kot | Tiere | kurz | 18.12. 16:00 | 92 (180 h) | **0 %** | Bühne (Wombat, Darm), DYK |
 | 2026-12-13-2 | Eiffelturm wächst/neigt sich | Technik | lang | 20.12. 15:54 | 230 (133 h) | 4,8 % | Bühne (Turm), DYK, Sonntag |
-| 2026-12-14-1 | Neutronenstern: Teelöffel = Berg | Weltall | kurz | 22.12. 14:36 | 227 (86 h) | 3,1 % | Bühne (Waage), DYK, 1 Kommentar |
-| 2026-12-15-2c | Mistelzweig ist ein Schmarotzer | Natur | lang | 22.12. 14:36 | 262 (86 h) | **9,2 %** | Bühne (Ast/Mistel zeigt Vorgang), Weihnachten |
-| 2026-12-17-1 | Zwiebeln: warum wir weinen | Essen | kurz | 22.12. 14:38 | 253 (86 h) | 6,7 % | Bühne (Zwiebel/Auge zeigt Vorgang), DYK |
-| 2026-12-14-2 | Blitz: heißer als die Sonne | Physik | kurz | 23.12. 12:07 | 237 (64 h) | **1,3 %** | Bühne (Gewitter), DYK |
-| 2026-12-15-1 | Oxford älter als das Aztekenreich | Geschichte | lang 68 s | 23.12. 23:27 | 251 (53 h) | 3,2 % | Bühne (College, Tempel wachsen), kein DYK, 1 Share |
+| 2026-12-14-1 | Neutronenstern: Teelöffel = Berg | Weltall | kurz | 22.12. 14:36 | 227 (93 h) | 3,1 % | Bühne (Waage), DYK, 1 Kommentar |
+| 2026-12-15-2c | Mistelzweig ist ein Schmarotzer | Natur | lang | 22.12. 14:36 | 264 (93 h) | **9,1 %** | Bühne (Ast/Mistel zeigt Vorgang), Weihnachten |
+| 2026-12-17-1 | Zwiebeln: warum wir weinen | Essen | kurz | 22.12. 14:38 | 253 (93 h) | 6,7 % | Bühne (Zwiebel/Auge zeigt Vorgang), DYK |
+| 2026-12-14-2 | Blitz: heißer als die Sonne | Physik | kurz | 23.12. 12:07 | 237 (71 h) | **1,3 %** | Bühne (Gewitter), DYK |
+| 2026-12-15-1 | Oxford älter als das Aztekenreich | Geschichte | lang 68 s | 23.12. 23:27 | 251 (60 h) | 3,2 % | Bühne (College, Tempel wachsen), kein DYK, 1 Share |
+| 2026-12-17-1b | Ananas-Pflanze braucht 2 Jahre | Essen | kurz | 24.12. 10:00 | 222 (49 h) | **1,8 %** | Bühne (Pflanze wächst im Zeitraffer), DYK, Wunsch |
 
-Noch nicht vergleichbar (< 48 h) – Werte vom 26.12. 04:27 Berlin:
-  24.12. 10:00 gepostet (≈ 42 h): **Ananas** (17-1b, kurz, Bühne Pflanze wächst) 222 / 4 (1,8 %).
-  24.12. 19:12 gepostet (≈ 33 h): **Wolke/Elefant** (21-2, lang, Waage) 236 / 6 (2,5 %) · **Schnee** (22-2, lang, Bühne Licht im Schnee) 221 / 1 (0,5 %).
+Noch nicht vergleichbar (< 48 h) – Werte vom 26.12. 11:32 Berlin:
+  24.12. 19:12 gepostet (≈ 44 h): **Wolke/Elefant** (21-2, lang, Waage) 236 / 6 (2,5 %) · **Schnee** (22-2, lang, Bühne Licht im Schnee) 221 / 1 (0,5 %).
 Gepostet-Zeit = wann der Besitzer den
 Entwurf im Posteingang fertigstellt (Upload „inbox“), nicht die Upload-Zeit.
 Ausgeschlossen: Oktopus + Venus (05.12.) – privat gepostet, 0–1 Aufrufe.
 
 ## Beobachtungen
 
+- (26.12.2026, abends) `stats.at` 26.12. 10:32Z. **Ananas** ist jetzt ≥ 48 h online: 222 Aufrufe, nur 1,8 % Like-Rate – bestätigt das
+  Bild: reine Natur-/Pflanzen-Erklärung (Ananas 1,8 %, Blitz 1,3 %, Schnee 0,5 %) liegt hinten, Alltag/Körper/Gefühl vorn (Mistel 9,1 %,
+  Zwiebel 6,7 %). Sonst praktisch keine Bewegung (Konto: 33 Videos, 181 Likes, 1 Follower). Heute früh kam die Lichterkette (24-1) in den
+  Posteingang → **11 Entwürfe** warten, seit dem 24.12. abends ist nichts gepostet. Neues Video: Himmel müsste violett sein (lang, Physik) –
+  bewusst mit **„du“-Bezug** (deine Augen machen den Himmel blau) und Erde-gegen-Mars-Sonnenuntergang als Gefühls-/Staun-Moment;
+  Einstieg **ohne** DYK (die letzten zwei begannen damit, 9 von 12 insgesamt).
 - (26.12.2026, morgens) `stats.at` 26.12. 03:27Z. **Oxford/Azteken** ist jetzt ≥ 48 h online: 251 Aufrufe, 3,2 % Like-Rate, 1 Share –
   Mittelfeld. Seit dem 24.12. abends ist nichts neu gepostet; gestern 16:32 kam das Mond-Video in den Posteingang → **10 Entwürfe** warten
   (Faultier, Starship, Geburtstag, Nase, Flamingo, Russland/Pluto, Größe, Erdnuss, Seeotter, Mond). Die übrigen Zahlen sind über Nacht
