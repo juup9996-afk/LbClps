@@ -3625,7 +3625,61 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-27-1",
+      "date": "2026-12-27",
+      "slot": 1,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-27T05:59:56+00:00",
+      "topic": {
+        "de": "Honigbienen zeigen sich mit einem Tanz den Weg zum Futter",
+        "en": "Honeybees dance to show each other the way to food"
+      },
+      "category": {
+        "de": "Tiere",
+        "en": "Animals"
+      },
+      "summary": {
+        "de": "Findet eine Honigbiene Blüten, tanzt sie im dunklen Stock auf der senkrechten Wabe eine Acht (Schwänzeltanz). Der Winkel des geraden Schwänzellaufs zur Senkrechten entspricht dem Winkel zwischen Sonne und Futterquelle, die Dauer des Schwänzelns der Entfernung – grob 1 Sekunde ≈ 1 km. Ihre Schwestern folgen dem Tanz im Dunkeln und fliegen dann los. Entschlüsselt hat das Karl von Frisch (Nobelpreis 1973).",
+        "en": "When a honeybee finds flowers, she dances a figure eight on the vertical comb in the dark hive (the waggle dance). The angle of the straight waggle run from vertical matches the angle between the sun and the food, and the length of the waggle gives the distance – roughly 1 second ≈ 1 km. Her sisters follow the dance in the dark, then fly out. Karl von Frisch decoded it (Nobel Prize 1973)."
+      },
+      "sources": [
+        {
+          "title": "NobelPrize.org – Press release, Nobel Prize in Physiology or Medicine 1973 (von Frisch: round dance, waggle dance, sun)",
+          "url": "https://www.nobelprize.org/prizes/medicine/1973/press-release/"
+        },
+        {
+          "title": "University of Sussex LASI – The honey bee dance language (1 s of waggling ≈ 1 km)",
+          "url": "https://www.sussex.ac.uk/lasi/documents/pamphlet-dancelanguage-a4-1page-2011.pdf"
+        },
+        {
+          "title": "NC State Extension – Honey bee dance language",
+          "url": "https://content.ces.ncsu.edu/honey-bee-dance-language"
+        }
+      ],
+      "coverMs": 1400,
+      "script": "content/2026-12-27-1/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-27-1/en.mp4",
+          "cover": "media/2026-12-27-1/cover-en.jpg",
+          "duration": 32.844,
+          "sizeBytes": 4349273,
+          "title": "Bees give directions by dancing 🐝",
+          "caption": "Honeybees dance a figure eight to tell their sisters where the flowers are 🐝💃 Could you give directions without saying a word?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#learnontiktok",
+            "#bees",
+            "#animals",
+            "#nature"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-26T14:29:54+00:00"
+  "updatedAt": "2026-12-27T05:59:56+00:00"
 }

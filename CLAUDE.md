@@ -444,6 +444,15 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   **`bristle`** = Sonnenuntergang: Sonne sinkt und wird orange, Himmel rot-orange), `mars` (staubig-rötlicher Tag; **`bristle`** =
   Sonne sinkt, blauer Schein um die Sonne), `violet` (**`bristle`** = Himmel wird violett, mit `until` wieder blau) –
   Beispiel `content/2026-12-26-2b`.
+  `waggle` (Schwänzeltanz der Honigbiene, alle Mitte-Anker): Standard-Variante `comb` (640 × 640) = dunkle Wabe von vorn, eine
+  Biene (von oben) tanzt eine Acht, der gerade Schwänzellauf zeigt 40° rechts von „oben“; **`dance: <Zeit> | {at, until?, speed?}`**
+  = sie läuft die Acht ab und wackelt auf dem geraden Stück, **`trail`** zeichnet die Acht golden, **`glow`** = Nachfolgerinnen
+  erscheinen nacheinander, **`bristle`** = „oben“-Linie mit Sonne, Tanz-Richtung und Winkelbogen „40°“ blenden ein. `long` = gleiche
+  Wabe mit viel längerem Schwänzellauf (= Futter weit weg). `map` (900 × 640) = Wiese von oben: Stock unten, Sonne oben, Blumen 40°
+  rechts davon; **`bristle`** = Linie Stock→Sonne + Winkelbogen „40°“, **`trail`** = goldene Fluglinie, `dance: {at, once: true,
+  speed: 140}` = Biene fliegt einmal zu den Blumen – Beispiel `content/2026-12-27-1`. `dance` geht für jede Figur mit Teil `dancer`
+  (um 0/0 gezeichnet, Blick nach oben) und einem Pfad `[data-route]` in derselben Gruppe (`data-waggle="f0 f1 …"` = Wackel-Abschnitte
+  als Anteile des Pfads).
   `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),

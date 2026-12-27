@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T14:30:06Z",
+  "updatedAt": "2026-12-27T06:00:24Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -1199,11 +1199,15 @@
         "de": "Honigbienen zeigen sich mit einem Tanz den Weg zum Futter",
         "en": "Honeybees dance to show each other the way to food"
       },
-      "facts": "Schwänzeltanz: Winkel zur Senkrechten = Winkel zur Sonne, Dauer des Schwänzellaufs = Entfernung; Karl von Frisch, Nobelpreis 1973",
-      "visualIdea": "Bühne: Biene tanzt eine Acht auf der Wabe, Pfeil dreht sich zur Sonne, zweite Biene fliegt los zur Blume",
-      "sources": [],
-      "status": "planned",
-      "time": "07:00"
+      "facts": "Schwänzeltanz auf der senkrechten Wabe im dunklen Stock: Winkel des Schwänzellaufs zur Senkrechten = Winkel zwischen Sonne und Futter, Dauer = Entfernung (grob 1 s ≈ 1 km); Schwestern folgen im Dunkeln; Karl von Frisch, Nobelpreis 1973",
+      "visualIdea": "Bühnen: Biene tanzt eine Acht auf der Wabe (neue Figur waggle), Winkel auf der Wabe ↔ Winkel zur Sonne auf der Karte, kurzer vs. langer Schwänzellauf, Nachfolgerinnen + Flug zu den Blumen",
+      "sources": [
+        "https://www.nobelprize.org/prizes/medicine/1973/press-release/",
+        "https://www.sussex.ac.uk/lasi/documents/pamphlet-dancelanguage-a4-1page-2011.pdf",
+        "https://content.ces.ncsu.edu/honey-bee-dance-language"
+      ],
+      "status": "produced",
+      "time": "06:59"
     },
     {
       "id": "2026-12-27-2",
@@ -1457,6 +1461,27 @@
       ],
       "status": "planned",
       "time": "15:30"
+    },
+    {
+      "id": "2027-01-03-1",
+      "date": "2027-01-03",
+      "slot": 1,
+      "category": {
+        "de": "Körper",
+        "en": "Body"
+      },
+      "topic": {
+        "de": "Dein Herz schlägt rund 100.000-mal am Tag – über 2,5 Milliarden Mal im Leben",
+        "en": "Your heart beats about 100,000 times a day – over 2.5 billion times in a lifetime"
+      },
+      "facts": "Ruhepuls ≈ 60–100/min; 70/min × 1.440 Minuten ≈ 100.800 Schläge am Tag; über 70 Jahre ≈ 2,5–2,8 Milliarden (je nach Puls). Mitmach-Moment: eigenen Puls 15 s zählen × 4",
+      "visualIdea": "Bühne: Herz pumpt mit ecg-Kurve, Zähler rattert von 0 auf 100.000 (Tag) → 2,5 Mrd. (Leben); Mitmach: Finger am Handgelenk",
+      "sources": [
+        "https://www.livescience.com/health/heart-circulation/how-many-times-does-a-heart-beat-in-a-day-what-about-in-a-lifetime",
+        "https://health.clevelandclinic.org/facts-about-the-heart"
+      ],
+      "status": "planned",
+      "time": "07:00"
     }
   ],
   "ideas": [
@@ -1495,7 +1520,7 @@
     "Eisbären haben schwarze Haut – und ihr Fell ist gar nicht weiß, sondern durchsichtig",
     "Saturn ist so leicht, dass er in einer riesigen Badewanne schwimmen würde",
     "Gerade jetzt brechen auf der Erde rund 20 Vulkane aus",
-    "Dein Herz schlägt rund 100.000-mal am Tag – über 2,5 Milliarden Mal im Leben"
+    "Durchs Blinzeln hast du rund 10 % deiner Wachzeit die Augen zu"
   ],
   "trendsAt": "2026-12-06T09:42:52.050Z",
   "ideasDoneAt": "2026-12-09T16:37:38.362Z"

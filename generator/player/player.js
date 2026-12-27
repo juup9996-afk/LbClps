@@ -549,6 +549,21 @@
               for (const [l, sg, hx, hy] of legs) l.setAttribute('transform', `rotate(${(sg * sw).toFixed(1)} ${hx} ${hy})`);
             });
           }
+          // dance (waggle – bees): part `dancer` (drawn around 0/0, facing up) runs along the path `[data-route]` (same group) –
+          // in a loop, or once with `once: true` (then it stays at the end); on the stretches in `data-waggle="f0 f1 f2 f3 …"`
+          // (fractions of the path) it waggles side to side. `dance: <time> | {at, until?, speed?, once?}` – speed = px/s (def.danceSpeed)
+          if (A.parts.dancer) {
+            if (A.rt === undefined) { const r = A.el.querySelector('[data-route]'); A.rt = r ? { r, len: r.getTotalLength(), w: (r.dataset.waggle || '').split(' ').filter(Boolean).map(Number) } : null; }
+            if (A.rt) {
+              const dc = a.dance, d0 = dc == null || dc === false ? 1e9 : (T(dc.at ?? dc) ?? 0), d1 = dc?.until != null ? T(dc.until) : 1e9;
+              const sp = dc?.speed ?? A.def.danceSpeed ?? 230, { r, len, w } = A.rt, el = Math.max(0, Math.min(t, d1) - d0);
+              const s = dc?.once ? Math.min(el * sp, len - 0.5) : (el * sp) % len, f = s / len;
+              const p = r.getPointAtLength(s), pa = r.getPointAtLength(Math.max(0, s - 1.5)), pb = r.getPointAtLength(Math.min(len, s + 1.5));
+              let onW = false; for (let i = 0; i + 1 < w.length; i += 2) if (f >= w[i] && f <= w[i + 1]) onW = true;
+              const wg = onW && t > d0 && t < d1 ? Math.sin(el * 2 * Math.PI * 7) : 0, ang = Math.atan2(pb.y - pa.y, pb.x - pa.x) * 180 / Math.PI + 90;
+              A.parts.dancer.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${(ang + wg * 14).toFixed(1)}) translate(${(wg * 4).toFixed(1)} 0)`);
+            }
+          }
           // aura (bust): `shine: 0..1 | {from?, to, at, dur} | [...]` = brightness of the soft glow (part `aura`) and the twinkling
           // light specks (part `sparks`); changes run in order, start value `shineFrom` (default 1)
           if (A.parts.aura) {

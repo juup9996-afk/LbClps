@@ -1,0 +1,346 @@
+{
+  "id": "2026-12-27-1",
+  "date": "2026-12-27",
+  "slot": 1,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Honigbienen zeigen sich mit einem Tanz den Weg zum Futter",
+    "en": "Honeybees dance to show each other the way to food"
+  },
+  "category": {
+    "de": "Tiere",
+    "en": "Animals"
+  },
+  "summary": {
+    "de": "Findet eine Honigbiene Blüten, tanzt sie im dunklen Stock auf der senkrechten Wabe eine Acht (Schwänzeltanz). Der Winkel des geraden Schwänzellaufs zur Senkrechten entspricht dem Winkel zwischen Sonne und Futterquelle, die Dauer des Schwänzelns der Entfernung – grob 1 Sekunde ≈ 1 km. Ihre Schwestern folgen dem Tanz im Dunkeln und fliegen dann los. Entschlüsselt hat das Karl von Frisch (Nobelpreis 1973).",
+    "en": "When a honeybee finds flowers, she dances a figure eight on the vertical comb in the dark hive (the waggle dance). The angle of the straight waggle run from vertical matches the angle between the sun and the food, and the length of the waggle gives the distance – roughly 1 second ≈ 1 km. Her sisters follow the dance in the dark, then fly out. Karl von Frisch decoded it (Nobel Prize 1973)."
+  },
+  "sources": [
+    {
+      "title": "NobelPrize.org – Press release, Nobel Prize in Physiology or Medicine 1973 (von Frisch: round dance, waggle dance, sun)",
+      "url": "https://www.nobelprize.org/prizes/medicine/1973/press-release/"
+    },
+    {
+      "title": "University of Sussex LASI – The honey bee dance language (1 s of waggling ≈ 1 km)",
+      "url": "https://www.sussex.ac.uk/lasi/documents/pamphlet-dancelanguage-a4-1page-2011.pdf"
+    },
+    {
+      "title": "NC State Extension – Honey bee dance language",
+      "url": "https://content.ces.ncsu.edu/honey-bee-dance-language"
+    }
+  ],
+  "coverAt": 1.4,
+  "post": {
+    "en": {
+      "title": "Bees give directions by dancing 🐝",
+      "caption": "Honeybees dance a figure eight to tell their sisters where the flowers are 🐝💃 Could you give directions without saying a word?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#learnontiktok",
+        "#bees",
+        "#animals",
+        "#nature"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "Bees *dance* directions"
+      },
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "waggle",
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 1.08,
+          "shadow": false,
+          "dance": 0.1
+        }
+      ],
+      "say": {
+        "en": "Did you know honeybees give directions by dancing?"
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "A figure *eight*"
+      },
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "waggle",
+          "x": 0.5,
+          "y": 0.48,
+          "scale": 1.0,
+          "shadow": false,
+          "dance": 0,
+          "trail": {
+            "at": {
+              "sentence": 0,
+              "plus": 2.0
+            },
+            "dur": 2.4
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.95,
+          "text": {
+            "en": "inside the dark hive"
+          },
+          "at": 0.4
+        }
+      ],
+      "say": {
+        "en": "A bee that finds flowers flies home and dances a figure eight on the honeycomb."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "The angle = the *way*"
+      },
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "waggle",
+          "x": 0.25,
+          "y": 0.44,
+          "scale": 0.72,
+          "shadow": false,
+          "dance": 0,
+          "bristle": {
+            "at": {
+              "sentence": 0,
+              "plus": 0.6
+            },
+            "dur": 0.8
+          }
+        },
+        {
+          "actor": "waggle",
+          "variant": "map",
+          "x": 0.755,
+          "y": 0.44,
+          "scale": 0.53,
+          "shadow": false,
+          "bristle": {
+            "at": {
+              "sentence": 0,
+              "plus": 0.6
+            },
+            "dur": 0.8
+          },
+          "trail": {
+            "at": {
+              "sentence": 0,
+              "plus": 1.6
+            },
+            "dur": 1.4
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.25,
+          "y": 0.84,
+          "text": {
+            "en": "dance: from *up*"
+          },
+          "at": 0.3
+        },
+        {
+          "x": 0.755,
+          "y": 0.84,
+          "text": {
+            "en": "flight: from the *sun*"
+          },
+          "at": 0.5
+        },
+        {
+          "x": 0.5,
+          "y": 0.96,
+          "text": {
+            "en": "“Fly 40° right of the sun!”"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.8
+          }
+        }
+      ],
+      "say": {
+        "en": "The angle of her waggle shows the way, measured from the sun."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Longer = *farther*"
+      },
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "waggle",
+          "x": 0.25,
+          "y": 0.44,
+          "scale": 0.7,
+          "shadow": false,
+          "dance": 0,
+          "trail": {
+            "at": 0.2,
+            "dur": 2.2
+          }
+        },
+        {
+          "actor": "waggle",
+          "variant": "long",
+          "x": 0.75,
+          "y": 0.44,
+          "scale": 0.7,
+          "shadow": false,
+          "dance": 0,
+          "trail": {
+            "at": 0.2,
+            "dur": 2.2
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.25,
+          "y": 0.84,
+          "text": {
+            "en": "short waggle: *close*"
+          },
+          "at": 0.3
+        },
+        {
+          "x": 0.75,
+          "y": 0.84,
+          "text": {
+            "en": "long waggle: *far*"
+          },
+          "at": 0.8
+        },
+        {
+          "x": 0.5,
+          "y": 0.96,
+          "text": {
+            "en": "≈ 1 second ≈ 1 km"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.2
+          }
+        }
+      ],
+      "say": {
+        "en": "The longer she waggles, the farther the food. Roughly one second per kilometer."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Followed in the *dark*"
+      },
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "waggle",
+          "x": 0.25,
+          "y": 0.44,
+          "scale": 0.72,
+          "shadow": false,
+          "dance": 0,
+          "glow": {
+            "at": 0.3,
+            "dur": 1.6
+          }
+        },
+        {
+          "actor": "waggle",
+          "variant": "map",
+          "x": 0.755,
+          "y": 0.44,
+          "scale": 0.53,
+          "shadow": false,
+          "trail": {
+            "at": {
+              "sentence": 0,
+              "plus": 2.6
+            },
+            "dur": 2.4
+          },
+          "dance": {
+            "at": {
+              "sentence": 0,
+              "plus": 2.6
+            },
+            "once": true,
+            "speed": 140
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.25,
+          "y": 0.84,
+          "text": {
+            "en": "her sisters"
+          },
+          "at": 0.6
+        },
+        {
+          "x": 0.755,
+          "y": 0.84,
+          "text": {
+            "en": "off to the *flowers*"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 2.6
+          }
+        },
+        {
+          "x": 0.5,
+          "y": 0.96,
+          "text": {
+            "en": "Karl von Frisch · Nobel Prize 1973"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.0
+          }
+        }
+      ],
+      "say": {
+        "en": "Her sisters follow the dance in the dark, then head out to find the flowers."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "navigation",
+      "title": {
+        "en": "Could *you* give directions without words?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "say": {
+        "en": "Could you give directions without words? Follow for new facts every day."
+      }
+    }
+  ]
+}

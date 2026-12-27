@@ -2842,5 +2842,103 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree, ant, bust, geoid, sky };
+  /* ---------- waggle: honeybee waggle dance (all centre anchor). `comb` (default, 640 × 640) = dark honeycomb seen from the front,
+     a bee (from above) dances a figure eight – the straight waggle run points 40° right of "up"; `long` = same with a much longer
+     waggle run (= food far away); `map` (900 × 640) = meadow from above: hive at the bottom, sun at the top, flowers 40° right of
+     the sun. Parts: `dancer` (runs along the route with `dance: {at, until?, speed?, once?}`, waggles on the straight run),
+     `trail` (gold figure eight / flight line, draw with `trail`), `glow` (comb: follower bees appear one after another),
+     bristle = `ref` (comb: "up" line with sun + angle arc + arrow; map: hive→sun line + arc) fades in. ---------- */
+  function waggle(variant) {
+    const id = 'wgl' + (++n), TH = 40;
+    const topBee = (s, dim) => `<g transform="scale(${s})"${dim ? ' opacity=".9"' : ''}>
+        <ellipse cx="-15" cy="-2" rx="12" ry="22" transform="rotate(-28 -15 -2)" fill="rgba(214,236,255,.62)" stroke="${O}" stroke-width="3"/>
+        <ellipse cx="15" cy="-2" rx="12" ry="22" transform="rotate(28 15 -2)" fill="rgba(214,236,255,.62)" stroke="${O}" stroke-width="3"/>
+        <ellipse cx="0" cy="20" rx="14" ry="21" fill="#fbbf24" stroke="${O}" stroke-width="4"/>
+        <path d="M-13 15 h26 M-12 26 h24 M-8 36 h16" stroke="#1c2f5e" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="0" cy="-8" r="11" fill="#f59e0b" stroke="${O}" stroke-width="4"/>
+        <circle cx="0" cy="-25" r="8" fill="#26407a" stroke="${O}" stroke-width="3.5"/>
+        <path d="M-3 -31 q -5 -9 -11 -11 M3 -31 q 5 -9 11 -11" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round"/></g>`;
+    const cub = (a, b, c, d) => { let L = 0, px = a[0], py = a[1]; for (let i = 1; i <= 48; i++) { const u = i / 48, v = 1 - u;
+      const x = v * v * v * a[0] + 3 * v * v * u * b[0] + 3 * v * u * u * c[0] + u * u * u * d[0], y = v * v * v * a[1] + 3 * v * v * u * b[1] + 3 * v * u * u * c[1] + u * u * u * d[1];
+      L += Math.hypot(x - px, y - py); px = x; py = y; } return L; };
+    const arc = (cx, cy, r, a0, a1) => { const p = a => [cx + r * Math.sin(a * Math.PI / 180), cy - r * Math.cos(a * Math.PI / 180)];
+      const [x0, y0] = p(a0), [x1, y1] = p(a1); return `M${x0.toFixed(1)} ${y0.toFixed(1)} A ${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`; };
+    const sunIcon = (x, y, r) => `<g>${[0, 45, 90, 135, 180, 225, 270, 315].map(a => { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180);
+      return `<line x1="${(x + c * (r + 8)).toFixed(1)}" y1="${(y + s * (r + 8)).toFixed(1)}" x2="${(x + c * (r + 20)).toFixed(1)}" y2="${(y + s * (r + 20)).toFixed(1)}" stroke="#ffc94d" stroke-width="6" stroke-linecap="round"/>`; }).join('')}
+        <circle cx="${x}" cy="${y}" r="${r}" fill="#ffc94d" stroke="${O}" stroke-width="5"/></g>`;
+
+    if (variant === 'map') {
+      const W = 900, H = 640, hx = 450, hy = 548, D = 400, fx = hx + D * Math.sin(TH * Math.PI / 180), fy = hy - D * Math.cos(TH * Math.PI / 180);
+      const route = `M${hx} ${hy - 30} L ${fx.toFixed(1)} ${(fy + 26).toFixed(1)}`;
+      const flower = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})">${[0, 72, 144, 216, 288].map(a => `<ellipse cx="0" cy="-17" rx="11" ry="16" transform="rotate(${a})" fill="${c}" stroke="${O}" stroke-width="3.5"/>`).join('')}<circle r="10" fill="#ffc94d" stroke="${O}" stroke-width="3.5"/></g>`;
+      const tufts = [[120, 140], [230, 420], [140, 560], [330, 250], [600, 520], [780, 470], [560, 120], [800, 120], [260, 90], [690, 380]]
+        .map(([x, y]) => `<path d="M${x - 10} ${y} q 4 -14 6 -18 M${x} ${y} q 0 -16 2 -22 M${x + 10} ${y} q -2 -14 -6 -18" fill="none" stroke="#3c8f7f" stroke-width="4" stroke-linecap="round" opacity=".55"/>`).join('');
+      return {
+        w: W, h: H, anchor: 'center', pivots: {}, danceSpeed: 200,
+        bristle: [{ part: 'ref', op: [0, 1] }],
+        svg: `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" overflow="visible">
+          <rect x="6" y="6" width="${W - 12}" height="${H - 12}" rx="36" fill="#17405a" stroke="${O}" stroke-width="6"/>
+          ${tufts}
+          ${sunIcon(hx, 74, 34)}
+          <g data-part="ref" style="opacity:0">
+            <line x1="${hx}" y1="${hy - 40}" x2="${hx}" y2="132" stroke="#ffc94d" stroke-width="8" stroke-dasharray="18 14" stroke-linecap="round"/>
+            <path d="${arc(hx, hy, 200, 0, TH)}" fill="none" stroke="#ffc94d" stroke-width="9" stroke-linecap="round"/>
+            <text x="${(hx + 262 * Math.sin(20 * Math.PI / 180)).toFixed(0)}" y="${(hy - 262 * Math.cos(20 * Math.PI / 180) + 18).toFixed(0)}" text-anchor="middle" font-size="54" font-weight="800" font-family="Inter, Arial, sans-serif" fill="#ffc94d" stroke="#0a1838" stroke-width="10" paint-order="stroke" stroke-linejoin="round">40°</text>
+          </g>
+          <g data-part="trail" stroke-dashoffset="1"><path d="${route}" pathLength="1" stroke-dasharray="1 1" fill="none" stroke="#ffc94d" stroke-width="12" stroke-linecap="butt"/></g>
+          ${flower(fx - 38, fy + 4, 1, '#ff8fab')}${flower(fx + 30, fy - 18, 0.9, '#f4f0ff')}${flower(fx + 14, fy + 40, 0.8, '#c4b5fd')}
+          <g transform="translate(${hx} ${hy})">
+            <path d="M-46 22 L -46 -10 Q 0 -48 46 -10 L 46 22 Z" fill="#d9a441" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M-44 -2 H 44 M-42 10 H 42" stroke="${O}" stroke-width="3" opacity=".4"/>
+            <rect x="-54" y="20" width="108" height="14" rx="5" fill="#8a5a2b" stroke="${O}" stroke-width="4"/>
+            <path d="M-12 20 a 12 11 0 0 1 24 0 Z" fill="${O}"/>
+          </g>
+          <path data-route d="${route}" fill="none" stroke="none"/>
+          <g data-part="dancer">${topBee(0.75)}</g>
+        </svg>`,
+      };
+    }
+
+    const W = 640, H = 640, cx = 320, cy = 330, R = variant === 'long' ? 150 : 78, wx = 112;
+    const right = [[0, -R], [wx * 0.55, -R - 62], [wx * 1.3, -R * 0.25], [wx, R * 0.5]], right2 = [[wx, R * 0.5], [wx * 0.8, R + 44], [wx * 0.25, R + 34], [0, R]];
+    const mir = q => q.map(([x, y]) => [-x, y]);
+    const c = q => `C ${q[1].join(' ')}, ${q[2].join(' ')}, ${q[3].join(' ')}`;
+    const route = `M0 ${R} L 0 ${-R} ${c(right)} ${c(right2)} L 0 ${-R} ${c(mir(right))} ${c(mir(right2))}`;
+    const loop = cub(...right) + cub(...right2), L = 4 * R + 2 * loop;
+    const wag = [0, 2 * R / L, (2 * R + loop) / L, (4 * R + loop) / L].map(v => v.toFixed(4)).join(' ');
+    const r = 20, dx = r * Math.sqrt(3), dy = r * 1.5; let cells = '';
+    for (let row = -1; row < 23; row++) for (let col = -1; col < 20; col++) {
+      const hx = col * dx + (row % 2 ? dx / 2 : 0), hy = row * dy; let pts = '';
+      for (let i = 0; i < 6; i++) { const a = Math.PI / 180 * (60 * i - 30); pts += (hx + r * Math.cos(a)).toFixed(1) + ',' + (hy + r * Math.sin(a)).toFixed(1) + ' '; }
+      const cap = (row * 7 + col * 3) % 5 === 0;
+      cells += `<polygon points="${pts.trim()}" fill="${cap ? '#c99236' : '#8f5a1c'}" stroke="#5a3510" stroke-width="4" stroke-linejoin="round"/>`;
+    }
+    const fol = [[-150, -170, 150], [175, -120, -125], [190, 120, -60], [-180, 135, 60], [-30, 215, 5]]
+      .map(([x, y, a]) => `<g transform="translate(${cx + x} ${cy + y}) rotate(${a})">${topBee(1.1, true)}</g>`).join('');
+    return {
+      w: W, h: H, anchor: 'center', pivots: {}, danceSpeed: 230,
+      bristle: [{ part: 'ref', op: [0, 1] }],
+      svg: `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" overflow="visible">
+        <defs><clipPath id="${id}c"><rect x="10" y="10" width="${W - 20}" height="${H - 20}" rx="40"/></clipPath>
+          <radialGradient id="${id}v" cx="50%" cy="50%" r="62%"><stop offset="55%" stop-color="#0a1838" stop-opacity="0"/><stop offset="100%" stop-color="#0a1838" stop-opacity=".7"/></radialGradient></defs>
+        <g clip-path="url(#${id}c)">${cells}<rect x="0" y="0" width="${W}" height="${H}" fill="url(#${id}v)"/></g>
+        <rect x="10" y="10" width="${W - 20}" height="${H - 20}" rx="40" fill="none" stroke="${O}" stroke-width="7"/>
+        <g data-part="glow">${fol}</g>
+        <g data-part="ref" style="opacity:0">
+          <line x1="${cx}" y1="${cy}" x2="${cx}" y2="96" stroke="#eef5ff" stroke-width="5" stroke-dasharray="14 12" stroke-linecap="round"/>
+          ${sunIcon(cx, 58, 20)}
+          <line x1="${cx}" y1="${cy}" x2="${(cx + 250 * Math.sin(TH * Math.PI / 180)).toFixed(1)}" y2="${(cy - 250 * Math.cos(TH * Math.PI / 180)).toFixed(1)}" stroke="#ffc94d" stroke-width="9" stroke-linecap="round"/>
+          <path d="${arc(cx, cy, 165, 0, TH)}" fill="none" stroke="#ffc94d" stroke-width="9" stroke-linecap="round"/>
+          <text x="${(cx + 222 * Math.sin(22 * Math.PI / 180)).toFixed(0)}" y="${(cy - 222 * Math.cos(22 * Math.PI / 180) + 16).toFixed(0)}" text-anchor="middle" font-size="48" font-weight="800" font-family="Inter, Arial, sans-serif" fill="#ffc94d" stroke="#0a1838" stroke-width="10" paint-order="stroke" stroke-linejoin="round">40°</text>
+        </g>
+        <g transform="translate(${cx} ${cy}) rotate(${TH})">
+          <g data-part="trail" stroke-dashoffset="1"><path d="${route}" pathLength="1" stroke-dasharray="1 1" fill="none" stroke="#ffc94d" stroke-width="7" stroke-linecap="butt" stroke-linejoin="round" opacity=".9"/></g>
+          <path data-route data-waggle="${wag}" d="${route}" fill="none" stroke="none"/>
+          <g data-part="dancer">${topBee(1.45)}</g>
+        </g>
+      </svg>`,
+    };
+  }
+
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree, ant, bust, geoid, sky, waggle };
 })();

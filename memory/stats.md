@@ -4,7 +4,7 @@ Pflegt die Tagesroutine (Schritt 2b) aus `app-state:stats.json`. Nur Videos verg
 
 ## Top / Flop
 
-Stand `stats.at` 2026-12-26T10:32Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
+Stand `stats.at` 2026-12-27T05:28Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
 
 | Video | Thema | Kategorie | Länge | Gepostet (Berlin) | Aufrufe (Alter) | Like-Rate | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -30,22 +30,32 @@ Stand `stats.at` 2026-12-26T10:32Z. Alter in Klammern. 7-Tage-Werte aus `history
 | 2026-12-13-1b-r2 | Gänsehaut (Rev.) | Körper | kurz 26 s | 16.12. 11:56 | 73 (232 h) | 6,8 % | Bühne (Haut, Katze), DYK |
 | 2026-12-13-2b | Handy vs. Apollo-Computer | Technik | lang | 17.12. 15:24 | 79 (205 h) | **0 %** | Bühne (Rakete, Fähre, Seilspeicher), DYK |
 | 2026-12-13-1 | Wombats machen würfelförmigen Kot | Tiere | kurz | 18.12. 16:00 | 92 (180 h) | **0 %** | Bühne (Wombat, Darm), DYK |
-| 2026-12-13-2 | Eiffelturm wächst/neigt sich | Technik | lang | 20.12. 15:54 | 230 (133 h) | 4,8 % | Bühne (Turm), DYK, Sonntag |
-| 2026-12-14-1 | Neutronenstern: Teelöffel = Berg | Weltall | kurz | 22.12. 14:36 | 227 (93 h) | 3,1 % | Bühne (Waage), DYK, 1 Kommentar |
-| 2026-12-15-2c | Mistelzweig ist ein Schmarotzer | Natur | lang | 22.12. 14:36 | 264 (93 h) | **9,1 %** | Bühne (Ast/Mistel zeigt Vorgang), Weihnachten |
-| 2026-12-17-1 | Zwiebeln: warum wir weinen | Essen | kurz | 22.12. 14:38 | 253 (93 h) | 6,7 % | Bühne (Zwiebel/Auge zeigt Vorgang), DYK |
-| 2026-12-14-2 | Blitz: heißer als die Sonne | Physik | kurz | 23.12. 12:07 | 237 (71 h) | **1,3 %** | Bühne (Gewitter), DYK |
-| 2026-12-15-1 | Oxford älter als das Aztekenreich | Geschichte | lang 68 s | 23.12. 23:27 | 251 (60 h) | 3,2 % | Bühne (College, Tempel wachsen), kein DYK, 1 Share |
-| 2026-12-17-1b | Ananas-Pflanze braucht 2 Jahre | Essen | kurz | 24.12. 10:00 | 222 (49 h) | **1,8 %** | Bühne (Pflanze wächst im Zeitraffer), DYK, Wunsch |
+| 2026-12-13-2 | Eiffelturm wächst/neigt sich | Technik | lang | 20.12. 15:54 | 230 (159 h) | 4,8 % | Bühne (Turm), DYK, Sonntag |
+| 2026-12-14-1 | Neutronenstern: Teelöffel = Berg | Weltall | kurz | 22.12. 14:36 | 227 (112 h) | 3,1 % | Bühne (Waage), DYK, 1 Kommentar |
+| 2026-12-15-2c | Mistelzweig ist ein Schmarotzer | Natur | lang | 22.12. 14:36 | 266 (112 h) | **9,0 %** | Bühne (Ast/Mistel zeigt Vorgang), Weihnachten |
+| 2026-12-17-1 | Zwiebeln: warum wir weinen | Essen | kurz | 22.12. 14:38 | 253 (112 h) | 6,7 % | Bühne (Zwiebel/Auge zeigt Vorgang), DYK |
+| 2026-12-14-2 | Blitz: heißer als die Sonne | Physik | kurz | 23.12. 12:07 | 237 (90 h) | **1,3 %** | Bühne (Gewitter), DYK |
+| 2026-12-15-1 | Oxford älter als das Aztekenreich | Geschichte | lang 68 s | 23.12. 23:27 | 251 (79 h) | 3,2 % | Bühne (College, Tempel wachsen), kein DYK, 1 Share |
+| 2026-12-17-1b | Ananas-Pflanze braucht 2 Jahre | Essen | kurz | 24.12. 10:00 | 222 (68 h) | **1,8 %** | Bühne (Pflanze wächst im Zeitraffer), DYK, Wunsch |
+| 2026-12-21-2 | Wolke wiegt so viel wie 100 Elefanten | Natur | lang 64 s | 24.12. 19:13 | 236 (59 h) | 2,5 % | Bühne (Waage Wolke ↔ Elefant), DYK |
+| 2026-12-22-2 | Schnee ist durchsichtig | Natur | lang 65 s | 24.12. 19:12 | 221 (59 h) | **0,5 %** | Bühne (Licht im Schnee), DYK |
 
-Noch nicht vergleichbar (< 48 h) – Werte vom 26.12. 11:32 Berlin:
-  24.12. 19:12 gepostet (≈ 44 h): **Wolke/Elefant** (21-2, lang, Waage) 236 / 6 (2,5 %) · **Schnee** (22-2, lang, Bühne Licht im Schnee) 221 / 1 (0,5 %).
+Noch nicht vergleichbar (< 48 h) – Werte vom 27.12. 06:28 Berlin:
+  26.12. 22:40 gepostet (≈ 8 h): **Lichterkette** (24-1, kurz, Christbaum) 241 / 2 (0,8 %) · **Weihnachtsbaum** (24-2, lang, Baum wächst/wird geschnitten) 215 / 4 (1,9 %).
 Gepostet-Zeit = wann der Besitzer den
 Entwurf im Posteingang fertigstellt (Upload „inbox“), nicht die Upload-Zeit.
 Ausgeschlossen: Oktopus + Venus (05.12.) – privat gepostet, 0–1 Aufrufe.
 
 ## Beobachtungen
 
+- (27.12.2026, morgens) `stats.at` 27.12. 05:28Z. Der Besitzer hat gestern 22:40 Berlin die beiden **Weihnachts-Videos** gepostet
+  (Lichterkette 241 / 0,8 %, Weihnachtsbaum 215 / 1,9 % nach 8 h) – wieder ≈ 220–260 Aufrufe, aber wenig Likes: nach Weihnachten zieht
+  der Weihnachts-Bezug nicht mehr (die Mistel lief **vor** dem Fest mit 9,0 %). Wolke/Elefant (2,5 %) und Schnee (0,5 %) sind jetzt
+  vergleichbar → von **11 Videos seit dem 20.12.** liegen die drei reinen Natur-Erklärungen Schnee, Blitz, Ananas mit 0,5–1,8 % klar
+  hinter Mistel/Zwiebel/Eiffelturm (4,8–9,0 %); das Muster „Alltag/Körper/Gefühl“ gilt also weiter, wird aber erst Regel, wenn es auch
+  ohne Weihnachts-Effekt hält. Konto: 35 Videos, 187 Likes, 1 Follower. **10 Entwürfe** warten (Faultier, Starship, Geburtstag, Nase,
+  Flamingo, Russland/Pluto, Größe, Erdnuss, Seeotter, Mond). Neues Video: Bienentanz (kurz, Tiere) – mit **„du“-Bezug** (eine Biene
+  „zeigt“ den Weg wie du mit einer Wegbeschreibung) und Bühne, die den Tanz und die Richtung zur Blüte zeigt.
 - (26.12.2026, abends) `stats.at` 26.12. 10:32Z. **Ananas** ist jetzt ≥ 48 h online: 222 Aufrufe, nur 1,8 % Like-Rate – bestätigt das
   Bild: reine Natur-/Pflanzen-Erklärung (Ananas 1,8 %, Blitz 1,3 %, Schnee 0,5 %) liegt hinten, Alltag/Körper/Gefühl vorn (Mistel 9,1 %,
   Zwiebel 6,7 %). Sonst praktisch keine Bewegung (Konto: 33 Videos, 181 Likes, 1 Follower). Heute früh kam die Lichterkette (24-1) in den
