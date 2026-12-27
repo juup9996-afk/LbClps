@@ -703,9 +703,31 @@
       },
       "at": "2026-12-27T07:02:42+00:00",
       "publishId": "v_inbox_file~v2.7723875585524516886"
+    },
+    "2026-12-25-2": {
+      "status": "inbox",
+      "lang": "en",
+      "mode": "inbox",
+      "error": null,
+      "attempts": 1,
+      "unconfirmed": false,
+      "confirmedBy": null,
+      "tiktokStatus": null,
+      "auto": true,
+      "slot": "2026-12-27 16:30",
+      "ownTime": null,
+      "post": {
+        "lang": "en",
+        "text": "You're giving off real light right now – just 1,000× too faint to see ✨ Did you know this?\n\n#didyouknow #facts #humanbody #science #learnontiktok #bioluminescence",
+        "privacy": "PUBLIC_TO_EVERYONE",
+        "mode": "inbox",
+        "coverMs": 2400
+      },
+      "at": "2026-12-27T15:32:37+00:00",
+      "publishId": "v_inbox_file~v2.7724006906951649302"
     }
   },
-  "updatedAt": "2026-12-27T07:02:42+00:00",
+  "updatedAt": "2026-12-27T15:32:37+00:00",
   "slots": {
     "2026-12-06 16:30": "2026-12-08-1-r2",
     "2026-12-09 08:00": "2026-12-09-2",
@@ -727,6 +749,7 @@
     "2026-12-23 08:00": "2026-12-21-1",
     "2026-12-26 08:00": "2026-12-24-1",
     "2026-12-26 16:30": "2026-12-24-2",
-    "2026-12-27 08:00": "2026-12-25-1"
+    "2026-12-27 08:00": "2026-12-25-1",
+    "2026-12-27 16:30": "2026-12-25-2"
   }
 }
