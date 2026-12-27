@@ -799,7 +799,13 @@
             }
           }
           if (A.def.waddle && moving > 0) deg += Math.sin(ph) * 8 * moving;
-          if (A.parts.rays) rot(A.parts.rays, t * (a.raySpeed ?? 10), P.rays);
+          // rays: turn the part around its pivot (`raySpeed` deg/s); children with `data-upright="x y"` stay upright (notes on a loop)
+          if (A.parts.rays) { const ra = t * (a.raySpeed ?? 10); rot(A.parts.rays, ra, P.rays);
+            if (A.upr === undefined) A.upr = [...A.parts.rays.querySelectorAll('[data-upright]')].map(e => [e, ...e.dataset.upright.split(' ').map(Number)]);
+            for (const [e, ux, uy] of A.upr) e.setAttribute('transform', `rotate(${(-ra).toFixed(2)} ${ux} ${uy})`); }
+          // chew: part `jaw` opens and closes around its pivot – `chew: <time> | {at, until}`
+          if (A.parts.jaw && P.jaw) { const ch = list(a.chew).some(c => { const c0 = T(c.at ?? c) ?? 0, c1 = c.until != null ? T(c.until) : 1e9; return t >= c0 && t < c1; });
+            rot(A.parts.jaw, ch ? 7 * Math.max(0, Math.sin(t * 8 + A.ph)) : 0, P.jaw); }
           if (A.parts.trail) A.parts.trail.setAttribute('stroke-dashoffset', (1 - (a.trail ? ease.inOut(prog(t, T(a.trail.at ?? a.trail), a.trail.dur || 2.5)) : 0)).toFixed(4));
           // jar: pump (air out + gauge down), freeze (ice fades in), boil (bubbles rise) – {at, dur} / {at, until}
           const kp = a.pump ? ease.inOut(prog(t, T(a.pump.at ?? a.pump), a.pump.dur || 3)) : 0;

@@ -4,50 +4,60 @@ Pflegt die Tagesroutine (Schritt 2b) aus `app-state:stats.json`. Nur Videos verg
 
 ## Top / Flop
 
-Stand `stats.at` 2026-12-27T05:28Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
+Stand `stats.at` 2026-12-27T11:59Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
 
 | Video | Thema | Kategorie | Länge | Gepostet (Berlin) | Aufrufe (Alter) | Like-Rate | Bemerkung |
 |---|---|---|---|---|---|---|---|
-| 2026-12-06-2 | Bananen sind Beeren | Natur | kurz 31 s | 06.12. 00:34 | 616 (484 h) | 1,0 % | Alltagsding + Überraschung, DYK |
-| 2026-12-10-1 | Mehr Schachpartien als Atome | Mathe | kurz 30 s | 05.12. 21:25 | 586 (487 h) | 1,4 % | Alltagsding + Riesenzahl, kein DYK |
-| 2026-12-08-1-r2 | GTA V Verkaufsrekord (Rev.) | Technik | lang 73 s | 06.12. 18:33 | 209 (466 h) | 5,3 % | Bühne, Trend-Thema |
-| 2026-12-07-2 | Kühe haben beste Freundinnen | Tiere | kurz 28 s | 06.12. 13:48 | 167 (471 h) | 1,8 % | Wunsch |
-| 2026-12-06-2b | James Bond / Vogelkundler | Geschichte | lang 71 s | 07.12. 18:19 | 159 (442 h) | 0,6 % | Bühne, Trend |
-| 2026-12-07-1-r2 | BMW-Motor mit 3D-Druck (Rev.) | Technik | kurz 34 s | 07.12. 13:59 | 151 (446 h) | 2,6 % | Fotos |
-| 2026-12-09-1 | Hunger Games: echtes Vorbild | Geschichte | lang | 08.12. 17:55 | 86 (419 h) | 9,3 % | Bühne (Labyrinth), Trend |
-| 2026-12-08-2 | Merkur: Tag länger als Jahr | Weltall | kurz | 08.12. 16:30 | 76 (420 h) | 3,9 % | Bühne (Planet kreist), DYK |
-| 2026-12-09-2 | Tripelpunkt (kochen + gefrieren) | Physik | kurz | 09.12. 08:45 | 72 (404 h) | 2,8 % | Bühne (Glasglocke), DYK |
-| 2026-12-10-2 | Flugsaurier keine Dinos | Tiere | lang 71 s | 09.12. 18:31 | 63 (394 h) | 6,3 % | Bühne (Flugsaurier) |
-| 2026-12-11-1 | Sonnenlicht über 8 Min. alt | Weltall | kurz 31 s | 10.12. 09:41 | 65 (379 h) | 9,2 % | Bühne, DYK |
-| 2026-12-09-2c-r2 | Rentiere: blaue Augen im Winter (Rev.) | Tiere | lang | 11.12. 10:34 | 77 (354 h) | 7,8 % | Bühne, Wunsch |
-| 2026-12-09-2b | Teelöffel Erde: mehr Lebewesen als Menschen | Natur | kurz | 10.12. 17:51 | 69 (371 h) | 1,4 % | Bühne |
-| 2026-12-11-2 | Nerven schneller als ein Rennwagen | Körper | kurz | 11.12. 18:07 | 61 (346 h) | 3,3 % | Bühne |
-| 2026-12-10-2b | Everest wächst | Erde | lang | 13.12. 11:46 | 84 (305 h) | 9,5 % | Bühne (Platten), DYK, mittags |
-| 2026-12-12-1-r2 | Hai älter als Bäume (Rev.) | Tiere | lang | 13.12. 23:43 | 83 (293 h) | **10,8 %** | Bühne (Hai, Farnbaum), spät abends |
-| 2026-12-11-1b | Pinguine stehlen Kieselsteine | Tiere | kurz | 14.12. 23:13 | 70 (269 h) | 4,3 % | Bühne (Pinguin, Nest), spät abends |
-| 2026-12-12-2-r2 | Honig verdirbt nie (Rev.) | Essen | kurz | 15.12. 08:13 | 79 (260 h) | 5,1 % | Bühne (Biene, Wabe), DYK |
-| 2026-12-12-2b-r2 | Perihel: Erde im Winter am nächsten (Rev.) | Weltall | lang | 15.12. 16:50 | 73 (252 h) | 8,2 % | Bühne (Globus), DYK |
-| 2026-12-13-1b-r2 | Gänsehaut (Rev.) | Körper | kurz 26 s | 16.12. 11:56 | 73 (232 h) | 6,8 % | Bühne (Haut, Katze), DYK |
-| 2026-12-13-2b | Handy vs. Apollo-Computer | Technik | lang | 17.12. 15:24 | 79 (205 h) | **0 %** | Bühne (Rakete, Fähre, Seilspeicher), DYK |
-| 2026-12-13-1 | Wombats machen würfelförmigen Kot | Tiere | kurz | 18.12. 16:00 | 92 (180 h) | **0 %** | Bühne (Wombat, Darm), DYK |
-| 2026-12-13-2 | Eiffelturm wächst/neigt sich | Technik | lang | 20.12. 15:54 | 230 (159 h) | 4,8 % | Bühne (Turm), DYK, Sonntag |
-| 2026-12-14-1 | Neutronenstern: Teelöffel = Berg | Weltall | kurz | 22.12. 14:36 | 227 (112 h) | 3,1 % | Bühne (Waage), DYK, 1 Kommentar |
-| 2026-12-15-2c | Mistelzweig ist ein Schmarotzer | Natur | lang | 22.12. 14:36 | 266 (112 h) | **9,0 %** | Bühne (Ast/Mistel zeigt Vorgang), Weihnachten |
-| 2026-12-17-1 | Zwiebeln: warum wir weinen | Essen | kurz | 22.12. 14:38 | 253 (112 h) | 6,7 % | Bühne (Zwiebel/Auge zeigt Vorgang), DYK |
-| 2026-12-14-2 | Blitz: heißer als die Sonne | Physik | kurz | 23.12. 12:07 | 237 (90 h) | **1,3 %** | Bühne (Gewitter), DYK |
-| 2026-12-15-1 | Oxford älter als das Aztekenreich | Geschichte | lang 68 s | 23.12. 23:27 | 251 (79 h) | 3,2 % | Bühne (College, Tempel wachsen), kein DYK, 1 Share |
-| 2026-12-17-1b | Ananas-Pflanze braucht 2 Jahre | Essen | kurz | 24.12. 10:00 | 222 (68 h) | **1,8 %** | Bühne (Pflanze wächst im Zeitraffer), DYK, Wunsch |
-| 2026-12-21-2 | Wolke wiegt so viel wie 100 Elefanten | Natur | lang 64 s | 24.12. 19:13 | 236 (59 h) | 2,5 % | Bühne (Waage Wolke ↔ Elefant), DYK |
-| 2026-12-22-2 | Schnee ist durchsichtig | Natur | lang 65 s | 24.12. 19:12 | 221 (59 h) | **0,5 %** | Bühne (Licht im Schnee), DYK |
+| 2026-12-06-2 | Bananen sind Beeren | Natur | kurz 31 s | 06.12. 00:34 | 616 (516 h) | 1,0 % | Alltagsding + Überraschung, DYK |
+| 2026-12-10-1 | Mehr Schachpartien als Atome | Mathe | kurz 30 s | 05.12. 21:25 | 586 (520 h) | 1,4 % | Alltagsding + Riesenzahl, kein DYK |
+| 2026-12-08-1-r2 | GTA V Verkaufsrekord (Rev.) | Technik | lang 73 s | 06.12. 18:33 | 209 (498 h) | 5,3 % | Bühne, Trend-Thema |
+| 2026-12-07-2 | Kühe haben beste Freundinnen | Tiere | kurz 28 s | 06.12. 13:48 | 167 (503 h) | 1,8 % | Wunsch |
+| 2026-12-06-2b | James Bond / Vogelkundler | Geschichte | lang 71 s | 07.12. 18:19 | 159 (475 h) | 0,6 % | Bühne, Trend |
+| 2026-12-07-1-r2 | BMW-Motor mit 3D-Druck (Rev.) | Technik | kurz 34 s | 07.12. 13:59 | 151 (479 h) | 2,6 % | Fotos |
+| 2026-12-09-1 | Hunger Games: echtes Vorbild | Geschichte | lang | 08.12. 17:55 | 86 (451 h) | 9,3 % | Bühne (Labyrinth), Trend |
+| 2026-12-08-2 | Merkur: Tag länger als Jahr | Weltall | kurz | 08.12. 16:30 | 76 (452 h) | 3,9 % | Bühne (Planet kreist), DYK |
+| 2026-12-09-2 | Tripelpunkt (kochen + gefrieren) | Physik | kurz | 09.12. 08:45 | 72 (436 h) | 2,8 % | Bühne (Glasglocke), DYK |
+| 2026-12-10-2 | Flugsaurier keine Dinos | Tiere | lang 71 s | 09.12. 18:31 | 63 (426 h) | 6,3 % | Bühne (Flugsaurier) |
+| 2026-12-11-1 | Sonnenlicht über 8 Min. alt | Weltall | kurz 31 s | 10.12. 09:41 | 65 (411 h) | 9,2 % | Bühne, DYK |
+| 2026-12-09-2c-r2 | Rentiere: blaue Augen im Winter (Rev.) | Tiere | lang | 11.12. 10:34 | 77 (386 h) | 7,8 % | Bühne, Wunsch |
+| 2026-12-09-2b | Teelöffel Erde: mehr Lebewesen als Menschen | Natur | kurz | 10.12. 17:51 | 69 (403 h) | 1,4 % | Bühne |
+| 2026-12-11-2 | Nerven schneller als ein Rennwagen | Körper | kurz | 11.12. 18:07 | 61 (379 h) | 3,3 % | Bühne |
+| 2026-12-10-2b | Everest wächst | Erde | lang | 13.12. 11:46 | 84 (337 h) | 9,5 % | Bühne (Platten), DYK, mittags |
+| 2026-12-12-1-r2 | Hai älter als Bäume (Rev.) | Tiere | lang | 13.12. 23:43 | 83 (325 h) | **10,8 %** | Bühne (Hai, Farnbaum), spät abends |
+| 2026-12-11-1b | Pinguine stehlen Kieselsteine | Tiere | kurz | 14.12. 23:13 | 70 (302 h) | 4,3 % | Bühne (Pinguin, Nest), spät abends |
+| 2026-12-12-2-r2 | Honig verdirbt nie (Rev.) | Essen | kurz | 15.12. 08:13 | 79 (293 h) | 5,1 % | Bühne (Biene, Wabe), DYK |
+| 2026-12-12-2b-r2 | Perihel: Erde im Winter am nächsten (Rev.) | Weltall | lang | 15.12. 16:50 | 73 (284 h) | 8,2 % | Bühne (Globus), DYK |
+| 2026-12-13-1b-r2 | Gänsehaut (Rev.) | Körper | kurz 26 s | 16.12. 11:56 | 73 (265 h) | 6,8 % | Bühne (Haut, Katze), DYK |
+| 2026-12-13-2b | Handy vs. Apollo-Computer | Technik | lang | 17.12. 15:24 | 79 (238 h) | **0,0 %** | Bühne (Rakete, Fähre, Seilspeicher), DYK |
+| 2026-12-13-1 | Wombats machen würfelförmigen Kot | Tiere | kurz | 18.12. 16:00 | 92 (213 h) | **0,0 %** | Bühne (Wombat, Darm), DYK |
+| 2026-12-13-2 | Eiffelturm wächst/neigt sich | Technik | lang | 20.12. 15:54 | 230 (165 h) | 4,8 % | Bühne (Turm), DYK, Sonntag |
+| 2026-12-14-1 | Neutronenstern: Teelöffel = Berg | Weltall | kurz | 22.12. 14:36 | 227 (118 h) | 3,1 % | Bühne (Waage), DYK, 1 Kommentar |
+| 2026-12-15-2c | Mistelzweig ist ein Schmarotzer | Natur | lang | 22.12. 14:36 | 267 (118 h) | **9,0 %** | Bühne (Ast/Mistel zeigt Vorgang), Weihnachten |
+| 2026-12-17-1 | Zwiebeln: warum wir weinen | Essen | kurz | 22.12. 14:38 | 253 (118 h) | 6,7 % | Bühne (Zwiebel/Auge zeigt Vorgang), DYK |
+| 2026-12-14-2 | Blitz: heißer als die Sonne | Physik | kurz | 23.12. 12:07 | 237 (97 h) | **1,3 %** | Bühne (Gewitter), DYK |
+| 2026-12-15-1 | Oxford älter als das Aztekenreich | Geschichte | lang 68 s | 23.12. 23:27 | 251 (86 h) | 3,2 % | Bühne (College, Tempel wachsen), kein DYK, 1 Share |
+| 2026-12-17-1b | Ananas-Pflanze braucht 2 Jahre | Essen | kurz | 24.12. 10:00 | 222 (75 h) | **1,8 %** | Bühne (Pflanze wächst im Zeitraffer), DYK, Wunsch |
+| 2026-12-21-2 | Wolke wiegt so viel wie 100 Elefanten | Natur | lang 64 s | 24.12. 19:13 | 236 (66 h) | 2,5 % | Bühne (Waage Wolke ↔ Elefant), DYK |
+| 2026-12-22-2 | Schnee ist durchsichtig | Natur | lang 65 s | 24.12. 19:12 | 221 (66 h) | **0,5 %** | Bühne (Licht im Schnee), DYK |
 
-Noch nicht vergleichbar (< 48 h) – Werte vom 27.12. 06:28 Berlin:
-  26.12. 22:40 gepostet (≈ 8 h): **Lichterkette** (24-1, kurz, Christbaum) 241 / 2 (0,8 %) · **Weihnachtsbaum** (24-2, lang, Baum wächst/wird geschnitten) 215 / 4 (1,9 %).
+Noch nicht vergleichbar (< 48 h) – Werte vom 27.12. 12:59 Berlin:
+  26.12. 22:40 gepostet (≈ 14 h): **Lichterkette** (24-1, kurz, Christbaum) 246 / 3 (1,2 %) · **Weihnachtsbaum** (24-2, lang, Baum wächst/wird geschnitten) 269 / 4 (1,5 %).
+  27.12. 10:36 gepostet (≈ 2,4 h): **Seeotter** (23-1, kurz, kein DYK, Otter halten Pfoten im Schlaf) 238 / **51 (21,4 %)** – Rekord.
 Gepostet-Zeit = wann der Besitzer den
 Entwurf im Posteingang fertigstellt (Upload „inbox“), nicht die Upload-Zeit.
 Ausgeschlossen: Oktopus + Venus (05.12.) – privat gepostet, 0–1 Aufrufe.
 
 ## Beobachtungen
 
+- (27.12.2026, abends) `stats.at` 27.12. 11:59Z. **Seeotter = Like-Rekord:** heute 10:36 Berlin gepostet → nach ≈ 2,4 h 238 Aufrufe und
+  **51 Likes (21,4 %)** – doppelt so viel wie der bisherige Bestwert (Hai 10,8 %) und mehr Likes als jedes andere Video insgesamt. Gleiche
+  Reichweite wie alle seit dem 20.12. (≈ 220–270), aber viel mehr Zuneigung: **niedliches Tier + Gefühl** (Händchenhalten im Schlaf),
+  Einstieg **ohne** DYK, Sonntagvormittag. Weihnachts-Videos bleiben schwach (Lichterkette 1,2 %, Weihnachtsbaum 1,5 % nach 14 h).
+  Konto: 36 Videos, 239 Likes (+52 seit heute früh), 1 Follower. Entwürfe im Posteingang: **10** (Faultier, Starship, Geburtstag, Nase,
+  Flamingo, Russland/Pluto, Größe, Erdnuss, Mond, Ameisen). Regel erst, wenn der Otter ≥ 48 h online ist und ein zweites Tier/Gefühls-Video
+  ähnlich läuft. Neues Video: Ohrwurm (lang, Psychologie, **ohne** DYK, „du“-Hook „That song stuck in your head?“), Frage am Ende zum
+  Mitmachen („Which song is stuck in your head right now?“ – Kommentare anregen), neue Figur `earworm` (Kopf mit Noten-Schleife, Lied-Teile,
+  Lücke in der Musik, Kaugummi).
 - (27.12.2026, morgens) `stats.at` 27.12. 05:28Z. Der Besitzer hat gestern 22:40 Berlin die beiden **Weihnachts-Videos** gepostet
   (Lichterkette 241 / 0,8 %, Weihnachtsbaum 215 / 1,9 % nach 8 h) – wieder ≈ 220–260 Aufrufe, aber wenig Likes: nach Weihnachten zieht
   der Weihnachts-Bezug nicht mehr (die Mistel lief **vor** dem Fest mit 9,0 %). Wolke/Elefant (2,5 %) und Schnee (0,5 %) sind jetzt

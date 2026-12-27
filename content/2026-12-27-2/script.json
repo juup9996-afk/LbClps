@@ -1,0 +1,372 @@
+{
+  "id": "2026-12-27-2",
+  "date": "2026-12-27",
+  "slot": 2,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Rund 9 von 10 Menschen haben mindestens einmal pro Woche einen Ohrwurm",
+    "en": "About 9 in 10 people get an earworm at least once a week"
+  },
+  "category": {
+    "de": "Psychologie",
+    "en": "Psychology"
+  },
+  "summary": {
+    "de": "Ohrwürmer: Rund 9 von 10 Menschen haben jede Woche einen – meist nur ein kurzes Stück wie der Refrain in Dauerschleife. Hirnscans zeigen: Bei Pausen in bekannten Liedern arbeitet das Hörzentrum weiter, als liefe die Musik. Kaugummi kauen senkte das „Hören“ in einer Studie um ein Drittel, auch ein mittelschweres Anagramm hilft.",
+    "en": "Earworms: about 9 in 10 people get one every week – usually just a short piece like the chorus, on a loop. Brain scans show the hearing areas keep working during gaps in familiar songs. Chewing gum cut the 'hearing' by a third in one study; a not-too-hard anagram helps too."
+  },
+  "sources": [
+    {
+      "title": "Liikkanen (2012), Musical activities predispose to involuntary musical imagery – Psychology of Music (Finnish survey, ~12,000 people)",
+      "url": "https://journals.sagepub.com/doi/10.1177/0305735611406578"
+    },
+    {
+      "title": "SAGE Encyclopedia of Music in the Social and Behavioral Sciences – Earworms (91.7 % at least weekly)",
+      "url": "https://sk.sagepub.com/ency/edvol/embed/music-in-the-social-and-behavioral-sciences/chpt/earworms"
+    },
+    {
+      "title": "Beaman & Williams (2010), Earworms: towards a natural history of intrusive thoughts – PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19948084/"
+    },
+    {
+      "title": "APA (2016) – Why some songs get stuck in your head (Jakubowski et al.)",
+      "url": "https://www.apa.org/news/press/releases/2016/11/earworms"
+    },
+    {
+      "title": "Kraemer et al. (2005), Sound of silence activates auditory cortex – Nature",
+      "url": "https://www.nature.com/articles/434158a"
+    },
+    {
+      "title": "University of Reading (2015) – Chewing gum could remove that stuck record in your head",
+      "url": "https://reading.ac.uk/news-archive/press-releases/pr631000.html"
+    },
+    {
+      "title": "Western Washington University – Why certain songs get stuck in our heads (Hyman, anagrams)",
+      "url": "https://news.wwu.edu/wwu-researcher-investigates-why-certain-songs-get-stuck-in-our-heads-0"
+    }
+  ],
+  "coverAt": 1.4,
+  "post": {
+    "en": {
+      "title": "Why songs get stuck in your head 🎶",
+      "caption": "About 9 in 10 people get an earworm every week – and your brain can play music all by itself 🎶🧠 Which song is stuck in your head right now?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#learnontiktok",
+        "#earworm",
+        "#psychology",
+        "#music"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "Song stuck in your *head*?"
+      },
+      "actors": [
+        {
+          "actor": "earworm",
+          "variant": "head",
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 1.12,
+          "raySpeed": 80,
+          "bristle": {
+            "sentence": 1,
+            "plus": 0.2
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.92,
+          "text": {
+            "en": "= an *earworm* 🐛"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.3
+          }
+        }
+      ],
+      "say": {
+        "en": "That song stuck in your head? Scientists call it an earworm."
+      }
+    },
+    {
+      "type": "icons",
+      "visual": "user",
+      "count": 10,
+      "cols": 5,
+      "steps": [
+        {
+          "highlight": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "label": {
+            "en": "*9 in 10* people · every week"
+          }
+        }
+      ],
+      "say": {
+        "en": "About nine in ten people get one at least once a week. So you're not alone."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Not the *whole* song"
+      },
+      "height": 520,
+      "actors": [
+        {
+          "actor": "earworm",
+          "variant": "song",
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 1.05,
+          "bristle": {
+            "sentence": 1,
+            "plus": 0.4
+          },
+          "trail": {
+            "sentence": 1,
+            "plus": 0.9,
+            "dur": 1.6
+          },
+          "glow": {
+            "sentence": 1,
+            "plus": 2.4,
+            "dur": 0.3
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.86,
+          "text": {
+            "en": "the *chorus*, on repeat"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 1.2
+          }
+        }
+      ],
+      "say": {
+        "en": "And it's rarely the whole song. Usually it's a short piece, like the chorus, playing on a loop."
+      }
+    },
+    {
+      "type": "list",
+      "sync": true,
+      "title": {
+        "en": "The *stickiest* tunes"
+      },
+      "items": [
+        {
+          "visual": "gauge",
+          "text": {
+            "en": "are *fast*"
+          }
+        },
+        {
+          "visual": "music",
+          "text": {
+            "en": "have a *simple*, familiar melody"
+          }
+        }
+      ],
+      "say": {
+        "en": "The stickiest tunes tend to be fast, with a simple, familiar melody."
+      }
+    },
+    {
+      "type": "text",
+      "visual": "brain",
+      "text": {
+        "en": "Your brain doesn't just *remember* music…"
+      },
+      "sub": {
+        "en": "it can *play* it"
+      },
+      "say": {
+        "en": "But here's the strange part. Your brain doesn't just remember music. It can play it."
+      }
+    },
+    {
+      "type": "stage",
+      "actors": [
+        {
+          "actor": "earworm",
+          "variant": "gap",
+          "x": 0.5,
+          "y": 0.335,
+          "scale": 0.95,
+          "trail": {
+            "at": 0.3,
+            "dur": 5.5
+          },
+          "bristle": {
+            "sentence": 1,
+            "plus": 0.2,
+            "dur": 1.2
+          }
+        },
+        {
+          "actor": "earworm",
+          "variant": "listen",
+          "x": 0.5,
+          "y": 0.765,
+          "scale": 0.6,
+          "raySpeed": 80,
+          "bristle": {
+            "sentence": 1,
+            "plus": 0.2,
+            "dur": 1.2
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.035,
+          "text": {
+            "en": "a familiar song, with *silent gaps*"
+          }
+        },
+        {
+          "x": 0.5,
+          "y": 0.97,
+          "text": {
+            "en": "your brain *fills in* the music"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.6
+          }
+        }
+      ],
+      "say": {
+        "en": "In a brain scan study, people heard songs they knew, with short gaps of silence. Their hearing areas stayed busy, as if the music never stopped."
+      },
+      "height": 820
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Want it *gone*?"
+      },
+      "actors": [
+        {
+          "actor": "earworm",
+          "variant": "chew",
+          "x": 0.4,
+          "y": 0.5,
+          "scale": 0.95,
+          "raySpeed": 80,
+          "chew": {
+            "sentence": 1,
+            "plus": 0.1
+          },
+          "bristle": {
+            "sentence": 2,
+            "plus": 0.6,
+            "dur": 2.4
+          }
+        },
+        {
+          "actor": "earworm",
+          "variant": "gum",
+          "x": 0.83,
+          "y": 0.42,
+          "scale": 0.95,
+          "enter": {
+            "sentence": 1
+          },
+          "motion": "float"
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.93,
+          "text": {
+            "en": "gum: *⅓ less* “hearing” it"
+          },
+          "at": {
+            "sentence": 2,
+            "plus": 0.8
+          }
+        }
+      ],
+      "say": {
+        "en": "Want it gone? Try chewing gum. In one study, it cut the replays by about a third."
+      }
+    },
+    {
+      "type": "list",
+      "sync": true,
+      "title": {
+        "en": "Two *tricks*"
+      },
+      "items": [
+        {
+          "visual": "candy",
+          "text": {
+            "en": "Chew gum – keeps your *inner voice* busy"
+          }
+        },
+        {
+          "visual": "puzzle",
+          "text": {
+            "en": "An anagram – *not too hard*"
+          }
+        }
+      ],
+      "say": {
+        "en": "Chewing keeps your inner voice busy. A puzzle that's not too hard, like an anagram, helps too."
+      }
+    },
+    {
+      "type": "text",
+      "visual": "repeat",
+      "text": {
+        "en": "An earworm = your brain playing music *on its own*"
+      },
+      "say": {
+        "en": "So that tune on repeat isn't a glitch. It's just your brain, playing music on its own."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "music",
+      "title": {
+        "en": "Which song is stuck in *your* head?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "say": {
+        "en": "Which song is stuck in your head right now? Follow for new facts every day."
+      }
+    }
+  ]
+}

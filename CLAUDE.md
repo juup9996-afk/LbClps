@@ -453,6 +453,15 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   speed: 140}` = Biene fliegt einmal zu den Blumen – Beispiel `content/2026-12-27-1`. `dance` geht für jede Figur mit Teil `dancer`
   (um 0/0 gezeichnet, Blick nach oben) und einem Pfad `[data-route]` in derselben Gruppe (`data-waggle="f0 f1 …"` = Wackel-Abschnitte
   als Anteile des Pfads).
+  `earworm` (Ohrwurm/Musik im Kopf, alle Mitte-Anker): Standard-Variante `head` (600 × 560) = Kopf im Profil (Blick nach rechts) mit
+  Gehirn, darin eine gestrichelte Schleife mit Noten, die im Kreis laufen (**`raySpeed`** = Grad/s, z. B. 80); **`bristle`** = Hörzentrum
+  leuchtet golden mit Schallbögen. `listen` = gleich, aber die Noten erscheinen erst mit `bristle` (Gehirn spielt die Musik selbst),
+  `chew` = **`chew: <Zeit> | {at, until}`** Kiefer kaut, **`bristle`** = Noten verblassen. `song` (900 × 290) = Lied als Blöcke
+  (verse/chorus/bridge), **`bristle`** = alles außer einem Refrain wird blass, **`trail`** = Schleife um den Refrain, **`glow`** = Pfeilspitze.
+  `gap` (900 × 300) = Musik-Wellenform mit stiller Lücke (Lautsprecher durchgestrichen), **`trail`** = goldene Abspiel-Linie,
+  **`bristle`** = die Lücke füllt sich mit goldenen „eingebildeten“ Balken. `gum` (300 × 150) = Kaugummi-Streifen – Beispiel
+  `content/2026-12-27-2`. Allgemein: Teil `rays` dreht sich um seinen Drehpunkt; Kinder mit `data-upright="x y"` bleiben dabei aufrecht;
+  Teil `jaw` + Drehpunkt `jaw` kaut mit `chew`.
   `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),

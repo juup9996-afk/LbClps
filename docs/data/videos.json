@@ -3679,7 +3679,77 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-27-2",
+      "date": "2026-12-27",
+      "slot": 2,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-27T14:30:46+00:00",
+      "topic": {
+        "de": "Rund 9 von 10 Menschen haben mindestens einmal pro Woche einen Ohrwurm",
+        "en": "About 9 in 10 people get an earworm at least once a week"
+      },
+      "category": {
+        "de": "Psychologie",
+        "en": "Psychology"
+      },
+      "summary": {
+        "de": "Ohrwürmer: Rund 9 von 10 Menschen haben jede Woche einen – meist nur ein kurzes Stück wie der Refrain in Dauerschleife. Hirnscans zeigen: Bei Pausen in bekannten Liedern arbeitet das Hörzentrum weiter, als liefe die Musik. Kaugummi kauen senkte das „Hören“ in einer Studie um ein Drittel, auch ein mittelschweres Anagramm hilft.",
+        "en": "Earworms: about 9 in 10 people get one every week – usually just a short piece like the chorus, on a loop. Brain scans show the hearing areas keep working during gaps in familiar songs. Chewing gum cut the 'hearing' by a third in one study; a not-too-hard anagram helps too."
+      },
+      "sources": [
+        {
+          "title": "Liikkanen (2012), Musical activities predispose to involuntary musical imagery – Psychology of Music (Finnish survey, ~12,000 people)",
+          "url": "https://journals.sagepub.com/doi/10.1177/0305735611406578"
+        },
+        {
+          "title": "SAGE Encyclopedia of Music in the Social and Behavioral Sciences – Earworms (91.7 % at least weekly)",
+          "url": "https://sk.sagepub.com/ency/edvol/embed/music-in-the-social-and-behavioral-sciences/chpt/earworms"
+        },
+        {
+          "title": "Beaman & Williams (2010), Earworms: towards a natural history of intrusive thoughts – PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19948084/"
+        },
+        {
+          "title": "APA (2016) – Why some songs get stuck in your head (Jakubowski et al.)",
+          "url": "https://www.apa.org/news/press/releases/2016/11/earworms"
+        },
+        {
+          "title": "Kraemer et al. (2005), Sound of silence activates auditory cortex – Nature",
+          "url": "https://www.nature.com/articles/434158a"
+        },
+        {
+          "title": "University of Reading (2015) – Chewing gum could remove that stuck record in your head",
+          "url": "https://reading.ac.uk/news-archive/press-releases/pr631000.html"
+        },
+        {
+          "title": "Western Washington University – Why certain songs get stuck in our heads (Hyman, anagrams)",
+          "url": "https://news.wwu.edu/wwu-researcher-investigates-why-certain-songs-get-stuck-in-our-heads-0"
+        }
+      ],
+      "coverMs": 1400,
+      "script": "content/2026-12-27-2/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-27-2/en.mp4",
+          "cover": "media/2026-12-27-2/cover-en.jpg",
+          "duration": 66.025,
+          "sizeBytes": 6438698,
+          "title": "Why songs get stuck in your head 🎶",
+          "caption": "About 9 in 10 people get an earworm every week – and your brain can play music all by itself 🎶🧠 Which song is stuck in your head right now?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#learnontiktok",
+            "#earworm",
+            "#psychology",
+            "#music"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-27T05:59:56+00:00"
+  "updatedAt": "2026-12-27T14:30:46+00:00"
 }

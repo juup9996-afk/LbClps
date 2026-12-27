@@ -2940,5 +2940,118 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree, ant, bust, geoid, sky, waggle };
+  /* ---------- earworm: a song on loop in your head (head in profile, song parts, gap of silence, gum) ---------- */
+  function earworm(variant) {
+    const id = 'ewm' + (++n);
+    const note = (x, y, s, c, flip) => `<g data-upright="${x} ${y}"><g transform="translate(${x} ${y}) scale(${s})">
+        <path d="M9 -2 V -44 q 16 6 20 24" fill="none" stroke="${O}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M9 -2 V -44 q 16 6 20 24" fill="none" stroke="${c}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="0" cy="0" rx="13" ry="10" transform="rotate(-22)" fill="${c}" stroke="${O}" stroke-width="4"/></g></g>`;
+    if (variant === 'head' || variant === 'listen' || variant === 'chew' || !variant) {
+      const W = 600, H = 560, LX = 305, LY = 150, LR = 74;
+      const notes = [0, 90, 180, 270].map((a, i) => { const r = a * Math.PI / 180; return note(+(LX + LR * Math.sin(r)).toFixed(1), +(LY - LR * Math.cos(r) + 12).toFixed(1), 1.05, i % 2 ? '#f4f0ff' : '#ffc94d'); }).join('');
+      const arrows = [45, 225].map(a => { const r = a * Math.PI / 180, x = LX + LR * Math.sin(r), y = LY - LR * Math.cos(r);
+        return `<path d="M-11 -9 L 4 0 L -11 9" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a})" fill="none" stroke="#7fd4ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`; }).join('');
+      const head = `M250 545 C 245 500 238 470 228 440 C 150 410 95 320 100 230 C 105 110 200 35 315 32 C 420 30 480 100 478 185
+        C 478 205 482 220 492 238 L 540 318 C 545 330 532 336 518 336 L 506 338 C 512 348 512 356 500 362 L 468 370
+        C 440 400 410 440 392 458 C 388 490 390 520 398 545 Z`;
+      const jawFill = `M500 362 C 510 370 510 380 500 388 C 498 405 496 425 482 440 C 462 460 420 462 392 458 L 372 446 L 436 372 L 470 362 Z`;
+      const jawLine = `M500 362 C 510 370 510 380 500 388 C 498 405 496 425 482 440 C 462 460 420 462 392 458`;
+      const skin = '#3f6fc4', fade0 = variant === 'listen' ? 0 : 1;
+      return {
+        w: W, h: H, anchor: 'center', pivots: { rays: [LX, LY], jaw: [330, 352] },
+        bristle: variant === 'chew' ? [{ part: 'fade', op: [1, 0.06] }]
+          : variant === 'listen' ? [{ part: 'hear', op: [0, 1] }, { part: 'fade', op: [0, 1] }] : [{ part: 'hear', op: [0, 1] }],
+        svg: `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" overflow="visible">
+          <defs><radialGradient id="${id}h" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffc94d" stop-opacity=".95"/><stop offset=".6" stop-color="#ffc94d" stop-opacity=".45"/><stop offset="1" stop-color="#ffc94d" stop-opacity="0"/></radialGradient></defs>
+          <path d="${head}" fill="${skin}" stroke="${O}" stroke-width="6" stroke-linejoin="round"/>
+          <g data-part="jaw"><path d="${jawFill}" fill="${skin}"/><path d="${jawLine}" fill="none" stroke="${O}" stroke-width="6" stroke-linecap="round"/></g>
+          <path d="M470 300 q 14 6 26 2" fill="none" stroke="${O}" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+          <ellipse cx="300" cy="172" rx="150" ry="112" fill="#6f9be6" stroke="${O}" stroke-width="5"/>
+          <path d="M190 140 q 30 -30 60 -6 q 26 -36 64 -10 q 34 -24 64 8 M176 200 q 34 -18 58 6 q 30 -22 62 0 q 30 -20 66 4 q 24 -10 44 8 M210 250 q 30 -14 54 4 q 34 -16 70 0" fill="none" stroke="#4877c9" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+          <g data-part="hear" style="opacity:0">
+            <ellipse cx="300" cy="252" rx="98" ry="44" fill="url(#${id}h)"/>
+            <ellipse cx="300" cy="252" rx="62" ry="22" fill="#ffc94d" stroke="${O}" stroke-width="4"/>
+            <path d="M376 246 q 14 8 0 18 M394 236 q 26 16 0 36 M224 246 q -14 8 0 18 M206 236 q -26 16 0 36" fill="none" stroke="#ffc94d" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <path d="M248 300 C 212 300 208 356 240 370 C 258 378 272 364 266 346 C 262 334 250 332 250 320 C 250 310 258 304 248 300 Z" fill="#35619f" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+          <ellipse cx="446" cy="214" rx="9" ry="10" fill="${O}"/><circle cx="449" cy="211" r="3" fill="#fff"/>
+          <path d="M428 188 q 18 -10 36 -2" fill="none" stroke="${O}" stroke-width="5" stroke-linecap="round"/>
+          <path d="M486 372 q 8 2 12 -4" fill="none" stroke="${O}" stroke-width="3.5" stroke-linecap="round"/>
+          <g data-part="fade" style="opacity:${fade0}">
+            <circle cx="${LX}" cy="${LY}" r="${LR + 24}" fill="#0a1838" opacity=".28"/>
+            <g data-part="rays">
+              <circle cx="${LX}" cy="${LY}" r="${LR}" fill="none" stroke="#7fd4ff" stroke-width="5" stroke-dasharray="14 12" stroke-linecap="round"/>
+              ${arrows}${notes}
+            </g>
+          </g>
+        </svg>`
+      };
+    }
+    if (variant === 'song') {
+      const W = 900, H = 290, Y = 100, BH = 124;
+      const parts = [['verse', 160, 0], ['chorus', 120, 1], ['verse', 160, 0], ['chorus', 120, 2], ['bridge', 120, 3], ['chorus', 120, 1]];
+      let x = 20, rest = '', hot = '', pick = null;
+      for (const [nm, w, k] of parts) {
+        const fill = k === 0 ? '#2f5bb0' : k === 3 ? '#2a8f8a' : '#d9a441';
+        const blk = `<rect x="${x}" y="${Y}" width="${w}" height="${BH}" rx="18" fill="${fill}" stroke="${O}" stroke-width="5"/>
+          <text x="${x + w / 2}" y="${Y + BH / 2 + 12}" text-anchor="middle" font-size="33" font-weight="800" font-family="Inter, Arial, sans-serif" fill="#f4f7ff" stroke="${O}" stroke-width="6" paint-order="stroke">${nm}</text>`;
+        if (k === 2) { hot += blk; pick = [x, w]; } else rest += blk;
+        x += w + 12;
+      }
+      const [px, pw] = pick, cx = px + pw / 2, rx = pw / 2 + 14, ry = BH / 2 + 34, cy = Y + BH / 2;
+      const loop = `M${cx + 10} ${cy - ry} A ${rx} ${ry} 0 1 1 ${cx - 24} ${cy - ry + 1}`;
+      return {
+        w: W, h: H, anchor: 'center', pivots: {},
+        bristle: [{ part: 'rest', op: [1, 0.35] }],
+        svg: `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" overflow="visible">
+          <line x1="20" y1="${Y + BH + 20}" x2="${W - 20}" y2="${Y + BH + 20}" stroke="#7fa6e0" stroke-width="4" stroke-dasharray="6 10" stroke-linecap="round" opacity=".6"/>
+          <g data-part="rest">${rest}</g>${hot}
+          <g data-part="trail" stroke-dashoffset="1"><path d="${loop}" pathLength="1" stroke-dasharray="1 1" fill="none" stroke="#7fd4ff" stroke-width="8" stroke-linecap="butt"/></g>
+          <g data-part="glow"><path d="M-14 -12 L 4 0 L -14 12" transform="translate(${cx + 12} ${cy - ry}) rotate(0)" fill="none" stroke="#7fd4ff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" style="opacity:0"/></g>
+        </svg>`
+      };
+    }
+    if (variant === 'gap') {
+      const W = 900, H = 300, X0 = 40, X1 = 860, N = 56, MID = 140, g0 = 22, g1 = 34;
+      const dx = (X1 - X0) / (N - 1);
+      const hgt = i => 26 + 80 * Math.abs(Math.sin(i * 0.9) * 0.6 + Math.sin(i * 0.37 + 1) * 0.4);
+      let bars = '', ghost = '';
+      for (let i = 0; i < N; i++) {
+        const xx = (X0 + i * dx).toFixed(1), h = hgt(i).toFixed(1);
+        if (i >= g0 && i <= g1) ghost += `<line x1="${xx}" y1="${MID - h}" x2="${xx}" y2="${MID + +h}" stroke="#ffc94d" stroke-width="7" stroke-linecap="round" stroke-dasharray="4 7"/>`;
+        else bars += `<line x1="${xx}" y1="${MID - h}" x2="${xx}" y2="${MID + +h}" stroke="#6aa8ff" stroke-width="8" stroke-linecap="round"/>`;
+      }
+      const gx0 = X0 + (g0 - 0.6) * dx, gx1 = X0 + (g1 + 0.6) * dx, gm = (gx0 + gx1) / 2;
+      return {
+        w: W, h: H, anchor: 'center', pivots: {},
+        bristle: [{ part: 'ghost', op: [0, 1] }, { part: 'mute', op: [1, 0] }],
+        svg: `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" overflow="visible">
+          <rect x="${gx0.toFixed(1)}" y="${MID - 118}" width="${(gx1 - gx0).toFixed(1)}" height="236" rx="20" fill="#0a1838" fill-opacity=".35" stroke="#7fa6e0" stroke-width="4" stroke-dasharray="12 10"/>
+          ${bars}
+          <g data-part="mute"><g transform="translate(${gm.toFixed(1)} ${MID})">
+            <path d="M-40 -16 H -22 L 0 -38 V 38 L -22 16 H -40 Z" fill="#7fa6e0" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M14 -16 L 42 16 M42 -16 L 14 16" stroke="#ff7a7a" stroke-width="8" stroke-linecap="round"/></g></g>
+          <g data-part="ghost" style="opacity:0">${ghost}</g>
+          <line x1="${X0}" y1="${H - 22}" x2="${X1}" y2="${H - 22}" stroke="#1d3a72" stroke-width="10" stroke-linecap="round"/>
+          <g data-part="trail" stroke-dashoffset="1"><path d="M${X0} ${H - 22} H ${X1}" pathLength="1" stroke-dasharray="1 1" fill="none" stroke="#ffc94d" stroke-width="10" stroke-linecap="butt"/></g>
+        </svg>`
+      };
+    }
+    // gum: a stick of chewing gum, half unwrapped
+    const W = 300, H = 150;
+    return {
+      w: W, h: H, anchor: 'center', pivots: {},
+      svg: `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" overflow="visible">
+        <g transform="rotate(-12 150 75)">
+          <rect x="40" y="40" width="230" height="74" rx="16" fill="#ff8fab" stroke="${O}" stroke-width="5"/>
+          <path d="M60 56 H 250" stroke="#ffd0dc" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+          <path d="M26 34 H 150 L 162 46 L 150 58 L 162 70 L 150 82 L 162 94 L 150 106 L 162 118 L 150 122 H 26 Z" fill="#cfdcf2" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M44 50 V 108 M70 50 V 108" stroke="#9fb3d8" stroke-width="4" stroke-linecap="round"/>
+          <rect x="84" y="62" width="44" height="32" rx="8" fill="#ff8fab" stroke="${O}" stroke-width="4"/>
+        </g></svg>`
+    };
+  }
+
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree, ant, bust, geoid, sky, waggle, earworm };
 })();

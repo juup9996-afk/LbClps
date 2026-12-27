@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T06:00:24Z",
+  "updatedAt": "2026-12-27T14:31:01Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -1221,10 +1221,15 @@
         "de": "Rund 9 von 10 Menschen haben mindestens einmal pro Woche einen Ohrwurm",
         "en": "About 9 in 10 people get an earworm at least once a week"
       },
-      "facts": "Ohrwürmer (unwillkürlich wiederkehrende Musik): Umfragen (u. a. Liikkanen, Univ. Helsinki) – rund 90 % erleben sie mindestens wöchentlich; meist ein kurzer Ausschnitt (Refrain), oft einfache, schnelle Melodien mit überraschenden Intervallen (Jakubowski et al. 2016). Tipps: Lied zu Ende hören, Kaugummi kauen (Reading-Studie 2015), Kopf mit Rätsel beschäftigen.",
-      "visualIdea": "Bühne: Person mit Noten, die im Kopf im Kreis laufen (Schleife); Kaugummi-Trick stoppt die Schleife",
-      "sources": [],
-      "status": "planned",
+      "facts": "Ohrwürmer (unwillkürlich wiederkehrende Musik): finnische Umfrage (Liikkanen, ~12.000 Personen) – 91,7 % erleben sie mindestens wöchentlich; meist ein kurzes Stück wie der Refrain (Beaman & Williams 2010). Ohrwurm-Lieder sind schneller, mit gängiger Melodie-Form (Jakubowski et al. 2016). Hirnscan (Kraemer et al. 2005, Nature): bei Lücken in bekannten Liedern bleibt das Hörzentrum aktiv, Leute „hören“ die Musik weiter. Kaugummi senkte das „Hören“ um ein Drittel (Univ. Reading 2015, 98 Personen); mittelschwere Anagramme helfen (Hyman, WWU).",
+      "visualIdea": "Bühnen: Kopf im Profil mit Noten, die im Kreis laufen; Lied-Teile, der Refrain bekommt eine Schleife; Musik mit stiller Lücke, Hörzentrum leuchtet und die Lücke füllt sich golden; Kopf kaut Kaugummi, die Noten verblassen",
+      "sources": [
+        "https://sk.sagepub.com/ency/edvol/embed/music-in-the-social-and-behavioral-sciences/chpt/earworms",
+        "https://www.nature.com/articles/434158a",
+        "https://reading.ac.uk/news-archive/press-releases/pr631000.html",
+        "https://www.apa.org/news/press/releases/2016/11/earworms"
+      ],
+      "status": "produced",
       "time": "15:30"
     },
     {
@@ -1482,6 +1487,27 @@
       ],
       "status": "planned",
       "time": "07:00"
+    },
+    {
+      "id": "2027-01-04-1",
+      "date": "2027-01-03",
+      "slot": 2,
+      "category": {
+        "de": "Tiere",
+        "en": "Animals"
+      },
+      "topic": {
+        "de": "Koalas haben Fingerabdrücke, die unseren zum Verwechseln ähnlich sind",
+        "en": "Koalas have fingerprints almost identical to ours"
+      },
+      "facts": "Koalas haben echte Fingerabdrücke mit Schleifen und Wirbeln – selbst unter dem Mikroskop kaum von menschlichen zu unterscheiden (Henneberg, Lambert & Leigh 1997, Univ. Adelaide). Entstanden unabhängig (konvergente Evolution) – wohl zum Greifen von Eukalyptus-Blättern; nahe Verwandte wie Wombats und Kängurus haben keine. Gerücht „Koala-Abdrücke verwirren die Polizei“ ist laut Snopes nicht belegt – nicht behaupten.",
+      "visualIdea": "Bühne: Koala greift einen Eukalyptuszweig, Zoom auf die Fingerkuppe; Koala- und Menschen-Fingerabdruck nebeneinander, Lupe fährt darüber",
+      "sources": [
+        "https://www.pbs.org/wgbh/nova/article/koala-fingerprints",
+        "https://digital.library.adelaide.edu.au/dspace/handle/2440/5433"
+      ],
+      "status": "planned",
+      "time": "15:30"
     }
   ],
   "ideas": [
@@ -1516,11 +1542,11 @@
       "at": "2026-12-09T16:28:02.000Z"
     },
     "Die kürzeste Kriegsdauer der Geschichte (Anglo-Sansibar-Krieg, ~38 Min.)",
-    "Koalas haben Fingerabdrücke, die unseren zum Verwechseln ähnlich sind",
     "Eisbären haben schwarze Haut – und ihr Fell ist gar nicht weiß, sondern durchsichtig",
     "Saturn ist so leicht, dass er in einer riesigen Badewanne schwimmen würde",
     "Gerade jetzt brechen auf der Erde rund 20 Vulkane aus",
-    "Durchs Blinzeln hast du rund 10 % deiner Wachzeit die Augen zu"
+    "Durchs Blinzeln hast du rund 10 % deiner Wachzeit die Augen zu",
+    "Ratten kichern, wenn man sie kitzelt – im Ultraschall, für uns unhörbar"
   ],
   "trendsAt": "2026-12-06T09:42:52.050Z",
   "ideasDoneAt": "2026-12-09T16:37:38.362Z"
