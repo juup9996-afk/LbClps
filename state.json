@@ -915,6 +915,37 @@
         "text": "The Moon drifts 3.8 cm farther from Earth every year – and it's making our days longer 🌙🌍 Would you want a 25-hour day?\n\n#didyouknow #facts #space #moon #science #learnontiktok"
       },
       "queuedAt": "2026-12-23T22:27:45.405Z"
+    },
+    "2026-12-26-2": {
+      "status": "queued",
+      "decidedAt": "2026-12-28T07:45:53.217Z",
+      "updatedAt": "2026-12-28T07:45:53.217Z",
+      "post": {
+        "lang": "en",
+        "description": "Everest is the highest above the sea – but Chimborazo reaches farther from Earth's center 🏔️ Which peak would you climb?",
+        "hashtags": [
+          "#didyouknow",
+          "#facts",
+          "#learnontiktok",
+          "#geography",
+          "#everest",
+          "#science"
+        ],
+        "privacy": "PUBLIC_TO_EVERYONE",
+        "allowComments": true,
+        "allowDuet": true,
+        "allowStitch": true,
+        "aigc": true,
+        "disclose": false,
+        "yourBrand": false,
+        "branded": false,
+        "coverMs": 2200,
+        "mode": "inbox",
+        "scheduleAt": null,
+        "text": "Everest is the highest above the sea – but Chimborazo reaches farther from Earth's center 🏔️ Which peak would you climb?\n\n#didyouknow #facts #learnontiktok #geography #everest #science"
+      },
+      "queuedAt": "2026-12-28T07:45:53.217Z",
+      "retryAt": "2026-12-28T07:45:53.217Z"
     }
   },
   "settings": {
@@ -1025,7 +1056,7 @@
       "at": "2026-12-09T16:56:09.477Z"
     }
   ],
-  "updatedAt": "2026-12-23T22:27:45.695Z",
+  "updatedAt": "2026-12-28T07:45:53.620Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
