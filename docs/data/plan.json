@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T05:54:16Z",
+  "updatedAt": "2026-12-28T14:32:16Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -1267,11 +1267,17 @@
         "de": "Ein gut gemischtes Kartenspiel liegt fast sicher in einer Reihenfolge, die es noch nie gab",
         "en": "A well-shuffled deck of cards is almost certainly in an order no one has ever seen"
       },
-      "facts": "52 Karten → 52! ≈ 8 × 10^67 mögliche Reihenfolgen – mehr als Atome auf der Erde (≈ 10^50); selbst wenn alle Menschen seit dem Urknall jede Sekunde mischten, käme man nicht annähernd hin (bei Produktion mit 2 Quellen prüfen). Muster wie das Schach-Video (Alltagsding + Riesenzahl, 585 Aufrufe).",
-      "visualIdea": "Bühne: Kartenstapel wird gemischt, Karten fliegen; Zähler 8 × 10^67; Vergleich mit Sandkörnern/Atomen der Erde",
-      "sources": [],
-      "status": "planned",
-      "time": "15:30"
+      "facts": "52 Karten → 52! ≈ 8 × 10^67 mögliche Reihenfolgen – mehr als Atome auf der Erde (≈ 1,3 × 10^50, Jefferson Lab). 8 Mrd. Menschen × 1 Mischen/Sekunde × 13,8 Mrd. Jahre ≈ 3,5 × 10^27 – ein winziger Bruchteil. Re-Hook: erst nach ≈ 7 Riffle-Shuffles ist ein Stapel wirklich gemischt (Bayer & Diaconis 1992), vorher bleiben „steigende Folgen“ der alten Ordnung.",
+      "visualIdea": "Neue Figur `cards`: Stapel mischt sich (Riffle-Shuffle), Fächer wird ausgeteilt, Kartenreihe 52 × 51 × 50 … erscheint im Takt der Stimme, Personen mischen seit dem Urknall, Zähler ×1…×7, Herzen A–6 noch in Reihenfolge (goldene Rahmen)",
+      "sources": [
+        "https://math.hmc.edu/funfacts/?p=226",
+        "https://www.sciencefocus.com/science/card-shuffle-numbers",
+        "https://education.jlab.org/qa/mathatom_05.html",
+        "https://math.hmc.edu/funfacts/seven-shuffles/",
+        "https://www.sciencenews.org/article/disorder-deck-0"
+      ],
+      "status": "produced",
+      "time": "15:32"
     },
     {
       "id": "2026-12-29-1",
@@ -1534,6 +1540,24 @@
       ],
       "status": "planned",
       "time": "07:00"
+    },
+    {
+      "id": "2027-01-04-2",
+      "date": "2027-01-04",
+      "slot": 2,
+      "category": {
+        "de": "Psychologie",
+        "en": "Psychology"
+      },
+      "topic": {
+        "de": "Gähnen ist ansteckend – oft reicht es schon, nur darüber zu lesen",
+        "en": "Yawning is contagious – often just reading about it is enough"
+      },
+      "facts": "Ansteckendes Gähnen: viele Menschen gähnen, wenn sie andere gähnen sehen, hören oder nur davon lesen; tritt eher bei Vertrauten auf; auch Schimpansen und Hunde (bei Menschen) – Zahlen und Erklärungen (Empathie? umstritten) bei Produktion mit 2 Quellen prüfen. „Du“-Bezug: Zuschauer gähnt beim Schauen mit.",
+      "visualIdea": "Bühne: Personen in einer Reihe gähnen nacheinander wie eine Kettenreaktion, ein Hund gähnt mit; am Ende Frage „Hast du gerade gegähnt?“",
+      "sources": [],
+      "status": "planned",
+      "time": "15:30"
     }
   ],
   "ideas": [
@@ -1572,7 +1596,7 @@
     "Gerade jetzt brechen auf der Erde rund 20 Vulkane aus",
     "Durchs Blinzeln hast du rund 10 % deiner Wachzeit die Augen zu",
     "Ratten kichern, wenn man sie kitzelt – im Ultraschall, für uns unhörbar",
-    "Gähnen ist ansteckend – oft schon, wenn man nur darüber liest (Psychologie, „du“-Bezug)"
+    "Elefanten trösten gestresste Artgenossen – mit Rüssel-Berührungen und leisen Zirp-Lauten (Tiere, Gefühl wie beim Seeotter)"
   ],
   "trendsAt": "2026-12-06T09:42:52.050Z",
   "ideasDoneAt": "2026-12-09T16:37:38.362Z"

@@ -592,6 +592,45 @@
             if (A.parts.shine) { const sp = A.parts.shine.children;
               for (let i = 0; i < sp.length; i++) sp[i].style.opacity = ((1 - tk) * clamp(Math.sin(t * (2.1 + (i % 5) * 0.53) + i * 2.1) * 1.6 - 0.4)).toFixed(3); }
           }
+          // shuffle (cards): `shuffle: <time> | {at, until?, speed?}` = riffle shuffle in a loop – the cards (children of part `shuffle`,
+          // drawn around 0/0) split into two piles, then fly back into the middle one by one, interleaved in little clumps; a riffle
+          // that has begun is finished after `until`. def.shuffle = {cx, cy, dx, gap}: stack centre, pile offset, card spacing
+          if (A.parts.shuffle && A.def.shuffle) {
+            const sc = a.shuffle, s0 = sc == null || sc === false ? 1e9 : (T(sc.at ?? sc) ?? 0), s1 = sc?.until != null ? T(sc.until) : 1e9;
+            const { cx, cy, dx, gap } = A.def.shuffle, Pd = 1.7 / (sc?.speed || 1);
+            if (A.shf === undefined) { const cs = [...A.parts.shuffle.children]; A.shf = { cs, ord: [cs.map((_, i) => i)], drops: [], z: '' }; }
+            const F = A.shf, N = F.cs.length, h = N >> 1;
+            const riffle = k => {  // drop order of riffle k (top cards of both piles, alternating in clumps of 1–2)
+              const L = F.ord[k].slice(0, h), R = F.ord[k].slice(h), S = []; let side = k % 2, r = 7 + k * 13;
+              while (L.length || R.length) {
+                r = (r * 9301 + 49297) % 233280; const c = r % 3 === 0 ? 2 : 1;
+                for (let j = 0; j < c; j++) { const src = side ? R : L; if (src.length) S.push(src.pop()); }
+                side ^= 1; if (!L.length) side = 1; if (!R.length) side = 0;
+              }
+              return S;
+            };
+            const total = s1 < 1e8 ? Math.ceil((s1 - s0) / Pd - 1e-6) * Pd : 1e9, el = t - s0, on = el > 0 && el < total;
+            const k = on ? Math.floor(el / Pd) : el <= 0 ? 0 : Math.round(total / Pd), u = on ? el / Pd - k : 0;
+            while (F.ord.length <= k + 1) { const S = riffle(F.ord.length - 1); F.drops.push(S); F.ord.push(S); }
+            const O = F.ord[k], S = F.drops[k], zs = [];
+            const stk = p => [cx + ((p * 7) % 5 - 2) * 0.9, cy - p * gap];
+            F.cs.forEach((g, c) => {
+              const p = O.indexOf(c), side = p >= h ? 1 : 0, q = side ? p - h : p, tilt = side ? 9 : -9;
+              const pile = [cx + (side ? dx : -dx), cy - q * gap];
+              let [x, y] = stk(p), rot = 0, z = p;
+              if (u > 0 && u < 0.2) { const v = ease.inOut(u / 0.2); x = lerp(x, pile[0], v); y = lerp(y, pile[1], v) - 26 * Math.sin(Math.PI * v); rot = tilt * v; z = q; }
+              else if (u >= 0.2) {
+                const j = S.indexOf(c), t0 = 0.27 + 0.52 * j / N, w = clamp((u - t0) / 0.13), [sx, sy] = stk(j);
+                if (w <= 0) { [x, y] = pile; rot = tilt; z = q; }
+                else if (w < 1) { const v = ease.inOut(w); x = lerp(pile[0], sx, v); y = lerp(pile[1], sy, v) - 80 * Math.sin(Math.PI * w); rot = lerp(tilt, 0, v) + (side ? -16 : 16) * Math.sin(Math.PI * w); z = 200 + j; }
+                else { x = sx + (u > 0.88 ? (1 - (u - 0.88) / 0.12) * (((j * 5) % 3) - 1) * 4 : 0); y = sy; z = 100 + j; }
+              }
+              g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)})`);
+              zs.push([z, g]);
+            });
+            const zk = zs.map(([z]) => z).join(',');
+            if (F.z !== zk) { F.z = zk; zs.sort((m, n) => m[0] - n[0]).forEach(([, g]) => A.parts.shuffle.appendChild(g)); }
+          }
           // glow: `glow: {at, dur}` = the children of part `glow` (bulbs) switch on one after another, then twinkle softly
           if (A.parts.glow) {
             const gw = a.glow, kg = gw != null ? prog(t, T(gw.at ?? gw) ?? 0, gw.dur || 2) : 0, gs = A.parts.glow.children;
@@ -770,8 +809,9 @@
           // build: `build: {at, dur}` = parts b0, b1, … appear one after another from below (a building rises layer by layer)
           if (A.parts.b0) {
             const bd = a.build, nAll = Object.keys(A.parts).filter(k => /^b\d+$/.test(k)).length, nB = Math.min(nAll, (bd && bd.upto) || nAll), b0t = bd ? T(bd.at ?? bd) : null, bdur = (bd && bd.dur) || 2;
-            for (let i = 0; i < nAll; i++) {  // build.upto = n: only b0 … b(n-1) appear, the rest stays hidden
-              const k = i >= nB ? 0 : bd ? prog(t, b0t + bdur * i / nB, bdur / nB * 1.3) : 1, el = A.parts['b' + i];
+            for (let i = 0; i < nAll; i++) {  // build.upto = n: only b0 … b(n-1) appear, the rest stays hidden; build.times = [t0, t1, …]
+              const bt = bd && bd.times && bd.times[i] != null ? T(bd.times[i]) : null;  // build.times = own start per part
+              const k = i >= nB ? 0 : bt != null ? prog(t, bt, 0.45) : bd ? prog(t, b0t + bdur * i / nB, bdur / nB * 1.3) : 1, el = A.parts['b' + i];
               el.style.opacity = clamp(k * 1.6).toFixed(3);
               el.setAttribute('transform', `translate(0 ${((1 - ease.out(k)) * 36).toFixed(1)})`);
             }

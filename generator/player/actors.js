@@ -3096,5 +3096,63 @@ window.ACTORS = (() => {
       </svg>`
     };
   }
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree, ant, bust, geoid, sky, waggle, earworm, statue };
+  // playing cards (shuffling, 52!): default `deck` = a stack of card backs (560 × 330) that riffle-shuffles with `shuffle`;
+  // `fan` = 7 face-up cards fanned out (b0 … b6 → `build` deals them), `row` = 5 card slots with the number of choices above
+  // (52 × 51 × 50 × 49 × 48 × …, b0 … b5), `traces` = 10 cards spread out, the hearts A–6 still in order (`glow` = gold frames)
+  function cards(variant) {
+    const st = `stroke="${O}" stroke-width="4"`, RED = '#ff5f7a', INK = '#13213f';
+    const SUIT = {
+      h: '<path d="M0 12 C -18 -2 -16 -16 -8 -16 C -3 -16 0 -12 0 -9 C 0 -12 3 -16 8 -16 C 16 -16 18 -2 0 12 Z"/>',
+      d: '<path d="M0 -16 L 12 0 L 0 16 L -12 0 Z"/>',
+      s: '<path d="M0 -16 C 18 -2 16 9 8 9 C 3 9 1 6 0 4 C -1 6 -3 9 -8 9 C -16 9 -18 -2 0 -16 Z M0 2 L 5 15 L -5 15 Z"/>',
+      c: '<circle cx="0" cy="-8" r="7"/><circle cx="-8" cy="3" r="7"/><circle cx="8" cy="3" r="7"/><path d="M0 0 L 5 15 L -5 15 Z"/>',
+    };
+    const suit = (s, x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})" fill="${'hd'.includes(s) ? RED : INK}">${SUIT[s]}</g>`;
+    const back = (w = 120, h = 170) => `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="12" fill="#2f5fb8" ${st}/>
+      <rect x="${-w / 2 + 10}" y="${-h / 2 + 10}" width="${w - 20}" height="${h - 20}" rx="7" fill="none" stroke="#8fb8ff" stroke-width="3"/>
+      <path d="M0 ${-h / 2 + 24} L ${w / 2 - 22} 0 L 0 ${h / 2 - 24} L ${-w / 2 + 22} 0 Z" fill="#4f8ff7" stroke="#8fb8ff" stroke-width="2"/><circle r="9" fill="#ffc94d"/>`;
+    const face = (code, w = 120, h = 170) => {
+      const r = code.slice(0, -1), s = code.slice(-1), col = 'hd'.includes(s) ? RED : INK;
+      return `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="12" fill="#f4f8ff" ${st}/>
+        <text x="${-w / 2 + 22}" y="${-h / 2 + 36}" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="${r.length > 1 ? 25 : 31}" fill="${col}">${r}</text>
+        ${suit(s, -w / 2 + 22, -h / 2 + 58, 0.75)}${suit(s, 6, 16, 1.9)}`;
+    };
+    const num = (x, y, txt, size = 54) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="${size}" fill="#ffc94d" stroke="${O}" stroke-width="9" paint-order="stroke" stroke-linejoin="round">${txt}</text>`;
+    if (variant === 'fan') {
+      const cs = ['7h', 'Ks', '2d', 'Jc', 'As', '9h', '4d'];
+      return {
+        w: 560, h: 330, pivots: {},
+        svg: `<svg viewBox="0 0 560 330" width="560" height="330" overflow="visible">
+          ${cs.map((c, i) => `<g data-part="b${i}"><g transform="rotate(${-36 + 12 * i} 280 380) translate(280 170)">${face(c)}</g></g>`).join('')}</svg>`,
+      };
+    }
+    if (variant === 'row') {
+      const cs = ['Qh', '3s', '8d', 'Kc', '5h'], xs = [90, 240, 390, 540, 690];
+      return {
+        w: 880, h: 300, pivots: {},
+        svg: `<svg viewBox="0 0 880 300" width="880" height="300" overflow="visible">
+          ${xs.map(x => `<rect x="${x - 55}" y="${212 - 78}" width="110" height="156" rx="11" fill="none" stroke="#8fb8ff" stroke-width="3" stroke-dasharray="10 8" opacity="0.55"/>`).join('')}
+          ${cs.map((c, i) => `<g data-part="b${i}">${i ? num(xs[i] - 75, 70, '×', 46) : ''}${num(xs[i], 72, 52 - i)}<g transform="translate(${xs[i]} 212) scale(0.92)">${face(c)}</g></g>`).join('')}
+          <g data-part="b5">${num(765, 70, '×', 46)}${num(828, 72, '…')}${num(800, 228, '…', 80)}</g></svg>`,
+      };
+    }
+    if (variant === 'traces') {
+      const cs = ['Ah', '7s', '2h', '3h', 'Jc', '4h', '9d', '5h', 'Ks', '6h'];
+      const x = i => 90 + 80 * i, hearts = cs.map((c, i) => [c, i]).filter(([c]) => c.endsWith('h'));
+      return {
+        w: 900, h: 260, pivots: {},
+        svg: `<svg viewBox="0 0 900 260" width="900" height="260" overflow="visible">
+          ${cs.map((c, i) => `<g transform="translate(${x(i)} 140)">${face(c)}</g>`).join('')}
+          <g data-part="glow">${hearts.map(([c, i]) => `<rect x="${x(i) - 64}" y="51" width="${i === cs.length - 1 ? 128 : 86}" height="178" rx="14" fill="none" stroke="#ffc94d" stroke-width="7" style="opacity:0"/>`).join('')}</g></svg>`,
+      };
+    }
+    // deck: 16 cards drawn around 0/0 – player.js places them (stack, two piles, riffle); one face-up ace shows the order changing
+    return {
+      w: 560, h: 330, pivots: {}, shuffle: { cx: 280, cy: 240, dx: 165, gap: 3.4 },
+      svg: `<svg viewBox="0 0 560 330" width="560" height="330" overflow="visible">
+        <g data-part="shuffle">${Array.from({ length: 16 }, (_, i) => `<g transform="translate(280 ${240 - 3.4 * i})">${i === 6 ? face('Ah') : back()}</g>`).join('')}</g></svg>`,
+    };
+  }
+
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree, ant, bust, geoid, sky, waggle, earworm, statue, cards };
 })();

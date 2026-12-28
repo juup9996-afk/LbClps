@@ -3811,7 +3811,69 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-28-2b",
+      "date": "2026-12-28",
+      "slot": 2,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-28T14:32:04+00:00",
+      "topic": {
+        "de": "Ein gut gemischtes Kartenspiel liegt fast sicher in einer Reihenfolge, die es noch nie gab",
+        "en": "A well-shuffled deck of cards is almost certainly in an order no one has ever seen"
+      },
+      "category": {
+        "de": "Mathe",
+        "en": "Math"
+      },
+      "summary": {
+        "de": "52 Karten lassen sich auf 52! ≈ 8 × 10^67 Arten anordnen – mehr als es Atome auf der Erde gibt (≈ 10^50). Selbst wenn alle Menschen seit dem Urknall jede Sekunde gemischt hätten, wäre nur ein winziger Bruchteil davon vorgekommen. Aber: Erst nach etwa 7 Riffle-Shuffles ist ein Stapel wirklich gemischt (Bayer & Diaconis, 1992) – vorher bleiben Spuren der alten Reihenfolge.",
+        "en": "52 cards can be arranged in 52! ≈ 8 × 10^67 ways – more than there are atoms on Earth (≈ 10^50). Even if everyone had shuffled every second since the Big Bang, only a tiny fraction would have come up. But it takes about 7 riffle shuffles to truly mix a deck (Bayer & Diaconis, 1992) – with fewer, traces of the old order remain."
+      },
+      "sources": [
+        {
+          "title": "Harvey Mudd College Math Fun Facts – Shuffling a deck makes history",
+          "url": "https://math.hmc.edu/funfacts/?p=226"
+        },
+        {
+          "title": "BBC Science Focus – Card shuffle numbers",
+          "url": "https://www.sciencefocus.com/science/card-shuffle-numbers"
+        },
+        {
+          "title": "Jefferson Lab – How many atoms are in the world?",
+          "url": "https://education.jlab.org/qa/mathatom_05.html"
+        },
+        {
+          "title": "Harvey Mudd College Math Fun Facts – Seven Shuffles",
+          "url": "https://math.hmc.edu/funfacts/seven-shuffles/"
+        },
+        {
+          "title": "Science News – Disorder in the Deck",
+          "url": "https://www.sciencenews.org/article/disorder-deck-0"
+        }
+      ],
+      "coverMs": 4900,
+      "script": "content/2026-12-28-2b/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-28-2b/en.mp4",
+          "cover": "media/2026-12-28-2b/cover-en.jpg",
+          "duration": 67.989,
+          "sizeBytes": 7890447,
+          "title": "Your shuffled deck is probably one of a kind 🃏",
+          "caption": "Every good shuffle probably creates an order no one has ever seen 🃏✨ How many times do you shuffle?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#learnontiktok",
+            "#math",
+            "#cards",
+            "#mindblown"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-28T05:54:07+00:00"
+  "updatedAt": "2026-12-28T14:32:04+00:00"
 }

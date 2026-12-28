@@ -1,0 +1,529 @@
+{
+ "id": "2026-12-28-2b",
+ "date": "2026-12-28",
+ "slot": 2,
+ "version": 1,
+ "revisionOf": null,
+ "topic": {
+  "de": "Ein gut gemischtes Kartenspiel liegt fast sicher in einer Reihenfolge, die es noch nie gab",
+  "en": "A well-shuffled deck of cards is almost certainly in an order no one has ever seen"
+ },
+ "category": {
+  "de": "Mathe",
+  "en": "Math"
+ },
+ "summary": {
+  "de": "52 Karten lassen sich auf 52! ≈ 8 × 10^67 Arten anordnen – mehr als es Atome auf der Erde gibt (≈ 10^50). Selbst wenn alle Menschen seit dem Urknall jede Sekunde gemischt hätten, wäre nur ein winziger Bruchteil davon vorgekommen. Aber: Erst nach etwa 7 Riffle-Shuffles ist ein Stapel wirklich gemischt (Bayer & Diaconis, 1992) – vorher bleiben Spuren der alten Reihenfolge.",
+  "en": "52 cards can be arranged in 52! ≈ 8 × 10^67 ways – more than there are atoms on Earth (≈ 10^50). Even if everyone had shuffled every second since the Big Bang, only a tiny fraction would have come up. But it takes about 7 riffle shuffles to truly mix a deck (Bayer & Diaconis, 1992) – with fewer, traces of the old order remain."
+ },
+ "sources": [
+  {
+   "title": "Harvey Mudd College Math Fun Facts – Shuffling a deck makes history",
+   "url": "https://math.hmc.edu/funfacts/?p=226"
+  },
+  {
+   "title": "BBC Science Focus – Card shuffle numbers",
+   "url": "https://www.sciencefocus.com/science/card-shuffle-numbers"
+  },
+  {
+   "title": "Jefferson Lab – How many atoms are in the world?",
+   "url": "https://education.jlab.org/qa/mathatom_05.html"
+  },
+  {
+   "title": "Harvey Mudd College Math Fun Facts – Seven Shuffles",
+   "url": "https://math.hmc.edu/funfacts/seven-shuffles/"
+  },
+  {
+   "title": "Science News – Disorder in the Deck",
+   "url": "https://www.sciencenews.org/article/disorder-deck-0"
+  }
+ ],
+ "coverAt": 4.9,
+ "post": {
+  "en": {
+   "title": "Your shuffled deck is probably one of a kind 🃏",
+   "caption": "Every good shuffle probably creates an order no one has ever seen 🃏✨ How many times do you shuffle?",
+   "hashtags": [
+    "#didyouknow",
+    "#facts",
+    "#learnontiktok",
+    "#math",
+    "#cards",
+    "#mindblown"
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "type": "stage",
+   "title": {
+    "en": "Every shuffle makes *history*"
+   },
+   "actors": [
+    {
+     "actor": "cards",
+     "x": 0.5,
+     "scale": 1.4,
+     "shadow": false,
+     "shuffle": {
+      "at": 0.2
+     }
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.5,
+     "y": 0.12,
+     "text": {
+      "en": "a *brand-new* order ✨"
+     },
+     "at": {
+      "sentence": 0,
+      "plus": 3.0
+     }
+    }
+   ],
+   "say": {
+    "en": "Did you know that every time you shuffle a deck of cards, you probably make history?"
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "Never seen *before*"
+   },
+   "height": 680,
+   "ground": 0.92,
+   "groundLine": false,
+   "actors": [
+    {
+     "actor": "cards",
+     "variant": "fan",
+     "x": 0.5,
+     "y": 0.92,
+     "scale": 1.3,
+     "shadow": false,
+     "build": {
+      "at": 0.1,
+      "dur": 1.6
+     }
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.5,
+     "y": 0.1,
+     "text": {
+      "en": "*52* cards"
+     },
+     "at": {
+      "sentence": 0,
+      "plus": 0.3
+     }
+    }
+   ],
+   "say": {
+    "en": "A deck has 52 cards. Mix them well, and their order has almost certainly never existed before."
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "How many *orders*?"
+   },
+   "height": 520,
+   "ground": 0.9,
+   "groundLine": false,
+   "actors": [
+    {
+     "actor": "cards",
+     "variant": "row",
+     "x": 0.5,
+     "y": 0.9,
+     "scale": 1.08,
+     "shadow": false,
+     "build": {
+      "times": [
+       {
+        "sentence": 0,
+        "plus": 0.6
+       },
+       {
+        "sentence": 0,
+        "plus": 2.7
+       },
+       {
+        "sentence": 0,
+        "plus": 4.0
+       },
+       {
+        "sentence": 0,
+        "plus": 5.0
+       },
+       {
+        "sentence": 0,
+        "plus": 5.4
+       },
+       {
+        "sentence": 0,
+        "plus": 5.8
+       }
+      ]
+     }
+    }
+   ],
+   "say": {
+    "en": "There are 52 choices for the first card, 51 for the second, 50 for the third, and so on."
+   }
+  },
+  {
+   "type": "text",
+   "text": {
+    "en": "About 8 with *67* zeros"
+   },
+   "sub": {
+    "en": "80 658 175 170 943 878 571 660 636 856 403 766 975 289 505 440 883 277 824 000 000 000 000"
+   },
+   "say": {
+    "en": "Multiply them all, and you get about 8 followed by 67 zeros."
+   }
+  },
+  {
+   "type": "split",
+   "left": {
+    "visual": "globe",
+    "title": {
+     "en": "Atoms on Earth"
+    },
+    "sub": {
+     "en": "1 with 50 zeros"
+    }
+   },
+   "right": {
+    "visual": "emoji:🃏",
+    "title": {
+     "en": "Card orders"
+    },
+    "sub": {
+     "en": "8 with *67* zeros"
+    }
+   },
+   "verdict": "right",
+   "say": {
+    "en": "That's far more than the number of atoms on the whole Earth."
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "Shuffling since the *Big Bang*"
+   },
+   "actors": [
+    {
+     "actor": "person",
+     "variant": "a",
+     "x": 0.1,
+     "scale": 0.92,
+     "phase": 0.0
+    },
+    {
+     "actor": "person",
+     "variant": "b",
+     "x": 0.3,
+     "scale": 0.92,
+     "phase": 0.7
+    },
+    {
+     "actor": "person",
+     "variant": "c",
+     "x": 0.5,
+     "scale": 0.92,
+     "phase": 1.4
+    },
+    {
+     "actor": "person",
+     "variant": "d",
+     "x": 0.7,
+     "scale": 0.92,
+     "phase": 2.0999999999999996
+    },
+    {
+     "actor": "person",
+     "variant": "e",
+     "x": 0.9,
+     "scale": 0.92,
+     "phase": 2.8
+    },
+    {
+     "actor": "cards",
+     "x": 0.1,
+     "y": 0.83,
+     "scale": 0.42,
+     "shadow": false,
+     "z": 5,
+     "shuffle": {
+      "at": 0.1,
+      "speed": 1.1
+     }
+    },
+    {
+     "actor": "cards",
+     "x": 0.3,
+     "y": 0.83,
+     "scale": 0.42,
+     "shadow": false,
+     "z": 5,
+     "shuffle": {
+      "at": 0.47,
+      "speed": 1.25
+     }
+    },
+    {
+     "actor": "cards",
+     "x": 0.5,
+     "y": 0.83,
+     "scale": 0.42,
+     "shadow": false,
+     "z": 5,
+     "shuffle": {
+      "at": 0.84,
+      "speed": 1.4000000000000001
+     }
+    },
+    {
+     "actor": "cards",
+     "x": 0.7,
+     "y": 0.83,
+     "scale": 0.42,
+     "shadow": false,
+     "z": 5,
+     "shuffle": {
+      "at": 1.21,
+      "speed": 1.1
+     }
+    },
+    {
+     "actor": "cards",
+     "x": 0.9,
+     "y": 0.83,
+     "scale": 0.42,
+     "shadow": false,
+     "z": 5,
+     "shuffle": {
+      "at": 1.58,
+      "speed": 1.25
+     }
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.5,
+     "y": 0.1,
+     "text": {
+      "en": "*8 billion* people"
+     },
+     "at": {
+      "sentence": 0,
+      "plus": 0.4
+     }
+    },
+    {
+     "x": 0.5,
+     "y": 0.2,
+     "text": {
+      "en": "every *second* ⏱️"
+     },
+     "at": {
+      "sentence": 0,
+      "plus": 2.0
+     }
+    },
+    {
+     "x": 0.5,
+     "y": 0.3,
+     "text": {
+      "en": "for *13.8 billion* years 💥"
+     },
+     "at": {
+      "sentence": 0,
+      "plus": 3.4
+     }
+    }
+   ],
+   "say": {
+    "en": "Even if everyone alive had shuffled a deck every second since the Big Bang, we'd have seen only a tiny fraction of them."
+   }
+  },
+  {
+   "type": "text",
+   "visual": "shuffle",
+   "text": {
+    "en": "One shuffle is *not* enough"
+   },
+   "say": {
+    "en": "But here's the twist: one quick shuffle isn't enough."
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "The magic number: *7*"
+   },
+   "actors": [
+    {
+     "actor": "cards",
+     "x": 0.5,
+     "scale": 1.4,
+     "shadow": false,
+     "shuffle": {
+      "at": 0.3,
+      "speed": 2.2
+     }
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.3,
+     "y": 0.13,
+     "text": {
+      "en": "riffle shuffles"
+     },
+     "at": 0.4
+    },
+    {
+     "x": 0.75,
+     "y": 0.13,
+     "text": {
+      "en": "*×1*"
+     },
+     "at": 0.98,
+     "until": 1.75
+    },
+    {
+     "x": 0.75,
+     "y": 0.13,
+     "text": {
+      "en": "*×2*"
+     },
+     "at": 1.75,
+     "until": 2.53
+    },
+    {
+     "x": 0.75,
+     "y": 0.13,
+     "text": {
+      "en": "*×3*"
+     },
+     "at": 2.53,
+     "until": 3.3
+    },
+    {
+     "x": 0.75,
+     "y": 0.13,
+     "text": {
+      "en": "*×4*"
+     },
+     "at": 3.3,
+     "until": 4.07
+    },
+    {
+     "x": 0.75,
+     "y": 0.13,
+     "text": {
+      "en": "*×5*"
+     },
+     "at": 4.07,
+     "until": 4.84
+    },
+    {
+     "x": 0.75,
+     "y": 0.13,
+     "text": {
+      "en": "*×6*"
+     },
+     "at": 4.84,
+     "until": 5.62
+    },
+    {
+     "x": 0.75,
+     "y": 0.13,
+     "text": {
+      "en": "*×7*"
+     },
+     "at": 5.62
+    }
+   ],
+   "say": {
+    "en": "Mathematicians proved that you need about seven riffle shuffles to really mix a deck."
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "Not mixed *enough*"
+   },
+   "height": 560,
+   "ground": 0.9,
+   "groundLine": false,
+   "actors": [
+    {
+     "actor": "cards",
+     "variant": "traces",
+     "x": 0.5,
+     "y": 0.9,
+     "scale": 1.05,
+     "shadow": false,
+     "glow": {
+      "at": {
+       "sentence": 0,
+       "plus": 1.6
+      },
+      "dur": 2.4
+     }
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.5,
+     "y": 0.1,
+     "text": {
+      "en": "still in order ♥"
+     },
+     "at": {
+      "sentence": 0,
+      "plus": 1.6
+     }
+    }
+   ],
+   "say": {
+    "en": "With fewer shuffles, traces of the old order survive, like these hearts still in a row."
+   }
+  },
+  {
+   "type": "text",
+   "visual": "sparkles",
+   "text": {
+    "en": "Shuffle *7×* → a brand-new order"
+   },
+   "say": {
+    "en": "So shuffle seven times, and you're holding a brand-new piece of history."
+   }
+  },
+  {
+   "type": "outro",
+   "visual": "emoji:🃏",
+   "title": {
+    "en": "How often do *you* shuffle?"
+   },
+   "sub": {
+    "en": "New facts every day"
+   },
+   "cta": {
+    "en": "Follow"
+   },
+   "say": {
+    "en": "How many times do you usually shuffle? Follow for new facts every day."
+   }
+  }
+ ]
+}

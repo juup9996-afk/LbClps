@@ -467,6 +467,15 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   (läuft der Reihe nach, Start `tintFrom`, Standard 0); solange sie kupfern ist, funkeln Glanz-Sternchen (Teil `shine`). Regen mit
   `fx particles` + `visual: "emoji:💧"` + `fall: true` – Beispiel `content/2026-12-28-2`. `tint` geht für jede Figur mit `tint: true` in der
   Definition und Elementen mit `data-c0`/`data-c1` (Farbe von/bis; `data-tint="stroke"` = Linienfarbe).
+  `cards` (Spielkarten – Mischen, Wahrscheinlichkeit, Kombinatorik): Standard-Variante `deck` (Stapel aus 16 Rückseiten mit einem
+  Herz-Ass, 560 × 330, `shadow: false`): **`shuffle: <Zeit> | {at, until?, speed?}`** = Riffle-Shuffle in Schleife (Stapel teilt sich in
+  zwei Hälften, die Karten fliegen abwechselnd in kleinen Klumpen zurück in die Mitte; 1 Durchgang = 1,7 s / `speed`, ein begonnener
+  Durchgang wird nach `until` fertig) – klein (`scale` 0.42, `y` ≈ 0.83, höheres `z`) vor einer `person` (`scale` 0.92) = Person mischt.
+  `fan` (7 Karten als Fächer, 560 × 330) und `row` (5 Kartenplätze, darüber „52 × 51 × 50 × 49 × 48 × …“, 880 × 300) – beide mit
+  `build` austeilen; `traces` (10 Karten nebeneinander, 900 × 260, die Herzen A–6 liegen noch in Reihenfolge; **`glow`** = goldene
+  Rahmen um sie, nacheinander) – Beispiel `content/2026-12-28-2b`. `shuffle` geht für jede Figur mit Teil `shuffle` (Karten um 0/0
+  gezeichnet) und `shuffle: {cx, cy, dx, gap}` in der Definition. Allgemein: **`build.times: [t0, t1, …]`** = eigene Startzeit je Teil
+  `b0`, `b1`, … (z. B. `{sentence: 0, plus: 2.7}` genau beim gesprochenen Wort) statt gleichmäßig über `dur`.
   `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),
