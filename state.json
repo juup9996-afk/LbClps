@@ -1036,6 +1036,36 @@
         "text": "About 9 in 10 people get an earworm every week – and your brain can play music all by itself 🎶🧠 Which song is stuck in your head right now?\n\n#didyouknow #facts #learnontiktok #earworm #psychology #music"
       },
       "queuedAt": "2026-12-28T07:47:30.086Z"
+    },
+    "2026-12-28-2": {
+      "status": "queued",
+      "decidedAt": "2026-12-28T07:47:39.404Z",
+      "updatedAt": "2026-12-28T07:47:39.404Z",
+      "post": {
+        "lang": "en",
+        "description": "In 1886 Lady Liberty was shiny copper-brown – air and rain turned her green 🗽🟢 Do you like her better green or copper?",
+        "hashtags": [
+          "#didyouknow",
+          "#facts",
+          "#learnontiktok",
+          "#statueofliberty",
+          "#history",
+          "#newyork"
+        ],
+        "privacy": "PUBLIC_TO_EVERYONE",
+        "allowComments": true,
+        "allowDuet": true,
+        "allowStitch": true,
+        "aigc": true,
+        "disclose": false,
+        "yourBrand": false,
+        "branded": false,
+        "coverMs": 5000,
+        "mode": "inbox",
+        "scheduleAt": "2026-12-30T07:00:00.000Z",
+        "text": "In 1886 Lady Liberty was shiny copper-brown – air and rain turned her green 🗽🟢 Do you like her better green or copper?\n\n#didyouknow #facts #learnontiktok #statueofliberty #history #newyork"
+      },
+      "queuedAt": "2026-12-28T07:47:39.404Z"
     }
   },
   "settings": {
@@ -1146,7 +1176,7 @@
       "at": "2026-12-09T16:56:09.477Z"
     }
   ],
-  "updatedAt": "2026-12-28T07:47:30.319Z",
+  "updatedAt": "2026-12-28T07:47:39.759Z",
   "createRequests": [
     {
       "id": "2026-12-06-1",
