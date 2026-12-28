@@ -1,0 +1,223 @@
+{
+  "id": "2026-12-28-2",
+  "date": "2026-12-28",
+  "slot": 1,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Die Freiheitsstatue war früher kupferbraun – grün wurde sie erst mit der Zeit",
+    "en": "The Statue of Liberty used to be copper-brown – it only turned green over time"
+  },
+  "category": {
+    "de": "Geschichte",
+    "en": "History"
+  },
+  "summary": {
+    "de": "1886 glänzte die Freiheitsstatue kupferbraun wie eine neue Münze. Luft und Regen ließen das Kupfer in rund 30 Jahren grün anlaufen – diese Patina schützt das Metall darunter. 1906 gab es sogar Pläne, sie anzumalen; nach Protesten blieb sie grün.",
+    "en": "In 1886 the Statue of Liberty shone copper-brown like a new coin. Air and rain turned the copper green over about 30 years – and that patina protects the metal underneath. In 1906 there were even plans to paint it; after protests, it stayed green."
+  },
+  "sources": [
+    {
+      "title": "National Park Service – Statue of Liberty FAQ",
+      "url": "https://www.nps.gov/stli/faqs.htm"
+    },
+    {
+      "title": "History.com – Why the Statue of Liberty turned green",
+      "url": "https://www.history.com/articles/statue-of-liberty-green-color-change"
+    },
+    {
+      "title": "American Chemical Society – How the Statue of Liberty became green",
+      "url": "https://www.acs.org/content/dam/acsorg/pressroom/reactions/infographics/statue-of-liberty-became-green.pdf"
+    },
+    {
+      "title": "Copper Development Association – Reclothing the First Lady of Metals",
+      "url": "https://copper.org/education/liberty/liberty_reclothed1.php"
+    },
+    {
+      "title": "Fox News – Five facts you didn't know about the Statue of Liberty",
+      "url": "https://www.foxnews.com/us/five-facts-didnt-know-statue-liberty"
+    }
+  ],
+  "coverAt": 5.0,
+  "post": {
+    "en": {
+      "title": "The Statue of Liberty wasn't always green 🗽",
+      "caption": "In 1886 Lady Liberty was shiny copper-brown – air and rain turned her green 🗽🟢 Do you like her better green or copper?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#learnontiktok",
+        "#statueofliberty",
+        "#history",
+        "#newyork"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "It wasn't always *green*"
+      },
+      "ground": 0.95,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "statue",
+          "x": 0.5,
+          "y": 0.95,
+          "scale": 0.98,
+          "shadow": false,
+          "tintFrom": 1,
+          "tint": {
+            "at": {
+              "sentence": 0,
+              "plus": 1.6
+            },
+            "to": 0,
+            "dur": 1.2
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.19,
+          "y": 0.42,
+          "text": {
+            "en": "*1886*"
+          },
+          "at": {
+            "sentence": 1
+          }
+        },
+        {
+          "x": 0.81,
+          "y": 0.42,
+          "text": {
+            "en": "shiny *copper*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.4
+          }
+        }
+      ],
+      "say": {
+        "en": "Did you know the Statue of Liberty wasn't always green? It used to be shiny copper brown."
+      },
+      "height": 800
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "*Air* + *rain* = green"
+      },
+      "ground": 0.95,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "statue",
+          "x": 0.64,
+          "y": 0.95,
+          "scale": 0.98,
+          "shadow": false,
+          "tint": [
+            {
+              "at": 0.8,
+              "to": 0.4,
+              "dur": 2.4
+            },
+            {
+              "at": {
+                "sentence": 1
+              },
+              "to": 1,
+              "dur": 3.0
+            }
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "visual": "emoji:💧",
+          "x": 0.64,
+          "y": 0.1,
+          "at": 0.3,
+          "every": 0.1,
+          "life": 2.4,
+          "spread": 340,
+          "size": 0.4,
+          "fall": true
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.22,
+          "y": 0.35,
+          "text": {
+            "en": "air 💨 + rain 💧"
+          },
+          "at": 0.4
+        },
+        {
+          "x": 0.22,
+          "y": 0.55,
+          "text": {
+            "en": "≈ *30* years"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.4
+          }
+        }
+      ],
+      "say": {
+        "en": "But air and rain slowly reacted with the copper. Over about 30 years, the whole statue turned green."
+      },
+      "height": 800
+    },
+    {
+      "type": "text",
+      "visual": "shield",
+      "text": {
+        "en": "The green layer = *patina*"
+      },
+      "sub": {
+        "en": "it protects the copper underneath"
+      },
+      "say": {
+        "en": "That green layer is called patina. It protects the copper underneath."
+      }
+    },
+    {
+      "type": "text",
+      "visual": "paintbrush",
+      "text": {
+        "en": "1906: plans to *paint* it"
+      },
+      "sub": {
+        "en": "people protested – it stayed green"
+      },
+      "say": {
+        "en": "In 1906, there were plans to paint it. People protested, and it stayed green."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "emoji:🗽",
+      "title": {
+        "en": "Copper or *green* – which do you like?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "say": {
+        "en": "Copper or green, which do you like better? Follow for new facts every day."
+      }
+    }
+  ]
+}

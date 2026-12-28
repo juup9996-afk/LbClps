@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T14:31:01Z",
+  "updatedAt": "2026-12-28T05:54:16Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -1242,13 +1242,18 @@
         "de": "Die Freiheitsstatue war früher kupferbraun – grün wurde sie erst mit der Zeit",
         "en": "The Statue of Liberty used to be copper-brown – it only turned green over time"
       },
-      "facts": "Kupferhaut glänzte 1886 wie eine neue Münze; Patina machte sie in rund 20–30 Jahren grün; die grüne Schicht schützt das Kupfer (vor dem Video mit 2 Quellen prüfen, z. B. NPS)",
-      "visualIdea": "Bühne: Statue (neue Figur) färbt sich im Zeitraffer von Kupfer zu Grün, Regen + Luft als Partikel; Münze daneben als Vergleich",
-      "sources": [],
-      "status": "planned",
+      "facts": "1886 glänzte die Statue kupferbraun wie eine neue Münze (NPS); Luft und Regen ließen das Kupfer anlaufen – ab ≈ 1903 sichtbar grün, nach rund 30 Jahren ganz grün (NPS, History.com); die Patina schützt das Kupfer darunter; 1906 gab es Pläne, sie anzumalen – nach Protesten blieb sie grün (Copper Development Association, Fox News)",
+      "visualIdea": "Neue Figur `statue`: Statue wird im Hook von Grün zu glänzendem Kupfer (Glanz-Sternchen), dann färbt Regen sie im Zeitraffer wieder grün",
+      "sources": [
+        "https://www.nps.gov/stli/faqs.htm",
+        "https://www.history.com/articles/statue-of-liberty-green-color-change",
+        "https://www.acs.org/content/dam/acsorg/pressroom/reactions/infographics/statue-of-liberty-became-green.pdf",
+        "https://copper.org/education/liberty/liberty_reclothed1.php"
+      ],
+      "status": "produced",
       "date": "2026-12-28",
       "slot": 1,
-      "time": "07:00"
+      "time": "06:54"
     },
     {
       "id": "2026-12-28-2b",
@@ -1508,6 +1513,27 @@
       ],
       "status": "planned",
       "time": "15:30"
+    },
+    {
+      "id": "2027-01-04-1b",
+      "date": "2027-01-04",
+      "slot": 1,
+      "category": {
+        "de": "Weltall",
+        "en": "Space"
+      },
+      "topic": {
+        "de": "Saturn hat eine geringere Dichte als Wasser – in einer riesigen Badewanne würde er schwimmen",
+        "en": "Saturn is less dense than water – in a giant bathtub, it would float"
+      },
+      "facts": "Mittlere Dichte ≈ 0,69 g/cm³, Wasser 1 g/cm³ – als einziger Planet weniger dicht als Wasser; fast nur Wasserstoff + Helium; 95-mal so schwer wie die Erde, aber ≈ 760 Erden hätten darin Platz. Ehrlich sagen: „schwimmen“ ist ein Gedankenexperiment – eine Gaskugel hält in keiner Wanne zusammen (bei Produktion mit 2 Quellen prüfen)",
+      "visualIdea": "Bühne: Saturn (neue Planet-Variante mit Ringen) plumpst in eine riesige Badewanne und schwimmt, Erde daneben geht unter; Dichte-Balken Wasser vs. Saturn",
+      "sources": [
+        "https://science.nasa.gov/saturn/facts/",
+        "https://www.britannica.com/place/Saturn-planet"
+      ],
+      "status": "planned",
+      "time": "07:00"
     }
   ],
   "ideas": [
@@ -1543,10 +1569,10 @@
     },
     "Die kürzeste Kriegsdauer der Geschichte (Anglo-Sansibar-Krieg, ~38 Min.)",
     "Eisbären haben schwarze Haut – und ihr Fell ist gar nicht weiß, sondern durchsichtig",
-    "Saturn ist so leicht, dass er in einer riesigen Badewanne schwimmen würde",
     "Gerade jetzt brechen auf der Erde rund 20 Vulkane aus",
     "Durchs Blinzeln hast du rund 10 % deiner Wachzeit die Augen zu",
-    "Ratten kichern, wenn man sie kitzelt – im Ultraschall, für uns unhörbar"
+    "Ratten kichern, wenn man sie kitzelt – im Ultraschall, für uns unhörbar",
+    "Gähnen ist ansteckend – oft schon, wenn man nur darüber liest (Psychologie, „du“-Bezug)"
   ],
   "trendsAt": "2026-12-06T09:42:52.050Z",
   "ideasDoneAt": "2026-12-09T16:37:38.362Z"

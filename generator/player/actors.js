@@ -3053,5 +3053,48 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree, ant, bust, geoid, sky, waggle, earworm };
+
+  // statue (Statue of Liberty on its pedestal, 320 × 720): the copper skin blends from shiny copper to green patina with
+  // `tint: 0..1 | {from?, to, at, dur} | [...]` (start `tintFrom`, default 0); part `shine` = sparkles of new copper, fading as it greens
+  function statue(variant) {
+    const C = { body: ['#c97a3e', '#6fc3a5'], shade: ['#9a5425', '#3f9580'], light: ['#eea566', '#a4e2cb'] };
+    const tf = (k, extra = '') => `fill="${C[k][0]}" data-c0="${C[k][0]}" data-c1="${C[k][1]}" ${extra}`;
+    const ts = k => `stroke="${C[k][0]}" data-c0="${C[k][0]}" data-c1="${C[k][1]}" data-tint="stroke"`;
+    const st = `stroke="${O}" stroke-width="4" stroke-linejoin="round"`;
+    const spikes = [-75, -50, -25, 0, 25, 50, 75].map(a => { const r = a * Math.PI / 180, cx = 163, cy = 216;
+      const pt = (rad, off) => { const b = r + off; return `${(cx + rad * Math.sin(b)).toFixed(1)} ${(cy - rad * Math.cos(b)).toFixed(1)}`; };
+      return `<path d="M${pt(24, -0.2)} L ${pt(54, 0)} L ${pt(24, 0.2)} Z" ${tf('light')} ${st}/>`; }).join('');
+    const star = (x, y, s) => `<path d="M0 -14 L 3 -3 L 14 0 L 3 3 L 0 14 L -3 3 L -14 0 L -3 -3 Z" transform="translate(${x} ${y}) scale(${s})" fill="#fff6d8" style="opacity:0"/>`;
+    return {
+      w: 320, h: 720, pivots: {}, tint: true,
+      svg: `<svg viewBox="0 0 320 720" width="320" height="720" overflow="visible">
+        <rect x="50" y="690" width="220" height="30" rx="4" fill="#6f80a8" ${st}/>
+        <path d="M70 690 L 78 548 L 242 548 L 250 690 Z" fill="#8fa0c4" ${st}/>
+        <rect x="104" y="588" width="22" height="50" rx="10" fill="#5a6b94"/><rect x="149" y="588" width="22" height="50" rx="10" fill="#5a6b94"/><rect x="194" y="588" width="22" height="50" rx="10" fill="#5a6b94"/>
+        <rect x="60" y="532" width="200" height="18" rx="4" fill="#a9b8d8" ${st}/>
+        <rect x="96" y="508" width="128" height="26" rx="3" fill="#8fa0c4" ${st}/>
+        <path d="M192 266 C 214 280 224 312 222 342 L 204 344 C 204 318 198 298 184 286 Z" ${tf('body')} ${st}/>
+        <path d="M126 262 C 118 340 106 430 96 508 L 224 508 C 216 430 206 340 196 262 C 176 252 146 252 126 262 Z" ${tf('body')} ${st}/>
+        <path d="M140 304 C 136 380 128 450 122 504 M162 296 C 162 380 160 450 158 504 M186 304 C 190 380 196 450 202 504" fill="none" ${ts('shade')} stroke-width="5" stroke-linecap="round"/>
+        <path d="M124 270 C 152 300 190 334 212 372 L 200 392 C 176 352 146 324 120 304 Z" ${tf('light')} ${st}/>
+        <rect x="198" y="306" width="46" height="86" rx="5" transform="rotate(-12 221 349)" ${tf('light')} ${st}/>
+        <path d="M208 330 l 26 -5 M210 346 l 26 -5 M212 362 l 20 -4" fill="none" ${ts('shade')} stroke-width="4" stroke-linecap="round" transform="rotate(-12 221 349)"/>
+        <path d="M124 274 C 116 230 112 170 110 124 L 134 122 C 138 170 144 230 148 268 Z" ${tf('body')} ${st}/>
+        <path d="M118 236 q 12 -4 24 0 M116 210 q 12 -4 24 0" fill="none" ${ts('shade')} stroke-width="4" stroke-linecap="round"/>
+        <rect x="113" y="70" width="16" height="54" rx="4" ${tf('shade')} ${st}/>
+        <circle cx="121" cy="122" r="12" ${tf('body')} ${st}/>
+        <path d="M98 74 L 144 74 L 135 56 L 107 56 Z" ${tf('body')} ${st}/>
+        <g data-flick="121 56"><path d="M106 56 C 96 40 106 24 116 12 C 118 26 124 26 125 14 C 134 26 142 42 136 56 Z" fill="#ffc94d" ${st}/>
+          <path d="M113 54 C 108 44 114 36 120 30 C 122 38 126 40 128 34 C 132 42 132 50 129 54 Z" fill="#fff1b3"/></g>
+        <rect x="152" y="234" width="22" height="26" ${tf('shade')} ${st}/>
+        ${spikes}
+        <ellipse cx="163" cy="218" rx="21" ry="24" ${tf('body')} ${st}/>
+        <path d="M142 206 q 21 -10 42 0" fill="none" ${ts('shade')} stroke-width="6" stroke-linecap="round"/>
+        <ellipse cx="155" cy="219" rx="3" ry="3.5" fill="${O}"/><ellipse cx="171" cy="219" rx="3" ry="3.5" fill="${O}"/>
+        <path d="M157 231 q 6 3 12 0" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round"/>
+        <g data-part="shine">${star(140, 340, 1)}${star(192, 430, 0.8)}${star(122, 176, 0.9)}${star(214, 318, 0.7)}${star(150, 470, 0.75)}${star(178, 278, 0.85)}${star(163, 196, 0.6)}</g>
+      </svg>`
+    };
+  }
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree, ant, bust, geoid, sky, waggle, earworm, statue };
 })();

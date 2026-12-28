@@ -462,6 +462,11 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   **`bristle`** = die Lücke füllt sich mit goldenen „eingebildeten“ Balken. `gum` (300 × 150) = Kaugummi-Streifen – Beispiel
   `content/2026-12-27-2`. Allgemein: Teil `rays` dreht sich um seinen Drehpunkt; Kinder mit `data-upright="x y"` bleiben dabei aufrecht;
   Teil `jaw` + Drehpunkt `jaw` kaut mit `chew`.
+  `statue` (Freiheitsstatue auf ihrem Sockel, 320 × 720, Fuß = Sockel-Unterkante; bei `scale` 0.98 und Bühnenhöhe 800 mit `ground` 0.95
+  füllt sie die Bühne): **`tint: 0..1 | {at, to, dur, from?} | [...]`** = Kupferhaut färbt sich von glänzendem Kupfer (0) zu grüner Patina (1)
+  (läuft der Reihe nach, Start `tintFrom`, Standard 0); solange sie kupfern ist, funkeln Glanz-Sternchen (Teil `shine`). Regen mit
+  `fx particles` + `visual: "emoji:💧"` + `fall: true` – Beispiel `content/2026-12-28-2`. `tint` geht für jede Figur mit `tint: true` in der
+  Definition und Elementen mit `data-c0`/`data-c1` (Farbe von/bis; `data-tint="stroke"` = Linienfarbe).
   `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),

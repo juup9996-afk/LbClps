@@ -577,6 +577,21 @@
             if (A.parts.sparks) { const sp = A.parts.sparks.children;
               for (let i = 0; i < sp.length; i++) sp[i].style.opacity = (Math.min(1, sh * 1.3) * clamp(Math.sin(t * (1.7 + (i % 7) * 0.41) + i * 2.7) * 1.8 - 0.7)).toFixed(3); }
           }
+          // tint (statue): every `[data-c0][data-c1]` element blends from colour c0 to c1 (`data-tint="stroke"` = stroke) –
+          // `tint: 0..1 | {from?, to, at, dur} | [...]` (changes run in order, start `tintFrom`, default 0); part `shine` (sparkles) fades as it rises
+          if (A.def.tint && !A.def.flamingo) {
+            const at0 = v => T(v && typeof v === 'object' && 'at' in v ? v.at : v) ?? 0;
+            const mix = (c1, c2, k) => '#' + [1, 3, 5].map(i => Math.round(lerp(parseInt(c1.substr(i, 2), 16), parseInt(c2.substr(i, 2), 16), k)).toString(16).padStart(2, '0')).join('');
+            let tk = typeof a.tint === 'number' ? a.tint : (a.tintFrom ?? 0);
+            for (const c of list(a.tint).filter(c => c && typeof c === 'object').map(c => ({ ...c, t0: at0(c) })).sort((u, v) => u.t0 - v.t0)) {
+              if (t < c.t0) break; tk = lerp(c.from ?? tk, c.to ?? 1, ease.inOut(prog(t, c.t0, c.dur || 2)));
+            }
+            tk = clamp(tk);
+            if (A.tk !== tk.toFixed(3)) { A.tk = tk.toFixed(3); A.tints = A.tints || [...A.el.querySelectorAll('[data-c1]')];
+              for (const e of A.tints) e.setAttribute(e.dataset.tint || 'fill', mix(e.dataset.c0, e.dataset.c1, tk)); }
+            if (A.parts.shine) { const sp = A.parts.shine.children;
+              for (let i = 0; i < sp.length; i++) sp[i].style.opacity = ((1 - tk) * clamp(Math.sin(t * (2.1 + (i % 5) * 0.53) + i * 2.1) * 1.6 - 0.4)).toFixed(3); }
+          }
           // glow: `glow: {at, dur}` = the children of part `glow` (bulbs) switch on one after another, then twinkle softly
           if (A.parts.glow) {
             const gw = a.glow, kg = gw != null ? prog(t, T(gw.at ?? gw) ?? 0, gw.dur || 2) : 0, gs = A.parts.glow.children;

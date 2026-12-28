@@ -4,7 +4,7 @@ Pflegt die Tagesroutine (Schritt 2b) aus `app-state:stats.json`. Nur Videos verg
 
 ## Top / Flop
 
-Stand `stats.at` 2026-12-27T11:59Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
+Stand `stats.at` 2026-12-28T02:00Z. Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
 
 | Video | Thema | Kategorie | Länge | Gepostet (Berlin) | Aufrufe (Alter) | Like-Rate | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -32,7 +32,7 @@ Stand `stats.at` 2026-12-27T11:59Z. Alter in Klammern. 7-Tage-Werte aus `history
 | 2026-12-13-1 | Wombats machen würfelförmigen Kot | Tiere | kurz | 18.12. 16:00 | 92 (213 h) | **0,0 %** | Bühne (Wombat, Darm), DYK |
 | 2026-12-13-2 | Eiffelturm wächst/neigt sich | Technik | lang | 20.12. 15:54 | 230 (165 h) | 4,8 % | Bühne (Turm), DYK, Sonntag |
 | 2026-12-14-1 | Neutronenstern: Teelöffel = Berg | Weltall | kurz | 22.12. 14:36 | 227 (118 h) | 3,1 % | Bühne (Waage), DYK, 1 Kommentar |
-| 2026-12-15-2c | Mistelzweig ist ein Schmarotzer | Natur | lang | 22.12. 14:36 | 267 (118 h) | **9,0 %** | Bühne (Ast/Mistel zeigt Vorgang), Weihnachten |
+| 2026-12-15-2c | Mistelzweig ist ein Schmarotzer | Natur | lang | 22.12. 14:36 | 270 (132 h) | **8,9 %** | Bühne (Ast/Mistel zeigt Vorgang), Weihnachten |
 | 2026-12-17-1 | Zwiebeln: warum wir weinen | Essen | kurz | 22.12. 14:38 | 253 (118 h) | 6,7 % | Bühne (Zwiebel/Auge zeigt Vorgang), DYK |
 | 2026-12-14-2 | Blitz: heißer als die Sonne | Physik | kurz | 23.12. 12:07 | 237 (97 h) | **1,3 %** | Bühne (Gewitter), DYK |
 | 2026-12-15-1 | Oxford älter als das Aztekenreich | Geschichte | lang 68 s | 23.12. 23:27 | 251 (86 h) | 3,2 % | Bühne (College, Tempel wachsen), kein DYK, 1 Share |
@@ -40,15 +40,19 @@ Stand `stats.at` 2026-12-27T11:59Z. Alter in Klammern. 7-Tage-Werte aus `history
 | 2026-12-21-2 | Wolke wiegt so viel wie 100 Elefanten | Natur | lang 64 s | 24.12. 19:13 | 236 (66 h) | 2,5 % | Bühne (Waage Wolke ↔ Elefant), DYK |
 | 2026-12-22-2 | Schnee ist durchsichtig | Natur | lang 65 s | 24.12. 19:12 | 221 (66 h) | **0,5 %** | Bühne (Licht im Schnee), DYK |
 
-Noch nicht vergleichbar (< 48 h) – Werte vom 27.12. 12:59 Berlin:
-  26.12. 22:40 gepostet (≈ 14 h): **Lichterkette** (24-1, kurz, Christbaum) 246 / 3 (1,2 %) · **Weihnachtsbaum** (24-2, lang, Baum wächst/wird geschnitten) 269 / 4 (1,5 %).
-  27.12. 10:36 gepostet (≈ 2,4 h): **Seeotter** (23-1, kurz, kein DYK, Otter halten Pfoten im Schlaf) 238 / **51 (21,4 %)** – Rekord.
+Noch nicht vergleichbar (< 48 h) – Werte vom 28.12. 03:00 Berlin:
+  26.12. 22:40 gepostet (≈ 28 h): **Lichterkette** (24-1, kurz, Christbaum) 247 / 3 (1,2 %) · **Weihnachtsbaum** (24-2, lang, Baum wächst/wird geschnitten) 269 / 4 (1,5 %).
+  27.12. 10:36 gepostet (≈ 16 h): **Seeotter** (23-1, kurz, kein DYK, Otter halten Pfoten im Schlaf) 240 / **51 (21,2 %)** – Rekord.
 Gepostet-Zeit = wann der Besitzer den
 Entwurf im Posteingang fertigstellt (Upload „inbox“), nicht die Upload-Zeit.
 Ausgeschlossen: Oktopus + Venus (05.12.) – privat gepostet, 0–1 Aufrufe.
 
 ## Beobachtungen
 
+- (28.12.2026, morgens) `stats.at` 28.12. 02:00Z. Über Nacht kaum Bewegung: Seeotter 240 / 51 (21,2 %), Mistel 270, Lichterkette 247 –
+  alle anderen unverändert, seit gestern Vormittag nichts neu gepostet (Konto: 36 Videos, 239 Likes, 1 Follower). Reichweite bleibt bei
+  ≈ 220–270 pro Video, die Like-Rate trennt. Neues Video: Freiheitsstatue war kupferbraun (kurz, Geschichte, DYK) – bekanntes Ding +
+  Überraschung, mit Mitmach-Frage am Ende („Copper or green, which do you like better?“) und neuer Figur `statue` (färbt sich Kupfer ↔ Grün).
 - (27.12.2026, abends) `stats.at` 27.12. 11:59Z. **Seeotter = Like-Rekord:** heute 10:36 Berlin gepostet → nach ≈ 2,4 h 238 Aufrufe und
   **51 Likes (21,4 %)** – doppelt so viel wie der bisherige Bestwert (Hai 10,8 %) und mehr Likes als jedes andere Video insgesamt. Gleiche
   Reichweite wie alle seit dem 20.12. (≈ 220–270), aber viel mehr Zuneigung: **niedliches Tier + Gefühl** (Händchenhalten im Schlaf),

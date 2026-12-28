@@ -3749,7 +3749,69 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-28-2",
+      "date": "2026-12-28",
+      "slot": 1,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-28T05:54:07+00:00",
+      "topic": {
+        "de": "Die Freiheitsstatue war früher kupferbraun – grün wurde sie erst mit der Zeit",
+        "en": "The Statue of Liberty used to be copper-brown – it only turned green over time"
+      },
+      "category": {
+        "de": "Geschichte",
+        "en": "History"
+      },
+      "summary": {
+        "de": "1886 glänzte die Freiheitsstatue kupferbraun wie eine neue Münze. Luft und Regen ließen das Kupfer in rund 30 Jahren grün anlaufen – diese Patina schützt das Metall darunter. 1906 gab es sogar Pläne, sie anzumalen; nach Protesten blieb sie grün.",
+        "en": "In 1886 the Statue of Liberty shone copper-brown like a new coin. Air and rain turned the copper green over about 30 years – and that patina protects the metal underneath. In 1906 there were even plans to paint it; after protests, it stayed green."
+      },
+      "sources": [
+        {
+          "title": "National Park Service – Statue of Liberty FAQ",
+          "url": "https://www.nps.gov/stli/faqs.htm"
+        },
+        {
+          "title": "History.com – Why the Statue of Liberty turned green",
+          "url": "https://www.history.com/articles/statue-of-liberty-green-color-change"
+        },
+        {
+          "title": "American Chemical Society – How the Statue of Liberty became green",
+          "url": "https://www.acs.org/content/dam/acsorg/pressroom/reactions/infographics/statue-of-liberty-became-green.pdf"
+        },
+        {
+          "title": "Copper Development Association – Reclothing the First Lady of Metals",
+          "url": "https://copper.org/education/liberty/liberty_reclothed1.php"
+        },
+        {
+          "title": "Fox News – Five facts you didn't know about the Statue of Liberty",
+          "url": "https://www.foxnews.com/us/five-facts-didnt-know-statue-liberty"
+        }
+      ],
+      "coverMs": 5000,
+      "script": "content/2026-12-28-2/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-28-2/en.mp4",
+          "cover": "media/2026-12-28-2/cover-en.jpg",
+          "duration": 32.984,
+          "sizeBytes": 3054864,
+          "title": "The Statue of Liberty wasn't always green 🗽",
+          "caption": "In 1886 Lady Liberty was shiny copper-brown – air and rain turned her green 🗽🟢 Do you like her better green or copper?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#learnontiktok",
+            "#statueofliberty",
+            "#history",
+            "#newyork"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-27T14:30:46+00:00"
+  "updatedAt": "2026-12-28T05:54:07+00:00"
 }
