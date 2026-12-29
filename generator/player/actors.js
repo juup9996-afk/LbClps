@@ -3222,5 +3222,116 @@ window.ACTORS = (() => {
       </svg>`
     };
   }
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree, ant, bust, geoid, sky, waggle, earworm, statue, cards, bridge };
+
+  // Great Wall of China. `hills` (default, 1000 × 460, foot = bottom) = the wall winds over layered hills with watchtowers;
+  // parts b0 = hills, b1 = wall, b2 = towers (→ `build`); with `tint: {at, to: 1, dur}` the light stone wall blends into the
+  // colour of the hills (camouflage). `orbit` (700 × 700, centre anchor) = view through a round space-station window down onto
+  // khaki land with a river – the wall is a hair-thin line in almost the same colour; `trail: {at, dur}` traces it in gold,
+  // `bristle: {at, dur}` = zoom lens: the land inside the window zooms in ×2.6 on a stretch of the wall (window stays).
+  // `iss` (480 × 230, centre anchor) = space station with gold solar wings (float with `moves`, `shadow: false`)
+  function greatwall(variant) {
+    const st = `stroke="${O}" stroke-width="4" stroke-linejoin="round"`;
+    const smooth = (pts, k = 0.18) => {
+      let d = `M${pts[0][0]} ${pts[0][1]}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+        d += ` C ${(p1[0] + (p2[0] - p0[0]) * k).toFixed(1)} ${(p1[1] + (p2[1] - p0[1]) * k).toFixed(1)}, ${(p2[0] - (p3[0] - p1[0]) * k).toFixed(1)} ${(p2[1] - (p3[1] - p1[1]) * k).toFixed(1)}, ${p2[0]} ${p2[1]}`;
+      }
+      return d;
+    };
+    if (variant === 'iss') {
+      const wing = (x, y) => `<rect x="${x}" y="${y}" width="74" height="62" fill="#d9a441" ${st}/>
+        <path d="M${x + 18.5} ${y} V ${y + 62} M${x + 37} ${y} V ${y + 62} M${x + 55.5} ${y} V ${y + 62} M${x} ${y + 31} H ${x + 74}" stroke="#9c6f1f" stroke-width="2.5"/>`;
+      return {
+        w: 480, h: 230, anchor: 'center', pivots: {},
+        svg: `<svg viewBox="0 0 480 230" width="480" height="230" overflow="visible">
+          ${wing(20, 22)}${wing(20, 146)}${wing(386, 22)}${wing(386, 146)}
+          <path d="M57 84 V 146 M423 84 V 146" stroke="${O}" stroke-width="9"/><path d="M57 84 V 146 M423 84 V 146" stroke="#b9c4d8" stroke-width="4"/>
+          <rect x="40" y="106" width="400" height="18" rx="4" fill="#b9c4d8" ${st}/>
+          <path d="M60 115 h 360" stroke="#7d8aa6" stroke-width="3" stroke-dasharray="10 8"/>
+          <rect x="176" y="64" width="38" height="102" rx="12" fill="#eef3fb" ${st}/>
+          <rect x="266" y="64" width="38" height="102" rx="12" fill="#eef3fb" ${st}/>
+          <rect x="196" y="92" width="88" height="46" rx="16" fill="#f7faff" ${st}/>
+          <circle cx="240" cy="115" r="9" fill="#8fd3ff" ${st}/>
+          <rect x="146" y="124" width="30" height="64" rx="3" fill="#e6ecf6" ${st}/><rect x="304" y="42" width="30" height="64" rx="3" fill="#e6ecf6" ${st}/>
+        </svg>`
+      };
+    }
+    if (variant === 'section') {
+      // end view (cross-section) of the wall: walkway between two parapets, top 248 wide = ≈ 6 m; walkway surface 306 above the foot;
+      // part `glow` = golden width arrow over the walkway
+      const brick = [170, 220, 270, 320, 370].map(y => `M${140 - (y - 120) * 0.13} ${y} H ${460 + (y - 120) * 0.13}`).join(' ');
+      return {
+        w: 600, h: 420, pivots: {},
+        svg: `<svg viewBox="0 0 600 420" width="600" height="420" overflow="visible">
+          <path d="M100 420 L 150 114 L 450 114 L 500 420 Z" fill="#cdbf9e" ${st}/>
+          <path d="${brick}" stroke="#a8996f" stroke-width="3"/>
+          <path d="M150 114 v -46 h 12 v 16 h 12 v -16 h 12 v 46 Z M450 114 v -46 h -12 v 16 h -12 v -16 h -12 v 46 Z" fill="#ddd3bb" ${st}/>
+          <rect x="186" y="106" width="228" height="10" fill="#a8996f" ${st}/>
+          <g data-part="glow"><g><path d="M190 52 H 410 M190 38 v 28 M410 38 v 28" stroke="${O}" stroke-width="12" stroke-linecap="round"/>
+            <path d="M190 52 H 410 M190 38 v 28 M410 38 v 28" stroke="#ffc94d" stroke-width="6" stroke-linecap="round"/></g></g>
+        </svg>`
+      };
+    }
+    if (variant === 'orbit') {
+      const id = 'gw' + (++n), R = 318;
+      const land = '#8b7d58', dark = '#76694a', lite = '#9d8f68', wallC = '#968862';
+      const patches = [[190, 210, 120, 80, dark], [470, 180, 140, 90, lite], [260, 470, 150, 96, lite], [520, 470, 110, 120, dark],
+        [360, 330, 90, 60, dark], [120, 380, 80, 110, lite], [600, 320, 70, 90, lite], [380, 600, 160, 60, dark], [330, 110, 120, 50, dark]]
+        .map(([x, y, rx, ry, c], i) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${(i * 37) % 80 - 40} ${x} ${y})" fill="${c}" opacity=".85"/>`).join('');
+      let ridges = '';
+      for (let i = 0; i < 9; i++) { const y0 = 70 + i * 70; ridges += `<path d="M20 ${y0} q 80 ${i % 2 ? -26 : 22} 160 ${(i % 3) * 8} t 160 ${i % 2 ? 10 : -14} t 160 0 t 180 ${i % 2 ? -8 : 12}" fill="none" stroke="#6f6345" stroke-width="3" opacity=".45"/>`; }
+      const river = smooth([[30, 560], [150, 520], [250, 560], [360, 520], [440, 420], [560, 380], [690, 300]], 0.2);
+      const wall = smooth([[40, 300], [120, 260], [200, 300], [280, 250], [340, 280], [420, 230], [500, 260], [580, 210], [680, 240]], 0.22);
+      return {
+        w: 700, h: 700, anchor: 'center', pivots: {},
+        bristle: [{ part: 'zoom', pivot: [420, 230], shift: [[0, 0], [-70, 120]], scale: [[1, 1], [2.6, 2.6]] }],
+        svg: `<svg viewBox="0 0 700 700" width="700" height="700" overflow="visible">
+          <defs><clipPath id="${id}"><circle cx="350" cy="350" r="${R}"/></clipPath></defs>
+          <g clip-path="url(#${id})"><g data-part="zoom">
+            <rect x="-200" y="-200" width="1100" height="1100" fill="${land}"/>${patches}${ridges}
+            <path d="${river}" fill="none" stroke="#5d7690" stroke-width="9" stroke-linecap="round"/>
+            <path d="${wall}" fill="none" stroke="${wallC}" stroke-width="1.6" stroke-linecap="round"/>
+            <path data-part="trail" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="${wall}" fill="none" stroke="#ffc94d" stroke-width="5" stroke-linecap="round"/></g>
+            <circle cx="350" cy="350" r="${R}" fill="none" stroke="#ffffff" stroke-width="40" opacity=".05"/>
+          </g>
+          <circle cx="350" cy="350" r="${R + 16}" fill="none" stroke="${O}" stroke-width="44"/>
+          <circle cx="350" cy="350" r="${R + 16}" fill="none" stroke="#3b4560" stroke-width="32"/>
+          ${Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return `<circle cx="${(350 + (R + 16) * Math.cos(a)).toFixed(1)}" cy="${(350 + (R + 16) * Math.sin(a)).toFixed(1)}" r="5" fill="#7d8aa6"/>`; }).join('')}
+          <path d="M${350 - R * 0.62} ${350 - R * 0.55} q 60 -70 150 -86" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity=".18"/>
+        </svg>`
+      };
+    }
+    // hills: far ridge (bluish), middle ridge, front ridge; wall runs on the crests
+    const far = [[0, 210], [110, 150], [220, 190], [330, 120], [450, 175], [560, 110], [690, 160], [800, 100], [910, 150], [1000, 130]];
+    const mid = [[0, 290], [130, 250], [250, 285], [380, 215], [500, 250], [620, 200], [740, 235], [860, 185], [1000, 220]];
+    const front = [[0, 360], [120, 320], [240, 345], [360, 290], [470, 330], [580, 300], [700, 350], [820, 330], [1000, 370]];
+    const fill = (pts, c) => `<path d="${smooth(pts)} L 1000 460 L 0 460 Z" fill="${c}" ${st}/>`;
+    const STONE = { body: '#ddd3bb', shade: '#b9ad90', line: O }, HILL = { body: '#8e8160', shade: '#7c6f51', line: '#6f6347' };
+    const tf = k => `fill="${STONE[k]}" data-c0="${STONE[k]}" data-c1="${HILL[k]}"`;
+    const ts = k => `stroke="${STONE[k]}" data-c0="${STONE[k]}" data-c1="${HILL[k]}" data-tint="stroke"`;
+    const up = (pts, dy) => pts.map(([x, y]) => [x, y - dy]);
+    const wFront = smooth(up(front, 6)), wMid = smooth(up(mid.slice(3), 4));
+    const towerAt = (pts, i, s) => { const [x, y] = pts[i]; return `<g transform="translate(${x} ${y - 6}) scale(${s})" stroke-width="4" stroke-linejoin="round" ${ts('line')}>
+        <rect x="-20" y="-44" width="40" height="40" ${tf('body')}/>
+        <path d="M-20 -44 v -9 h 8 v 9 m 8 0 v -9 h 8 v 9 m 8 0 v -9 h 8 v 9" ${tf('body')}/>
+        <rect x="-6" y="-32" width="12" height="16" rx="6" ${tf('shade')} stroke="none"/></g>`; };
+    return {
+      w: 1000, h: 460, pivots: {}, tint: true,
+      svg: `<svg viewBox="0 0 1000 460" width="1000" height="460" overflow="visible">
+        <g data-part="b0">${fill(far, '#5d6a86')}${fill(mid, '#7d7458')}${fill(front, '#8e8160')}
+          <path d="M60 420 q 40 -14 90 -2 M640 430 q 50 -16 110 0 M330 400 q 30 -10 70 0" fill="none" stroke="#7c6f51" stroke-width="5" stroke-linecap="round"/></g>
+        <g data-part="b1">
+          <path d="${wMid}" fill="none" stroke-width="14" stroke-linecap="round" ${ts('line')}/>
+          <path d="${wMid}" fill="none" stroke-width="8" stroke-linecap="round" ${ts('body')}/>
+          <path d="${wFront}" fill="none" stroke-width="26" stroke-linecap="round" ${ts('line')}/>
+          <path d="${wFront}" fill="none" stroke-width="18" stroke-linecap="round" ${ts('body')}/>
+          <path d="${smooth(up(front, 19))}" fill="none" stroke-width="8" stroke-dasharray="9 8" ${ts('shade')}/>
+        </g>
+        <g data-part="b2">${towerAt(up(front, 6), 1, 1)}${towerAt(up(front, 6), 3, 1)}${towerAt(up(front, 6), 5, 1)}${towerAt(up(front, 6), 7, 0.9)}
+          ${towerAt(up(mid, 4), 5, 0.55)}${towerAt(up(mid, 4), 7, 0.5)}</g>
+      </svg>`
+    };
+  }
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree, ant, bust, geoid, sky, waggle, earworm, statue, cards, bridge, greatwall };
 })();

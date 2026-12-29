@@ -3935,7 +3935,69 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-29-2",
+      "date": "2026-12-29",
+      "slot": 2,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-29T14:30:42+00:00",
+      "topic": {
+        "de": "Die Chinesische Mauer ist vom Weltall aus nicht mit bloßem Auge zu sehen",
+        "en": "You can't see the Great Wall of China from space with the naked eye"
+      },
+      "category": {
+        "de": "Erde/Geografie",
+        "en": "Earth/Geography"
+      },
+      "summary": {
+        "de": "Mythos: Die Chinesische Mauer ist zwar über 21.000 km lang (Vermessung 2012), aber nur rund 6 m breit und aus Stein und Erde der Umgebung – aus rund 400 km Höhe (ISS) wie ein Haar auf einem gleichfarbigen Teppich aus 5 m Entfernung. Mit bloßem Auge sieht man sie nicht. Der Mythos ist älter als die Raumfahrt (Ripley's-Cartoon 1932: „vom Mond aus sichtbar“). Chinas erster Raumfahrer Yang Liwei sah sie 2003 nicht; NASA-Astronaut Leroy Chiao fotografierte sie 2004 mit Teleobjektiv, sah sie selbst aber nicht.",
+        "en": "Myth: the Great Wall is over 21,000 km long (2012 survey) but only about 6 m wide and built from local stone and earth – from about 400 km up (ISS) it's like a hair on a same-coloured carpet 5 m away. You can't see it with the naked eye. The myth is older than spaceflight (1932 Ripley's cartoon: 'visible from the Moon'). China's first astronaut Yang Liwei didn't see it in 2003; NASA astronaut Leroy Chiao photographed it in 2004 with a telephoto lens but couldn't make it out himself."
+      },
+      "sources": [
+        {
+          "title": "NASA – China's Wall Less Great in View from Space (2005)",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/PDFs/great_wall_less_great_from_space.pdf"
+        },
+        {
+          "title": "Scientific American – Is China's Great Wall Visible from Space?",
+          "url": "https://www.scientificamerican.com/article/is-chinas-great-wall-visible-from-space/"
+        },
+        {
+          "title": "Al Jazeera – China's spaceman shatters a myth (2003)",
+          "url": "https://www.aljazeera.com/news/2003/10/17/chinas-spaceman-shatters-a-myth"
+        },
+        {
+          "title": "Bloomberg – China's Great Wall found to measure more than 20,000 kilometers (2012)",
+          "url": "https://www.bloomberg.com/news/2012-06-05/china-s-great-wall-found-to-measure-more-than-20-000-kilometers.html"
+        },
+        {
+          "title": "Snopes – Great Wall of China visible from space",
+          "url": "https://www.snopes.com/science/greatwal.htm"
+        }
+      ],
+      "coverMs": 2200,
+      "script": "content/2026-12-29-2/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-29-2/en.mp4",
+          "cover": "media/2026-12-29-2/cover-en.jpg",
+          "duration": 68.525,
+          "sizeBytes": 6648384,
+          "title": "You can't see the Great Wall from space 🛰️",
+          "caption": "Over 20,000 km long – but only about 6 m wide and the same color as the land. 🧱 Which 'fact' did you believe for years?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#learnontiktok",
+            "#greatwallofchina",
+            "#space",
+            "#mythbusting"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-29T05:57:47+00:00"
+  "updatedAt": "2026-12-29T14:30:42+00:00"
 }

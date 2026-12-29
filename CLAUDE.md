@@ -482,6 +482,16 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   `fog` (1400 × 300, Mitte-Anker) = durchsichtige Nebelbank (mit `moves` hereinziehen, hohes `z`), `haze` = fast deckende Nebelwand
   hinter die Brücken (niedriges `z`): graue Brücke verschwindet, orange bleibt sichtbar. Schiffe als `visual: "emoji:🚢"` mit `moves`
   – Beispiel `content/2026-12-29-1`.
+  `greatwall` (Chinesische Mauer): Standard-Variante `hills` (1000 × 460, Fuß = Unterkante, bei `scale` 1 mit `ground` 0.97 füllt sie die
+  Bühnenbreite) = Mauer mit Wachtürmen schlängelt sich über drei Hügelketten; Teile b0 = Hügel, b1 = Mauer, b2 = Türme → `build`;
+  **`tint: {at, to: 1, dur}`** = die helle Steinmauer nimmt die Farbe der Hügel an (Tarnung). `section` (Querschnitt von vorn, 600 × 420:
+  Wehrgang zwischen zwei Brüstungen, 228 px breit = ≈ 6 m; Wehrgang-Oberfläche 314·scale px über dem Fuß; **`glow`** = goldener
+  Breiten-Pfeil) – `person` mit `scale` ≈ 0.18 × Mauer-`scale` steht maßstäblich darauf. `orbit` (rundes Raumstations-Fenster, Mitte-Anker,
+  700 × 700) = Blick hinunter auf khakifarbenes Land mit Fluss, die Mauer ist eine haarfeine Linie in fast derselben Farbe (Suchbild);
+  **`trail`** = goldene Linie zeigt, wo sie verläuft, **`bristle: {at, dur}`** = Zoom-Objektiv (Land im Fenster vergrößert sich ×2,6 auf
+  ein Mauerstück, das Fenster bleibt). `iss` (Raumstation mit goldenen Solarflügeln, Mitte-Anker, 480 × 230; mit `motion: "float"`,
+  `shadow: false`, `moves` + `walk: false` vorbeiziehen; Erde als Horizont = `planet` `earth` mit `scale` ≈ 4.4 bei `y` ≈ 1.6) –
+  Beispiel `content/2026-12-29-2`.
   `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),

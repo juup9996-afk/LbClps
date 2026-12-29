@@ -1,0 +1,571 @@
+{
+  "id": "2026-12-29-2",
+  "date": "2026-12-29",
+  "slot": 2,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Die Chinesische Mauer ist vom Weltall aus nicht mit bloßem Auge zu sehen",
+    "en": "You can't see the Great Wall of China from space with the naked eye"
+  },
+  "category": {
+    "de": "Erde/Geografie",
+    "en": "Earth/Geography"
+  },
+  "summary": {
+    "de": "Mythos: Die Chinesische Mauer ist zwar über 21.000 km lang (Vermessung 2012), aber nur rund 6 m breit und aus Stein und Erde der Umgebung – aus rund 400 km Höhe (ISS) wie ein Haar auf einem gleichfarbigen Teppich aus 5 m Entfernung. Mit bloßem Auge sieht man sie nicht. Der Mythos ist älter als die Raumfahrt (Ripley's-Cartoon 1932: „vom Mond aus sichtbar“). Chinas erster Raumfahrer Yang Liwei sah sie 2003 nicht; NASA-Astronaut Leroy Chiao fotografierte sie 2004 mit Teleobjektiv, sah sie selbst aber nicht.",
+    "en": "Myth: the Great Wall is over 21,000 km long (2012 survey) but only about 6 m wide and built from local stone and earth – from about 400 km up (ISS) it's like a hair on a same-coloured carpet 5 m away. You can't see it with the naked eye. The myth is older than spaceflight (1932 Ripley's cartoon: 'visible from the Moon'). China's first astronaut Yang Liwei didn't see it in 2003; NASA astronaut Leroy Chiao photographed it in 2004 with a telephoto lens but couldn't make it out himself."
+  },
+  "sources": [
+    {
+      "title": "NASA – China's Wall Less Great in View from Space (2005)",
+      "url": "https://www.nasa.gov/wp-content/uploads/static/history/PDFs/great_wall_less_great_from_space.pdf"
+    },
+    {
+      "title": "Scientific American – Is China's Great Wall Visible from Space?",
+      "url": "https://www.scientificamerican.com/article/is-chinas-great-wall-visible-from-space/"
+    },
+    {
+      "title": "Al Jazeera – China's spaceman shatters a myth (2003)",
+      "url": "https://www.aljazeera.com/news/2003/10/17/chinas-spaceman-shatters-a-myth"
+    },
+    {
+      "title": "Bloomberg – China's Great Wall found to measure more than 20,000 kilometers (2012)",
+      "url": "https://www.bloomberg.com/news/2012-06-05/china-s-great-wall-found-to-measure-more-than-20-000-kilometers.html"
+    },
+    {
+      "title": "Snopes – Great Wall of China visible from space",
+      "url": "https://www.snopes.com/science/greatwal.htm"
+    }
+  ],
+  "coverAt": 2.2,
+  "post": {
+    "en": {
+      "title": "You can't see the Great Wall from space 🛰️",
+      "caption": "Over 20,000 km long – but only about 6 m wide and the same color as the land. 🧱 Which 'fact' did you believe for years?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#learnontiktok",
+        "#greatwallofchina",
+        "#space",
+        "#mythbusting"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "Visible from *space*?"
+      },
+      "height": 760,
+      "groundLine": false,
+      "minDuration": 4.6,
+      "actors": [
+        {
+          "actor": "planet",
+          "variant": "earth",
+          "x": 0.5,
+          "y": 1.62,
+          "scale": 4.4,
+          "rotate": 90,
+          "enter": -1,
+          "z": 0
+        },
+        {
+          "actor": "greatwall",
+          "variant": "iss",
+          "x": 0.2,
+          "y": 0.3,
+          "scale": 0.78,
+          "motion": "float",
+          "shadow": false,
+          "enter": -1,
+          "z": 3,
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.62,
+              "dur": 5.5,
+              "walk": false
+            }
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "type": "beam",
+          "x1": 0.42,
+          "y1": 0.38,
+          "x2": 0.5,
+          "y2": 0.86,
+          "at": {
+            "sentence": 0,
+            "plus": 1.2
+          },
+          "dur": 0.9,
+          "repeat": 0.8
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.62,
+          "text": {
+            "en": "the Great Wall of China?"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.0
+          }
+        },
+        {
+          "x": 0.5,
+          "y": 0.76,
+          "text": {
+            "en": "with your eyes: ❌"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.1
+          }
+        }
+      ],
+      "say": {
+        "en": "You've probably heard you can see the Great Wall of China from space. You can't."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "*Gigantic* …"
+      },
+      "titleSize": "sm",
+      "height": 760,
+      "ground": 0.97,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "greatwall",
+          "x": 0.5,
+          "y": 0.97,
+          "scale": 1.0,
+          "enter": -1,
+          "build": {
+            "at": 0.1,
+            "dur": 2.6
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.14,
+          "text": {
+            "en": "*21,196 km* long"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.4
+          }
+        },
+        {
+          "x": 0.5,
+          "y": 0.27,
+          "text": {
+            "en": "all sections · 2012 survey"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 2.2
+          }
+        }
+      ],
+      "say": {
+        "en": "The wall itself is gigantic: over twenty thousand kilometers."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "… but only *≈ 6 m* wide"
+      },
+      "titleSize": "sm",
+      "height": 760,
+      "ground": 0.92,
+      "land": "earth",
+      "actors": [
+        {
+          "actor": "greatwall",
+          "variant": "section",
+          "x": 0.5,
+          "y": 0.92,
+          "scale": 1.3,
+          "enter": -1,
+          "glow": {
+            "at": {
+              "sentence": 0,
+              "plus": 0.9
+            },
+            "dur": 0.6
+          }
+        },
+        {
+          "actor": "person",
+          "variant": "b",
+          "x": 0.44,
+          "y": 0.383,
+          "scale": 0.24,
+          "enter": 0.2,
+          "shadow": false,
+          "z": 3
+        },
+        {
+          "actor": "person",
+          "variant": "d",
+          "x": 0.56,
+          "y": 0.383,
+          "scale": 0.24,
+          "enter": 0.4,
+          "face": "left",
+          "shadow": false,
+          "z": 3,
+          "wave": {
+            "at": {
+              "sentence": 0,
+              "plus": 1.2
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.12,
+          "text": {
+            "en": "*≈ 6 m*"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.0
+          }
+        },
+        {
+          "x": 0.5,
+          "y": 0.97,
+          "text": {
+            "en": "about a two-lane road"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.8
+          }
+        }
+      ],
+      "say": {
+        "en": "But it's only about six meters wide."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Same *color* as the land"
+      },
+      "titleSize": "sm",
+      "height": 760,
+      "ground": 0.97,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "greatwall",
+          "x": 0.5,
+          "y": 0.97,
+          "scale": 1.0,
+          "enter": -1,
+          "tint": {
+            "at": {
+              "sentence": 0,
+              "plus": 1.2
+            },
+            "to": 1,
+            "dur": 2.6
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.14,
+          "text": {
+            "en": "local *stone* + *earth*"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 0.6
+          }
+        },
+        {
+          "x": 0.5,
+          "y": 0.27,
+          "text": {
+            "en": "→ blends right in"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 2.6
+          }
+        }
+      ],
+      "say": {
+        "en": "And it's made of local stone and earth – the same color as the land."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Now spot it from *400 km* up"
+      },
+      "titleSize": "sm",
+      "height": 760,
+      "groundLine": false,
+      "minDuration": 9.5,
+      "actors": [
+        {
+          "actor": "greatwall",
+          "variant": "orbit",
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 0.84,
+          "enter": -1,
+          "trail": {
+            "at": {
+              "sentence": 0,
+              "plus": 6.6
+            },
+            "dur": 2.0
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.06,
+          "text": {
+            "en": "view from the space station"
+          },
+          "at": 0.3
+        },
+        {
+          "x": 0.5,
+          "y": 0.95,
+          "text": {
+            "en": "≈ a *hair* on a carpet, 5 m away"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 3.4
+          }
+        }
+      ],
+      "say": {
+        "en": "From the space station, {400|four hundred} kilometers up, that's like spotting a hair on a carpet five meters away – a hair the same color as the carpet."
+      }
+    },
+    {
+      "type": "timeline",
+      "sync": true,
+      "title": {
+        "en": "The myth is *older* than spaceflight"
+      },
+      "items": [
+        {
+          "label": "1932",
+          "sub": {
+            "en": "cartoon: “visible from the Moon”"
+          },
+          "value": 1932
+        },
+        {
+          "label": "1961",
+          "sub": {
+            "en": "first human in space"
+          },
+          "value": 1961
+        }
+      ],
+      "spans": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": {
+            "en": "29 years earlier"
+          },
+          "sentence": 1
+        }
+      ],
+      "say": {
+        "en": "Here's the twist: the myth is older than spaceflight. In {1932|nineteen thirty-two}, a famous cartoon claimed you could see the wall from the Moon."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "From the *Moon*?"
+      },
+      "titleSize": "sm",
+      "height": 760,
+      "ground": 0.9,
+      "land": true,
+      "actors": [
+        {
+          "actor": "planet",
+          "variant": "earth",
+          "x": 0.72,
+          "y": 0.24,
+          "scale": 0.34,
+          "rotate": 8,
+          "enter": -1,
+          "highlight": {
+            "sentence": 0,
+            "plus": 1.6
+          }
+        },
+        {
+          "actor": "lander",
+          "x": 0.26,
+          "y": 0.9,
+          "scale": 0.66,
+          "enter": -1
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.72,
+          "y": 0.47,
+          "text": {
+            "en": "no buildings at all"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.4
+          }
+        },
+        {
+          "x": 0.6,
+          "y": 0.62,
+          "text": {
+            "en": "just a *blue marble*"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 2.8
+          }
+        }
+      ],
+      "say": {
+        "en": "From the Moon, astronauts saw no buildings at all – just a blue and white marble."
+      }
+    },
+    {
+      "type": "text",
+      "visual": "eye-off",
+      "text": {
+        "en": "China's first astronaut: *“I didn't see it.”*"
+      },
+      "sub": {
+        "en": "Yang Liwei · 2003"
+      },
+      "say": {
+        "en": "In {2003|two thousand three}, China's first astronaut looked for it. He didn't see it."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Only with a *zoom lens*"
+      },
+      "titleSize": "sm",
+      "height": 760,
+      "groundLine": false,
+      "minDuration": 5.6,
+      "actors": [
+        {
+          "actor": "greatwall",
+          "variant": "orbit",
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 0.9,
+          "enter": -1,
+          "trail": {
+            "at": {
+              "sentence": 0,
+              "plus": 2.9
+            },
+            "dur": 1.2
+          },
+          "bristle": {
+            "at": {
+              "sentence": 0,
+              "plus": 0.5
+            },
+            "dur": 2.2
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.05,
+          "text": {
+            "en": "📷 180 mm lens · 2004"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 0.6
+          }
+        },
+        {
+          "x": 0.5,
+          "y": 0.95,
+          "text": {
+            "en": "his own eyes: ❌"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 3.4
+          }
+        }
+      ],
+      "say": {
+        "en": "An astronaut later photographed it with a zoom lens – but couldn't see it himself."
+      }
+    },
+    {
+      "type": "text",
+      "visual": "telescope",
+      "text": {
+        "en": "Gigantic? *Yes.*  Visible from space? *No.*"
+      },
+      "say": {
+        "en": "So: gigantic, yes. Visible from space, no."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "brick-wall",
+      "title": {
+        "en": "Which “fact” did *you* believe?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "say": {
+        "en": "Which fact did you believe for years? Follow for new facts every day."
+      }
+    }
+  ]
+}

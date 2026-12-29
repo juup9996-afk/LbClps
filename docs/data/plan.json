@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T05:58:01Z",
+  "updatedAt": "2026-12-29T14:31:00Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -1315,10 +1315,16 @@
         "de": "Die Chinesische Mauer ist vom Weltall aus nicht mit bloßem Auge zu sehen",
         "en": "You can't see the Great Wall of China from space with the naked eye"
       },
-      "facts": "Mythos: Die Mauer ist zwar sehr lang, aber nur rund 6–9 m breit und hat fast die Farbe der Umgebung – aus rund 400 km Höhe (ISS) kaum oder gar nicht mit bloßem Auge zu erkennen; Astronauten bestätigen das (bei der Produktion mit 2 Quellen prüfen, z. B. NASA)",
-      "visualIdea": "Erde von oben, Zoom in mehreren Stufen auf eine dünne Linie; Vergleich: Haar aus 3 km Entfernung; Alltags-Mythos + Überraschung",
-      "sources": [],
-      "status": "planned",
+      "facts": "Mythos: Die Mauer ist zwar über 21.000 km lang (alle Abschnitte, Vermessung 2012), aber nur ≈ 6 m breit und aus Stein/Erde der Umgebung – aus ≈ 400 km Höhe (ISS) wie ein Haar auf einem gleichfarbigen Teppich aus 5 m Entfernung (gleicher Sehwinkel). Mythos älter als die Raumfahrt (Ripley's-Cartoon 1932: „vom Mond aus sichtbar“); Yang Liwei sah sie 2003 nicht; Leroy Chiao fotografierte sie 2004 mit 180-mm-Teleobjektiv, sah sie selbst aber nicht.",
+      "visualIdea": "ISS zieht über die Erde (Hook); Mauer baut sich über Hügeln auf; Querschnitt mit zwei Personen (≈ 6 m); Mauer nimmt die Farbe der Hügel an; Suchbild im ISS-Fenster mit goldener Auflösung; Zeitstrahl 1932 → 1961; Mond mit Erde als blaue Murmel; Zoom-Objektiv im Fenster – neue Figur `greatwall` (hills/section/orbit/iss)",
+      "sources": [
+        "https://www.nasa.gov/wp-content/uploads/static/history/PDFs/great_wall_less_great_from_space.pdf",
+        "https://www.scientificamerican.com/article/is-chinas-great-wall-visible-from-space/",
+        "https://www.aljazeera.com/news/2003/10/17/chinas-spaceman-shatters-a-myth",
+        "https://www.bloomberg.com/news/2012-06-05/china-s-great-wall-found-to-measure-more-than-20-000-kilometers.html",
+        "https://www.snopes.com/science/greatwal.htm"
+      ],
+      "status": "produced",
       "time": "15:30"
     },
     {
@@ -1582,6 +1588,24 @@
       "sources": [],
       "status": "planned",
       "time": "07:00"
+    },
+    {
+      "id": "2027-01-05-2",
+      "date": "2027-01-05",
+      "slot": 2,
+      "category": {
+        "de": "Körper",
+        "en": "Body"
+      },
+      "topic": {
+        "de": "Durchs Blinzeln hast du rund 10 % deiner Wachzeit die Augen zu – und merkst es nicht",
+        "en": "Blinking keeps your eyes shut for about 10% of your waking time – and you don't notice"
+      },
+      "facts": "≈ 15–20 Lidschläge pro Minute, je ≈ 0,1–0,4 s → grob 10 % der Wachzeit Augen zu; das Gehirn blendet die Lücken aus (Sehen wird beim Blinzeln kurz unterdrückt) – bei der Produktion mit 2 Quellen prüfen",
+      "visualIdea": "„du“-Bezug zum Mitmachen: Auge blinzelt im Takt, Uhr/Tagesbalken füllt sich mit schwarzen Lücken; Gehirn klebt die Bilder zusammen (Film ohne Schnitte); Frage zum Mitzählen",
+      "sources": [],
+      "status": "planned",
+      "time": "15:30"
     }
   ],
   "ideas": [
@@ -1615,10 +1639,10 @@
       "src": "season",
       "at": "2026-12-09T16:28:02.000Z"
     },
+    "Kraken haben eine Art Traumschlaf – dabei wechselt ihre Haut die Farbe (Tiere, Vorgang + Gefühl wie beim Seeotter)",
     "Die kürzeste Kriegsdauer der Geschichte (Anglo-Sansibar-Krieg, ~38 Min.)",
     "Eisbären haben schwarze Haut – und ihr Fell ist gar nicht weiß, sondern durchsichtig",
     "Gerade jetzt brechen auf der Erde rund 20 Vulkane aus",
-    "Durchs Blinzeln hast du rund 10 % deiner Wachzeit die Augen zu",
     "Elefanten trösten gestresste Artgenossen – mit Rüssel-Berührungen und leisen Zirp-Lauten (Tiere, Gefühl wie beim Seeotter)",
     "Delfine rufen sich gegenseitig beim „Namen“ – mit eigenen Erkennungspfiffen (Tiere, Gefühl)"
   ],
