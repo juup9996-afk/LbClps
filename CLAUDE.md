@@ -476,6 +476,12 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   Rahmen um sie, nacheinander) – Beispiel `content/2026-12-28-2b`. `shuffle` geht für jede Figur mit Teil `shuffle` (Karten um 0/0
   gezeichnet) und `shuffle: {cx, cy, dx, gap}` in der Definition. Allgemein: **`build.times: [t0, t1, …]`** = eigene Startzeit je Teil
   `b0`, `b1`, … (z. B. `{sentence: 0, plus: 2.7}` genau beim gesprochenen Wort) statt gleichmäßig über `dur`.
+  `bridge` (Hängebrücke wie die Golden Gate Bridge, 900 × 420, Fuß = Unterkante der Pfeiler, Fahrbahn 128·scale px über dem Fuß;
+  mit Bühnen-`water` `level` ≈ 0.8 bei `scale` 1): Standard-Variante `orange` (International Orange), `grey` (Stahlgrau – mit
+  `tint` wird sie orange), `navy` (schwarz-gelb gestreift); Teile b0 = Pfeiler + Türme, b1 = Tragseil, b2 = Fahrbahn + Hänger → `build`.
+  `fog` (1400 × 300, Mitte-Anker) = durchsichtige Nebelbank (mit `moves` hereinziehen, hohes `z`), `haze` = fast deckende Nebelwand
+  hinter die Brücken (niedriges `z`): graue Brücke verschwindet, orange bleibt sichtbar. Schiffe als `visual: "emoji:🚢"` mit `moves`
+  – Beispiel `content/2026-12-29-1`.
   `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),

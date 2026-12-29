@@ -3873,7 +3873,69 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-29-1",
+      "date": "2026-12-29",
+      "slot": 1,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-29T05:57:47+00:00",
+      "topic": {
+        "de": "Die Golden Gate Bridge ist gar nicht rot – ihre Farbe heißt „International Orange“",
+        "en": "The Golden Gate Bridge isn't red – its color is called “International Orange”"
+      },
+      "category": {
+        "de": "Technik",
+        "en": "Technology"
+      },
+      "summary": {
+        "de": "Die Golden Gate Bridge ist weder rot noch golden: Ihre Farbe heißt „International Orange“. Der Stahl kam mit einer orangefarbenen Grundierung an, die nur vorläufig sein sollte – Architekt Irving Morrow gefiel sie so gut, dass er sie behielt. Die Navy wollte schwarz-gelbe Streifen. „Golden Gate“ ist der Name der Meerenge (1846, vor dem Goldrausch).",
+        "en": "The Golden Gate Bridge is neither red nor golden: its color is called International Orange. The steel arrived coated in an orange primer that was only meant to be temporary – architect Irving Morrow liked it so much he kept it. The Navy wanted black and yellow stripes. “Golden Gate” is the name of the strait (1846, before the Gold Rush)."
+      },
+      "sources": [
+        {
+          "title": "Golden Gate Bridge District – Color & Art Deco styling",
+          "url": "https://www.goldengate.org/bridge/history-research/bridge-features/color-art-deco-styling/"
+        },
+        {
+          "title": "Golden Gate Bridge District – What's in a name",
+          "url": "https://www.goldengate.org/bridge/history-research/statistics-data/whats-in-a-name/"
+        },
+        {
+          "title": "National Park Service – Why is the Golden Gate Bridge orange?",
+          "url": "https://www.nps.gov/places/000/why-is-the-golden-gate-bridge-orange.htm"
+        },
+        {
+          "title": "NPR – The Golden Gate Bridge's accidental color",
+          "url": "https://www.npr.org/2011/04/26/135150942/the-golden-gate-bridges-accidental-color"
+        },
+        {
+          "title": "Wikimedia Commons – GoldenGateBridge-001.jpg (Rich Niewiroski Jr., CC BY 2.5)",
+          "url": "https://commons.wikimedia.org/wiki/File:GoldenGateBridge-001.jpg"
+        }
+      ],
+      "coverMs": 3900,
+      "script": "content/2026-12-29-1/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-29-1/en.mp4",
+          "cover": "media/2026-12-29-1/cover-en.jpg",
+          "duration": 33.235,
+          "sizeBytes": 4024789,
+          "title": "The Golden Gate Bridge isn't red 🌉",
+          "caption": "It's not red and not golden – it's International Orange, and it started as a primer 🌉 Which color would you have picked?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#learnontiktok",
+            "#goldengatebridge",
+            "#sanfrancisco",
+            "#engineering"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-28T14:32:04+00:00"
+  "updatedAt": "2026-12-29T05:57:47+00:00"
 }

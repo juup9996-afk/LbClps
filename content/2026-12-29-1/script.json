@@ -1,0 +1,380 @@
+{
+  "id": "2026-12-29-1",
+  "date": "2026-12-29",
+  "slot": 1,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Die Golden Gate Bridge ist gar nicht rot – ihre Farbe heißt „International Orange“",
+    "en": "The Golden Gate Bridge isn't red – its color is called “International Orange”"
+  },
+  "category": {
+    "de": "Technik",
+    "en": "Technology"
+  },
+  "summary": {
+    "de": "Die Golden Gate Bridge ist weder rot noch golden: Ihre Farbe heißt „International Orange“. Der Stahl kam mit einer orangefarbenen Grundierung an, die nur vorläufig sein sollte – Architekt Irving Morrow gefiel sie so gut, dass er sie behielt. Die Navy wollte schwarz-gelbe Streifen. „Golden Gate“ ist der Name der Meerenge (1846, vor dem Goldrausch).",
+    "en": "The Golden Gate Bridge is neither red nor golden: its color is called International Orange. The steel arrived coated in an orange primer that was only meant to be temporary – architect Irving Morrow liked it so much he kept it. The Navy wanted black and yellow stripes. “Golden Gate” is the name of the strait (1846, before the Gold Rush)."
+  },
+  "sources": [
+    {
+      "title": "Golden Gate Bridge District – Color & Art Deco styling",
+      "url": "https://www.goldengate.org/bridge/history-research/bridge-features/color-art-deco-styling/"
+    },
+    {
+      "title": "Golden Gate Bridge District – What's in a name",
+      "url": "https://www.goldengate.org/bridge/history-research/statistics-data/whats-in-a-name/"
+    },
+    {
+      "title": "National Park Service – Why is the Golden Gate Bridge orange?",
+      "url": "https://www.nps.gov/places/000/why-is-the-golden-gate-bridge-orange.htm"
+    },
+    {
+      "title": "NPR – The Golden Gate Bridge's accidental color",
+      "url": "https://www.npr.org/2011/04/26/135150942/the-golden-gate-bridges-accidental-color"
+    },
+    {
+      "title": "Wikimedia Commons – GoldenGateBridge-001.jpg (Rich Niewiroski Jr., CC BY 2.5)",
+      "url": "https://commons.wikimedia.org/wiki/File:GoldenGateBridge-001.jpg"
+    }
+  ],
+  "coverAt": 3.9,
+  "post": {
+    "en": {
+      "title": "The Golden Gate Bridge isn't red 🌉",
+      "caption": "It's not red and not golden – it's International Orange, and it started as a primer 🌉 Which color would you have picked?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#learnontiktok",
+        "#goldengatebridge",
+        "#sanfrancisco",
+        "#engineering"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "Not *red*. Not *golden*."
+      },
+      "ground": 0.9,
+      "groundLine": false,
+      "water": {
+        "level": 0.8
+      },
+      "actors": [
+        {
+          "actor": "bridge",
+          "x": 0.5,
+          "y": 0.9,
+          "scale": 1,
+          "shadow": false,
+          "build": {
+            "at": 0.05,
+            "dur": 0.9
+          }
+        },
+        {
+          "visual": "emoji:⛵",
+          "size": 90,
+          "x": 1.08,
+          "y": 0.79,
+          "z": 6,
+          "moves": [
+            {
+              "at": 0.2,
+              "x": -0.1,
+              "dur": 7,
+              "walk": false
+            }
+          ]
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.25,
+          "y": 0.2,
+          "text": {
+            "en": "red? ❌"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.2
+          }
+        },
+        {
+          "x": 0.75,
+          "y": 0.2,
+          "text": {
+            "en": "golden? ❌"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.2
+          }
+        }
+      ],
+      "say": {
+        "en": "The Golden Gate Bridge isn't red. Or golden."
+      }
+    },
+    {
+      "type": "photo",
+      "image": "img/ggb.jpg",
+      "height": 640,
+      "credit": "Photo: Rich Niewiroski Jr. · CC BY 2.5",
+      "title": {
+        "en": "*International Orange*"
+      },
+      "focus": {
+        "x": 0.24,
+        "y": 0.4,
+        "r": 140,
+        "sentence": 0,
+        "label": {
+          "en": "the official color"
+        },
+        "labelAbove": true
+      },
+      "say": {
+        "en": "Its official color is called International Orange."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Just a *primer* …"
+      },
+      "ground": 0.9,
+      "groundLine": false,
+      "water": {
+        "level": 0.8
+      },
+      "actors": [
+        {
+          "actor": "bridge",
+          "x": 0.5,
+          "y": 0.9,
+          "scale": 1,
+          "shadow": false,
+          "build": {
+            "at": 0.2,
+            "dur": 2.4
+          }
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "x": 0.5,
+          "y": 0.45,
+          "at": {
+            "sentence": 1,
+            "plus": 0.2
+          },
+          "every": 0.18,
+          "life": 1.8,
+          "spread": 520,
+          "size": 0.7,
+          "rise": 160
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.16,
+          "text": {
+            "en": "meant to be *temporary*"
+          },
+          "at": 1.0
+        },
+        {
+          "x": 0.5,
+          "y": 0.27,
+          "text": {
+            "en": "the architect loved it ❤️"
+          },
+          "at": {
+            "sentence": 1
+          }
+        }
+      ],
+      "say": {
+        "en": "The steel arrived in orange primer, meant to be temporary. The architect loved it."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "The Navy's idea 🐝"
+      },
+      "ground": 0.9,
+      "groundLine": false,
+      "water": {
+        "level": 0.8
+      },
+      "actors": [
+        {
+          "actor": "bridge",
+          "variant": "navy",
+          "x": 0.5,
+          "y": 0.9,
+          "scale": 1,
+          "shadow": false
+        },
+        {
+          "visual": "emoji:🚢",
+          "size": 110,
+          "x": -0.1,
+          "y": 0.78,
+          "z": 6,
+          "moves": [
+            {
+              "at": 0.1,
+              "x": 1.1,
+              "dur": 6,
+              "walk": false
+            }
+          ]
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.2,
+          "text": {
+            "en": "black + yellow *stripes*"
+          },
+          "at": 0.5
+        }
+      ],
+      "say": {
+        "en": "The Navy wanted black and yellow stripes instead."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Orange wins in the *fog*"
+      },
+      "ground": 0.9,
+      "groundLine": false,
+      "water": {
+        "level": 0.86
+      },
+      "actors": [
+        {
+          "actor": "bridge",
+          "variant": "haze",
+          "x": -0.45,
+          "y": 0.74,
+          "scale": 1.15,
+          "z": 0,
+          "moves": [
+            {
+              "at": 0.1,
+              "x": 0.5,
+              "dur": 1.8,
+              "walk": false
+            },
+            {
+              "at": 2.0,
+              "x": 0.56,
+              "dur": 3.5,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "bridge",
+          "variant": "grey",
+          "x": 0.255,
+          "y": 0.9,
+          "scale": 0.47,
+          "shadow": false
+        },
+        {
+          "actor": "bridge",
+          "x": 0.745,
+          "y": 0.9,
+          "scale": 0.47,
+          "shadow": false
+        },
+        {
+          "actor": "bridge",
+          "variant": "fog",
+          "x": -0.45,
+          "y": 0.74,
+          "scale": 1.15,
+          "z": 8,
+          "moves": [
+            {
+              "at": 0.3,
+              "x": 0.5,
+              "dur": 1.8,
+              "walk": false
+            },
+            {
+              "at": 2.2,
+              "x": 0.44,
+              "dur": 3.5,
+              "walk": false
+            }
+          ]
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.255,
+          "y": 0.3,
+          "text": {
+            "en": "steel grey – fades away"
+          },
+          "at": 1.6
+        },
+        {
+          "x": 0.745,
+          "y": 0.3,
+          "text": {
+            "en": "*orange* – still pops"
+          },
+          "at": 1.6
+        }
+      ],
+      "say": {
+        "en": "Orange stays visible in fog and glows against the sea."
+      }
+    },
+    {
+      "type": "text",
+      "visual": "sunset",
+      "text": {
+        "en": "*Golden Gate* = the strait"
+      },
+      "sub": {
+        "en": "named in 1846 – before the gold rush"
+      },
+      "say": {
+        "en": "And golden? That's just the name of the strait."
+      }
+    },
+    {
+      "type": "outro",
+      "visual": "emoji:🌉",
+      "title": {
+        "en": "Which color would *you* pick?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "say": {
+        "en": "Which color would you pick? Follow for new facts every day."
+      }
+    }
+  ]
+}

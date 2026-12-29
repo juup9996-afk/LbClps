@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T14:32:16Z",
+  "updatedAt": "2026-12-29T05:58:01Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -1291,11 +1291,17 @@
         "de": "Die Golden Gate Bridge ist gar nicht rot – ihre Farbe heißt „International Orange“",
         "en": "The Golden Gate Bridge isn't red – its color is called “International Orange”"
       },
-      "facts": "Offizielle Farbe „International Orange“; ursprünglich nur Grundierung, gewählt u. a. wegen Sichtbarkeit im Nebel und weil sie zur Landschaft passt (bei der Produktion mit 2 Quellen prüfen)",
-      "visualIdea": "Foto der Brücke (Wikimedia, frei lizenziert) + Farbtafel rot ↔ orange; Nebel zieht durch, die Brücke bleibt sichtbar – bekanntes Ding + Überraschung",
-      "sources": [],
-      "status": "planned",
-      "time": "07:00"
+      "facts": "Offizielle Farbe „International Orange“ (weder rot noch golden). Der Stahl kam mit orangefarbener Grundierung an, die nur vorläufig sein sollte – Architekt Irving Morrow behielt die Farbe. Die Navy wollte schwarz-gelbe Streifen. Orange bleibt im Nebel sichtbar. „Golden Gate“ = Name der Meerenge (Frémont, 1846 – vor dem Goldrausch).",
+      "visualIdea": "Neue Figur `bridge`: Hängebrücke entsteht (build), Navy-Variante schwarz-gelb mit Schiff, graue vs. orange Brücke in der Nebelwand; echtes Foto (Commons, CC BY 2.5) mit Markierung am Turm",
+      "sources": [
+        "https://www.goldengate.org/bridge/history-research/bridge-features/color-art-deco-styling/",
+        "https://www.goldengate.org/bridge/history-research/statistics-data/whats-in-a-name/",
+        "https://www.nps.gov/places/000/why-is-the-golden-gate-bridge-orange.htm",
+        "https://www.npr.org/2011/04/26/135150942/the-golden-gate-bridges-accidental-color",
+        "https://commons.wikimedia.org/wiki/File:GoldenGateBridge-001.jpg"
+      ],
+      "status": "produced",
+      "time": "06:57"
     },
     {
       "id": "2026-12-29-2",
@@ -1558,6 +1564,24 @@
       "sources": [],
       "status": "planned",
       "time": "15:30"
+    },
+    {
+      "id": "2027-01-05-1",
+      "date": "2027-01-05",
+      "slot": 1,
+      "category": {
+        "de": "Tiere",
+        "en": "Animals"
+      },
+      "topic": {
+        "de": "Ratten kichern, wenn man sie kitzelt – im Ultraschall, für uns unhörbar",
+        "en": "Rats giggle when you tickle them – in ultrasound we can't hear"
+      },
+      "facts": "Ratten geben beim Kitzeln Ultraschall-Laute um 50 kHz von sich (Jaak Panksepp), springen vor Freude („Freudensprünge“) und laufen der kitzelnden Hand nach; Ishiyama & Brecht (Science 2016) fanden Kitzel-Nervenzellen im Gehirn (bei der Produktion mit 2 Quellen prüfen)",
+      "visualIdea": "Neue Figur Ratte: Hand kitzelt, Schallwellen erscheinen erst, wenn ein „Ultraschall-Detektor“ eingeschaltet wird; Freudensprung – Tier + Gefühl wie beim Seeotter (stärkste Like-Rate)",
+      "sources": [],
+      "status": "planned",
+      "time": "07:00"
     }
   ],
   "ideas": [
@@ -1595,8 +1619,8 @@
     "Eisbären haben schwarze Haut – und ihr Fell ist gar nicht weiß, sondern durchsichtig",
     "Gerade jetzt brechen auf der Erde rund 20 Vulkane aus",
     "Durchs Blinzeln hast du rund 10 % deiner Wachzeit die Augen zu",
-    "Ratten kichern, wenn man sie kitzelt – im Ultraschall, für uns unhörbar",
-    "Elefanten trösten gestresste Artgenossen – mit Rüssel-Berührungen und leisen Zirp-Lauten (Tiere, Gefühl wie beim Seeotter)"
+    "Elefanten trösten gestresste Artgenossen – mit Rüssel-Berührungen und leisen Zirp-Lauten (Tiere, Gefühl wie beim Seeotter)",
+    "Delfine rufen sich gegenseitig beim „Namen“ – mit eigenen Erkennungspfiffen (Tiere, Gefühl)"
   ],
   "trendsAt": "2026-12-06T09:42:52.050Z",
   "ideasDoneAt": "2026-12-09T16:37:38.362Z"

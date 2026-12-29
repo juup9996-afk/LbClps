@@ -3154,5 +3154,73 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree, ant, bust, geoid, sky, waggle, earworm, statue, cards };
+  // suspension bridge like the Golden Gate (900 × 420, foot = bottom of the piers, deck top at 292): `orange` (default,
+  // International Orange), `grey` (steel grey – with `tint` it turns orange), `navy` (black-and-yellow stripes); parts b0 = piers +
+  // towers, b1 = main cable, b2 = deck + hangers (→ `build`). `fog` (1400 × 300, centre anchor) = see-through fog bank, move with `moves`;
+  // `haze` = the same, almost opaque – put it behind a bridge (low `z`) as a fog wall: grey steel vanishes, orange stands out
+  function bridge(variant) {
+    const st = `stroke="${O}" stroke-width="4" stroke-linejoin="round"`;
+    if (variant === 'fog' || variant === 'haze') {
+      const id = 'fog' + (++n), dense = variant === 'haze';
+      const blobs = [[160, 170, 210, 70], [420, 140, 260, 88], [700, 172, 250, 78], [980, 136, 270, 90], [1240, 168, 200, 72],
+        [300, 210, 240, 60], [850, 214, 300, 62], [1120, 220, 220, 56], [560, 96, 200, 50], [1000, 92, 180, 46]];
+      return {
+        w: 1400, h: 300, anchor: 'center', pivots: {},
+        svg: `<svg viewBox="0 0 1400 300" width="1400" height="300" overflow="visible">
+          <defs><filter id="${id}" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+          <g filter="url(#${id})" fill="#c9d6ec">${blobs.map(([x, y, rx, ry], i) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill-opacity="${((dense ? 0.78 : 0.22) + (i % 3) * 0.06).toFixed(2)}"/>`).join('')}</g>
+        </svg>`
+      };
+    }
+    const ORANGE = { body: '#c8442c', shade: '#93301f', light: '#e8714a' };
+    const GREY = { body: '#7d8899', shade: '#59647a', light: '#a6b0c0' };
+    const navy = variant === 'navy', C0 = variant === 'grey' ? GREY : ORANGE;
+    const tf = k => `fill="${C0[k]}" data-c0="${C0[k]}" data-c1="${ORANGE[k]}"`;
+    const ts = k => `stroke="${C0[k]}" data-c0="${C0[k]}" data-c1="${ORANGE[k]}" data-tint="stroke"`;
+    const BLK = '#1b1f2a', YEL = '#ffc94d';
+    // main cable: side spans P0→P1→P2 quadratic, main span x linear (y = 48 + 844 t(1-t))
+    const q = (p0, p1, p2, t) => [(1 - t) ** 2 * p0[0] + 2 * t * (1 - t) * p1[0] + t * t * p2[0], (1 - t) ** 2 * p0[1] + 2 * t * (1 - t) * p1[1] + t * t * p2[1]];
+    const cablePath = 'M10 292 Q 170 236 250 48 Q 450 470 650 48 Q 730 236 890 292';
+    let hang = '';
+    for (let x = 275; x <= 625; x += 25) { const t = (x - 250) / 400, y = 48 + 844 * t * (1 - t); hang += `M${x} ${y.toFixed(1)} L ${x} 292 `; }
+    for (const t of [0.18, 0.34, 0.5, 0.64, 0.77, 0.88]) {
+      const [xl, yl] = q([10, 292], [170, 236], [250, 48], t), [xr, yr] = q([650, 48], [730, 236], [890, 292], 1 - t);
+      hang += `M${xl.toFixed(1)} ${yl.toFixed(1)} L ${xl.toFixed(1)} 292 M${xr.toFixed(1)} ${yr.toFixed(1)} L ${xr.toFixed(1)} 292 `;
+    }
+    const legs = tx => {
+      if (navy) {
+        let s = '';
+        for (const lx of [tx - 34, tx + 14]) for (let y = 44, i = 0; y < 330; y += 26, i++)
+          s += `<rect x="${lx}" y="${y}" width="20" height="${Math.min(26, 330 - y)}" fill="${i % 2 ? BLK : YEL}"/>`;
+        return s + `<rect x="${tx - 34}" y="44" width="20" height="286" fill="none" ${st}/><rect x="${tx + 14}" y="44" width="20" height="286" fill="none" ${st}/>`;
+      }
+      return `<rect x="${tx - 34}" y="44" width="20" height="286" ${tf('body')} ${st}/><rect x="${tx + 14}" y="44" width="20" height="286" ${tf('body')} ${st}/>
+        <rect x="${tx - 20}" y="50" width="5" height="276" ${tf('shade')}/><rect x="${tx + 28}" y="50" width="5" height="276" ${tf('shade')}/>`;
+    };
+    const braces = tx => [[58, 16], [128, 13], [198, 12], [262, 10]].map(([y, hh], i) =>
+      `<rect x="${tx - 16}" y="${y}" width="32" height="${hh}" ${navy ? `fill="${i % 2 ? YEL : BLK}"` : tf(i ? 'body' : 'light')} ${st}/>`).join('');
+    const tower = tx => `<rect x="${tx - 48}" y="328" width="96" height="92" rx="6" fill="#8fa0c4" ${st}/>
+      <rect x="${tx - 40}" y="336" width="80" height="10" fill="#a9b8d8"/>
+      ${legs(tx)}${braces(tx)}
+      <rect x="${tx - 40}" y="36" width="80" height="12" rx="3" ${navy ? `fill="${BLK}"` : tf('light')} ${st}/>`;
+    let deckStripes = '';
+    if (navy) for (let x = 0, i = 0; x < 900; x += 45, i++) deckStripes += `<rect x="${x}" y="292" width="45" height="22" fill="${i % 2 ? BLK : YEL}"/>`;
+    let truss = 'M0 314 ';
+    for (let x = 0; x < 900; x += 30) truss += `L ${x + 15} 296 L ${x + 30} 314 `;
+    const cableCol = navy ? `stroke="${BLK}"` : ts('body');
+    return {
+      w: 900, h: 420, pivots: {}, tint: !navy,
+      svg: `<svg viewBox="0 0 900 420" width="900" height="420" overflow="visible">
+        <rect x="-6" y="300" width="22" height="120" fill="#8fa0c4" ${st}/><rect x="884" y="300" width="22" height="120" fill="#8fa0c4" ${st}/>
+        <g data-part="b0">${tower(250)}${tower(650)}</g>
+        <g data-part="b1"><path d="${cablePath}" fill="none" stroke="${O}" stroke-width="11" stroke-linecap="round"/>
+          <path d="${cablePath}" fill="none" ${cableCol} stroke-width="5" stroke-linecap="round"/></g>
+        <g data-part="b2"><path d="${hang}" fill="none" ${navy ? `stroke="${BLK}"` : ts('shade')} stroke-width="2.5"/>
+          ${navy ? deckStripes + `<rect x="0" y="292" width="900" height="22" fill="none" ${st}/>`
+            : `<rect x="0" y="292" width="900" height="22" ${tf('body')} ${st}/><path d="${truss}" fill="none" ${ts('shade')} stroke-width="3"/>`}
+          <rect x="0" y="286" width="900" height="7" rx="2" fill="${navy ? BLK : '#3b4560'}" ${st}/></g>
+      </svg>`
+    };
+  }
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree, ant, bust, geoid, sky, waggle, earworm, statue, cards, bridge };
 })();
