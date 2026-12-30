@@ -3000,6 +3000,87 @@ window.ACTORS = (() => {
     return def;
   }
 
+  /* ---------- microbe: friendly bacteria + human cells (+ the large intestine where most bacteria live) ---------- */
+  function microbe(variant) {
+    const v = variant || 'rod';
+    const face = (cx, cy, s, fill) => {
+      const e = 7.5 * s, p = 4.6 * s, dx = 12 * s;
+      return `<circle cx="${cx - dx}" cy="${cy}" r="${e}" fill="#fff" stroke="${O}" stroke-width="${3 * s}"/>
+        <circle cx="${cx + dx}" cy="${cy}" r="${e}" fill="#fff" stroke="${O}" stroke-width="${3 * s}"/>
+        <circle cx="${cx - dx + 1.5 * s}" cy="${cy + 1 * s}" r="${p}" fill="${O}"/><circle cx="${cx + dx + 1.5 * s}" cy="${cy + 1 * s}" r="${p}" fill="${O}"/>
+        <circle cx="${cx - dx + 3 * s}" cy="${cy - 1.6 * s}" r="${1.8 * s}" fill="#fff"/><circle cx="${cx + dx + 3 * s}" cy="${cy - 1.6 * s}" r="${1.8 * s}" fill="#fff"/>
+        <path d="M${cx - 7 * s} ${cy + 13 * s} q ${7 * s} ${7 * s} ${14 * s} 0" fill="none" stroke="${O}" stroke-width="${3.2 * s}" stroke-linecap="round"/>
+        <circle cx="${cx - 21 * s}" cy="${cy + 11 * s}" r="${5 * s}" fill="#ff8fab" opacity=".4"/><circle cx="${cx + 21 * s}" cy="${cy + 11 * s}" r="${5 * s}" fill="#ff8fab" opacity=".4"/>
+        <g data-part="lid" style="display:none"><circle cx="${cx - dx}" cy="${cy}" r="${e + 1}" fill="${fill}"/><circle cx="${cx + dx}" cy="${cy}" r="${e + 1}" fill="${fill}"/>
+          <path d="M${cx - dx - e} ${cy + 1} q ${e} ${5 * s} ${2 * e} 0 M${cx + dx - e} ${cy + 1} q ${e} ${5 * s} ${2 * e} 0" fill="none" stroke="${O}" stroke-width="${2.6 * s}" stroke-linecap="round"/></g>`;
+    };
+    if (v === 'coccus') {  // round bacterium (lilac)
+      const c = '#a58cff', pili = Array.from({ length: 12 }, (_, i) => { const a = i * 30 * Math.PI / 180;
+        return `<path d="M${(65 + 50 * Math.cos(a)).toFixed(1)} ${(65 + 50 * Math.sin(a)).toFixed(1)} L ${(65 + 62 * Math.cos(a)).toFixed(1)} ${(65 + 62 * Math.sin(a)).toFixed(1)}" stroke="${O}" stroke-width="3.5" stroke-linecap="round"/>`; }).join('');
+      return { w: 130, h: 130, anchor: 'center', pivots: { body: [65, 65] },
+        svg: `<svg viewBox="0 0 130 130" width="130" height="130" overflow="visible">${pili}
+          <g data-part="body"><circle cx="65" cy="65" r="50" fill="${c}" stroke="${O}" stroke-width="5"/>
+          <path d="M34 46 q 14 -20 38 -22" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".35"/>
+          <circle cx="40" cy="86" r="5" fill="#7d63e0"/><circle cx="94" cy="88" r="4" fill="#7d63e0"/></g>
+          ${face(65, 62, 1, c)}</svg>` };
+    }
+    if (v === 'cell') {  // human body cell: soft blob with nucleus (light blue)
+      const c = '#8fb8ff';
+      return { w: 170, h: 170, anchor: 'center', pivots: { body: [85, 85] },
+        svg: `<svg viewBox="0 0 170 170" width="170" height="170" overflow="visible"><g data-part="body">
+          <path d="M85 14 C 124 12, 156 40, 156 80 C 158 122, 128 156, 86 156 C 44 158, 14 128, 14 86 C 12 46, 44 16, 85 14 Z" fill="${c}" stroke="${O}" stroke-width="5"/>
+          <path d="M40 52 q 18 -26 50 -28" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".35"/>
+          <ellipse cx="66" cy="112" rx="30" ry="25" fill="#4f7fd6" stroke="${O}" stroke-width="4.5"/><circle cx="72" cy="106" r="8" fill="#2f5bb0"/>
+          <ellipse cx="128" cy="116" rx="11" ry="6" transform="rotate(-30 128 116)" fill="#ffcf5a" stroke="${O}" stroke-width="3"/>
+          <ellipse cx="112" cy="140" rx="9" ry="5" transform="rotate(15 112 140)" fill="#ffcf5a" stroke="${O}" stroke-width="3"/></g>
+          ${face(104, 62, 1.05, c)}</svg>` };
+    }
+    if (v === 'rbc') {  // red blood cell: dimpled disc
+      const c = '#ff6b6b';
+      return { w: 160, h: 160, anchor: 'center', pivots: { body: [80, 80] },
+        svg: `<svg viewBox="0 0 160 160" width="160" height="160" overflow="visible"><g data-part="body">
+          <circle cx="80" cy="80" r="64" fill="${c}" stroke="${O}" stroke-width="5"/>
+          <ellipse cx="80" cy="84" rx="38" ry="34" fill="#e2474f" opacity=".75"/>
+          <path d="M34 56 q 16 -28 50 -32" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".35"/></g>
+          ${face(80, 72, 1.05, '#e9575d')}</svg>` };
+    }
+    if (v === 'colon') {  // large intestine (front view) with bacteria (`glow`) and food moving through (`flow`)
+      const path = 'M150 452 L 140 150 Q 140 104 186 104 L 404 104 Q 450 104 450 150 L 450 352 Q 450 402 400 414 Q 330 428 312 470';
+      let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+      const pts = [];
+      for (let y = 420; y >= 150; y -= 22) pts.push([143 + (rnd() - 0.5) * 26, y]);
+      for (let x = 178; x <= 412; x += 22) pts.push([x, 105 + (rnd() - 0.5) * 26]);
+      for (let y = 140; y <= 360; y += 22) pts.push([450 + (rnd() - 0.5) * 26, y]);
+      [[432, 398], [404, 410], [376, 416], [350, 424], [330, 440], [318, 458]].forEach(p => pts.push([p[0] + (rnd() - 0.5) * 12, p[1] + (rnd() - 0.5) * 8]));
+      const cols = ['#35c6a8', '#a58cff', '#7fe0c8', '#ffcf5a'];
+      const bugs = pts.map(([x, y], i) => i % 3 === 1
+        ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" fill="${cols[1]}" stroke="${O}" stroke-width="2"/>`
+        : `<rect x="${(x - 9).toFixed(1)}" y="${(y - 4.5).toFixed(1)}" width="18" height="9" rx="4.5" fill="${cols[i % 4 === 2 ? 2 : 0]}" stroke="${O}" stroke-width="2" transform="rotate(${Math.round(rnd() * 180)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`).join('');
+      return { w: 560, h: 500, anchor: 'center', pivots: {},
+        svg: `<svg viewBox="0 0 560 500" width="560" height="500" overflow="visible">
+          <path d="${path}" fill="none" stroke="${O}" stroke-width="92" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="${path}" fill="none" stroke="#f08ca3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="${path}" fill="none" stroke="#c9607a" stroke-width="80" stroke-dasharray="5 31" stroke-linejoin="round"/>
+          <path d="${path}" fill="none" stroke="#4a1d3f" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M150 452 q -6 30 -34 34" fill="none" stroke="${O}" stroke-width="26" stroke-linecap="round"/>
+          <path d="M150 452 q -6 30 -34 34" fill="none" stroke="#f08ca3" stroke-width="16" stroke-linecap="round"/>
+          <g data-part="flow"><path d="${path}" fill="none" stroke="#ffcf5a" stroke-width="9" stroke-dasharray="2 34" stroke-linecap="round" opacity=".75"/></g>
+          <g data-part="glow">${bugs}</g></svg>` };
+    }
+    // rod-shaped bacterium (teal) with a waving flagellum
+    const c = '#35c6a8';
+    const hairs = [84, 112, 140, 168, 192].map(x => `<path d="M${x} 26 l -3 -11 M${x} 94 l -3 11" stroke="${O}" stroke-width="3.5" stroke-linecap="round"/>`).join('');
+    return { w: 220, h: 120, anchor: 'center', pivots: { tail: [64, 60], body: [136, 60] },
+      svg: `<svg viewBox="0 0 220 120" width="220" height="120" overflow="visible">
+        <g data-part="tail"><path d="M66 60 C 52 40, 40 80, 26 60 S 0 40, -12 60" fill="none" stroke="${O}" stroke-width="9" stroke-linecap="round"/>
+          <path d="M66 60 C 52 40, 40 80, 26 60 S 0 40, -12 60" fill="none" stroke="#7fe0c8" stroke-width="4" stroke-linecap="round"/></g>
+        ${hairs}
+        <g data-part="body"><rect x="60" y="24" width="150" height="72" rx="36" fill="${c}" stroke="${O}" stroke-width="5"/>
+          <path d="M84 40 q 30 -10 70 -8" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".35"/>
+          <circle cx="92" cy="72" r="5" fill="#1f9c84"/><circle cx="112" cy="80" r="3.5" fill="#1f9c84"/></g>
+        ${face(170, 56, 0.95, c)}</svg>` };
+  }
+
   /* ---------- earworm: a song on loop in your head (head in profile, song parts, gap of silence, gum) ---------- */
   function earworm(variant) {
     const id = 'ewm' + (++n);
@@ -3393,5 +3474,5 @@ window.ACTORS = (() => {
       </svg>`
     };
   }
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree, ant, bust, geoid, sky, waggle, earworm, statue, cards, bridge, greatwall, seahorse };
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree, ant, bust, geoid, sky, waggle, earworm, statue, cards, bridge, greatwall, seahorse, microbe };
 })();

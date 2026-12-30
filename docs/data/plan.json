@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T05:56:35Z",
+  "updatedAt": "2026-12-30T14:30:17Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -1363,10 +1363,16 @@
         "de": "In dir leben ungefähr so viele Bakterien wie du Körperzellen hast",
         "en": "You carry about as many bacteria as human cells"
       },
-      "facts": "Neuere Schätzung (Sender, Fuchs & Milo 2016, Weizmann-Institut): ≈ 38 Billionen Bakterien vs. ≈ 30 Billionen Körperzellen – Verhältnis etwa 1:1, die alte Zahl „10:1“ war ein Mythos; zusammen nur ≈ 0,2 kg; die meisten im Dickdarm (bei Produktion mit 2 Quellen prüfen, z. B. Nature News, NIH)",
-      "visualIdea": "Waage: Körperzellen vs. Bakterien fast im Gleichgewicht; Mythos 10:1 wird durchgestrichen; Bühne gut (Darm-Figur gut wiederverwendbar) mit wimmelnden Bakterien (particles)",
-      "sources": [],
-      "status": "planned",
+      "facts": "Sender, Fuchs & Milo 2016 (PLOS Biology, Weizmann-Institut): 70-kg-Referenzmensch ≈ 38 Billionen Bakterien vs. ≈ 30 Billionen Körperzellen (≈ 1,3 : 1, also etwa 1 : 1); die alte „10 : 1“ stammt aus einer groben Schätzung von 1972 (Luckey); Bakterien zusammen nur ≈ 0,2 kg, die meisten im Dickdarm; jeder Stuhlgang kann das Verhältnis zugunsten der Körperzellen kippen; 84 % der Körperzellen (nach Anzahl) sind rote Blutkörperchen. Nur Bakterien gezählt (ohne Viren/Pilze).",
+      "visualIdea": "Neue Figur `microbe` (Bakterien, Körperzelle, rotes Blutkörperchen mit Gesicht, Dickdarm): Bakterien tauchen überall am Körper auf; alte 10 : 1 vs. neue Zählung; Waage 30 ↔ 38 Billionen fast im Gleichgewicht, Toilettengang kippt sie; Dickdarm füllt sich mit Bakterien; Strom roter Blutkörperchen (84 %).",
+      "sources": [
+        "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1002533",
+        "https://pubmed.ncbi.nlm.nih.gov/27541692/",
+        "https://www.scientificamerican.com/article/scientists-bust-myth-that-our-bodies-have-more-bacteria-than-human-cells/",
+        "https://www.sciencenews.org/article/bodys-bacteria-dont-outnumber-human-cells-so-much-after-all",
+        "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=112985"
+      ],
+      "status": "produced",
       "time": "15:30"
     },
     {
@@ -1630,10 +1636,31 @@
       "sources": [],
       "status": "planned",
       "time": "07:00"
+    },
+    {
+      "id": "2027-01-06-2",
+      "date": "2027-01-06",
+      "slot": 2,
+      "category": {
+        "de": "Tiere",
+        "en": "Animals"
+      },
+      "topic": {
+        "de": "Elefanten trösten gestresste Artgenossen – mit Rüssel-Berührungen und leisen Zirp-Lauten",
+        "en": "Elephants comfort upset friends – with trunk touches and soft chirps"
+      },
+      "facts": "Plotnik & de Waal (PeerJ 2014, Asiatische Elefanten in Thailand): Ist ein Elefant gestresst, kommen andere schnell herbei, berühren ihn mit dem Rüssel (auch im Gesicht/Maul) und geben leise Zirp-Laute von sich – wie Trösten; vorher kaum bei Tieren außer Menschenaffen, Hunden und Rabenvögeln belegt. Zweiter Fakt für die lange Version z. B.: Elefanten erkennen sich im Spiegel (Plotnik et al. 2006). Bei Produktion mit 2 Quellen prüfen (PeerJ, Emory/National Geographic).",
+      "visualIdea": "Bühne mit `elephant`: ein Elefant erschrickt (zittert, Ohren abstehend), zwei andere kommen herbei, Rüssel berührt ihn, Herzchen + Schall-Bögen (Zirpen), er beruhigt sich – wie beim Seeotter Gefühl + Vorgang zeigen.",
+      "sources": [
+        "https://peerj.com/articles/278/"
+      ],
+      "status": "planned",
+      "time": "15:30"
     }
   ],
   "ideas": [
     "Wenn du ein Blatt Papier 42-mal falten könntest, wäre es so dick, dass es bis zum Mond reicht (Mathe, Verdopplung zeigen, du-Bezug)",
+    "Der erste Computer-„Bug“ war eine echte Motte im Relais (Harvard Mark II, 1947) – aber das Wort war schon älter (Technik, Mythos)",
     {
       "de": "Der Wüstenplanet aus „Dune“ wurde von echten Wanderdünen in Oregon inspiriert",
       "en": "Dune's desert planet was inspired by real moving dunes in Oregon",
@@ -1667,7 +1694,6 @@
     "Kraken haben eine Art Traumschlaf – dabei wechselt ihre Haut die Farbe (Tiere, Vorgang + Gefühl wie beim Seeotter)",
     "Die kürzeste Kriegsdauer der Geschichte (Anglo-Sansibar-Krieg, ~38 Min.)",
     "Eisbären haben schwarze Haut – und ihr Fell ist gar nicht weiß, sondern durchsichtig",
-    "Elefanten trösten gestresste Artgenossen – mit Rüssel-Berührungen und leisen Zirp-Lauten (Tiere, Gefühl wie beim Seeotter)",
     "Delfine rufen sich gegenseitig beim „Namen“ – mit eigenen Erkennungspfiffen (Tiere, Gefühl)"
   ],
   "trendsAt": "2026-12-06T09:42:52.050Z",

@@ -4059,7 +4059,73 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-30-2",
+      "date": "2026-12-30",
+      "slot": 2,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-30T14:30:02+00:00",
+      "topic": {
+        "de": "In dir leben ungefähr so viele Bakterien wie du Körperzellen hast",
+        "en": "You carry about as many bacteria as human cells"
+      },
+      "category": {
+        "de": "Körper",
+        "en": "Body"
+      },
+      "summary": {
+        "de": "Rund 38 Billionen Bakterien und 30 Billionen Körperzellen – etwa 1 : 1 statt der alten 10 : 1. Die meisten leben im Dickdarm, zusammen wiegen sie nur ≈ 200 g; nach jedem Toilettengang kann das Verhältnis kippen. Und 84 % unserer Zellen sind rote Blutkörperchen.",
+        "en": "About 38 trillion bacteria vs. 30 trillion human cells – roughly 1:1, not the old 10:1. Most live in the large intestine, together they weigh only ≈ 200 g, and every toilet trip can flip the ratio. Plus: 84% of our cells are red blood cells."
+      },
+      "sources": [
+        {
+          "title": "Sender, Fuchs & Milo (2016) – Revised Estimates for the Number of Human and Bacteria Cells in the Body, PLOS Biology",
+          "url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1002533"
+        },
+        {
+          "title": "PubMed – Revised Estimates for the Number of Human and Bacteria Cells in the Body",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27541692/"
+        },
+        {
+          "title": "Scientific American / Nature – Scientists bust myth that our bodies have more bacteria than human cells",
+          "url": "https://www.scientificamerican.com/article/scientists-bust-myth-that-our-bodies-have-more-bacteria-than-human-cells/"
+        },
+        {
+          "title": "Science News – Body's bacteria don't outnumber human cells so much after all",
+          "url": "https://www.sciencenews.org/article/bodys-bacteria-dont-outnumber-human-cells-so-much-after-all"
+        },
+        {
+          "title": "Weizmann Institute – Germs, Humans and Numbers",
+          "url": "https://wis-wander.weizmann.ac.il/node/7871"
+        },
+        {
+          "title": "BioNumbers (Harvard) – Distribution of the number of human cells by cell type",
+          "url": "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=112985"
+        }
+      ],
+      "coverMs": 2900,
+      "script": "content/2026-12-30-2/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-30-2/en.mp4",
+          "cover": "media/2026-12-30-2/cover-en.jpg",
+          "duration": 65.468,
+          "sizeBytes": 6524374,
+          "title": "You're about half bacteria 🦠",
+          "caption": "About 38 trillion bacteria live in and on you – almost one for every human cell. 🦠 Would you have guessed it's nearly 1:1?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#learnontiktok",
+            "#bacteria",
+            "#humanbody",
+            "#science"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-30T05:56:26+00:00"
+  "updatedAt": "2026-12-30T14:30:02+00:00"
 }

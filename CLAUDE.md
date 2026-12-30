@@ -500,6 +500,13 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   starten und mit `moves` + `walk: false` ausschwärmen lassen). Taschenöffnung beim Papa (Blick rechts, `scale` s): x + 45·s, y + 38·s px von der
   Figurenmitte (mit `face: "left"` gespiegelt). **`tint: {at, to: 1, dur}`** = färbt sich golden (Balz/Morgentanz). Eier-Übergabe =
   `fx beam` von der Mama zur Tasche – Beispiel `content/2026-12-30-1`.
+  `microbe` (Mikroben & Zellen mit freundlichem Gesicht, alle Mitte-Anker, blinzeln von selbst): Standard-Variante `rod` (stäbchenförmiges
+  Bakterium, türkis, 220 × 120, Geißel wedelt, Blick nach rechts), `coccus` (rundes Bakterium, lila, 130 × 130), `cell` (menschliche
+  Körperzelle mit Zellkern, hellblau, 170 × 170), `rbc` (rotes Blutkörperchen, 160 × 160 – mit `spin` + `moves` vorbeitreiben lassen) und
+  `colon` (Dickdarm von vorn, 560 × 500: **`glow: {at, dur}`** = winzige Bakterien füllen ihn nacheinander, **`flow: {at, speed?}`** =
+  Nahrungs-Krümel wandern hindurch). Kleine Figuren (`scale` 0.35–0.6) mit `motion: "float"` und gestaffeltem `enter` = wimmeln am
+  Körper einer `person`; auf der `balance` gestapelt (Figur-Mitte = Schalenoberfläche − halbe Figurhöhe·scale; Stäbchen ≈ 36·scale, Kugel 50·scale,
+  Zelle ≈ 71·scale px) = Mengenvergleich – Beispiel `content/2026-12-30-2`.
   `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),

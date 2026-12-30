@@ -1,0 +1,1289 @@
+{
+  "id": "2026-12-30-2",
+  "date": "2026-12-30",
+  "slot": 2,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "In dir leben ungefähr so viele Bakterien wie du Körperzellen hast",
+    "en": "You carry about as many bacteria as human cells"
+  },
+  "category": {
+    "de": "Körper",
+    "en": "Body"
+  },
+  "summary": {
+    "de": "Rund 38 Billionen Bakterien und 30 Billionen Körperzellen – etwa 1 : 1 statt der alten 10 : 1. Die meisten leben im Dickdarm, zusammen wiegen sie nur ≈ 200 g; nach jedem Toilettengang kann das Verhältnis kippen. Und 84 % unserer Zellen sind rote Blutkörperchen.",
+    "en": "About 38 trillion bacteria vs. 30 trillion human cells – roughly 1:1, not the old 10:1. Most live in the large intestine, together they weigh only ≈ 200 g, and every toilet trip can flip the ratio. Plus: 84% of our cells are red blood cells."
+  },
+  "sources": [
+    {
+      "title": "Sender, Fuchs & Milo (2016) – Revised Estimates for the Number of Human and Bacteria Cells in the Body, PLOS Biology",
+      "url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1002533"
+    },
+    {
+      "title": "PubMed – Revised Estimates for the Number of Human and Bacteria Cells in the Body",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27541692/"
+    },
+    {
+      "title": "Scientific American / Nature – Scientists bust myth that our bodies have more bacteria than human cells",
+      "url": "https://www.scientificamerican.com/article/scientists-bust-myth-that-our-bodies-have-more-bacteria-than-human-cells/"
+    },
+    {
+      "title": "Science News – Body's bacteria don't outnumber human cells so much after all",
+      "url": "https://www.sciencenews.org/article/bodys-bacteria-dont-outnumber-human-cells-so-much-after-all"
+    },
+    {
+      "title": "Weizmann Institute – Germs, Humans and Numbers",
+      "url": "https://wis-wander.weizmann.ac.il/node/7871"
+    },
+    {
+      "title": "BioNumbers (Harvard) – Distribution of the number of human cells by cell type",
+      "url": "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=112985"
+    }
+  ],
+  "coverAt": 2.9,
+  "post": {
+    "en": {
+      "title": "You're about half bacteria 🦠",
+      "caption": "About 38 trillion bacteria live in and on you – almost one for every human cell. 🦠 Would you have guessed it's nearly 1:1?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#learnontiktok",
+        "#bacteria",
+        "#humanbody",
+        "#science"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "≈ *Half* your cells aren't human"
+      },
+      "height": 760,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "person",
+          "variant": "b",
+          "x": 0.5,
+          "scale": 1.5,
+          "wave": {
+            "at": 0.2,
+            "dur": 1.4
+          }
+        },
+        {
+          "actor": "microbe",
+          "variant": "rod",
+          "x": 0.3,
+          "y": 0.26,
+          "scale": 0.5,
+          "shadow": false,
+          "enter": 0.9,
+          "motion": "float",
+          "phase": 0.0,
+          "z": 4
+        },
+        {
+          "actor": "microbe",
+          "variant": "coccus",
+          "x": 0.7,
+          "y": 0.24,
+          "scale": 0.62,
+          "shadow": false,
+          "enter": 1.06,
+          "motion": "float",
+          "phase": 0.9,
+          "z": 4
+        },
+        {
+          "actor": "microbe",
+          "variant": "coccus",
+          "x": 0.22,
+          "y": 0.5,
+          "scale": 0.58,
+          "shadow": false,
+          "enter": 1.22,
+          "motion": "float",
+          "phase": 1.8,
+          "z": 4
+        },
+        {
+          "actor": "microbe",
+          "variant": "rod",
+          "x": 0.79,
+          "y": 0.47,
+          "scale": 0.5,
+          "shadow": false,
+          "enter": 1.38,
+          "motion": "float",
+          "phase": 2.7,
+          "z": 4,
+          "face": "left"
+        },
+        {
+          "actor": "microbe",
+          "variant": "rod",
+          "x": 0.49,
+          "y": 0.6,
+          "scale": 0.46,
+          "shadow": false,
+          "enter": 1.54,
+          "motion": "float",
+          "phase": 3.6,
+          "z": 4
+        },
+        {
+          "actor": "microbe",
+          "variant": "coccus",
+          "x": 0.43,
+          "y": 0.8,
+          "scale": 0.5,
+          "shadow": false,
+          "enter": 1.7,
+          "motion": "float",
+          "phase": 4.5,
+          "z": 4
+        },
+        {
+          "actor": "microbe",
+          "variant": "coccus",
+          "x": 0.58,
+          "y": 0.44,
+          "scale": 0.46,
+          "shadow": false,
+          "enter": 1.86,
+          "motion": "float",
+          "phase": 5.4,
+          "z": 4
+        },
+        {
+          "actor": "microbe",
+          "variant": "rod",
+          "x": 0.33,
+          "y": 0.72,
+          "scale": 0.48,
+          "shadow": false,
+          "enter": 2.02,
+          "motion": "float",
+          "phase": 6.3,
+          "z": 4
+        },
+        {
+          "actor": "microbe",
+          "variant": "coccus",
+          "x": 0.67,
+          "y": 0.72,
+          "scale": 0.55,
+          "shadow": false,
+          "enter": 2.18,
+          "motion": "float",
+          "phase": 7.2,
+          "z": 4
+        },
+        {
+          "actor": "microbe",
+          "variant": "rod",
+          "x": 0.17,
+          "y": 0.83,
+          "scale": 0.46,
+          "shadow": false,
+          "enter": 2.34,
+          "motion": "float",
+          "phase": 8.1,
+          "z": 4
+        },
+        {
+          "actor": "microbe",
+          "variant": "coccus",
+          "x": 0.84,
+          "y": 0.82,
+          "scale": 0.52,
+          "shadow": false,
+          "enter": 2.5,
+          "motion": "float",
+          "phase": 9.0,
+          "z": 4
+        }
+      ],
+      "minDuration": 3.4,
+      "say": {
+        "en": "Did you know that about half the cells in your body aren't human?"
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "The old claim: *10 to 1*"
+      },
+      "height": 760,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "microbe",
+          "variant": "cell",
+          "x": 0.19,
+          "y": 0.5,
+          "scale": 1.0,
+          "shadow": false,
+          "motion": "float"
+        },
+        {
+          "actor": "microbe",
+          "variant": "rod",
+          "x": 0.44,
+          "y": 0.4,
+          "scale": 0.42,
+          "shadow": false,
+          "enter": {
+            "sentence": 1,
+            "plus": 0.4
+          },
+          "motion": "float",
+          "phase": 0.0
+        },
+        {
+          "actor": "microbe",
+          "variant": "coccus",
+          "x": 0.555,
+          "y": 0.4,
+          "scale": 0.55,
+          "shadow": false,
+          "enter": {
+            "sentence": 1,
+            "plus": 0.53
+          },
+          "motion": "float",
+          "phase": 0.8,
+          "face": "left"
+        },
+        {
+          "actor": "microbe",
+          "variant": "rod",
+          "x": 0.67,
+          "y": 0.4,
+          "scale": 0.42,
+          "shadow": false,
+          "enter": {
+            "sentence": 1,
+            "plus": 0.66
+          },
+          "motion": "float",
+          "phase": 1.6
+        },
+        {
+          "actor": "microbe",
+          "variant": "rod",
+          "x": 0.785,
+          "y": 0.4,
+          "scale": 0.42,
+          "shadow": false,
+          "enter": {
+            "sentence": 1,
+            "plus": 0.79
+          },
+          "motion": "float",
+          "phase": 2.4000000000000004,
+          "face": "left"
+        },
+        {
+          "actor": "microbe",
+          "variant": "coccus",
+          "x": 0.9,
+          "y": 0.4,
+          "scale": 0.55,
+          "shadow": false,
+          "enter": {
+            "sentence": 1,
+            "plus": 0.92
+          },
+          "motion": "float",
+          "phase": 3.2
+        },
+        {
+          "actor": "microbe",
+          "variant": "rod",
+          "x": 0.44,
+          "y": 0.62,
+          "scale": 0.42,
+          "shadow": false,
+          "enter": {
+            "sentence": 1,
+            "plus": 1.05
+          },
+          "motion": "float",
+          "phase": 4.0,
+          "face": "left"
+        },
+        {
+          "actor": "microbe",
+          "variant": "rod",
+          "x": 0.555,
+          "y": 0.62,
+          "scale": 0.42,
+          "shadow": false,
+          "enter": {
+            "sentence": 1,
+            "plus": 1.18
+          },
+          "motion": "float",
+          "phase": 4.800000000000001
+        },
+        {
+          "actor": "microbe",
+          "variant": "coccus",
+          "x": 0.67,
+          "y": 0.62,
+          "scale": 0.55,
+          "shadow": false,
+          "enter": {
+            "sentence": 1,
+            "plus": 1.31
+          },
+          "motion": "float",
+          "phase": 5.6000000000000005,
+          "face": "left"
+        },
+        {
+          "actor": "microbe",
+          "variant": "rod",
+          "x": 0.785,
+          "y": 0.62,
+          "scale": 0.42,
+          "shadow": false,
+          "enter": {
+            "sentence": 1,
+            "plus": 1.44
+          },
+          "motion": "float",
+          "phase": 6.4
+        },
+        {
+          "actor": "microbe",
+          "variant": "rod",
+          "x": 0.9,
+          "y": 0.62,
+          "scale": 0.42,
+          "shadow": false,
+          "enter": {
+            "sentence": 1,
+            "plus": 1.57
+          },
+          "motion": "float",
+          "phase": 7.2,
+          "face": "left"
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.19,
+          "y": 0.8,
+          "text": {
+            "en": "1 human cell"
+          },
+          "at": 0.4
+        },
+        {
+          "x": 0.67,
+          "y": 0.8,
+          "text": {
+            "en": "*10* bacteria"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 1.2
+          }
+        }
+      ],
+      "say": {
+        "en": "They're bacteria. For decades, books said they outnumber us ten to one."
+      }
+    },
+    {
+      "type": "split",
+      "left": {
+        "visual": "emoji:📚",
+        "title": {
+          "en": "10 : 1"
+        },
+        "sub": {
+          "en": "rough guess, 1972"
+        }
+      },
+      "right": {
+        "visual": "emoji:🔬",
+        "title": {
+          "en": "≈ 1 : 1"
+        },
+        "sub": {
+          "en": "careful count, 2016"
+        }
+      },
+      "verdict": "right",
+      "verdictSentence": 1,
+      "say": {
+        "en": "But that was just a rough guess from {1972|nineteen seventy-two}. In {2016|twenty sixteen}, scientists finally counted properly."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "*38* vs. *30* trillion"
+      },
+      "height": 760,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "balance",
+          "x": 0.5,
+          "scale": 1.12,
+          "shadow": false,
+          "tiltFrom": -8,
+          "tilt": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 1.5
+              },
+              "deg": 4,
+              "dur": 1.2
+            }
+          ]
+        },
+        {
+          "actor": "microbe",
+          "variant": "rbc",
+          "x": 0.1576,
+          "y": 0.6693,
+          "scale": 0.42,
+          "shadow": false,
+          "z": 3,
+          "phase": 0.0,
+          "moves": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 1.5
+              },
+              "y": 0.5862,
+              "dur": 1.2,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "microbe",
+          "variant": "cell",
+          "x": 0.2376,
+          "y": 0.6654,
+          "scale": 0.42,
+          "shadow": false,
+          "z": 3,
+          "phase": 0.7,
+          "moves": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 1.5
+              },
+              "y": 0.5822,
+              "dur": 1.2,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "microbe",
+          "variant": "rbc",
+          "x": 0.1976,
+          "y": 0.593,
+          "scale": 0.42,
+          "shadow": false,
+          "z": 3,
+          "phase": 1.4,
+          "moves": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 1.5
+              },
+              "y": 0.5099,
+              "dur": 1.2,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "microbe",
+          "variant": "rod",
+          "x": 0.7644,
+          "y": 0.5744,
+          "scale": 0.38,
+          "shadow": false,
+          "z": 4,
+          "phase": 0.0,
+          "moves": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 1.5
+              },
+              "y": 0.6575,
+              "dur": 1.2,
+              "walk": false
+            }
+          ],
+          "enter": {
+            "sentence": 0,
+            "plus": 0.2
+          }
+        },
+        {
+          "actor": "microbe",
+          "variant": "rod",
+          "x": 0.8424,
+          "y": 0.5744,
+          "scale": 0.38,
+          "shadow": false,
+          "z": 4,
+          "phase": 0.7,
+          "moves": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 1.5
+              },
+              "y": 0.6575,
+              "dur": 1.2,
+              "walk": false
+            }
+          ],
+          "enter": {
+            "sentence": 0,
+            "plus": 0.38
+          }
+        },
+        {
+          "actor": "microbe",
+          "variant": "coccus",
+          "x": 0.7804,
+          "y": 0.523,
+          "scale": 0.5,
+          "shadow": false,
+          "z": 4,
+          "phase": 1.4,
+          "moves": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 1.5
+              },
+              "y": 0.6062,
+              "dur": 1.2,
+              "walk": false
+            }
+          ],
+          "enter": {
+            "sentence": 0,
+            "plus": 0.56
+          }
+        },
+        {
+          "actor": "microbe",
+          "variant": "coccus",
+          "x": 0.8324,
+          "y": 0.523,
+          "scale": 0.5,
+          "shadow": false,
+          "z": 4,
+          "phase": 2.0999999999999996,
+          "moves": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 1.5
+              },
+              "y": 0.6062,
+              "dur": 1.2,
+              "walk": false
+            }
+          ],
+          "enter": {
+            "sentence": 0,
+            "plus": 0.74
+          }
+        }
+      ],
+      "minDuration": 5,
+      "labels": [
+        {
+          "x": 0.8,
+          "y": 0.3,
+          "text": {
+            "en": "38 trillion bacteria"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 0.3
+          }
+        },
+        {
+          "x": 0.2,
+          "y": 0.3,
+          "text": {
+            "en": "30 trillion human cells"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 2.6
+          }
+        },
+        {
+          "x": 0.5,
+          "y": 0.17,
+          "text": {
+            "en": "≈ *1 : 1*"
+          },
+          "at": {
+            "sentence": 1
+          }
+        }
+      ],
+      "say": {
+        "en": "They found about thirty-eight trillion bacteria, and about thirty trillion human cells. That's almost one to one."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Most live in your *gut*"
+      },
+      "height": 760,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "microbe",
+          "variant": "colon",
+          "x": 0.5,
+          "y": 0.47,
+          "scale": 1.15,
+          "shadow": false,
+          "glow": {
+            "at": 0.2,
+            "dur": 2.6
+          },
+          "flow": {
+            "at": {
+              "sentence": 1
+            },
+            "speed": 70
+          }
+        },
+        {
+          "actor": "microbe",
+          "variant": "rod",
+          "x": 0.46,
+          "y": 0.5,
+          "scale": 0.62,
+          "shadow": false,
+          "motion": "float",
+          "enter": {
+            "sentence": 1,
+            "plus": 0.1
+          },
+          "z": 4
+        },
+        {
+          "actor": "microbe",
+          "variant": "coccus",
+          "x": 0.58,
+          "y": 0.62,
+          "scale": 0.7,
+          "shadow": false,
+          "motion": "float",
+          "enter": {
+            "sentence": 1,
+            "plus": 0.4
+          },
+          "phase": 1.3,
+          "z": 4
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.95,
+          "text": {
+            "en": "large intestine"
+          },
+          "at": 0.6,
+          "until": {
+            "sentence": 1,
+            "plus": 0.4
+          }
+        },
+        {
+          "x": 0.5,
+          "y": 0.95,
+          "text": {
+            "en": "🥦 digest food"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.6
+          },
+          "until": {
+            "sentence": 1,
+            "plus": 2.4
+          }
+        },
+        {
+          "x": 0.5,
+          "y": 0.95,
+          "text": {
+            "en": "🛡️ train your immune system"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 2.5
+          }
+        }
+      ],
+      "say": {
+        "en": "Most of them live in your large intestine. There, they help digest your food and train your immune system."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Here's the *twist* …"
+      },
+      "height": 760,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "balance",
+          "x": 0.5,
+          "scale": 1.12,
+          "shadow": false,
+          "tiltFrom": 4,
+          "tilt": [
+            {
+              "at": {
+                "sentence": 1,
+                "plus": 2.0
+              },
+              "deg": -5,
+              "dur": 1.1
+            }
+          ]
+        },
+        {
+          "actor": "microbe",
+          "variant": "rbc",
+          "x": 0.1576,
+          "y": 0.5862,
+          "scale": 0.42,
+          "shadow": false,
+          "z": 3,
+          "phase": 0.0,
+          "moves": [
+            {
+              "at": {
+                "sentence": 1,
+                "plus": 2.0
+              },
+              "y": 0.6486,
+              "dur": 1.1,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "microbe",
+          "variant": "cell",
+          "x": 0.2376,
+          "y": 0.5822,
+          "scale": 0.42,
+          "shadow": false,
+          "z": 3,
+          "phase": 0.7,
+          "moves": [
+            {
+              "at": {
+                "sentence": 1,
+                "plus": 2.0
+              },
+              "y": 0.6447,
+              "dur": 1.1,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "microbe",
+          "variant": "rbc",
+          "x": 0.1976,
+          "y": 0.5099,
+          "scale": 0.42,
+          "shadow": false,
+          "z": 3,
+          "phase": 1.4,
+          "moves": [
+            {
+              "at": {
+                "sentence": 1,
+                "plus": 2.0
+              },
+              "y": 0.5723,
+              "dur": 1.1,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "microbe",
+          "variant": "rod",
+          "x": 0.7644,
+          "y": 0.6575,
+          "scale": 0.38,
+          "shadow": false,
+          "z": 4,
+          "phase": 0.0,
+          "moves": [
+            {
+              "at": {
+                "sentence": 1,
+                "plus": 2.0
+              },
+              "y": 0.5951,
+              "dur": 1.1,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "microbe",
+          "variant": "rod",
+          "x": 0.8424,
+          "y": 0.6575,
+          "scale": 0.38,
+          "shadow": false,
+          "z": 4,
+          "phase": 0.7,
+          "moves": [
+            {
+              "at": {
+                "sentence": 1,
+                "plus": 2.0
+              },
+              "y": 0.5951,
+              "dur": 1.1,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "microbe",
+          "variant": "coccus",
+          "x": 0.7804,
+          "y": 0.6062,
+          "scale": 0.5,
+          "shadow": false,
+          "z": 4,
+          "phase": 0,
+          "moves": [
+            {
+              "at": {
+                "sentence": 1,
+                "plus": 1.3
+              },
+              "y": 0.6983,
+              "dur": 0.8,
+              "walk": false
+            }
+          ],
+          "exit": {
+            "sentence": 1,
+            "plus": 1.7
+          }
+        },
+        {
+          "actor": "microbe",
+          "variant": "coccus",
+          "x": 0.8324,
+          "y": 0.6062,
+          "scale": 0.5,
+          "shadow": false,
+          "z": 4,
+          "phase": 1,
+          "moves": [
+            {
+              "at": {
+                "sentence": 1,
+                "plus": 1.3
+              },
+              "y": 0.6983,
+              "dur": 0.8,
+              "walk": false
+            }
+          ],
+          "exit": {
+            "sentence": 1,
+            "plus": 1.7
+          }
+        }
+      ],
+      "minDuration": 4.5,
+      "labels": [
+        {
+          "x": 0.8,
+          "y": 0.94,
+          "text": {
+            "en": "🚽 bye-bye!"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 1.0
+          }
+        },
+        {
+          "x": 0.5,
+          "y": 0.17,
+          "text": {
+            "en": "*flipped!*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 2.8
+          }
+        }
+      ],
+      "say": {
+        "en": "But here's the twist. Every time you go to the toilet, so many bacteria leave that the balance can flip!"
+      }
+    },
+    {
+      "type": "counter",
+      "value": 200,
+      "suffix": " g",
+      "visual": "emoji:🍎",
+      "label": {
+        "en": "all your bacteria together"
+      },
+      "sub": {
+        "en": "≈ the weight of an apple"
+      },
+      "say": {
+        "en": "And all those trillions together weigh only about two hundred grams. That's roughly one apple."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "*84 %* are red blood cells"
+      },
+      "height": 760,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "microbe",
+          "variant": "rbc",
+          "x": -0.12,
+          "y": 0.3,
+          "scale": 0.8,
+          "shadow": false,
+          "spin": -20,
+          "phase": 0,
+          "moves": [
+            {
+              "at": 0.05,
+              "x": 1.14,
+              "dur": 4.0,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "microbe",
+          "variant": "rbc",
+          "x": -0.12,
+          "y": 0.55,
+          "scale": 0.8,
+          "shadow": false,
+          "spin": 25,
+          "phase": 1,
+          "moves": [
+            {
+              "at": 0.38,
+              "x": 1.14,
+              "dur": 4.0,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "microbe",
+          "variant": "rbc",
+          "x": -0.12,
+          "y": 0.8,
+          "scale": 0.8,
+          "shadow": false,
+          "spin": -20,
+          "phase": 2,
+          "moves": [
+            {
+              "at": 0.71,
+              "x": 1.14,
+              "dur": 4.0,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "microbe",
+          "variant": "rbc",
+          "x": -0.12,
+          "y": 0.42,
+          "scale": 0.8,
+          "shadow": false,
+          "spin": 25,
+          "phase": 3,
+          "moves": [
+            {
+              "at": 1.04,
+              "x": 1.14,
+              "dur": 4.0,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "microbe",
+          "variant": "rbc",
+          "x": -0.12,
+          "y": 0.67,
+          "scale": 0.8,
+          "shadow": false,
+          "spin": -20,
+          "phase": 4,
+          "moves": [
+            {
+              "at": 1.37,
+              "x": 1.14,
+              "dur": 4.0,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "microbe",
+          "variant": "rbc",
+          "x": -0.12,
+          "y": 0.25,
+          "scale": 0.8,
+          "shadow": false,
+          "spin": 25,
+          "phase": 5,
+          "moves": [
+            {
+              "at": 1.7,
+              "x": 1.14,
+              "dur": 4.0,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "microbe",
+          "variant": "rbc",
+          "x": -0.12,
+          "y": 0.5,
+          "scale": 0.8,
+          "shadow": false,
+          "spin": -20,
+          "phase": 6,
+          "moves": [
+            {
+              "at": 2.03,
+              "x": 1.14,
+              "dur": 4.0,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "microbe",
+          "variant": "rbc",
+          "x": -0.12,
+          "y": 0.75,
+          "scale": 0.8,
+          "shadow": false,
+          "spin": 25,
+          "phase": 7,
+          "moves": [
+            {
+              "at": 2.36,
+              "x": 1.14,
+              "dur": 4.0,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "microbe",
+          "variant": "rbc",
+          "x": -0.12,
+          "y": 0.37,
+          "scale": 0.8,
+          "shadow": false,
+          "spin": -20,
+          "phase": 8,
+          "moves": [
+            {
+              "at": 2.69,
+              "x": 1.14,
+              "dur": 4.0,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "microbe",
+          "variant": "rbc",
+          "x": -0.12,
+          "y": 0.62,
+          "scale": 0.8,
+          "shadow": false,
+          "spin": 25,
+          "phase": 9,
+          "moves": [
+            {
+              "at": 3.02,
+              "x": 1.14,
+              "dur": 4.0,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "microbe",
+          "variant": "rbc",
+          "x": -0.12,
+          "y": 0.86,
+          "scale": 0.8,
+          "shadow": false,
+          "spin": -20,
+          "phase": 10,
+          "moves": [
+            {
+              "at": 3.35,
+              "x": 1.14,
+              "dur": 4.0,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "microbe",
+          "variant": "rbc",
+          "x": -0.12,
+          "y": 0.47,
+          "scale": 0.8,
+          "shadow": false,
+          "spin": 25,
+          "phase": 11,
+          "moves": [
+            {
+              "at": 3.68,
+              "x": 1.14,
+              "dur": 4.0,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "microbe",
+          "variant": "cell",
+          "x": -0.12,
+          "y": 0.6,
+          "scale": 0.62,
+          "shadow": false,
+          "z": 2,
+          "moves": [
+            {
+              "at": 0.9,
+              "x": 1.14,
+              "dur": 5.5,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "microbe",
+          "variant": "cell",
+          "x": -0.12,
+          "y": 0.33,
+          "scale": 0.62,
+          "shadow": false,
+          "z": 2,
+          "moves": [
+            {
+              "at": 2.6,
+              "x": 1.14,
+              "dur": 5.5,
+              "walk": false
+            }
+          ]
+        }
+      ],
+      "minDuration": 4.2,
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.12,
+          "text": {
+            "en": "…of all your *human* cells"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.6
+          }
+        }
+      ],
+      "say": {
+        "en": "Even stranger: most of your own cells are red blood cells. About eighty-four percent!"
+      }
+    },
+    {
+      "type": "text",
+      "visual": "emoji:🦠",
+      "text": {
+        "en": "Roughly *half* human, half bacteria"
+      },
+      "say": {
+        "en": "So by cell count, you're roughly half human, half bacteria."
+      }
+    },
+    {
+      "type": "outro",
+      "title": {
+        "en": "Would *you* have guessed it? 🦠"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "visual": "microscope",
+      "say": {
+        "en": "Would you have guessed that? Follow for new facts every day."
+      }
+    }
+  ]
+}
