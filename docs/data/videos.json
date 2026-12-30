@@ -3997,7 +3997,69 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-30-1",
+      "date": "2026-12-30",
+      "slot": 1,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-30T05:56:26+00:00",
+      "topic": {
+        "de": "Bei Seepferdchen werden die Männchen schwanger und bringen die Jungen zur Welt",
+        "en": "Seahorse dads get pregnant and give birth"
+      },
+      "category": {
+        "de": "Tiere",
+        "en": "Animals"
+      },
+      "summary": {
+        "de": "Bei Seepferdchen legt das Weibchen die Eier in die Bruttasche am Bauch des Männchens, der sie dort befruchtet. Zwei bis vier Wochen lang versorgt die Tasche sie wie eine Gebärmutter (u. a. mit Sauerstoff), dann presst der Vater hunderte, manchmal über tausend Junge heraus. Manche Paare begrüßen sich jeden Morgen mit einem kleinen Tanz und wechseln dabei die Farbe.",
+        "en": "In seahorses, the female places her eggs into the brood pouch on the male's belly, where he fertilizes them. For two to four weeks the pouch works like a womb (supplying oxygen, among other things); then the dad pushes out hundreds, sometimes more than a thousand babies. Some couples greet each other every morning with a little dance and change color while doing it."
+      },
+      "sources": [
+        {
+          "title": "NOAA Ocean Service – Do male seahorses give birth?",
+          "url": "https://oceanservice.noaa.gov/facts/seahorse.html"
+        },
+        {
+          "title": "National Geographic – Seahorse Fathers Take Reins in Childbirth",
+          "url": "https://www.nationalgeographic.com/pages/article/seahorse-fathers-take-reins-in-childbirth"
+        },
+        {
+          "title": "Project Seahorse – Reproduction",
+          "url": "https://projectseahorse.org/saving-seahorses/about-seahorses/reproduction/"
+        },
+        {
+          "title": "Smithsonian Ocean – Dancing Seahorse Pairs",
+          "url": "https://www.ocean.si.edu/node/108996"
+        },
+        {
+          "title": "Science News – Pregnant—and Still Macho",
+          "url": "https://www.sciencenews.org/article/pregnant-and-still-macho"
+        }
+      ],
+      "coverMs": 1700,
+      "script": "content/2026-12-30-1/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-30-1/en.mp4",
+          "cover": "media/2026-12-30-1/cover-en.jpg",
+          "duration": 32.826,
+          "sizeBytes": 3826759,
+          "title": "Seahorse dads get pregnant 🌊",
+          "caption": "The mom hands over the eggs – the dad carries them for weeks and gives birth to hundreds of babies. 🐣 Would you swap jobs with a seahorse dad?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#learnontiktok",
+            "#seahorse",
+            "#animalfacts",
+            "#oceanlife"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-29T14:30:42+00:00"
+  "updatedAt": "2026-12-30T05:56:26+00:00"
 }

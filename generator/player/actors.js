@@ -2940,6 +2940,66 @@ window.ACTORS = (() => {
     };
   }
 
+  /* ---------- seahorse: seahorse from the side, upright, facing right, curled tail (centre anchor, 220 × 400). Variants: `dad`
+     (default, teal, with a brood pouch on the belly – `bristle: {at, dur, until?}` = the pouch swells and the eggs inside fade in,
+     `until` = it shrinks again and the eggs are gone = birth; `glow: {at, dur}` = the eggs appear one after another), `mom` (coral,
+     no pouch) and `baby` (tiny pale one, use `scale` ≈ 0.14–0.2). Dorsal fin flutters (`flap` ≈ 0.35, `flapSpeed` ≈ 18), tail sways.
+     `tint: {at, to: 1, dur}` = colour change to gold (courtship / morning greeting dance). Pouch opening (dad, scale s, facing right)
+     sits at x + 45·s, y + 38·s px from the figure centre (mirrored with `face: "left"`). ---------- */
+  function seahorse(variant) {
+    const PAL = {
+      dad: { body: '#2bb3a3', dark: '#1b8378', light: '#8fe6da', bodyTo: '#ffcf5a', darkTo: '#d99a2b', lightTo: '#ffeaa6' },
+      mom: { body: '#ff8f6b', dark: '#d0603f', light: '#ffc9b0', bodyTo: '#ffd95e', darkTo: '#d99a2b', lightTo: '#fff0b4' },
+      baby: { body: '#86e0d5', dark: '#4fb0a5', light: '#d2f6f1' },
+    };
+    const v = PAL[variant] ? variant : 'dad', C = PAL[v], baby = v === 'baby';
+    const f = (k) => `fill="${C[k]}" data-c0="${C[k]}" data-c1="${C[k + 'To'] || C[k]}"`;
+    const tailPts = [[108, 296, 21], [104, 314, 20], [101, 332, 19], [102, 349, 17.5], [108, 363, 16], [119, 373, 14.5], [132, 376, 13],
+      [144, 372, 11.5], [152, 362, 10], [153, 350, 9], [147, 341, 8], [138, 339, 7], [132, 345, 6], [134, 352, 5]];
+    const tailO = tailPts.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r + 4.5}" fill="${O}"/>`).join('');
+    const tailF = tailPts.map(([x, y, r], i) => `<circle cx="${x}" cy="${y}" r="${r}" ${f(i % 2 ? 'body' : 'dark')}/>`).join('');
+    const trunk = 'M104 18 C 120 20, 138 36, 146 58 L 146 92 C 140 104, 132 110, 132 120 C 160 140, 176 186, 166 226 C 158 262, 136 288, 124 302 L 92 302 C 80 280, 70 250, 74 214 C 78 180, 92 150, 90 128 C 76 116, 70 96, 78 74 C 84 52, 88 30, 104 18 Z';
+    const ridges = [148, 172, 196, 220, 244, 268].map((y, i) => { const xl = [88, 80, 76, 75, 77, 84][i], xr = [150, 164, 168, 166, 160, 148][i];
+      return `<path d="M${xl} ${y} Q ${(xl + xr) / 2} ${y + 9} ${xr} ${y - 2}" fill="none" stroke="${C.dark}" stroke-width="4" stroke-linecap="round" opacity=".55" data-tint="stroke" data-c0="${C.dark}" data-c1="${C.darkTo || C.dark}"/>`; }).join('');
+    const eggs = [[156, 254], [168, 264], [156, 266], [146, 276], [164, 278], [175, 276], [154, 288], [140, 292], [166, 290], [128, 298], [150, 300]]
+      .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="#ffb84d" stroke="${O}" stroke-width="2.2"/>`).join('');
+    const pouch = v === 'dad' ? `<g data-part="pouch">
+        <path d="M146 232 C 176 236, 190 270, 176 292 C 164 310, 136 312, 118 300 C 130 290, 146 264, 146 232 Z" fill="#a6ece2" data-c0="#a6ece2" data-c1="#fff1c4" stroke="${O}" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M148 238 q 8 -2 14 2" fill="none" stroke="${O}" stroke-width="3.5" stroke-linecap="round"/>
+        <g data-part="eggs" style="opacity:0"><g data-part="glow">${eggs}</g></g>
+      </g>` : '';
+    const eyeR = baby ? 15 : 11;
+    const def = {
+      w: 220, h: 400, anchor: 'center', tint: true,
+      pivots: { wingL: [80, 212], tail: [106, 298], body: [120, 220], fin: [98, 112] },
+      svg: `<svg viewBox="0 0 220 400" width="220" height="400" overflow="visible">
+        <g data-part="wingL"><path d="M80 184 C 52 182, 34 204, 38 234 C 52 242, 68 238, 82 242 Z" ${f('light')} stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M78 194 L 46 204 M78 206 L 42 218 M80 220 L 42 230 M80 232 L 52 238" stroke="${O}" stroke-width="2.2" opacity=".45"/></g>
+        <g data-part="tail">${tailO}${tailF}</g>
+        <path d="M138 60 C 160 60, 186 62, 204 64 C 211 66, 211 82, 204 84 C 186 86, 160 90, 138 92 Z" ${f('body')} stroke="${O}" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M204 66 v 16" stroke="${O}" stroke-width="4" stroke-linecap="round"/>
+        <g data-part="body">
+          <path d="${trunk}" ${f('body')} stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M136 128 C 158 148, 168 190, 160 226 C 152 258, 134 282, 122 296 C 128 270, 140 240, 140 200 C 140 170, 138 146, 136 128 Z" ${f('light')} opacity=".85"/>
+          ${ridges}
+          <path d="M96 24 l 3 -14 l 7 10 l 6 -12 l 3 15" ${f('dark')} stroke="${O}" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M84 70 l -10 -6 M80 92 l -11 -2 M88 140 l -11 -4 M76 182 l -10 -2" stroke="${O}" stroke-width="3.5" stroke-linecap="round"/>
+        </g>
+        ${pouch}
+        <g data-part="fin"><path d="M98 104 C 84 98, 74 106, 76 120 C 86 124, 94 120, 100 116 Z" ${f('light')} stroke="${O}" stroke-width="3.5" stroke-linejoin="round"/></g>
+        <circle cx="120" cy="64" r="${eyeR}" fill="#fff" stroke="${O}" stroke-width="3.5"/>
+        <circle cx="${baby ? 124 : 123}" cy="65" r="${baby ? 8 : 6}" fill="${O}"/><circle cx="${baby ? 127 : 125}" cy="61" r="${baby ? 3 : 2.2}" fill="#fff"/>
+        <g data-part="lid" style="display:none"><circle cx="120" cy="64" r="${eyeR + 1}" fill="${C.body}" stroke="${O}" stroke-width="3.5"/><path d="M${120 - eyeR} 66 q ${eyeR} 7 ${eyeR * 2} 0" fill="none" stroke="${O}" stroke-width="3"/></g>
+        <circle cx="134" cy="86" r="6" fill="#ff8fab" opacity=".35"/>
+      </svg>`,
+    };
+    if (v === 'dad') def.bristle = [
+      { part: 'pouch', pivot: [140, 240], scale: [[0.72, 0.74], [1.32, 1.3]] },
+      { part: 'eggs', pivot: [150, 270], op: [0, 1] },
+    ];
+    return def;
+  }
+
   /* ---------- earworm: a song on loop in your head (head in profile, song parts, gap of silence, gum) ---------- */
   function earworm(variant) {
     const id = 'ewm' + (++n);
@@ -3333,5 +3393,5 @@ window.ACTORS = (() => {
       </svg>`
     };
   }
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree, ant, bust, geoid, sky, waggle, earworm, statue, cards, bridge, greatwall };
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree, ant, bust, geoid, sky, waggle, earworm, statue, cards, bridge, greatwall, seahorse };
 })();

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T14:31:00Z",
+  "updatedAt": "2026-12-30T05:56:35Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -1339,11 +1339,17 @@
         "de": "Bei Seepferdchen werden die Männchen schwanger und bringen die Jungen zur Welt",
         "en": "Seahorse dads get pregnant and give birth"
       },
-      "facts": "Das Weibchen legt die Eier in die Bruttasche des Männchens; er befruchtet, versorgt und trägt sie ≈ 2–4 Wochen und presst dann hunderte bis über 1.000 Junge heraus (bei Produktion mit 2 Quellen prüfen, z. B. Smithsonian, National Geographic)",
-      "visualIdea": "Neue Figur Seepferdchen: Bauchtasche füllt sich mit Eiern (bristle), Geburt = Mini-Seepferdchen strömen heraus (particles)",
-      "sources": [],
-      "status": "planned",
-      "time": "07:00"
+      "facts": "Das Weibchen legt die Eier in die Bruttasche am Bauch des Männchens, er befruchtet sie dort; die Tasche versorgt sie ≈ 2–4 Wochen wie eine Gebärmutter (u. a. Sauerstoff). Dann presst er hunderte, manchmal über 1.000 Junge heraus (NOAA, National Geographic, Project Seahorse). Manche Paare begrüßen sich jeden Morgen mit einem Tanz und wechseln dabei die Farbe (Smithsonian).",
+      "visualIdea": "Neue Figur `seahorse` (Papa/Mama/Baby): Eier wandern als Lichtstrahl von der Mama in Papas Bauchtasche, die anschwillt; Blubberblasen = Sauerstoff; Geburt = 12 Mini-Seepferdchen schwimmen aus der Tasche; Morgentanz mit Herzchen + Farbwechsel zu Gold",
+      "sources": [
+        "https://oceanservice.noaa.gov/facts/seahorse.html",
+        "https://www.nationalgeographic.com/pages/article/seahorse-fathers-take-reins-in-childbirth",
+        "https://projectseahorse.org/saving-seahorses/about-seahorses/reproduction/",
+        "https://www.ocean.si.edu/node/108996",
+        "https://www.sciencenews.org/article/pregnant-and-still-macho"
+      ],
+      "status": "produced",
+      "time": "06:56"
     },
     {
       "id": "2026-12-30-2",
@@ -1606,9 +1612,28 @@
       "sources": [],
       "status": "planned",
       "time": "15:30"
+    },
+    {
+      "id": "2027-01-06-1",
+      "date": "2027-01-06",
+      "slot": 1,
+      "category": {
+        "de": "Erde/Geografie",
+        "en": "Earth/Geography"
+      },
+      "topic": {
+        "de": "Gerade jetzt, während du das siehst, brechen auf der Erde rund 20 Vulkane aus",
+        "en": "Right now, about 20 volcanoes are erupting on Earth"
+      },
+      "facts": "Laut Smithsonian Global Volcanism Program sind an einem typischen Tag rund 20 Vulkane in Eruption, über das Jahr ≈ 50–70; rund 1.350 gelten als potenziell aktiv (ohne Unterwasser-Rücken). Bei Produktion mit 2 Quellen prüfen (Smithsonian GVP, USGS).",
+      "visualIdea": "Weltkarte/Globus, auf dem nacheinander ≈ 20 kleine Vulkane aufleuchten und rauchen; Uhr/„jetzt“-Marker als du-Bezug; Querschnitt eines Vulkans mit aufsteigendem Magma",
+      "sources": [],
+      "status": "planned",
+      "time": "07:00"
     }
   ],
   "ideas": [
+    "Wenn du ein Blatt Papier 42-mal falten könntest, wäre es so dick, dass es bis zum Mond reicht (Mathe, Verdopplung zeigen, du-Bezug)",
     {
       "de": "Der Wüstenplanet aus „Dune“ wurde von echten Wanderdünen in Oregon inspiriert",
       "en": "Dune's desert planet was inspired by real moving dunes in Oregon",
@@ -1642,7 +1667,6 @@
     "Kraken haben eine Art Traumschlaf – dabei wechselt ihre Haut die Farbe (Tiere, Vorgang + Gefühl wie beim Seeotter)",
     "Die kürzeste Kriegsdauer der Geschichte (Anglo-Sansibar-Krieg, ~38 Min.)",
     "Eisbären haben schwarze Haut – und ihr Fell ist gar nicht weiß, sondern durchsichtig",
-    "Gerade jetzt brechen auf der Erde rund 20 Vulkane aus",
     "Elefanten trösten gestresste Artgenossen – mit Rüssel-Berührungen und leisen Zirp-Lauten (Tiere, Gefühl wie beim Seeotter)",
     "Delfine rufen sich gegenseitig beim „Namen“ – mit eigenen Erkennungspfiffen (Tiere, Gefühl)"
   ],

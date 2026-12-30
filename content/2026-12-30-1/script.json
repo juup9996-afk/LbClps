@@ -1,0 +1,830 @@
+{
+  "id": "2026-12-30-1",
+  "date": "2026-12-30",
+  "slot": 1,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Bei Seepferdchen werden die Männchen schwanger und bringen die Jungen zur Welt",
+    "en": "Seahorse dads get pregnant and give birth"
+  },
+  "category": {
+    "de": "Tiere",
+    "en": "Animals"
+  },
+  "summary": {
+    "de": "Bei Seepferdchen legt das Weibchen die Eier in die Bruttasche am Bauch des Männchens, der sie dort befruchtet. Zwei bis vier Wochen lang versorgt die Tasche sie wie eine Gebärmutter (u. a. mit Sauerstoff), dann presst der Vater hunderte, manchmal über tausend Junge heraus. Manche Paare begrüßen sich jeden Morgen mit einem kleinen Tanz und wechseln dabei die Farbe.",
+    "en": "In seahorses, the female places her eggs into the brood pouch on the male's belly, where he fertilizes them. For two to four weeks the pouch works like a womb (supplying oxygen, among other things); then the dad pushes out hundreds, sometimes more than a thousand babies. Some couples greet each other every morning with a little dance and change color while doing it."
+  },
+  "sources": [
+    {
+      "title": "NOAA Ocean Service – Do male seahorses give birth?",
+      "url": "https://oceanservice.noaa.gov/facts/seahorse.html"
+    },
+    {
+      "title": "National Geographic – Seahorse Fathers Take Reins in Childbirth",
+      "url": "https://www.nationalgeographic.com/pages/article/seahorse-fathers-take-reins-in-childbirth"
+    },
+    {
+      "title": "Project Seahorse – Reproduction",
+      "url": "https://projectseahorse.org/saving-seahorses/about-seahorses/reproduction/"
+    },
+    {
+      "title": "Smithsonian Ocean – Dancing Seahorse Pairs",
+      "url": "https://www.ocean.si.edu/node/108996"
+    },
+    {
+      "title": "Science News – Pregnant—and Still Macho",
+      "url": "https://www.sciencenews.org/article/pregnant-and-still-macho"
+    }
+  ],
+  "coverAt": 1.7,
+  "post": {
+    "en": {
+      "title": "Seahorse dads get pregnant 🌊",
+      "caption": "The mom hands over the eggs – the dad carries them for weeks and gives birth to hundreds of babies. 🐣 Would you swap jobs with a seahorse dad?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#learnontiktok",
+        "#seahorse",
+        "#animalfacts",
+        "#oceanlife"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "Seahorse *dads* get pregnant"
+      },
+      "height": 760,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "seahorse",
+          "variant": "dad",
+          "x": 0.6,
+          "y": 0.5,
+          "scale": 1.45,
+          "motion": "float",
+          "flap": 0.35,
+          "flapSpeed": 18,
+          "bristle": {
+            "at": -3,
+            "dur": 0.2
+          },
+          "glow": {
+            "at": -3,
+            "dur": 0.1
+          },
+          "moves": [
+            {
+              "at": 0,
+              "x": 0.44,
+              "dur": 2.2,
+              "walk": false
+            }
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "visual": "emoji:🫧",
+          "x": 0.3,
+          "y": 0.9,
+          "at": 0.2,
+          "every": 0.9,
+          "life": 2.6,
+          "spread": 60,
+          "size": 0.32,
+          "rise": 220
+        },
+        {
+          "type": "particles",
+          "visual": "emoji:🫧",
+          "x": 0.82,
+          "y": 0.92,
+          "at": 0.6,
+          "every": 1.1,
+          "life": 2.6,
+          "spread": 60,
+          "size": 0.32,
+          "rise": 220
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.78,
+          "y": 0.66,
+          "text": {
+            "en": "👶 baby pouch"
+          },
+          "at": 1.3
+        }
+      ],
+      "minDuration": 3.2,
+      "say": {
+        "en": "Did you know that seahorse dads get pregnant?"
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Mom hands over the *eggs*"
+      },
+      "height": 760,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "seahorse",
+          "variant": "mom",
+          "x": 0.18,
+          "y": 0.5,
+          "scale": 1.2,
+          "motion": "float",
+          "flap": 0.35,
+          "flapSpeed": 18,
+          "moves": [
+            {
+              "at": 0.2,
+              "x": 0.27,
+              "dur": 1.6,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "seahorse",
+          "variant": "dad",
+          "x": 0.82,
+          "y": 0.5,
+          "scale": 1.2,
+          "motion": "float",
+          "flap": 0.35,
+          "flapSpeed": 18,
+          "face": "left",
+          "phase": 1.1,
+          "moves": [
+            {
+              "at": 0.2,
+              "x": 0.72,
+              "dur": 1.6,
+              "walk": false
+            }
+          ],
+          "bristle": {
+            "sentence": 0,
+            "plus": 1.6,
+            "dur": 2.6
+          },
+          "glow": {
+            "sentence": 0,
+            "plus": 1.8,
+            "dur": 2.6
+          }
+        }
+      ],
+      "fx": [
+        {
+          "type": "beam",
+          "x1": 0.29,
+          "y1": 0.66,
+          "x2": 0.655,
+          "y2": 0.57,
+          "at": {
+            "sentence": 0,
+            "plus": 1.2
+          },
+          "dur": 0.8,
+          "repeat": 0.35,
+          "tone": "sun"
+        },
+        {
+          "type": "particles",
+          "visual": "emoji:🫧",
+          "x": 0.5,
+          "y": 0.92,
+          "at": 0.3,
+          "every": 1.0,
+          "life": 2.6,
+          "spread": 60,
+          "size": 0.32,
+          "rise": 220
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.13,
+          "y": 0.8,
+          "text": {
+            "en": "mom"
+          },
+          "at": 0.4
+        },
+        {
+          "x": 0.87,
+          "y": 0.8,
+          "text": {
+            "en": "dad"
+          },
+          "at": 0.6
+        },
+        {
+          "x": 0.5,
+          "y": 0.95,
+          "text": {
+            "en": "eggs → *his* pouch"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.4
+          }
+        }
+      ],
+      "say": {
+        "en": "The mom places her eggs into a pouch on the dad's belly. He fertilizes them inside."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "*2–4 weeks* in his pouch"
+      },
+      "height": 760,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "seahorse",
+          "variant": "dad",
+          "x": 0.42,
+          "y": 0.5,
+          "scale": 1.45,
+          "motion": "float",
+          "flap": 0.35,
+          "flapSpeed": 18,
+          "bristle": {
+            "at": -3,
+            "dur": 0.2
+          },
+          "glow": {
+            "at": -3,
+            "dur": 0.1
+          }
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "visual": "emoji:🫧",
+          "x": 0.58,
+          "y": 0.95,
+          "at": 0.2,
+          "every": 0.45,
+          "life": 2.6,
+          "spread": 40,
+          "size": 0.26,
+          "rise": 190
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.8,
+          "y": 0.38,
+          "text": {
+            "en": "🫧 oxygen"
+          },
+          "at": 0.6
+        },
+        {
+          "x": 0.8,
+          "y": 0.62,
+          "text": {
+            "en": "like a *womb*"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.6
+          }
+        }
+      ],
+      "say": {
+        "en": "For two to four weeks, his pouch works like a womb."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Then *he* gives birth"
+      },
+      "height": 760,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "seahorse",
+          "variant": "dad",
+          "x": 0.38,
+          "y": 0.5,
+          "scale": 1.3,
+          "motion": "float",
+          "flap": 0.35,
+          "flapSpeed": 18,
+          "bristle": {
+            "at": -3,
+            "dur": 1.6,
+            "until": {
+              "sentence": 0,
+              "plus": 0.9
+            }
+          },
+          "glow": {
+            "at": -3,
+            "dur": 0.1
+          },
+          "z": 2
+        },
+        {
+          "actor": "seahorse",
+          "variant": "baby",
+          "x": 0.439,
+          "y": 0.565,
+          "scale": 0.163,
+          "enter": {
+            "sentence": 0,
+            "plus": 0.9
+          },
+          "motion": "float",
+          "flap": 0.5,
+          "flapSpeed": 22,
+          "phase": 0.0,
+          "z": 3,
+          "moves": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 0.95
+              },
+              "x": 0.62,
+              "y": 0.3,
+              "dur": 1.8,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "seahorse",
+          "variant": "baby",
+          "x": 0.439,
+          "y": 0.565,
+          "scale": 0.156,
+          "enter": {
+            "sentence": 0,
+            "plus": 1.12
+          },
+          "motion": "float",
+          "flap": 0.5,
+          "flapSpeed": 22,
+          "phase": 0.7,
+          "z": 3,
+          "moves": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 1.17
+              },
+              "x": 0.78,
+              "y": 0.22,
+              "dur": 1.8,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "seahorse",
+          "variant": "baby",
+          "x": 0.439,
+          "y": 0.565,
+          "scale": 0.176,
+          "enter": {
+            "sentence": 0,
+            "plus": 1.34
+          },
+          "motion": "float",
+          "flap": 0.5,
+          "flapSpeed": 22,
+          "phase": 1.4,
+          "z": 3,
+          "moves": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 1.39
+              },
+              "x": 0.7,
+              "y": 0.48,
+              "dur": 1.8,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "seahorse",
+          "variant": "baby",
+          "x": 0.439,
+          "y": 0.565,
+          "scale": 0.153,
+          "enter": {
+            "sentence": 0,
+            "plus": 1.56
+          },
+          "motion": "float",
+          "flap": 0.5,
+          "flapSpeed": 22,
+          "phase": 2.1,
+          "z": 3,
+          "moves": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 1.61
+              },
+              "x": 0.88,
+              "y": 0.4,
+              "dur": 1.8,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "seahorse",
+          "variant": "baby",
+          "x": 0.439,
+          "y": 0.565,
+          "scale": 0.171,
+          "enter": {
+            "sentence": 0,
+            "plus": 1.78
+          },
+          "motion": "float",
+          "flap": 0.5,
+          "flapSpeed": 22,
+          "phase": 2.8,
+          "z": 3,
+          "moves": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 1.83
+              },
+              "x": 0.6,
+              "y": 0.62,
+              "dur": 1.8,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "seahorse",
+          "variant": "baby",
+          "x": 0.439,
+          "y": 0.565,
+          "scale": 0.165,
+          "enter": {
+            "sentence": 0,
+            "plus": 2.0
+          },
+          "motion": "float",
+          "flap": 0.5,
+          "flapSpeed": 22,
+          "phase": 3.5,
+          "z": 3,
+          "moves": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 2.05
+              },
+              "x": 0.8,
+              "y": 0.66,
+              "dur": 1.8,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "seahorse",
+          "variant": "baby",
+          "x": 0.439,
+          "y": 0.565,
+          "scale": 0.152,
+          "enter": {
+            "sentence": 0,
+            "plus": 2.22
+          },
+          "motion": "float",
+          "flap": 0.5,
+          "flapSpeed": 22,
+          "phase": 4.2,
+          "z": 3,
+          "moves": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 2.27
+              },
+              "x": 0.92,
+              "y": 0.58,
+              "dur": 1.8,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "seahorse",
+          "variant": "baby",
+          "x": 0.439,
+          "y": 0.565,
+          "scale": 0.17,
+          "enter": {
+            "sentence": 0,
+            "plus": 2.44
+          },
+          "motion": "float",
+          "flap": 0.5,
+          "flapSpeed": 22,
+          "phase": 4.9,
+          "z": 3,
+          "moves": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 2.49
+              },
+              "x": 0.68,
+              "y": 0.8,
+              "dur": 1.8,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "seahorse",
+          "variant": "baby",
+          "x": 0.439,
+          "y": 0.565,
+          "scale": 0.151,
+          "enter": {
+            "sentence": 0,
+            "plus": 2.66
+          },
+          "motion": "float",
+          "flap": 0.5,
+          "flapSpeed": 22,
+          "phase": 5.6,
+          "z": 3,
+          "moves": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 2.71
+              },
+              "x": 0.86,
+              "y": 0.84,
+              "dur": 1.8,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "seahorse",
+          "variant": "baby",
+          "x": 0.439,
+          "y": 0.565,
+          "scale": 0.167,
+          "enter": {
+            "sentence": 0,
+            "plus": 2.88
+          },
+          "motion": "float",
+          "flap": 0.5,
+          "flapSpeed": 22,
+          "phase": 6.3,
+          "z": 3,
+          "moves": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 2.93
+              },
+              "x": 0.56,
+              "y": 0.44,
+              "dur": 1.8,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "seahorse",
+          "variant": "baby",
+          "x": 0.439,
+          "y": 0.565,
+          "scale": 0.153,
+          "enter": {
+            "sentence": 0,
+            "plus": 3.1
+          },
+          "motion": "float",
+          "flap": 0.5,
+          "flapSpeed": 22,
+          "phase": 7.0,
+          "z": 3,
+          "moves": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 3.15
+              },
+              "x": 0.74,
+              "y": 0.36,
+              "dur": 1.8,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "seahorse",
+          "variant": "baby",
+          "x": 0.439,
+          "y": 0.565,
+          "scale": 0.154,
+          "enter": {
+            "sentence": 0,
+            "plus": 3.32
+          },
+          "motion": "float",
+          "flap": 0.5,
+          "flapSpeed": 22,
+          "phase": 7.7,
+          "z": 3,
+          "moves": [
+            {
+              "at": {
+                "sentence": 0,
+                "plus": 3.37
+              },
+              "x": 0.94,
+              "y": 0.76,
+              "dur": 1.8,
+              "walk": false
+            }
+          ]
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.95,
+          "text": {
+            "en": "hundreds – sometimes *1,000+*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0
+          }
+        }
+      ],
+      "say": {
+        "en": "Then he gives birth, pushing out hundreds of tiny babies. Sometimes over a thousand!"
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "A *good-morning* dance 🌅"
+      },
+      "height": 760,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "seahorse",
+          "variant": "mom",
+          "x": 0.36,
+          "y": 0.52,
+          "scale": 1.1,
+          "motion": [
+            "float",
+            "sway"
+          ],
+          "flap": 0.35,
+          "flapSpeed": 18,
+          "tint": [
+            {
+              "sentence": 0,
+              "plus": 0.8,
+              "to": 1,
+              "dur": 1.6
+            }
+          ],
+          "moves": [
+            {
+              "at": 0.3,
+              "y": 0.44,
+              "dur": 1.6,
+              "walk": false
+            },
+            {
+              "at": 2.0,
+              "y": 0.54,
+              "dur": 1.6,
+              "walk": false
+            }
+          ]
+        },
+        {
+          "actor": "seahorse",
+          "variant": "dad",
+          "x": 0.64,
+          "y": 0.52,
+          "scale": 1.1,
+          "motion": [
+            "float",
+            "sway"
+          ],
+          "flap": 0.35,
+          "flapSpeed": 18,
+          "face": "left",
+          "phase": 1.6,
+          "tint": [
+            {
+              "sentence": 0,
+              "plus": 1.0,
+              "to": 1,
+              "dur": 1.6
+            }
+          ],
+          "moves": [
+            {
+              "at": 0.3,
+              "y": 0.58,
+              "dur": 1.6,
+              "walk": false
+            },
+            {
+              "at": 2.0,
+              "y": 0.48,
+              "dur": 1.6,
+              "walk": false
+            }
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "x": 0.5,
+          "y": 0.3,
+          "at": 0.8,
+          "every": 0.55,
+          "life": 2.2,
+          "spread": 70,
+          "size": 0.5,
+          "rise": 150
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.95,
+          "text": {
+            "en": "…and they *change color* ✨"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.6
+          }
+        }
+      ],
+      "say": {
+        "en": "Some couples even greet each other every morning with a little dance."
+      }
+    },
+    {
+      "type": "outro",
+      "title": {
+        "en": "Would *you* swap jobs with a seahorse dad?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "visual": "baby",
+      "say": {
+        "en": "Would you swap jobs with a seahorse dad? Follow for new facts every day."
+      }
+    }
+  ]
+}

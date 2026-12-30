@@ -492,6 +492,14 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   ein Mauerstück, das Fenster bleibt). `iss` (Raumstation mit goldenen Solarflügeln, Mitte-Anker, 480 × 230; mit `motion: "float"`,
   `shadow: false`, `moves` + `walk: false` vorbeiziehen; Erde als Horizont = `planet` `earth` mit `scale` ≈ 4.4 bei `y` ≈ 1.6) –
   Beispiel `content/2026-12-29-2`.
+  `seahorse` (Seepferdchen von der Seite, aufrecht, Blick nach rechts, eingerollter Schwanz, Mitte-Anker, 220 × 400; Rückenflosse flattert
+  mit `flap` ≈ 0.35 + `flapSpeed` ≈ 18, mit `motion: "float"`): Standard-Variante `dad` (türkis, Bruttasche am Bauch; **`bristle: {at, dur,
+  until?}`** = Tasche schwillt an und die Eier darin werden sichtbar, `until` = sie schrumpft und die Eier sind weg = Geburt; schon schwanger
+  starten mit `bristle: {at: -3, dur: 0.2}` + `glow: {at: -3, dur: 0.1}`; **`glow: {at, dur}`** = Eier erscheinen nacheinander), `mom`
+  (koralle, ohne Tasche), `baby` (klein und hell, `scale` ≈ 0.15–0.2 – Geburt = mehrere Babys mit gestaffeltem `enter` an der Taschenöffnung
+  starten und mit `moves` + `walk: false` ausschwärmen lassen). Taschenöffnung beim Papa (Blick rechts, `scale` s): x + 45·s, y + 38·s px von der
+  Figurenmitte (mit `face: "left"` gespiegelt). **`tint: {at, to: 1, dur}`** = färbt sich golden (Balz/Morgentanz). Eier-Übergabe =
+  `fx beam` von der Mama zur Tasche – Beispiel `content/2026-12-30-1`.
   `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),
