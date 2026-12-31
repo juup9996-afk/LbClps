@@ -817,9 +817,31 @@
       },
       "at": "2026-12-30T15:32:53+00:00",
       "publishId": "v_inbox_file~v2.7725120247699343382"
+    },
+    "2026-12-29-1": {
+      "status": "inbox",
+      "lang": "en",
+      "mode": "inbox",
+      "error": null,
+      "attempts": 1,
+      "unconfirmed": false,
+      "confirmedBy": null,
+      "tiktokStatus": null,
+      "auto": true,
+      "slot": "2026-12-31 08:00",
+      "ownTime": null,
+      "post": {
+        "lang": "en",
+        "text": "It's not red and not golden – it's International Orange, and it started as a primer 🌉 Which color would you have picked?\n\n#didyouknow #facts #learnontiktok #goldengatebridge #sanfrancisco #engineering",
+        "privacy": "PUBLIC_TO_EVERYONE",
+        "mode": "inbox",
+        "coverMs": 3900
+      },
+      "at": "2026-12-31T07:03:56+00:00",
+      "publishId": "v_inbox_file~v2.7725359916654970902"
     }
   },
-  "updatedAt": "2026-12-30T15:32:53+00:00",
+  "updatedAt": "2026-12-31T07:03:56+00:00",
   "slots": {
     "2026-12-06 16:30": "2026-12-08-1-r2",
     "2026-12-09 08:00": "2026-12-09-2",
@@ -844,6 +866,7 @@
     "2026-12-27 08:00": "2026-12-25-1",
     "2026-12-27 16:30": "2026-12-25-2",
     "2026-12-28 08:00": "2026-12-26-2",
-    "2026-12-30 16:30": "2026-12-28-2b"
+    "2026-12-30 16:30": "2026-12-28-2b",
+    "2026-12-31 08:00": "2026-12-29-1"
   }
 }
