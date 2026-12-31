@@ -1,0 +1,506 @@
+{
+  "id": "2026-12-31-2",
+  "date": "2026-12-31",
+  "slot": 2,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Dass das Jahr am 1. Januar beginnt, haben die Römer festgelegt",
+    "en": "The Romans decided the year starts on 1 January"
+  },
+  "category": {
+    "de": "Geschichte",
+    "en": "History"
+  },
+  "summary": {
+    "de": "Der älteste römische Kalender hatte der Überlieferung nach nur zehn Monate und begann im März; der Winter wurde nicht gezählt. 153 v. Chr. traten die Konsuln wegen eines Krieges in Spanien erstmals am 1. Januar ihr Amt an, damit sie früher mit dem Heer aufbrechen konnten – daraus wurde nach und nach der Jahresbeginn. Caesars Julianischer Kalender (45 v. Chr.) behielt den 1. Januar. Spuren der alten Reihenfolge: September = „Siebter“ (septem), Oktober 8, November 9, Dezember 10 – seit Januar und Februar vorn stehen, ist alles zwei Plätze verrutscht. Januar kommt von Janus, dem Gott der Türen und Anfänge mit zwei Gesichtern. England begann sein amtliches Jahr noch bis 1752 am 25. März.",
+    "en": "According to tradition, the oldest Roman calendar had only ten months and began in March; winter wasn't counted. In 153 BC, because of a war in Spain, the consuls took office on 1 January for the first time so they could lead the army out earlier – and that gradually became the start of the year. Caesar's Julian calendar (45 BC) kept 1 January. Traces of the old order: September = 'seventh' (septem), October 8, November 9, December 10 – since January and February moved to the front, everything slipped two places. January comes from Janus, the two-faced god of doors and beginnings. England still began its legal year on 25 March until 1752."
+  },
+  "sources": [
+    {
+      "title": "Britannica – New Year's Day",
+      "url": "https://www.britannica.com/topic/New-Years-Day"
+    },
+    {
+      "title": "History.com – The new year once started in March in ancient Rome",
+      "url": "https://www.history.com/articles/new-year-march-ancient-rome"
+    },
+    {
+      "title": "National Geographic – The new year once started in March. Here's why",
+      "url": "https://www.nationalgeographic.com/history/article/the-new-year-once-started-in-march-heres-why"
+    },
+    {
+      "title": "Encyclopaedia Romana (University of Chicago) – Why does the year begin on 1 January?",
+      "url": "https://penelope.uchicago.edu/encyclopaedia_Romana/miscellanea/trivia/calendar.html"
+    },
+    {
+      "title": "Loughborough University – Lady Day: March 25 was the start of the year in England and Wales until 1752",
+      "url": "https://www.lboro.ac.uk/news-events/news/2026/march/lady-day-march-25-was-start-of-year-until-1752/"
+    }
+  ],
+  "coverAt": 3.0,
+  "post": {
+    "en": {
+      "title": "Why the new year starts on January 1 🎆",
+      "caption": "The Roman year once started in March – then a war moved it to January 🏛️ What's your wish for the new year?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#learnontiktok",
+        "#history",
+        "#newyear",
+        "#ancientrome"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "Why does the year start on *January 1*? 🎆"
+      },
+      "titleSize": "md",
+      "height": 760,
+      "land": "earth",
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "firework",
+          "variant": "red",
+          "x": 0.17,
+          "y": 0.24,
+          "scale": 0.5,
+          "shadow": false,
+          "z": 1,
+          "burst": [
+            {
+              "at": 0.2,
+              "life": 3.4
+            }
+          ]
+        },
+        {
+          "actor": "firework",
+          "variant": "gold",
+          "x": 0.84,
+          "y": 0.2,
+          "scale": 0.5,
+          "shadow": false,
+          "z": 1,
+          "burst": [
+            {
+              "at": 0.9,
+              "life": 3.4
+            }
+          ]
+        },
+        {
+          "actor": "firework",
+          "variant": "green",
+          "x": 0.2,
+          "y": 0.62,
+          "scale": 0.36,
+          "shadow": false,
+          "z": 1,
+          "burst": [
+            {
+              "sentence": 1,
+              "plus": -0.4
+            }
+          ]
+        },
+        {
+          "actor": "calendar",
+          "variant": "dec31-jan1",
+          "x": 0.5,
+          "y": 0.42,
+          "scale": 0.95,
+          "shadow": false,
+          "z": 3,
+          "bristle": {
+            "at": {
+              "sentence": 0,
+              "plus": 1.6
+            },
+            "dur": 0.9
+          }
+        },
+        {
+          "actor": "person",
+          "variant": "a",
+          "x": 0.13,
+          "y": 0.97,
+          "scale": 0.85,
+          "z": 4,
+          "wave": {
+            "at": {
+              "sentence": 0,
+              "plus": 2.0
+            },
+            "dur": 2.2
+          }
+        },
+        {
+          "actor": "person",
+          "variant": "c",
+          "x": 0.87,
+          "y": 0.97,
+          "scale": 0.85,
+          "z": 4,
+          "face": "left",
+          "point": {
+            "at": {
+              "sentence": 1,
+              "plus": 0.3
+            },
+            "side": "right",
+            "dur": 2.6
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.84,
+          "text": {
+            "en": "⚔️ a *Roman* war"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.9
+          }
+        }
+      ],
+      "say": {
+        "en": "Why does the new year start on January first? Partly because of a war, over two thousand years ago."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Rome's year began in *March* 🌱"
+      },
+      "height": 560,
+      "actors": [
+        {
+          "actor": "calendar",
+          "variant": "row",
+          "x": 0.5,
+          "y": 0.42,
+          "scale": 1.0,
+          "shadow": false
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.14,
+          "y": 0.13,
+          "text": {
+            "en": "🌱 spring"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.6
+          }
+        },
+        {
+          "x": 0.5,
+          "y": 0.78,
+          "text": {
+            "en": "❄️ winter: *not counted*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.2
+          }
+        }
+      ],
+      "fx": [
+        {
+          "type": "particles",
+          "visual": "emoji:❄️",
+          "x": 0.5,
+          "y": 0.02,
+          "at": {
+            "sentence": 1,
+            "plus": 0
+          },
+          "every": 0.22,
+          "life": 3.2,
+          "spread": 460,
+          "size": 0.9,
+          "fall": true
+        }
+      ],
+      "say": {
+        "en": "Legend says Rome's first calendar had ten months, starting in March. Winter wasn't even counted."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "153 BC: war in *Spain* ⚔️"
+      },
+      "height": 760,
+      "ground": 0.92,
+      "actors": [
+        {
+          "actor": "calendar",
+          "variant": "mar1-jan1",
+          "x": 0.72,
+          "y": 0.4,
+          "scale": 0.82,
+          "shadow": false,
+          "z": 2,
+          "bristle": {
+            "at": {
+              "sentence": 1,
+              "plus": 4.0
+            },
+            "dur": 0.9
+          }
+        },
+        {
+          "visual": "emoji:⚔️",
+          "size": 120,
+          "x": 0.27,
+          "y": 0.22,
+          "enter": {
+            "sentence": 0,
+            "plus": 0.6
+          },
+          "motion": "pulse"
+        },
+        {
+          "actor": "person",
+          "variant": "b",
+          "x": 0.16,
+          "y": 0.92,
+          "scale": 0.82,
+          "from": "left",
+          "enter": {
+            "sentence": 0,
+            "plus": 0.2
+          },
+          "walk": 1.4,
+          "z": 3
+        },
+        {
+          "actor": "person",
+          "variant": "d",
+          "x": 0.36,
+          "y": 0.92,
+          "scale": 0.82,
+          "from": "left",
+          "enter": {
+            "sentence": 0,
+            "plus": 0.5
+          },
+          "walk": 1.4,
+          "z": 3,
+          "point": {
+            "at": {
+              "sentence": 1,
+              "plus": 3.0
+            },
+            "side": "right",
+            "dur": 3
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.27,
+          "y": 0.4,
+          "text": {
+            "en": "consuls = Rome's *top leaders*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.2
+          }
+        }
+      ],
+      "say": {
+        "en": "In {153 BC|one fifty-three BC}, war broke out in Spain. Rome needed its new consuls early, so they took office on January first."
+      }
+    },
+    {
+      "type": "list",
+      "sync": true,
+      "title": {
+        "en": "Here's the *twist* 🔍"
+      },
+      "items": [
+        {
+          "visual": "calendar",
+          "text": {
+            "en": "SEPTember · septem = *7*"
+          }
+        },
+        {
+          "visual": "calendar",
+          "text": {
+            "en": "OCTober · octo = *8*"
+          }
+        },
+        {
+          "visual": "calendar",
+          "text": {
+            "en": "NOVember · novem = *9*"
+          }
+        },
+        {
+          "visual": "calendar",
+          "text": {
+            "en": "DECember · decem = *10*"
+          }
+        }
+      ],
+      "say": {
+        "en": "Here's the twist: September comes from the Latin septem, seven. October means eight. November, nine. December, ten."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Every month *slipped* 2 places"
+      },
+      "height": 560,
+      "actors": [
+        {
+          "actor": "calendar",
+          "variant": "row",
+          "x": 0.5,
+          "y": 0.42,
+          "scale": 1.0,
+          "shadow": false,
+          "bristle": {
+            "at": {
+              "sentence": 0,
+              "plus": 0.6
+            },
+            "dur": 1.5
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.78,
+          "text": {
+            "en": "September: now month *9* 🤯"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 3.2
+          }
+        }
+      ],
+      "say": {
+        "en": "Then January and February moved to the front, and every month slipped two places."
+      }
+    },
+    {
+      "type": "timeline",
+      "sync": true,
+      "title": {
+        "en": "January 1 *slowly* won"
+      },
+      "items": [
+        {
+          "label": "45 BC",
+          "sub": {
+            "en": "Caesar's calendar: Jan 1"
+          }
+        },
+        {
+          "label": "1752",
+          "sub": {
+            "en": "England drops its March start"
+          }
+        }
+      ],
+      "spans": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": {
+            "en": "many New Years"
+          },
+          "sentence": 1
+        }
+      ],
+      "say": {
+        "en": "In {45 BC|forty-five BC}, Julius Caesar's calendar kept January first. England only dropped its March start in {1752|seventeen fifty-two}."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "*January* comes from Janus 🚪"
+      },
+      "height": 760,
+      "ground": 0.95,
+      "actors": [
+        {
+          "actor": "janus",
+          "x": 0.5,
+          "y": 0.95,
+          "scale": 1.12,
+          "shadow": false,
+          "bristle": {
+            "at": {
+              "sentence": 0,
+              "plus": 2.6
+            },
+            "dur": 1.2
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.19,
+          "y": 0.2,
+          "text": {
+            "en": "⏪ old year"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 1.3
+          }
+        },
+        {
+          "x": 0.81,
+          "y": 0.2,
+          "text": {
+            "en": "new year ⏩"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 2.4
+          }
+        }
+      ],
+      "say": {
+        "en": "And January is named after Janus, the Roman god of doors and beginnings. He has two faces: one looks back, one looks ahead."
+      }
+    },
+    {
+      "type": "outro",
+      "title": {
+        "en": "What's your *wish* for the new year?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "visual": "sparkles",
+      "say": {
+        "en": "So tonight, be like Janus. What's your wish for the new year? Follow for new facts every day."
+      }
+    }
+  ]
+}

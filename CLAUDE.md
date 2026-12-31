@@ -516,6 +516,14 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   Gesicht, zwei gestrichelte Elektronen-Schalen; **`bristle: {at, dur, until}`** = das Elektron oben rechts springt auf die äußere Schale
   (Kern glüht), bei `until` fällt es zurück – das ausgesandte Licht = `fx beam` ab der inneren Position (Atom-x + 85·scale, y − 85·scale px)
   – Beispiel `content/2026-12-31-1`.
+  `calendar` (Kalender & Zeitrechnung, Mitte-Anker): Standard = Abreißkalender (360 × 420) – Variante `<mon><tag>-<mon><tag>`
+  (z. B. `dec31-jan1`, `mar1-jan1`, Monate als englische 3-Buchstaben-Kürzel) = vorderes Blatt / Blatt darunter; **`bristle: {at, dur}`** =
+  das vordere Blatt wird abgerissen und fällt weg. Variante `row` (960 × 200) = die Monate als Kacheln in der alten römischen Reihenfolge
+  (MÄR grün = Frühling, SEP–DEZ türkis, darüber goldene Nummern 1–10); **`bristle`** = JAN + FEB (gold) rutschen vorn hinein, die Reihe
+  rückt zwei Plätze weiter, die Nummern werden 1–12 (SEP–DEZ jetzt rot 9–12). Auf einer niedrigen Bühne (`height` 560, `y` 0.42) wirkt sie am größten.
+  `janus` (zweigesichtiger römischer Gott der Türen und Anfänge, 440 × 560, Fuß = Unterkante): freundlicher Kopf mit Lorbeerkranz auf einem
+  Marmor-Torbogen, links altes Gesicht mit grauem Bart (schaut zurück), rechts junges (schaut nach vorn), blinzelt; **`bristle: {at, dur}`** =
+  die Holztüren gehen auf, goldenes Licht strahlt heraus (Neuanfang, neues Jahr) – Beispiel `content/2026-12-31-2`.
   `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),

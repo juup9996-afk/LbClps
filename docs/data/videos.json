@@ -4183,7 +4183,69 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-31-2",
+      "date": "2026-12-31",
+      "slot": 2,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-31T14:30:52+00:00",
+      "topic": {
+        "de": "Dass das Jahr am 1. Januar beginnt, haben die Römer festgelegt",
+        "en": "The Romans decided the year starts on 1 January"
+      },
+      "category": {
+        "de": "Geschichte",
+        "en": "History"
+      },
+      "summary": {
+        "de": "Der älteste römische Kalender hatte der Überlieferung nach nur zehn Monate und begann im März; der Winter wurde nicht gezählt. 153 v. Chr. traten die Konsuln wegen eines Krieges in Spanien erstmals am 1. Januar ihr Amt an, damit sie früher mit dem Heer aufbrechen konnten – daraus wurde nach und nach der Jahresbeginn. Caesars Julianischer Kalender (45 v. Chr.) behielt den 1. Januar. Spuren der alten Reihenfolge: September = „Siebter“ (septem), Oktober 8, November 9, Dezember 10 – seit Januar und Februar vorn stehen, ist alles zwei Plätze verrutscht. Januar kommt von Janus, dem Gott der Türen und Anfänge mit zwei Gesichtern. England begann sein amtliches Jahr noch bis 1752 am 25. März.",
+        "en": "According to tradition, the oldest Roman calendar had only ten months and began in March; winter wasn't counted. In 153 BC, because of a war in Spain, the consuls took office on 1 January for the first time so they could lead the army out earlier – and that gradually became the start of the year. Caesar's Julian calendar (45 BC) kept 1 January. Traces of the old order: September = 'seventh' (septem), October 8, November 9, December 10 – since January and February moved to the front, everything slipped two places. January comes from Janus, the two-faced god of doors and beginnings. England still began its legal year on 25 March until 1752."
+      },
+      "sources": [
+        {
+          "title": "Britannica – New Year's Day",
+          "url": "https://www.britannica.com/topic/New-Years-Day"
+        },
+        {
+          "title": "History.com – The new year once started in March in ancient Rome",
+          "url": "https://www.history.com/articles/new-year-march-ancient-rome"
+        },
+        {
+          "title": "National Geographic – The new year once started in March. Here's why",
+          "url": "https://www.nationalgeographic.com/history/article/the-new-year-once-started-in-march-heres-why"
+        },
+        {
+          "title": "Encyclopaedia Romana (University of Chicago) – Why does the year begin on 1 January?",
+          "url": "https://penelope.uchicago.edu/encyclopaedia_Romana/miscellanea/trivia/calendar.html"
+        },
+        {
+          "title": "Loughborough University – Lady Day: March 25 was the start of the year in England and Wales until 1752",
+          "url": "https://www.lboro.ac.uk/news-events/news/2026/march/lady-day-march-25-was-start-of-year-until-1752/"
+        }
+      ],
+      "coverMs": 3000,
+      "script": "content/2026-12-31-2/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-31-2/en.mp4",
+          "cover": "media/2026-12-31-2/cover-en.jpg",
+          "duration": 67.214,
+          "sizeBytes": 6862883,
+          "title": "Why the new year starts on January 1 🎆",
+          "caption": "The Roman year once started in March – then a war moved it to January 🏛️ What's your wish for the new year?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#learnontiktok",
+            "#history",
+            "#newyear",
+            "#ancientrome"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-31T05:56:28+00:00"
+  "updatedAt": "2026-12-31T14:30:52+00:00"
 }

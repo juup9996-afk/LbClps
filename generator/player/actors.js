@@ -3527,5 +3527,92 @@ window.ACTORS = (() => {
       </svg>` };
   }
 
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree, ant, bust, geoid, sky, waggle, earworm, statue, cards, bridge, greatwall, seahorse, microbe, firework };
+  // calendar: tear-off wall calendar ('dec31-jan1' = front page DEC 31, back page JAN 1; `bristle` tears the front page off)
+  //   and 'row' = the 12 months as tiles (old Roman order: MAR … DEC numbered 1–10; `bristle` = JAN + FEB slide in front, renumbered 1–12)
+  function calendar(variant) {
+    const v = variant || 'dec31-jan1';
+    const NAMES = { jan: 'JANUARY', feb: 'FEBRUARY', mar: 'MARCH', apr: 'APRIL', may: 'MAY', jun: 'JUNE', jul: 'JULY', aug: 'AUGUST', sep: 'SEPTEMBER', oct: 'OCTOBER', nov: 'NOVEMBER', dec: 'DECEMBER' };
+    const AB = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+    const txt = (x, y, s, size, fill, extra = '') => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="${size}" fill="${fill}" ${extra}>${s}</text>`;
+    if (v === 'row') {
+      const tile = (i, ab) => {
+        const x = i * 80 + 5, late = ['sep', 'oct', 'nov', 'dec'].includes(ab), jf = ab === 'jan' || ab === 'feb', spring = ab === 'mar';
+        const fill = jf ? '#ffc94d' : late ? '#35c6a8' : spring ? '#3ee08a' : '#3d7bff', tc = jf || spring ? O : '#fff';
+        return `<rect x="${x}" y="66" width="72" height="118" rx="14" fill="${fill}" stroke="${O}" stroke-width="4.5"/>
+          <rect x="${x + 8}" y="74" width="56" height="10" rx="5" fill="#fff" opacity=".25"/>${txt(x + 36, 136, ab.toUpperCase(), 27, tc)}`;
+      };
+      const num = (i, n, fill) => txt(i * 80 + 40, 50, n, 42, fill, `stroke="${O}" stroke-width="7" paint-order="stroke" stroke-linejoin="round"`);
+      const old = AB.slice(2).map((ab, k) => num(k + 2, k + 1, k >= 6 ? '#ffc94d' : '#9fb4e8')).join('');
+      const nw = AB.map((ab, i) => num(i, i + 1, i < 2 ? '#ffc94d' : i >= 8 ? '#ff6b6b' : '#9fb4e8')).join('');
+      return { w: 960, h: 200, anchor: 'center', pivots: {},
+        bristle: [{ part: 'row', shift: [[-80, 0], [0, 0]] }, { part: 'oldnum', op: [1, 0] }, { part: 'newnum', op: [0, 1] },
+          { part: 'jf', shift: [[-40, -70], [0, 0]], op: [0, 1] }],
+        svg: `<svg viewBox="0 0 960 200" width="960" height="200" overflow="visible">
+          <g data-part="jf">${tile(0, 'jan')}${tile(1, 'feb')}</g>
+          <g data-part="row">${AB.slice(2).map((ab, k) => tile(k + 2, ab)).join('')}<g data-part="oldnum">${old}</g></g>
+          <g data-part="newnum" style="opacity:0">${nw}</g></svg>` };
+    }
+    const [f, b] = v.split('-').map(s => { const m = /^([a-z]{3})(\d{0,2})$/.exec(s) || []; return { name: NAMES[m[1]] || 'JANUARY', day: m[2] || '1' }; });
+    const page = (p) => {
+      const fs = Math.min(46, Math.round(250 / (p.name.length * 0.66)));
+      return `<rect x="36" y="46" width="288" height="338" rx="16" fill="#f2f6ff" stroke="${O}" stroke-width="5"/>
+        <path d="M36 128 L36 62 Q36 46 52 46 L308 46 Q324 46 324 62 L324 128 Z" fill="#ff5d6c" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+        ${txt(180, 104, p.name, fs, '#fff')}
+        ${txt(180, 318, p.day, 170, O)}
+        <path d="M70 352 L290 352" stroke="#c8d3ee" stroke-width="5" stroke-linecap="round"/>`;
+    };
+    const rings = [86, 140, 220, 274].map(x => `<rect x="${x - 7}" y="22" width="14" height="44" rx="7" fill="#c8d3ee" stroke="${O}" stroke-width="4"/>`).join('');
+    return { w: 360, h: 420, anchor: 'center', pivots: {},
+      bristle: [{ part: 'page', pivot: [324, 56], rot: [0, 32], shift: [[0, 0], [110, 360]], op: [1, 0] }],
+      svg: `<svg viewBox="0 0 360 420" width="360" height="420" overflow="visible">
+        <rect x="22" y="32" width="316" height="372" rx="22" fill="#24407a" stroke="${O}" stroke-width="5"/>
+        ${page(b || f)}<g data-part="page">${b ? page(f) : ''}</g>${rings}</svg>` };
+  }
+
+  // janus: the two-faced Roman god of doors and beginnings as a friendly bust on top of a marble doorway
+  //   (left face = old, bearded, looks back; right face = young, looks ahead). `bristle` = the doors swing open, golden light shines out.
+  function janus() {
+    const skin = '#f5c9a0', marble = '#e6e1f0', wood = '#b0703a';
+    const face = (dir) => {  // dir -1 = looking left, +1 = right: profile face at the outer edge of the head
+      const cx = 220 + dir * 46, e = 220 + dir * 72;
+      return `<path d="M${e} 84 Q ${220 + dir * 98} 104 ${220 + dir * 70} 120" fill="${skin}" stroke="${O}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="${cx}" cy="94" r="10" fill="#fff" stroke="${O}" stroke-width="3.5"/><circle cx="${cx + dir * 4}" cy="95" r="5.5" fill="${O}"/>
+        <circle cx="${cx + dir * 6}" cy="92" r="2" fill="#fff"/>
+        <path d="M${cx - dir * 8} 76 q ${dir * 10} -7 ${dir * 20} -1" fill="none" stroke="${O}" stroke-width="4" stroke-linecap="round"/>
+        <path d="M${220 + dir * 40} 134 q ${dir * 12} 8 ${dir * 24} -4" fill="none" stroke="${O}" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="${220 + dir * 30}" cy="116" r="8" fill="#ff8fab" opacity=".45"/>`;
+    };
+    const hair = `<path d="M220 27 Q202 30 200 60 Q197 96 203 128 Q208 156 220 170 Z" fill="#cfd3de" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M220 27 Q238 30 240 60 Q243 96 237 128 Q232 156 220 170 Z" fill="#7a4f2c" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M208 62 q 7 6 0 14 M209 100 q 7 6 0 14 M232 62 q -7 6 0 14 M231 100 q -7 6 0 14" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round" opacity=".5"/>`;
+    const beard = `<path d="M150 116 Q 146 150 176 168 Q 196 176 198 150 Q 186 150 176 140 Q 166 132 160 112 Z" fill="#e8ebf2" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>`;
+    const leaves = Array.from({ length: 9 }, (_, i) => { const a = (200 + i * 17.5) * Math.PI / 180, x = 220 + 74 * Math.cos(a), y = 100 + 74 * Math.sin(a);
+      return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="15" ry="8" transform="rotate(${(200 + i * 17.5 + 90 + (i % 2 ? 30 : -30)).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="#3ee08a" stroke="${O}" stroke-width="3"/>`; }).join('');
+    const opening = 'M110 560 L110 340 A110 110 0 0 1 330 340 L330 560 Z';
+    const rays = Array.from({ length: 9 }, (_, i) => { const a = (200 + i * 17.5) * Math.PI / 180;
+      return `<path d="M220 470 L ${(220 + 160 * Math.cos(a)).toFixed(1)} ${(470 + 160 * Math.sin(a)).toFixed(1)}" stroke="#fff3c4" stroke-width="10" stroke-linecap="round" opacity=".6"/>`; }).join('');
+    const sparks = [[160, 300], [282, 330], [200, 410], [256, 260], [176, 480], [270, 450]].map(([x, y], i) => `<path d="M${x} ${y - 11} L${x + 3} ${y - 3} L${x + 11} ${y} L${x + 3} ${y + 3} L${x} ${y + 11} L${x - 3} ${y + 3} L${x - 11} ${y} L${x - 3} ${y - 3} Z" fill="#fff" opacity="${0.6 + (i % 3) * 0.13}"/>`).join('');
+    const planks = (x0, x1) => [1, 2].map(k => { const x = x0 + (x1 - x0) * k / 3; return `<path d="M${x} 250 L${x} 556" stroke="#8a5428" stroke-width="4"/>`; }).join('');
+    return { w: 440, h: 560, pivots: { head: [220, 176] },
+      bristle: [{ part: 'doorL', pivot: [110, 400], scale: [[1, 1], [0.1, 1]] }, { part: 'doorR', pivot: [330, 400], scale: [[1, 1], [0.1, 1]] }, { part: 'hot', op: [0, 1] }],
+      svg: `<svg viewBox="0 0 440 560" width="440" height="560" overflow="visible">
+        <defs><radialGradient id="janusLight" cx="50%" cy="70%" r="70%"><stop offset="0" stop-color="#fff6cf"/><stop offset=".55" stop-color="#ffc94d"/><stop offset="1" stop-color="#ff9a3c"/></radialGradient></defs>
+        <path d="M54 560 L54 330 A166 166 0 0 1 386 330 L386 560 Z" fill="${marble}" stroke="${O}" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M54 400 L110 400 M330 400 L386 400 M54 480 L110 480 M330 480 L386 480 M76 260 L118 286 M364 260 L322 286" stroke="#b9b2cc" stroke-width="4"/>
+        <path d="${opening}" fill="#13254f" stroke="${O}" stroke-width="5"/>
+        <g data-part="hot" style="opacity:0"><path d="${opening}" fill="url(#janusLight)"/>${rays}${sparks}</g>
+        <g data-part="doorL"><path d="M110 560 L110 340 A110 110 0 0 1 220 230 L220 560 Z" fill="${wood}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>${planks(110, 220)}<circle cx="204" cy="420" r="8" fill="#ffc94d" stroke="${O}" stroke-width="3"/></g>
+        <g data-part="doorR"><path d="M220 560 L220 230 A110 110 0 0 1 330 340 L330 560 Z" fill="${wood}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>${planks(220, 330)}<circle cx="236" cy="420" r="8" fill="#ffc94d" stroke="${O}" stroke-width="3"/></g>
+        <path d="M196 158 L244 158 L250 182 L190 182 Z" fill="${marble}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+        <g data-part="head">
+          <path d="M184 150 Q220 190 256 150 L256 176 Q220 196 184 176 Z" fill="${skin}" stroke="${O}" stroke-width="5"/>
+          <circle cx="220" cy="100" r="74" fill="${skin}" stroke="${O}" stroke-width="5.5"/>
+          ${hair}${beard}
+          ${face(-1)}${face(1)}
+          <g data-part="lid" style="display:none"><circle cx="174" cy="94" r="11.5" fill="${skin}"/><circle cx="266" cy="94" r="11.5" fill="${skin}"/>
+            <path d="M164 95 q10 6 20 0 M256 95 q10 6 20 0" fill="none" stroke="${O}" stroke-width="3.5" stroke-linecap="round"/></g>
+          ${leaves}</g></svg>` };
+  }
+
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree, ant, bust, geoid, sky, waggle, earworm, statue, cards, bridge, greatwall, seahorse, microbe, firework, calendar, janus };
 })();

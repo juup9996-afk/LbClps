@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T05:56:49Z",
+  "updatedAt": "2026-12-31T14:31:16Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -1410,13 +1410,16 @@
         "de": "Dass das Jahr am 1. Januar beginnt, haben die Römer festgelegt",
         "en": "The Romans decided the year starts on 1 January"
       },
-      "facts": "Römische Konsuln traten ab 153 v. Chr. am 1. Januar ihr Amt an; Julius Caesars Julianischer Kalender (45 v. Chr.) machte den 1. Januar zum Jahresanfang; Januar nach Janus, Gott mit zwei Gesichtern (zurück + nach vorn). Im Mittelalter begann das Jahr vielerorts am 25. März o. Ä. (Britannica, History.com – bei Produktion prüfen). Passt zu Silvester.",
-      "visualIdea": "Bühne: Kalenderblätter fliegen, Janus-Kopf als Icon schaut zurück und nach vorn, Zeitstrahl 153 v. Chr. → 45 v. Chr. → heute",
+      "facts": "Ältester römischer Kalender laut Überlieferung 10 Monate, Beginn im März, Winter nicht gezählt; 153 v. Chr. traten die Konsuln wegen des Keltiberischen Krieges in Hispanien erstmals am 1. Januar ihr Amt an (vorher 15. März) – daraus wurde nach und nach der Jahresbeginn; Caesars Julianischer Kalender (45 v. Chr.) behielt den 1. Januar; September–Dezember = 7.–10. Monat (septem, octo, novem, decem); Januar nach Janus (Gott der Türen/Anfänge, zwei Gesichter); England: amtliches Jahr begann bis 1752 am 25. März (Calendar Act 1750).",
+      "visualIdea": "Bühne: Abreißkalender DEZ 31 → JAN 1 mit Feuerwerk; Monatsreihe MÄR–DEZ, JAN + FEB rutschen vorn hinein; Janus mit zwei Gesichtern öffnet die Tür zum neuen Jahr (neue Figuren calendar, janus)",
       "sources": [
         "https://www.britannica.com/topic/New-Years-Day",
-        "https://www.history.com/topics/holidays/new-years"
+        "https://www.history.com/articles/new-year-march-ancient-rome",
+        "https://www.nationalgeographic.com/history/article/the-new-year-once-started-in-march-heres-why",
+        "https://penelope.uchicago.edu/encyclopaedia_Romana/miscellanea/trivia/calendar.html",
+        "https://www.lboro.ac.uk/news-events/news/2026/march/lady-day-march-25-was-start-of-year-until-1752/"
       ],
-      "status": "planned",
+      "status": "produced",
       "time": "15:30"
     },
     {
@@ -1679,10 +1682,31 @@
       ],
       "status": "planned",
       "time": "07:00"
+    },
+    {
+      "id": "2027-01-07-2",
+      "date": "2027-01-07",
+      "slot": 2,
+      "category": {
+        "de": "Mathe",
+        "en": "Math"
+      },
+      "topic": {
+        "de": "Könntest du ein Blatt Papier 42-mal falten, reichte der Stapel bis zum Mond",
+        "en": "Fold a sheet of paper 42 times and it would reach the Moon"
+      },
+      "facts": "0,1 mm × 2^42 ≈ 440.000 km > mittlere Mondentfernung ≈ 384.400 km (Verdopplung = exponentielles Wachstum). In echt geht es kaum: Rekord 2002 Britney Gallivan 12× (1,2 km langes Papier, Formel: für jede weitere Faltung ≈ 4× so lang); Guinness meldete 2025 einen neuen Rekord – bei Produktion prüfen. Re-Hook: nach 7 Faltungen so dick wie ein Notizbuch, nach 23 ≈ 1 km, nach 30 über der ISS.",
+      "visualIdea": "Bühne: Papierstapel wächst mit jeder Faltung (Zähler 1…42), Vergleiche Buch → Eiffelturm → Everest → ISS → Mond; Person faltet; niedlicher Mond mit Gesicht wartet oben",
+      "sources": [
+        "https://www.guinnessworldrecords.com/news/2025/10/how-many-times-can-you-actually-fold-a-piece-of-paper-student-busts-myth",
+        "https://www.sciencenews.org/?p=26078",
+        "https://science.nasa.gov/moon/"
+      ],
+      "status": "planned",
+      "time": "15:30"
     }
   ],
   "ideas": [
-    "Wenn du ein Blatt Papier 42-mal falten könntest, wäre es so dick, dass es bis zum Mond reicht (Mathe, Verdopplung zeigen, du-Bezug)",
     {
       "de": "Der Wüstenplanet aus „Dune“ wurde von echten Wanderdünen in Oregon inspiriert",
       "en": "Dune's desert planet was inspired by real moving dunes in Oregon",
@@ -1716,7 +1740,9 @@
     "Kraken haben eine Art Traumschlaf – dabei wechselt ihre Haut die Farbe (Tiere, Vorgang + Gefühl wie beim Seeotter)",
     "Die kürzeste Kriegsdauer der Geschichte (Anglo-Sansibar-Krieg, ~38 Min.)",
     "Eisbären haben schwarze Haut – und ihr Fell ist gar nicht weiß, sondern durchsichtig",
-    "Delfine rufen sich gegenseitig beim „Namen“ – mit eigenen Erkennungspfiffen (Tiere, Gefühl)"
+    "Delfine rufen sich gegenseitig beim „Namen“ – mit eigenen Erkennungspfiffen (Tiere, Gefühl)",
+    "Glas ist kein langsam fließender Stoff – dass alte Kirchenfenster unten dicker sind, liegt an der Herstellung (Physik, Mythos + Vorgang)",
+    "Kolibris können als einzige Vögel richtig rückwärts fliegen – ihre Flügel schlagen in einer liegenden Acht (Tiere, Vorgang)"
   ],
   "trendsAt": "2026-12-06T09:42:52.050Z",
   "ideasDoneAt": "2026-12-09T16:37:38.362Z"
