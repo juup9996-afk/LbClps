@@ -1,0 +1,402 @@
+{
+  "id": "2026-12-31-1",
+  "date": "2026-12-31",
+  "slot": 1,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Blaues Feuerwerk ist am schwersten – jede Farbe kommt von einem Metall",
+    "en": "Blue fireworks are the hardest to make – every color comes from a metal"
+  },
+  "category": {
+    "de": "Physik",
+    "en": "Physics"
+  },
+  "summary": {
+    "de": "Die Farben im Feuerwerk stammen von Metallsalzen: Strontium leuchtet rot, Barium grün, Natrium gelb, Kupfer blau. Die Hitze hebt Elektronen der Metallatome auf ein höheres Energieniveau; fallen sie zurück, geben sie Licht in einer für das Metall typischen Farbe ab. Blau ist am schwierigsten: die blau leuchtende Kupferverbindung zerfällt, wenn die Flamme zu heiß wird – dann wird das Blau blass und weißlich. Darum ist ein kräftiges Blau am Himmel selten.",
+    "en": "Firework colors come from metal salts: strontium glows red, barium green, sodium yellow, copper blue. The heat lifts electrons in the metal atoms to a higher energy level; when they fall back, they give off light in a color typical of that metal. Blue is the hardest: the copper compound that glows blue breaks down if the flame gets too hot, and the blue washes out to a pale white. That's why a deep blue in the sky is rare."
+  },
+  "sources": [
+    {
+      "title": "USGS – What minerals produce the colors in fireworks?",
+      "url": "https://www.usgs.gov/faqs/what-minerals-produce-colors-fireworks"
+    },
+    {
+      "title": "PBS NOVA – The science of fireworks",
+      "url": "https://www.pbs.org/wgbh/nova/article/fireworks-chemistry-colors"
+    },
+    {
+      "title": "Live Science – Why blue fireworks are so rare",
+      "url": "https://www.livescience.com/65860-why-blue-fireworks-are-rare.html"
+    },
+    {
+      "title": "The Conversation – Red, white but rarely blue: the science of fireworks colors",
+      "url": "https://theconversation.com/red-white-but-rarely-blue-the-science-of-fireworks-colors-explained-119284"
+    }
+  ],
+  "coverAt": 2.6,
+  "post": {
+    "en": {
+      "title": "Why blue fireworks are so rare 🎆",
+      "caption": "Every firework color is a metal – and blue is the trickiest one 🎆💙 Which color do you love most?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#learnontiktok",
+        "#fireworks",
+        "#chemistry",
+        "#newyearseve"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "Every color is a *metal* 🎆"
+      },
+      "height": 760,
+      "land": "earth",
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "firework",
+          "variant": "red",
+          "x": 0.28,
+          "y": 0.3,
+          "scale": 0.78,
+          "shadow": false,
+          "burst": [
+            {
+              "at": 0.0,
+              "life": 3.2
+            }
+          ]
+        },
+        {
+          "actor": "firework",
+          "variant": "green",
+          "x": 0.72,
+          "y": 0.24,
+          "scale": 0.72,
+          "shadow": false,
+          "burst": [
+            {
+              "at": 0.7,
+              "life": 3.0
+            }
+          ]
+        },
+        {
+          "actor": "firework",
+          "variant": "yellow",
+          "x": 0.52,
+          "y": 0.47,
+          "scale": 0.6,
+          "shadow": false,
+          "burst": [
+            {
+              "at": 1.4,
+              "life": 2.6
+            }
+          ]
+        },
+        {
+          "actor": "person",
+          "variant": "b",
+          "x": 0.16,
+          "y": 0.97,
+          "scale": 0.9,
+          "point": {
+            "at": 0.9,
+            "side": "right",
+            "dur": 3.2
+          }
+        },
+        {
+          "actor": "person",
+          "variant": "d",
+          "x": 0.86,
+          "y": 0.97,
+          "scale": 0.85,
+          "face": "left",
+          "wave": {
+            "at": 1.6,
+            "dur": 2.2
+          }
+        }
+      ],
+      "say": {
+        "en": "Did you know that the colors in fireworks come from metals?"
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Each metal, its own *color*"
+      },
+      "height": 760,
+      "land": "earth",
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "firework",
+          "variant": "red",
+          "x": 0.2,
+          "y": 0.36,
+          "scale": 0.6,
+          "shadow": false,
+          "burst": [
+            {
+              "sentence": 0,
+              "plus": -0.55,
+              "life": 9
+            }
+          ]
+        },
+        {
+          "actor": "firework",
+          "variant": "green",
+          "x": 0.5,
+          "y": 0.3,
+          "scale": 0.6,
+          "shadow": false,
+          "burst": [
+            {
+              "sentence": 1,
+              "plus": -0.55,
+              "life": 9
+            }
+          ]
+        },
+        {
+          "actor": "firework",
+          "variant": "yellow",
+          "x": 0.8,
+          "y": 0.36,
+          "scale": 0.6,
+          "shadow": false,
+          "burst": [
+            {
+              "sentence": 2,
+              "plus": -0.55,
+              "life": 9
+            }
+          ]
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.2,
+          "y": 0.78,
+          "text": {
+            "en": "*strontium*"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 0.2
+          }
+        },
+        {
+          "x": 0.5,
+          "y": 0.78,
+          "text": {
+            "en": "*barium*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.2
+          }
+        },
+        {
+          "x": 0.8,
+          "y": 0.78,
+          "text": {
+            "en": "*sodium*"
+          },
+          "at": {
+            "sentence": 2,
+            "plus": 0.2
+          }
+        }
+      ],
+      "say": {
+        "en": "Strontium burns red. Barium burns green. Sodium burns yellow."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Heat → *light*"
+      },
+      "height": 760,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "firework",
+          "variant": "atom",
+          "x": 0.42,
+          "y": 0.44,
+          "scale": 1.3,
+          "shadow": false,
+          "motion": "float",
+          "bristle": {
+            "sentence": 0,
+            "plus": 0.7,
+            "dur": 0.6,
+            "until": {
+              "sentence": 1,
+              "plus": 0.5
+            }
+          }
+        },
+        {
+          "visual": "emoji:🔥",
+          "size": 150,
+          "x": 0.42,
+          "y": 0.9,
+          "motion": "pulse",
+          "enter": 0.2
+        }
+      ],
+      "fx": [
+        {
+          "type": "beam",
+          "tone": "hot",
+          "x1": 0.53,
+          "y1": 0.295,
+          "x2": 0.9,
+          "y2": 0.06,
+          "at": {
+            "sentence": 1,
+            "plus": 0.9
+          },
+          "dur": 0.9,
+          "repeat": 0.8
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.8,
+          "y": 0.86,
+          "text": {
+            "en": "🔥 heat"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 0.3
+          }
+        },
+        {
+          "x": 0.84,
+          "y": 0.42,
+          "text": {
+            "en": "*one* color"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 1.6
+          }
+        }
+      ],
+      "say": {
+        "en": "Heat kicks their electrons up. When they fall back, they give off light in the metal's own color."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "*Blue* is the hardest"
+      },
+      "height": 760,
+      "land": "earth",
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "firework",
+          "variant": "blue",
+          "x": 0.5,
+          "y": 0.36,
+          "scale": 0.9,
+          "shadow": false,
+          "burst": [
+            {
+              "at": 0.0,
+              "life": 12
+            }
+          ],
+          "tint": [
+            {
+              "at": {
+                "sentence": 1,
+                "plus": 1.7
+              },
+              "to": 0.9,
+              "dur": 1.4
+            }
+          ]
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.86,
+          "text": {
+            "en": "*copper*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.2
+          },
+          "until": {
+            "sentence": 1,
+            "plus": 1.6
+          }
+        },
+        {
+          "x": 0.5,
+          "y": 0.86,
+          "text": {
+            "en": "too hot 🔥 → *white*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 1.9
+          }
+        }
+      ],
+      "say": {
+        "en": "Blue is the hardest. Copper makes it, but if the flame gets too hot, the blue washes out to white."
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "en": "A deep *blue* firework is rare"
+      },
+      "visual": "emoji:🎆",
+      "sub": {
+        "en": "a tiny chemistry masterpiece"
+      },
+      "say": {
+        "en": "That's why true blue is so rare."
+      }
+    },
+    {
+      "type": "outro",
+      "title": {
+        "en": "Which *color* is your favorite?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "visual": "sparkles",
+      "say": {
+        "en": "Which color is your favorite? Follow for new facts every day."
+      }
+    }
+  ]
+}

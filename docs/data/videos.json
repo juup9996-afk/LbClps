@@ -4125,7 +4125,65 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-31-1",
+      "date": "2026-12-31",
+      "slot": 1,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2026-12-31T05:56:28+00:00",
+      "topic": {
+        "de": "Blaues Feuerwerk ist am schwersten – jede Farbe kommt von einem Metall",
+        "en": "Blue fireworks are the hardest to make – every color comes from a metal"
+      },
+      "category": {
+        "de": "Physik",
+        "en": "Physics"
+      },
+      "summary": {
+        "de": "Die Farben im Feuerwerk stammen von Metallsalzen: Strontium leuchtet rot, Barium grün, Natrium gelb, Kupfer blau. Die Hitze hebt Elektronen der Metallatome auf ein höheres Energieniveau; fallen sie zurück, geben sie Licht in einer für das Metall typischen Farbe ab. Blau ist am schwierigsten: die blau leuchtende Kupferverbindung zerfällt, wenn die Flamme zu heiß wird – dann wird das Blau blass und weißlich. Darum ist ein kräftiges Blau am Himmel selten.",
+        "en": "Firework colors come from metal salts: strontium glows red, barium green, sodium yellow, copper blue. The heat lifts electrons in the metal atoms to a higher energy level; when they fall back, they give off light in a color typical of that metal. Blue is the hardest: the copper compound that glows blue breaks down if the flame gets too hot, and the blue washes out to a pale white. That's why a deep blue in the sky is rare."
+      },
+      "sources": [
+        {
+          "title": "USGS – What minerals produce the colors in fireworks?",
+          "url": "https://www.usgs.gov/faqs/what-minerals-produce-colors-fireworks"
+        },
+        {
+          "title": "PBS NOVA – The science of fireworks",
+          "url": "https://www.pbs.org/wgbh/nova/article/fireworks-chemistry-colors"
+        },
+        {
+          "title": "Live Science – Why blue fireworks are so rare",
+          "url": "https://www.livescience.com/65860-why-blue-fireworks-are-rare.html"
+        },
+        {
+          "title": "The Conversation – Red, white but rarely blue: the science of fireworks colors",
+          "url": "https://theconversation.com/red-white-but-rarely-blue-the-science-of-fireworks-colors-explained-119284"
+        }
+      ],
+      "coverMs": 2600,
+      "script": "content/2026-12-31-1/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2026-12-31-1/en.mp4",
+          "cover": "media/2026-12-31-1/cover-en.jpg",
+          "duration": 33.574,
+          "sizeBytes": 4012363,
+          "title": "Why blue fireworks are so rare 🎆",
+          "caption": "Every firework color is a metal – and blue is the trickiest one 🎆💙 Which color do you love most?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#learnontiktok",
+            "#fireworks",
+            "#chemistry",
+            "#newyearseve"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-30T14:30:02+00:00"
+  "updatedAt": "2026-12-31T05:56:28+00:00"
 }

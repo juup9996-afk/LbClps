@@ -507,6 +507,15 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   Nahrungs-Krümel wandern hindurch). Kleine Figuren (`scale` 0.35–0.6) mit `motion: "float"` und gestaffeltem `enter` = wimmeln am
   Körper einer `person`; auf der `balance` gestapelt (Figur-Mitte = Schalenoberfläche − halbe Figurhöhe·scale; Stäbchen ≈ 36·scale, Kugel 50·scale,
   Zelle ≈ 71·scale px) = Mengenvergleich – Beispiel `content/2026-12-30-2`.
+  `firework` (Feuerwerk, Mitte-Anker = Explosions-Mitte, 600 × 600, `shadow: false`): Variante = Farbe `red` (Strontium), `green`
+  (Barium), `yellow` (Natrium), `blue` (Kupfer), `orange`, `purple`, `white`, `gold`; **`burst: <Zeit> | {at, rise?, life?} | [...]`** =
+  die Kugel steigt `rise` SVG-px (Standard 420) mit Leuchtspur hoch (0,8 s), dann fliegen die Funken heraus, sinken leicht, funkeln und
+  verblassen nach `life` s (Standard 2,4; lang = bleibt stehen für Labels). Die Explosion fällt also 0,8 s nach `at` – für ein gesprochenes
+  Wort `{sentence: k, plus: -0.55}`. **`tint: {at, to, dur}`** = Funken werden weiß (Blau wird zu heiß). Nachthimmel: `land: "earth"`,
+  `groundLine: false`, Zuschauer = `person` mit `point`/`wave`. Variante `atom` (Mitte-Anker, 460 × 460): freundlicher Atomkern mit
+  Gesicht, zwei gestrichelte Elektronen-Schalen; **`bristle: {at, dur, until}`** = das Elektron oben rechts springt auf die äußere Schale
+  (Kern glüht), bei `until` fällt es zurück – das ausgesandte Licht = `fx beam` ab der inneren Position (Atom-x + 85·scale, y − 85·scale px)
+  – Beispiel `content/2026-12-31-1`.
   `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),

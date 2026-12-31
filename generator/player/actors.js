@@ -3474,5 +3474,58 @@ window.ACTORS = (() => {
       </svg>`
     };
   }
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree, ant, bust, geoid, sky, waggle, earworm, statue, cards, bridge, greatwall, seahorse, microbe };
+  /* ---------- firework: a shell rises and bursts into coloured sparks (+ a friendly atom: why each metal has its own colour) ---------- */
+  // `firework` (Mitte-Anker = burst centre, 600 × 600): variant = colour `red` (strontium), `green` (barium), `yellow` (sodium),
+  //   `blue` (copper), `orange`, `purple`, `white`, `gold`. `burst: <time> | {at, rise?, life?} | [...]` = the shell climbs `rise`
+  //   SVG px (default 420) with a glowing trail for 0.8 s, then bursts: sparks fly out, droop, twinkle and fade after `life` s
+  //   (default 2.4; a long life keeps it up for labels). `tint: {at, to: 1, dur}` = the sparks wash out to white (blue gets too hot).
+  //   Variant `atom` (Mitte-Anker, 460 × 460): friendly nucleus with a face and two dashed electron shells; `bristle: {at, dur, until}` =
+  //   the electron (upper right, inner shell) jumps to the outer shell (heat) and falls back at `until` – the light = fx beam from there.
+  function firework(variant) {
+    const C = { red: '#ff4d5e', green: '#3ee08a', yellow: '#ffd23f', blue: '#3d7bff', orange: '#ff9a3c', purple: '#b36bff', white: '#f2f6ff', gold: '#ffc94d' };
+    if (variant === 'atom') {
+      const n = '#ff8a7a', e0 = [314.9, 145.1];
+      const face = (cx, cy, s, fill) => {
+        const e = 7.5 * s, p = 4.6 * s, dx = 12 * s;
+        return `<circle cx="${cx - dx}" cy="${cy}" r="${e}" fill="#fff" stroke="${O}" stroke-width="${3 * s}"/>
+          <circle cx="${cx + dx}" cy="${cy}" r="${e}" fill="#fff" stroke="${O}" stroke-width="${3 * s}"/>
+          <circle cx="${cx - dx + 1.5 * s}" cy="${cy + 1 * s}" r="${p}" fill="${O}"/><circle cx="${cx + dx + 1.5 * s}" cy="${cy + 1 * s}" r="${p}" fill="${O}"/>
+          <circle cx="${cx - dx + 3 * s}" cy="${cy - 1.6 * s}" r="${1.8 * s}" fill="#fff"/><circle cx="${cx + dx + 3 * s}" cy="${cy - 1.6 * s}" r="${1.8 * s}" fill="#fff"/>
+          <path d="M${cx - 7 * s} ${cy + 13 * s} q ${7 * s} ${7 * s} ${14 * s} 0" fill="none" stroke="${O}" stroke-width="${3.2 * s}" stroke-linecap="round"/>
+          <circle cx="${cx - 21 * s}" cy="${cy + 11 * s}" r="${5 * s}" fill="#ff5f7e" opacity=".45"/><circle cx="${cx + 21 * s}" cy="${cy + 11 * s}" r="${5 * s}" fill="#ff5f7e" opacity=".45"/>
+          <g data-part="lid" style="display:none"><circle cx="${cx - dx}" cy="${cy}" r="${e + 1}" fill="${fill}"/><circle cx="${cx + dx}" cy="${cy}" r="${e + 1}" fill="${fill}"/>
+            <path d="M${cx - dx - e} ${cy + 1} q ${e} ${5 * s} ${2 * e} 0 M${cx + dx - e} ${cy + 1} q ${e} ${5 * s} ${2 * e} 0" fill="none" stroke="${O}" stroke-width="${2.6 * s}" stroke-linecap="round"/></g>`;
+      };
+      const el = (x, y) => `<circle cx="${x}" cy="${y}" r="24" fill="#7cc4ff" opacity=".25"/><circle cx="${x}" cy="${y}" r="15" fill="#9fd6ff" stroke="${O}" stroke-width="4"/>
+        <circle cx="${x - 4}" cy="${y - 5}" r="4" fill="#fff" opacity=".8"/>`;
+      return { w: 460, h: 460, anchor: 'center', pivots: { body: [230, 230] },
+        bristle: [{ part: 'electron', shift: [[0, 0], [56.6, -56.6]] }, { part: 'hot', op: [0, 1] }],
+        svg: `<svg viewBox="0 0 460 460" width="460" height="460" overflow="visible">
+          <circle cx="230" cy="230" r="200" fill="none" stroke="#7cc4ff" stroke-width="4" stroke-dasharray="10 12" opacity=".4"/>
+          <circle cx="230" cy="230" r="120" fill="none" stroke="#7cc4ff" stroke-width="4" stroke-dasharray="10 12" opacity=".7"/>
+          <g data-part="hot" style="opacity:0"><circle cx="230" cy="230" r="96" fill="#ffb547" opacity=".22"/></g>
+          <g data-part="body"><circle cx="230" cy="230" r="66" fill="${n}" stroke="${O}" stroke-width="5"/>
+            <path d="M190 200 q 18 -26 50 -30" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".35"/></g>
+          ${face(230, 224, 1.3, n)}
+          ${el(145.1, 314.9)}${el(30, 230)}
+          <g data-part="electron">${el(e0[0], e0[1])}</g>
+        </svg>` };
+    }
+    const c = C[variant] || C.red, wt = '#f4f7ff', tn = (k = 'fill') => `${k}="${c}" data-c0="${c}" data-c1="${wt}"${k === 'stroke' ? ' data-tint="stroke"' : ''}`;
+    const spark = (a, k, r, L) => `<g data-a="${a.toFixed(1)}" data-k="${k}" style="opacity:0"><line x1="${-L}" y1="0" x2="0" y2="0" ${tn('stroke')} stroke-width="${(r * 0.8).toFixed(1)}" stroke-linecap="round" opacity=".55"/>
+      <circle r="${(r * 2).toFixed(1)}" ${tn()} opacity=".25"/><circle r="${r}" ${tn()}/><circle r="${(r * 0.45).toFixed(1)}" fill="#fff" opacity=".85"/></g>`;
+    const sp = [];
+    for (let i = 0; i < 30; i++) sp.push(spark(i * 12 + (i % 2) * 4, 1, 8, 52));
+    for (let i = 0; i < 18; i++) sp.push(spark(i * 20 + 10, 0.62, 6.5, 34));
+    for (let i = 0; i < 8; i++) sp.push(spark(i * 45 + 22, 0.3, 5, 18));
+    return { w: 600, h: 600, anchor: 'center', pivots: {}, tint: true, firework: { cx: 300, cy: 300, R: 250 },
+      svg: `<svg viewBox="0 0 600 600" width="600" height="600" overflow="visible">
+        <g data-part="fwflash" style="opacity:0"><circle cx="300" cy="300" r="120" ${tn()} opacity=".28"/><circle cx="300" cy="300" r="46" fill="#fff" opacity=".7"/></g>
+        <line data-part="fwtrail" x1="300" y1="300" x2="300" y2="300" stroke="#ffe3a8" stroke-width="6" stroke-linecap="round" style="opacity:0"/>
+        <g data-part="fwshell" style="opacity:0"><circle r="16" fill="#ffe3a8" opacity=".35"/><circle r="8" fill="#fff6d8"/></g>
+        <g data-part="fwsparks">${sp.join('')}</g>
+      </svg>` };
+  }
+
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree, ant, bust, geoid, sky, waggle, earworm, statue, cards, bridge, greatwall, seahorse, microbe, firework };
 })();

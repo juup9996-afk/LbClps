@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T14:30:17Z",
+  "updatedAt": "2026-12-31T05:56:49Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -1387,15 +1387,16 @@
         "de": "Blaues Feuerwerk ist am schwersten – jede Farbe kommt von einem Metall",
         "en": "Blue fireworks are the hardest to make – every color comes from a metal"
       },
-      "facts": "Strontium = Rot, Barium = Grün, Kupfer = Blau, Natrium = Gelb; Blau aus Kupferchlorid zerfällt, wenn die Flamme zu heiß wird → blasses Weiß-Blau (USGS, PBS NOVA, Live Science – beim Produzieren prüfen). Passt zu Silvester.",
+      "facts": "Strontium = Rot, Barium = Grün, Natrium = Gelb, Kupfer = Blau (USGS); Hitze hebt Elektronen an, beim Zurückfallen geben sie Licht in der Farbe des Metalls ab; die blau leuchtende Kupferverbindung zerfällt, wenn die Flamme zu heiß wird → blasses Weiß (PBS NOVA, Live Science, The Conversation).",
       "visualIdea": "Raketen steigen auf und explodieren nacheinander rot, grün, gelb – die blaue verblasst zu Weiß; Metall-Symbole als Labels",
       "sources": [
         "https://www.usgs.gov/faqs/what-minerals-produce-colors-fireworks",
         "https://www.pbs.org/wgbh/nova/article/fireworks-chemistry-colors",
-        "https://www.livescience.com/65860-why-blue-fireworks-are-rare.html"
+        "https://www.livescience.com/65860-why-blue-fireworks-are-rare.html",
+        "https://theconversation.com/red-white-but-rarely-blue-the-science-of-fireworks-colors-explained-119284"
       ],
-      "status": "planned",
-      "time": "07:00"
+      "status": "produced",
+      "time": "06:56"
     },
     {
       "id": "2026-12-31-2",
@@ -1656,11 +1657,32 @@
       ],
       "status": "planned",
       "time": "15:30"
+    },
+    {
+      "id": "2027-01-07-1",
+      "date": "2027-01-07",
+      "slot": 1,
+      "category": {
+        "de": "Technik",
+        "en": "Technology"
+      },
+      "topic": {
+        "de": "Der erste Computer-„Bug“ war eine echte Motte im Relais – aber das Wort war schon älter",
+        "en": "The first computer “bug” was a real moth stuck in a relay – but the word is older"
+      },
+      "facts": "9. Sept. 1947: Das Team am Harvard Mark II findet eine Motte in Relais Nr. 70, klebt sie ins Logbuch: „First actual case of bug being found“ – der Witz funktioniert nur, weil „bug“ für technische Fehler schon üblich war (Edison 1870er). Logbuch mit Motte liegt im Smithsonian (NMAH). Grace Hopper machte die Geschichte bekannt, das Logbuch war wohl nicht ihres.",
+      "visualIdea": "Riesiger Relais-Computer, Motte flattert hinein, Funke, Lampen gehen aus; Pinzette zieht sie heraus, sie landet als Klebe-Fund im Logbuch (niedliche Motte mit Gesicht)",
+      "sources": [
+        "https://www.si.edu/object/log-book-computer-bug:nmah_334663",
+        "https://www.computerhistory.org/tdih/september/9/",
+        "https://daily.jstor.org/the-bug-in-the-computer-bug-story"
+      ],
+      "status": "planned",
+      "time": "07:00"
     }
   ],
   "ideas": [
     "Wenn du ein Blatt Papier 42-mal falten könntest, wäre es so dick, dass es bis zum Mond reicht (Mathe, Verdopplung zeigen, du-Bezug)",
-    "Der erste Computer-„Bug“ war eine echte Motte im Relais (Harvard Mark II, 1947) – aber das Wort war schon älter (Technik, Mythos)",
     {
       "de": "Der Wüstenplanet aus „Dune“ wurde von echten Wanderdünen in Oregon inspiriert",
       "en": "Dune's desert planet was inspired by real moving dunes in Oregon",

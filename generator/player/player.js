@@ -631,6 +631,29 @@
             const zk = zs.map(([z]) => z).join(',');
             if (F.z !== zk) { F.z = zk; zs.sort((m, n) => m[0] - n[0]).forEach(([, g]) => A.parts.shuffle.appendChild(g)); }
           }
+          // firework: `burst: <time> | {at, rise?, life?} | [...]` = shell (part `fwshell`) climbs `rise` px with a trail (`fwtrail`) for
+          // 0.8 s, then the sparks (children of `fwsparks`, data-a = angle, data-k = share of radius R) fly out, droop, twinkle and fade
+          if (A.def.firework && A.parts.fwsparks) {
+            const { cx, cy, R } = A.def.firework;
+            if (A.fw === undefined) A.fw = [...A.parts.fwsparks.children].map(g => [g, +g.dataset.a * Math.PI / 180, +g.dataset.k, +g.dataset.a]);
+            let cur = null;
+            for (const b of list(a.burst).map(b => ({ t0: T(b && typeof b === 'object' ? b.at : b) ?? 0, rise: b?.rise ?? 420, life: b?.life ?? 2.4 })).sort((u, v) => u.t0 - v.t0)) if (t >= b.t0) cur = b;
+            const u = cur ? t - cur.t0 : -1, v = u - 0.8;
+            if (cur && u < 0.8) {
+              const ky = ease.out(clamp(u / 0.8)), sy = cy + cur.rise * (1 - ky);
+              A.parts.fwshell.setAttribute('transform', `translate(${cx} ${sy.toFixed(1)})`); A.parts.fwshell.style.opacity = 1;
+              A.parts.fwtrail.setAttribute('y1', sy.toFixed(1)); A.parts.fwtrail.setAttribute('y2', Math.min(cy + cur.rise, sy + 150 * (1 - ky * 0.5)).toFixed(1));
+              A.parts.fwtrail.style.opacity = 0.85;
+            } else { A.parts.fwshell.style.opacity = 0; A.parts.fwtrail.style.opacity = cur ? Math.max(0, 0.85 - (u - 0.8) * 3).toFixed(2) : 0; }
+            const fade = v < 0 ? 0 : 1 - clamp((v - cur.life) / 0.7), ex = v < 0 ? 0 : ease.out(clamp(v / 0.9)), drop = v < 0 ? 0 : 70 * (1 - Math.exp(-v * v / 2.2));
+            A.parts.fwflash.style.opacity = v < 0 ? 0 : (1 - clamp(v / 0.55)).toFixed(3);
+            A.fw.forEach(([g, ang, k, deg], i) => {
+              if (v < 0 || fade <= 0) { g.style.opacity = 0; return; }
+              const r = R * k * ex, x = cx + r * Math.cos(ang), y = cy + r * Math.sin(ang) + drop * k;
+              g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${deg})`);
+              g.style.opacity = (fade * (v < 1.1 ? 1 : 0.78 + 0.22 * Math.sin(t * 9 + i * 1.7))).toFixed(3);
+            });
+          }
           // glow: `glow: {at, dur}` = the children of part `glow` (bulbs) switch on one after another, then twinkle softly
           if (A.parts.glow) {
             const gw = a.glow, kg = gw != null ? prog(t, T(gw.at ?? gw) ?? 0, gw.dur || 2) : 0, gs = A.parts.glow.children;
