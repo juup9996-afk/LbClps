@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T14:31:16Z",
+  "updatedAt": "2027-01-01T05:56:00Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -1434,14 +1434,16 @@
         "de": "In einer Sektflasche herrscht rund dreimal so viel Druck wie in einem Autoreifen",
         "en": "A bottle of bubbly holds about three times the pressure of a car tyre"
       },
-      "facts": "Gekühlt ≈ 5–6 bar (warm bis 7–8 bar), Autoreifen ≈ 2–2,5 bar; Korken kann mit ≈ 40–50 km/h herausschießen (bei Produktion prüfen)",
+      "facts": "Gekühlt ≈ 6 bar (≈ 90 psi), Autoreifen ≈ 2 bar → rund 3×; Korken bei 18 °C fast 55 km/h, bei 4 °C knapp unter 40 km/h (Liger-Belair, Univ. Reims) – kalter Wein hält das CO₂ besser gelöst",
       "visualIdea": "Sektflasche im Querschnitt mit Druck-Pfeilen neben einem Autoreifen + Manometer; Korken fliegt, Bläschen steigen",
       "sources": [
+        "https://www.winespectator.com/articles/does-the-size-of-a-champagne-bottle-make-a-difference-in-the-pressure-inside-47211",
         "https://www.sciencefocus.com/science/how-much-pressure-is-there-in-a-champagne-bottle",
-        "https://www.winespectator.com/articles/does-the-size-of-a-champagne-bottle-make-a-difference-in-the-pressure-inside-47211"
+        "https://cosmosmagazine.com/physics/bubbles-the-physics-of-champagne",
+        "https://www.decanter.com/wine-news/champagne-cork-popping-study-426794/"
       ],
-      "status": "planned",
-      "time": "07:00"
+      "status": "produced",
+      "time": "06:56"
     },
     {
       "id": "2027-01-01-2",
@@ -1704,6 +1706,27 @@
       ],
       "status": "planned",
       "time": "15:30"
+    },
+    {
+      "id": "2027-01-08-1",
+      "date": "2027-01-08",
+      "slot": 1,
+      "category": {
+        "de": "Tiere",
+        "en": "Animals"
+      },
+      "topic": {
+        "de": "Kolibris sind die einzigen Vögel, die richtig rückwärts fliegen können",
+        "en": "Hummingbirds are the only birds that can truly fly backwards"
+      },
+      "facts": "Flügel drehen im Schultergelenk, Flügelspitze zeichnet eine liegende Acht → Auftrieb beim Vor- UND Rückschlag; Schweben mit Körper ≈ 45° geneigt; andere Vögel nur kurz rückwärts (Wind, Bremsen) – bei Produktion Flügelschläge/s prüfen",
+      "visualIdea": "Kolibri-Figur schwebt vor einer Blüte, fliegt rückwärts weg; goldene liegende Acht zeichnet die Flügelbahn; Vergleich: Taube kann nur vorwärts",
+      "sources": [
+        "https://web.stanford.edu/group/stanfordbirds/text/essays/Hovering_Flight.html",
+        "https://www.discoverwildlife.com/plant-facts/animal-facts/birds/facts-about-hummingbirds"
+      ],
+      "status": "planned",
+      "time": "07:00"
     }
   ],
   "ideas": [
@@ -1742,7 +1765,7 @@
     "Eisbären haben schwarze Haut – und ihr Fell ist gar nicht weiß, sondern durchsichtig",
     "Delfine rufen sich gegenseitig beim „Namen“ – mit eigenen Erkennungspfiffen (Tiere, Gefühl)",
     "Glas ist kein langsam fließender Stoff – dass alte Kirchenfenster unten dicker sind, liegt an der Herstellung (Physik, Mythos + Vorgang)",
-    "Kolibris können als einzige Vögel richtig rückwärts fliegen – ihre Flügel schlagen in einer liegenden Acht (Tiere, Vorgang)"
+    "Bambus kann an einem einzigen Tag fast einen Meter wachsen (Natur, Vorgang im Zeitraffer)"
   ],
   "trendsAt": "2026-12-06T09:42:52.050Z",
   "ideasDoneAt": "2026-12-09T16:37:38.362Z"

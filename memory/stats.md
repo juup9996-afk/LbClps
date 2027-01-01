@@ -4,7 +4,7 @@ Pflegt die Tagesroutine (Schritt 2b) aus `app-state:stats.json`. Nur Videos verg
 
 ## Top / Flop
 
-Stand `stats.at` 2026-12-31T08:33Z (Zahlen gleich wie 01:36Z, Alter von 01:36Z). Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
+Stand `stats.at` 2027-01-01T02:48Z (Zahlen gleich wie 31.12. 01:36Z, Alter von 31.12. 01:36Z). Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
 
 | Video | Thema | Kategorie | Länge | Gepostet (Berlin) | Aufrufe (Alter) | Like-Rate | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -45,7 +45,7 @@ Stand `stats.at` 2026-12-31T08:33Z (Zahlen gleich wie 01:36Z, Alter von 01:36Z).
 | 2026-12-25-2 | Du leuchtest (1000× zu schwach fürs Auge) | Körper | lang 67 s | 28.12. 08:41 | 248 (66 h) | 4,0 % | Bühne (Büste im Dunkeln, Kamera, Wärmebild), DYK, 1 Share |
 | 2026-12-25-1 | 2,5 Mio. Ameisen pro Mensch | Tiere | kurz 32 s | 28.12. 15:05 | 249 (59 h) | **0,8 %** | Bühne (Ameisen-Reihen, Nest, Waage), kein DYK (Zahl) |
 
-Noch nicht vergleichbar (< 48 h) – Werte vom 31.12. 09:33 Berlin (≈ 27 h, unverändert seit 02:36):
+Noch nicht vergleichbar (< 48 h) – Werte vom 01.01. 03:48 Berlin (≈ 45 h, unverändert seit 31.12. 02:36):
   30.12. 06:36 gepostet (≈ 20 h): **Faultier** (15-2, lang 63 s, Mythos 40 Min. Luft anhalten – echter Atem-Trick) 236 / 4 (1,7 %).
   30.12. 06:38 gepostet (≈ 20 h): **Bienentanz** (27-1, kurz 33 s, Schwänzeltanz zeigt den Weg) 224 / 2 (0,9 %).
   Im Posteingang, noch nicht gepostet: Chimborazo (26-2), Himmel violett (26-2b), Ohrwurm (27-2), Freiheitsstatue (28-2), Kartenmischen (28-2b, seit 30.12. 16:32) u. a. – insgesamt ≈ 13 Entwürfe.
@@ -55,6 +55,10 @@ Ausgeschlossen: Oktopus + Venus (05.12.) – privat gepostet, 0–1 Aufrufe.
 
 ## Beobachtungen
 
+- (01.01.2027, morgens) `stats.at` 01.01. 02:48Z – **weiter keine einzige Änderung**: Faultier 236 / 4 und Bienentanz 224 / 2
+  (≈ 45 h) bleiben stehen, ab dem nächsten Lauf vergleichbar. Seit 30.12. nichts neu gepostet, ≈ 15 Entwürfe im Posteingang.
+  Neues Video: Sektflasche hat 3× den Druck eines Autoreifens (kurz, Essen) – DYK-Hook, 4 Bühnen mit **neuen niedlichen Figuren mit
+  Gesicht** (Flasche, Reifen) + sichtbare Vorgänge (Manometer-Zeiger, Korken knallt – warm schnell, kalt langsam) statt Zahlenreihen.
 - (31.12.2026, abends) `stats.at` 31.12. 08:33Z – **alle Zahlen exakt wie um 01:36Z**: Faultier 236 / 4 und Bienentanz 224 / 2 wachsen
   am 2. Tag nicht mehr (wie bei allen seit 20.12.: nach ≈ 1 Tag ist die Reichweite erreicht). Seit dem 30.12. morgens nichts neu gepostet,
   ≈ 14 Entwürfe im Posteingang. Neues Video: Warum das Jahr am 1. Januar beginnt (lang, Geschichte) – **kein DYK** (Frage-Hook wie beim

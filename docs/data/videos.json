@@ -4245,7 +4245,69 @@
           ]
         }
       }
+    },
+    {
+      "id": "2027-01-01-1",
+      "date": "2027-01-01",
+      "slot": 1,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2027-01-01T05:56:07+00:00",
+      "topic": {
+        "de": "In einer Sektflasche herrscht rund dreimal so viel Druck wie in einem Autoreifen",
+        "en": "A bottle of bubbly holds about three times the pressure of a car tyre"
+      },
+      "category": {
+        "de": "Essen",
+        "en": "Food"
+      },
+      "summary": {
+        "de": "In einer gekühlten Sekt- oder Champagnerflasche drücken rund 6 bar Kohlendioxid auf den Korken – etwa dreimal so viel wie in einem Autoreifen (≈ 2 bar). Das Gas ist im Wein gelöst; nur der Korken hält es drin. Wie schnell der Korken fliegt, hängt von der Temperatur ab: Messungen der Universität Reims ergaben bei 18 °C fast 55 km/h, bei 4 °C knapp unter 40 km/h – kalter Wein hält das Gas besser gelöst.",
+        "en": "A chilled bottle of sparkling wine holds about 6 bar of carbon dioxide pushing on the cork – roughly three times a car tyre (about 2 bar). The gas is dissolved in the wine and only the cork keeps it in. How fast the cork flies depends on temperature: measurements at the University of Reims found almost 55 km/h at 18 °C and just under 40 km/h at 4 °C – cold wine keeps more of the gas dissolved."
+      },
+      "sources": [
+        {
+          "title": "Wine Spectator – Does the size of a Champagne bottle make a difference in the pressure inside?",
+          "url": "https://www.winespectator.com/articles/does-the-size-of-a-champagne-bottle-make-a-difference-in-the-pressure-inside-47211"
+        },
+        {
+          "title": "BBC Science Focus – How much pressure is there in a champagne bottle?",
+          "url": "https://www.sciencefocus.com/science/how-much-pressure-is-there-in-a-champagne-bottle"
+        },
+        {
+          "title": "Cosmos – Bubbles! The physics of champagne (Gérard Liger-Belair, Univ. Reims)",
+          "url": "https://cosmosmagazine.com/physics/bubbles-the-physics-of-champagne"
+        },
+        {
+          "title": "Decanter – Popping a Champagne cork is rocket science, says study",
+          "url": "https://www.decanter.com/wine-news/champagne-cork-popping-study-426794/"
+        },
+        {
+          "title": "Decanter – German scientist logs Champagne cork speed",
+          "url": "https://www.decanter.com/wine-news/german-scientist-logs-champagne-cork-speed-75173"
+        }
+      ],
+      "coverMs": 4600,
+      "script": "content/2027-01-01-1/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2027-01-01-1/en.mp4",
+          "cover": "media/2027-01-01-1/cover-en.jpg",
+          "duration": 33.414,
+          "sizeBytes": 3610932,
+          "title": "A bottle of bubbly has 3× the pressure of a car tyre 🍾",
+          "caption": "That little cork is holding back about 6 bar of gas 🍾 Would you pop it or ease it out slowly?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#learnontiktok",
+            "#science",
+            "#physics",
+            "#newyear"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2026-12-31T14:30:52+00:00"
+  "updatedAt": "2027-01-01T05:56:07+00:00"
 }

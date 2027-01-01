@@ -524,6 +524,12 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   `janus` (zweigesichtiger römischer Gott der Türen und Anfänge, 440 × 560, Fuß = Unterkante): freundlicher Kopf mit Lorbeerkranz auf einem
   Marmor-Torbogen, links altes Gesicht mit grauem Bart (schaut zurück), rechts junges (schaut nach vorn), blinzelt; **`bristle: {at, dur}`** =
   die Holztüren gehen auf, goldenes Licht strahlt heraus (Neuanfang, neues Jahr) – Beispiel `content/2026-12-31-2`.
+  `bubbly` (Druck, Gas, Knall): Standard-Variante `bottle` (Sektflasche, 220 × 620, grünes Glas mit blassgoldenem Wein, Goldfolie, Korken,
+  freundliches Gesicht auf dem Etikett) und `chilled` (dieselbe im Eiskübel); **`flow: {at: -1, speed?}`** = Bläschen steigen,
+  **`glow: {at, dur}`** = rote Druckpfeile drücken nacheinander nach außen, **`bristle: {at, dur}`** = der Korken schießt aus dem Bild,
+  Schaum spritzt (kurze `dur` 0,3 = schneller Korken, 0,75 = langsamer; Knall beim Wort ≈ `plus` 0,1 früher). `tyre` (Autoreifen von der
+  Seite mit Gesicht auf der Felge, 340 × 340; `glow` = kleine Druckpfeile im Gummi). `gauge<v>` (z. B. `gauge2`, `gauge6`; Manometer 0–8 bar,
+  Mitte-Anker, 300 × 300; **`bristle`** = Zeiger schwenkt von 0 auf v) – Beispiel `content/2027-01-01-1`.
   `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),

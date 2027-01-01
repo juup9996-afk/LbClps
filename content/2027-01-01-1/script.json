@@ -1,0 +1,367 @@
+{
+ "id": "2027-01-01-1",
+ "date": "2027-01-01",
+ "slot": 1,
+ "version": 1,
+ "revisionOf": null,
+ "topic": {
+  "de": "In einer Sektflasche herrscht rund dreimal so viel Druck wie in einem Autoreifen",
+  "en": "A bottle of bubbly holds about three times the pressure of a car tyre"
+ },
+ "category": {
+  "de": "Essen",
+  "en": "Food"
+ },
+ "summary": {
+  "de": "In einer gekühlten Sekt- oder Champagnerflasche drücken rund 6 bar Kohlendioxid auf den Korken – etwa dreimal so viel wie in einem Autoreifen (≈ 2 bar). Das Gas ist im Wein gelöst; nur der Korken hält es drin. Wie schnell der Korken fliegt, hängt von der Temperatur ab: Messungen der Universität Reims ergaben bei 18 °C fast 55 km/h, bei 4 °C knapp unter 40 km/h – kalter Wein hält das Gas besser gelöst.",
+  "en": "A chilled bottle of sparkling wine holds about 6 bar of carbon dioxide pushing on the cork – roughly three times a car tyre (about 2 bar). The gas is dissolved in the wine and only the cork keeps it in. How fast the cork flies depends on temperature: measurements at the University of Reims found almost 55 km/h at 18 °C and just under 40 km/h at 4 °C – cold wine keeps more of the gas dissolved."
+ },
+ "sources": [
+  {
+   "title": "Wine Spectator – Does the size of a Champagne bottle make a difference in the pressure inside?",
+   "url": "https://www.winespectator.com/articles/does-the-size-of-a-champagne-bottle-make-a-difference-in-the-pressure-inside-47211"
+  },
+  {
+   "title": "BBC Science Focus – How much pressure is there in a champagne bottle?",
+   "url": "https://www.sciencefocus.com/science/how-much-pressure-is-there-in-a-champagne-bottle"
+  },
+  {
+   "title": "Cosmos – Bubbles! The physics of champagne (Gérard Liger-Belair, Univ. Reims)",
+   "url": "https://cosmosmagazine.com/physics/bubbles-the-physics-of-champagne"
+  },
+  {
+   "title": "Decanter – Popping a Champagne cork is rocket science, says study",
+   "url": "https://www.decanter.com/wine-news/champagne-cork-popping-study-426794/"
+  },
+  {
+   "title": "Decanter – German scientist logs Champagne cork speed",
+   "url": "https://www.decanter.com/wine-news/german-scientist-logs-champagne-cork-speed-75173"
+  }
+ ],
+ "coverAt": 4.6,
+ "post": {
+  "en": {
+   "title": "A bottle of bubbly has 3× the pressure of a car tyre 🍾",
+   "caption": "That little cork is holding back about 6 bar of gas 🍾 Would you pop it or ease it out slowly?",
+   "hashtags": [
+    "#didyouknow",
+    "#facts",
+    "#learnontiktok",
+    "#science",
+    "#physics",
+    "#newyear"
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "type": "stage",
+   "title": {
+    "en": "Bubbly vs. car tyre: *3×* the pressure 🍾"
+   },
+   "titleSize": "md",
+   "height": 760,
+   "land": "earth",
+   "groundLine": false,
+   "actors": [
+    {
+     "actor": "bubbly",
+     "variant": "bottle",
+     "x": 0.3,
+     "y": 0.95,
+     "scale": 0.95,
+     "flow": {
+      "at": -1
+     },
+     "glow": {
+      "at": {
+       "sentence": 0,
+       "plus": 1.2
+      },
+      "dur": 1.4
+     },
+     "motion": "sway"
+    },
+    {
+     "actor": "bubbly",
+     "variant": "tyre",
+     "x": 0.72,
+     "y": 0.95,
+     "scale": 1.1,
+     "glow": {
+      "at": {
+       "sentence": 0,
+       "plus": 3.0
+      },
+      "dur": 0.8
+     },
+     "enter": 0.3
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.51,
+     "y": 0.2,
+     "text": {
+      "en": "*×3*"
+     },
+     "at": {
+      "sentence": 0,
+      "plus": 3.4
+     }
+    }
+   ],
+   "say": {
+    "en": "Did you know a bottle of bubbly holds about three times the pressure of a car tyre?"
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "Measured in *bar* 📏"
+   },
+   "height": 640,
+   "groundLine": false,
+   "actors": [
+    {
+     "actor": "bubbly",
+     "variant": "gauge2",
+     "x": 0.27,
+     "y": 0.42,
+     "scale": 1.15,
+     "bristle": {
+      "at": {
+       "sentence": 0,
+       "plus": 0.3
+      },
+      "dur": 1.2
+     }
+    },
+    {
+     "actor": "bubbly",
+     "variant": "gauge6",
+     "x": 0.73,
+     "y": 0.42,
+     "scale": 1.15,
+     "bristle": {
+      "at": {
+       "sentence": 1,
+       "plus": 0.3
+      },
+      "dur": 1.6
+     },
+     "enter": 0.3
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.27,
+     "y": 0.87,
+     "text": {
+      "en": "🛞 tyre ≈ *2 bar*"
+     },
+     "at": {
+      "sentence": 0,
+      "plus": 0.6
+     }
+    },
+    {
+     "x": 0.73,
+     "y": 0.87,
+     "text": {
+      "en": "🍾 bottle ≈ *6 bar*"
+     },
+     "at": {
+      "sentence": 1,
+      "plus": 0.8
+     }
+    }
+   ],
+   "say": {
+    "en": "A tyre has about two bar. This bottle? Around six."
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "Only the *cork* holds it in"
+   },
+   "height": 760,
+   "groundLine": false,
+   "actors": [
+    {
+     "actor": "bubbly",
+     "variant": "bottle",
+     "x": 0.5,
+     "y": 0.97,
+     "scale": 1.08,
+     "flow": {
+      "at": -1,
+      "speed": 70
+     },
+     "glow": {
+      "at": {
+       "sentence": 0,
+       "plus": 0.6
+      },
+      "dur": 1.6
+     },
+     "motion": "shake",
+     "highlight": {
+      "sentence": 1,
+      "plus": 0.6
+     }
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.18,
+     "y": 0.55,
+     "text": {
+      "en": "💨 CO₂ gas"
+     },
+     "at": {
+      "sentence": 0,
+      "plus": 0.4
+     }
+    },
+    {
+     "x": 0.18,
+     "y": 0.68,
+     "text": {
+      "en": "in the wine"
+     },
+     "at": {
+      "sentence": 0,
+      "plus": 1.2
+     }
+    },
+    {
+     "x": 0.78,
+     "y": 0.1,
+     "text": {
+      "en": "← the *cork*"
+     },
+     "at": {
+      "sentence": 1,
+      "plus": 0.4
+     }
+    }
+   ],
+   "say": {
+    "en": "That's carbon dioxide, squeezed into the wine. Only the cork holds it in."
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "Warm bottle = *faster* cork 🚀"
+   },
+   "height": 760,
+   "land": "earth",
+   "groundLine": false,
+   "actors": [
+    {
+     "actor": "bubbly",
+     "variant": "bottle",
+     "x": 0.28,
+     "y": 0.93,
+     "scale": 0.82,
+     "flow": {
+      "at": -1
+     },
+     "bristle": {
+      "at": {
+       "sentence": 0,
+       "plus": 1.4
+      },
+      "dur": 0.32
+     }
+    },
+    {
+     "actor": "bubbly",
+     "variant": "chilled",
+     "x": 0.72,
+     "y": 0.93,
+     "scale": 0.82,
+     "flow": {
+      "at": -1,
+      "speed": 40
+     },
+     "bristle": {
+      "at": {
+       "sentence": 1,
+       "plus": 0.2
+      },
+      "dur": 0.75
+     }
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.28,
+     "y": 0.98,
+     "text": {
+      "en": "🌡️ 18 °C"
+     },
+     "at": {
+      "sentence": 0,
+      "plus": 0.1
+     }
+    },
+    {
+     "x": 0.28,
+     "y": 0.08,
+     "text": {
+      "en": "≈ *55 km/h*"
+     },
+     "at": {
+      "sentence": 0,
+      "plus": 1.7
+     }
+    },
+    {
+     "x": 0.72,
+     "y": 0.98,
+     "text": {
+      "en": "❄️ 4 °C"
+     },
+     "at": {
+      "sentence": 1,
+      "plus": 0.0
+     }
+    },
+    {
+     "x": 0.72,
+     "y": 0.08,
+     "text": {
+      "en": "*< 40 km/h*"
+     },
+     "at": {
+      "sentence": 1,
+      "plus": 0.9
+     }
+    }
+   ],
+   "say": {
+    "en": "Warm, the cork flies at almost fifty-five kilometres an hour. Chilled? Under forty. Cold wine holds its gas tighter."
+   }
+  },
+  {
+   "type": "outro",
+   "title": {
+    "en": "Pop it, or ease it out *slowly*? 🍾"
+   },
+   "sub": {
+    "en": "New facts every day"
+   },
+   "cta": {
+    "en": "Follow"
+   },
+   "visual": "sparkles",
+   "say": {
+    "en": "Pop it, or ease it out slowly? Follow for new facts every day."
+   }
+  }
+ ]
+}

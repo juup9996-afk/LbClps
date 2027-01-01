@@ -3614,5 +3614,97 @@ window.ACTORS = (() => {
           ${leaves}</g></svg>` };
   }
 
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree, ant, bust, geoid, sky, waggle, earworm, statue, cards, bridge, greatwall, seahorse, microbe, firework, calendar, janus };
+  // bubbly: sparkling-wine bottle, car tyre and pressure gauge (pressure, gas, pops)
+  //   'bottle' (default) / 'chilled' (in an ice bucket): green glass with pale-gold wine, gold foil, cork and a friendly face on the label.
+  //     `flow: {at}` = bubbles rise, `glow: {at, dur}` = red pressure arrows push outward one after another,
+  //     `bristle: {at, dur}` = the cork shoots up (short dur = fast cork) and foam sprays out.
+  //   'tyre' = car tyre from the side with a face on the rim (`glow` = a few small pressure arrows in the rubber).
+  //   'gauge<v>' (e.g. 'gauge2', 'gauge6') = pressure gauge 0–8 bar; `bristle` = the needle sweeps from 0 to v bar.
+  function bubbly(variant) {
+    const v = variant || 'bottle';
+    const arrow = (x, y, a, L = 44, c = '#ff6b6b') => `<g><g transform="translate(${x} ${y}) rotate(${a})">
+      <path d="M${-L / 2} 0 L${L / 2 - 12} 0" stroke="${O}" stroke-width="15" stroke-linecap="round"/><path d="M${-L / 2} 0 L${L / 2 - 12} 0" stroke="${c}" stroke-width="8" stroke-linecap="round"/>
+      <path d="M${L / 2 + 4} 0 L${L / 2 - 16} -14 L${L / 2 - 16} 14 Z" fill="${c}" stroke="${O}" stroke-width="3.5" stroke-linejoin="round"/></g></g>`;
+    const eyes = (cx, cy, s, skin) => `<circle cx="${cx - 20 * s}" cy="${cy}" r="${9 * s}" fill="#fff" stroke="${O}" stroke-width="${3.2 * s}"/><circle cx="${cx + 20 * s}" cy="${cy}" r="${9 * s}" fill="#fff" stroke="${O}" stroke-width="${3.2 * s}"/>
+      <circle cx="${cx - 18 * s}" cy="${cy + 1 * s}" r="${5 * s}" fill="${O}"/><circle cx="${cx + 22 * s}" cy="${cy + 1 * s}" r="${5 * s}" fill="${O}"/>
+      <circle cx="${cx - 16 * s}" cy="${cy - 2 * s}" r="${1.8 * s}" fill="#fff"/><circle cx="${cx + 24 * s}" cy="${cy - 2 * s}" r="${1.8 * s}" fill="#fff"/>
+      <path d="M${cx - 9 * s} ${cy + 16 * s} q ${9 * s} ${8 * s} ${18 * s} 0" fill="none" stroke="${O}" stroke-width="${3.4 * s}" stroke-linecap="round"/>
+      <circle cx="${cx - 31 * s}" cy="${cy + 14 * s}" r="${6 * s}" fill="#ff8fab" opacity=".5"/><circle cx="${cx + 31 * s}" cy="${cy + 14 * s}" r="${6 * s}" fill="#ff8fab" opacity=".5"/>
+      <g data-part="lid" style="display:none"><circle cx="${cx - 20 * s}" cy="${cy}" r="${10.5 * s}" fill="${skin}"/><circle cx="${cx + 20 * s}" cy="${cy}" r="${10.5 * s}" fill="${skin}"/>
+        <path d="M${cx - 29 * s} ${cy + 1} q ${9 * s} ${6 * s} ${18 * s} 0 M${cx + 11 * s} ${cy + 1} q ${9 * s} ${6 * s} ${18 * s} 0" fill="none" stroke="${O}" stroke-width="${3 * s}" stroke-linecap="round"/></g>`;
+    const g = /^gauge(\d+(?:\.\d+)?)?$/.exec(v);
+    if (g) {
+      const val = Math.max(0, Math.min(8, parseFloat(g[1] || '0'))), ang = (b) => (-120 + 30 * b) * Math.PI / 180;
+      const P = (b, R) => [150 + R * Math.sin(ang(b)), 150 - R * Math.cos(ang(b))].map(n => n.toFixed(1));
+      const arc = (b0, b1, R, c) => { const [x0, y0] = P(b0, R), [x1, y1] = P(b1, R); return `<path d="M${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1}" fill="none" stroke="${c}" stroke-width="16"/>`; };
+      let ticks = '';
+      for (let b = 0; b <= 8; b += 0.5) { const [x0, y0] = P(b, 124), [x1, y1] = P(b, b % 1 ? 112 : 104);
+        ticks += `<path d="M${x0} ${y0} L${x1} ${y1}" stroke="${O}" stroke-width="${b % 1 ? 3 : 5}" stroke-linecap="round"/>`;
+        if (!(b % 1)) { const [tx, ty] = P(b, 80); ticks += `<text x="${tx}" y="${(+ty + 11).toFixed(1)}" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="30" fill="${O}">${b}</text>`; } }
+      return { w: 300, h: 300, anchor: 'center', pivots: {},
+        bristle: [{ part: 'needle', pivot: [150, 150], rot: [-120, -120 + 30 * val] }],
+        svg: `<svg viewBox="0 0 300 300" width="300" height="300" overflow="visible">
+          <rect x="132" y="272" width="36" height="40" rx="6" fill="#c8d3ee" stroke="${O}" stroke-width="5"/>
+          <circle cx="150" cy="150" r="146" fill="#c8d3ee" stroke="${O}" stroke-width="6"/>
+          <circle cx="150" cy="150" r="132" fill="#f2f6ff" stroke="${O}" stroke-width="4"/>
+          ${arc(0, 3, 118, '#35c6a8')}${arc(5, 8, 118, '#ff6b6b')}${ticks}
+          <text x="150" y="222" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="30" fill="#5a6b96">bar</text>
+          <g data-part="needle"><path d="M142 158 L150 42 L158 158 Z" fill="#ff5d6c" stroke="${O}" stroke-width="3.5" stroke-linejoin="round"/></g>
+          <circle cx="150" cy="150" r="15" fill="${O}"/><circle cx="146" cy="146" r="4" fill="#fff" opacity=".6"/>
+        </svg>` };
+    }
+    if (v === 'tyre') {
+      let tread = '';
+      for (let i = 0; i < 24; i++) { const a = i * 15; tread += `<rect x="163" y="4" width="14" height="26" rx="4" fill="#2a3352" transform="rotate(${a} 170 170)"/>`; }
+      const spokes = [0, 72, 144, 216, 288].map(a => `<path d="M170 170 L170 88" stroke="#9fb0d6" stroke-width="20" stroke-linecap="round" transform="rotate(${a + 36} 170 170)"/>`).join('');
+      const ar = [45, 135, 225, 315].map(a => { const r = 128, x = 170 + r * Math.sin(a * Math.PI / 180), y = 170 - r * Math.cos(a * Math.PI / 180); return arrow(x.toFixed(1), y.toFixed(1), a - 90, 30); }).join('');
+      return { w: 340, h: 340, pivots: {},
+        svg: `<svg viewBox="0 0 340 340" width="340" height="340" overflow="visible">
+          <circle cx="170" cy="170" r="166" fill="#46527a" stroke="${O}" stroke-width="6"/>${tread}
+          <circle cx="170" cy="170" r="150" fill="none" stroke="${O}" stroke-width="3" opacity=".5"/>
+          <circle cx="170" cy="170" r="100" fill="#c8d3ee" stroke="${O}" stroke-width="6"/>
+          <circle cx="170" cy="170" r="84" fill="#24407a" stroke="${O}" stroke-width="4"/>${spokes}
+          <circle cx="170" cy="170" r="50" fill="#dfe6f7" stroke="${O}" stroke-width="5"/>
+          ${eyes(170, 162, 1, '#dfe6f7')}
+          <rect x="226" y="236" width="10" height="26" rx="4" fill="${O}" transform="rotate(-45 231 249)"/>
+          <g data-part="glow">${ar}</g>
+        </svg>` };
+    }
+    const chilled = v === 'chilled', glass = '#1f8a62', wine = '#f3d36b';
+    const body = 'M35 596 Q35 610 50 610 L170 610 Q185 610 185 596 L185 300 Q185 236 136 192 L136 100 L84 100 L84 192 Q35 236 35 300 Z';
+    const inner = 'M48 596 L172 596 L172 304 Q172 250 126 208 L94 208 Q48 250 48 304 Z';
+    const bubbles = [66, 94, 124, 152].map((x, i) => `<path d="M${x} 590 L${x + (i % 2 ? 4 : -4)} 240" stroke="#fffbe6" stroke-width="${6 + (i % 2) * 2}" stroke-linecap="round" stroke-dasharray="0.1 ${24 + i * 5}" opacity=".85"/>`).join('');
+    const ar = arrow(110, 236, -90, 40) + arrow(70, 318, 180) + arrow(150, 318, 0) + arrow(70, 548, 180) + arrow(150, 548, 0);
+    const cork = `<g data-part="cork"><path d="M90 66 L130 66 L128 104 L92 104 Z" fill="#d9ad6e" stroke="${O}" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M78 44 Q78 18 110 18 Q142 18 142 44 L142 60 Q142 70 132 70 L88 70 Q78 70 78 60 Z" fill="#e8c48a" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M92 30 q 10 -6 22 -4" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+      <circle cx="98" cy="48" r="3" fill="#b88a4e"/><circle cx="124" cy="40" r="2.5" fill="#b88a4e"/><circle cx="116" cy="56" r="2.5" fill="#b88a4e"/></g>`;
+    const drops = [[82, -20, 9], [140, -34, 8], [64, 28, 7], [158, 24, 7], [110, -70, 10], [96, -118, 6], [128, -96, 7]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff6d8" stroke="${O}" stroke-width="3"/>`).join('');
+    const spray = `<g data-part="spray" style="opacity:0"><path d="M92 102 Q66 40 84 -8 Q110 -56 136 -8 Q154 40 128 102 Z" fill="#fff6d8" stroke="${O}" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M102 80 Q92 40 104 4" fill="none" stroke="${wine}" stroke-width="6" stroke-linecap="round" opacity=".6"/>${drops}</g>`;
+    const bucket = chilled ? `<path d="M2 372 L218 372 L204 620 L16 620 Z" fill="#c8d3ee" stroke="${O}" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M8 398 L212 398" stroke="${O}" stroke-width="4" opacity=".35"/><path d="M28 420 L40 596" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".5"/>
+      <path d="M2 410 q -26 0 -26 26 q 0 26 24 26" fill="none" stroke="${O}" stroke-width="7"/><path d="M218 410 q 26 0 26 26 q 0 26 -24 26" fill="none" stroke="${O}" stroke-width="7"/>
+      ${[[14, 352, -12], [52, 344, 18], [168, 346, -20], [196, 356, 10], [30, 334, 30]].map(([x, y, r]) => `<rect x="${x - 21}" y="${y - 21}" width="42" height="42" rx="8" fill="#d8f1ff" fill-opacity=".9" stroke="${O}" stroke-width="4" transform="rotate(${r} ${x} ${y})"/>`).join('')}` : '';
+    const frost = chilled ? [[58, 280], [160, 270], [64, 350], [150, 352], [108, 226]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#eaf6ff" opacity=".8"/>`).join('') : '';
+    return { w: 220, h: 620, pivots: {},
+      bristle: [{ part: 'cork', pivot: [110, 60], shift: [[0, 0], [50, -1700]], rot: [0, 900] }, { part: 'spray', pivot: [110, 100], scale: [[0.2, 0.2], [1, 1]], op: [0, 1] }],
+      svg: `<svg viewBox="0 0 220 620" width="220" height="620" overflow="visible">
+        ${spray}
+        <path d="${body}" fill="${glass}" stroke="${O}" stroke-width="6" stroke-linejoin="round"/>
+        <path d="${inner}" fill="${wine}" opacity=".5"/>
+        <g data-part="flow" style="opacity:0">${bubbles}</g>
+        <path d="M52 300 Q54 262 80 236 M50 330 L50 560" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".35"/>
+        <path d="M82 100 L138 100 L138 196 Q154 208 162 222 L58 222 Q66 208 82 196 Z" fill="#ffc94d" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M82 112 L138 112 M96 104 L96 212" stroke="#d99a1c" stroke-width="4" opacity=".7"/>
+        ${frost}
+        <rect x="52" y="384" width="116" height="104" rx="14" fill="#f2f6ff" stroke="${O}" stroke-width="5"/>
+        <path d="M52 466 L168 466" stroke="#ffc94d" stroke-width="8"/>
+        ${eyes(110, 420, 0.95, '#f2f6ff')}
+        <g data-part="glow">${ar}</g>
+        ${cork}${bucket}
+      </svg>` };
+  }
+
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree, ant, bust, geoid, sky, waggle, earworm, statue, cards, bridge, greatwall, seahorse, microbe, firework, calendar, janus, bubbly };
 })();
