@@ -530,6 +530,13 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   Schaum spritzt (kurze `dur` 0,3 = schneller Korken, 0,75 = langsamer; Knall beim Wort ≈ `plus` 0,1 früher). `tyre` (Autoreifen von der
   Seite mit Gesicht auf der Felge, 340 × 340; `glow` = kleine Druckpfeile im Gummi). `gauge<v>` (z. B. `gauge2`, `gauge6`; Manometer 0–8 bar,
   Mitte-Anker, 300 × 300; **`bristle`** = Zeiger schwenkt von 0 auf v) – Beispiel `content/2027-01-01-1`.
+  `cosmos` (freundliche Weltall-Figuren mit Gesicht, blinzeln, alle Mitte-Anker): Standard-Variante `sun` (lächelnde Sonne, 380 × 380,
+  Strahlen drehen sich mit `raySpeed`), `earth` (lächelnde Erde, 300 × 300) und `earthparty` (dieselbe mit Partyhut) – kreisen lassen mit
+  `orbit` wie `planet`, vorbeiziehen mit `moves` + `walk: false`; als großer Boden unten `scale` ≈ 2.1 bei `y` 0.86, Person darauf bei
+  `y` ≈ 0.535 (Oberkante = Mitte − 120·scale px). `galaxy` (Milchstraße von oben, 900 × 900): die Spiralarme drehen sich mit `raySpeed`
+  (10–40), die kleine Sonne mit Gesicht fährt auf halbem Radius mit; **`trail`** = ihre Umlaufbahn zeichnet sich golden,
+  **`glow`** = gestrichelter Ring markiert sie. `dino` (kleiner früher Dinosaurier wie Eoraptor, ≈ 230 Mio. Jahre, 320 × 250,
+  `teal`/`sand`): läuft auf zwei Beinen mit `from`/`moves`, Schwanz wedelt – passt zu `tree` `fern` – Beispiel `content/2027-01-01-2`.
   `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),

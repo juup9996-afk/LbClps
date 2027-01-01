@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T05:56:00Z",
+  "updatedAt": "2027-01-01T14:28:00Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -1457,14 +1457,17 @@
         "de": "Seit letztem Neujahr bist du rund 940 Millionen Kilometer um die Sonne gereist",
         "en": "Since last New Year you've travelled about 940 million km around the Sun"
       },
-      "facts": "Erde umrundet die Sonne mit ≈ 29,8 km/s ≈ 107.000 km/h; Bahnumfang ≈ 2π × 149,6 Mio. km ≈ 940 Mio. km pro Jahr; Neujahr = eine Runde geschafft (bei Produktion mit 2 Quellen prüfen; evtl. Re-Hook: Sonne selbst kreist mit ≈ 230 km/s um die Milchstraße)",
+      "facts": "Erde im Mittel ≈ 149,6 Mio. km von der Sonne → Bahnumfang ≈ 940 Mio. km pro Runde (Wikipedia, NASA); ≈ 29,8 km/s ≈ 107.000 km/h (≈ 30 km/s: London–New York ≈ 5.570 km in ≈ 3 Min.). Re-Hook: Sonne kreist mit ≈ 230 km/s um die Milchstraße, eine Runde ≈ 230 Mio. Jahre (225–250); vor einer Runde tauchten die ersten Dinosaurier auf (≈ 230 Mio. Jahre alte Funde, USGS/AMNH)",
       "visualIdea": "Bühne: Erde (`globe`/`planet`) kreist um die Sonne, Person steht auf der Erde, Tacho zählt Kilometer bis 940 Mio., Feuerwerk zu Neujahr",
       "sources": [
-        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
-        "https://spaceplace.nasa.gov/years-on-other-planets/en/"
+        "https://en.wikipedia.org/wiki/Earth%27s_orbit",
+        "https://www.space.com/33527-how-fast-is-earth-moving.html",
+        "https://en.wikipedia.org/wiki/Galactic_year",
+        "https://www.livescience.com/space/cosmology/how-many-times-has-the-sun-traveled-around-the-milky-way",
+        "https://pubs.usgs.gov/gip/dinosaurs/when.html"
       ],
-      "status": "planned",
-      "time": "15:30"
+      "status": "produced",
+      "time": "15:28"
     },
     {
       "id": "2027-01-02-1",
@@ -1727,6 +1730,28 @@
       ],
       "status": "planned",
       "time": "07:00"
+    },
+    {
+      "id": "2027-01-09-1",
+      "date": "2027-01-08",
+      "slot": 2,
+      "category": {
+        "de": "Physik",
+        "en": "Physics"
+      },
+      "topic": {
+        "de": "Glas fließt nicht – alte Kirchenfenster sind unten dicker, weil man sie so eingesetzt hat",
+        "en": "Glass doesn't flow – old church windows are thicker at the bottom because they were installed that way"
+      },
+      "facts": "Mythos: Glas sei eine sehr zähe Flüssigkeit, darum „sackten“ mittelalterliche Scheiben nach unten. Tatsächlich: Zanotto (Am. J. Phys. 1998) – sichtbares Fließen bei Raumtemperatur bräuchte unvorstellbar lange (weit länger als das Alter des Universums); Mauro (J. Am. Ceram. Soc. 2018) mit echtem Westminster-Abbey-Glas: höchstens ≈ 1 Nanometer in einer Milliarde Jahren. Grund für dickere Unterkanten: alte Scheiben waren ungleichmäßig (geblasene Zylinder bzw. Mondglas), Glaser setzten die dickere Kante meist unten ein – manche auch oben. Glas = amorpher Festkörper (bei Produktion mit 2 Quellen prüfen)",
+      "visualIdea": "Bühne: Kirchenfenster mit Gesicht, Lupe zeigt dicke Unterkante; Zeitraffer über Jahrhunderte – nichts fließt (Sanduhr, Dino, Universum); Glaser dreht die Scheibe und setzt die dicke Kante unten ein",
+      "sources": [
+        "https://www.scientificamerican.com/article/fact-fiction-glass-liquid/",
+        "https://ceramics.org/news/glass-viscosity-calculations-definitively-debunk-the-myth-of-observable-flow-in-medieval-windows/",
+        "https://www.doitpoms.ac.uk/tlplib/glass-transition/myth.php"
+      ],
+      "status": "planned",
+      "time": "15:30"
     }
   ],
   "ideas": [
@@ -1764,8 +1789,8 @@
     "Die kürzeste Kriegsdauer der Geschichte (Anglo-Sansibar-Krieg, ~38 Min.)",
     "Eisbären haben schwarze Haut – und ihr Fell ist gar nicht weiß, sondern durchsichtig",
     "Delfine rufen sich gegenseitig beim „Namen“ – mit eigenen Erkennungspfiffen (Tiere, Gefühl)",
-    "Glas ist kein langsam fließender Stoff – dass alte Kirchenfenster unten dicker sind, liegt an der Herstellung (Physik, Mythos + Vorgang)",
-    "Bambus kann an einem einzigen Tag fast einen Meter wachsen (Natur, Vorgang im Zeitraffer)"
+    "Bambus kann an einem einzigen Tag fast einen Meter wachsen (Natur, Vorgang im Zeitraffer)",
+    "Dein Gehirn wiegt nur rund 2 % deines Körpers, verbraucht aber etwa 20 % deiner Energie (Körper, „du“-Bezug)"
   ],
   "trendsAt": "2026-12-06T09:42:52.050Z",
   "ideasDoneAt": "2026-12-09T16:37:38.362Z"

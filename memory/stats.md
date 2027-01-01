@@ -4,7 +4,7 @@ Pflegt die Tagesroutine (Schritt 2b) aus `app-state:stats.json`. Nur Videos verg
 
 ## Top / Flop
 
-Stand `stats.at` 2027-01-01T02:48Z (Zahlen gleich wie 31.12. 01:36Z, Alter von 31.12. 01:36Z). Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
+Stand `stats.at` 2027-01-01T10:19Z (Alter bezogen darauf). Alter in Klammern. 7-Tage-Werte aus `history` = Wert nach 1 Tag (siehe 16.12.).
 
 | Video | Thema | Kategorie | Länge | Gepostet (Berlin) | Aufrufe (Alter) | Like-Rate | Bemerkung |
 |---|---|---|---|---|---|---|---|
@@ -32,8 +32,8 @@ Stand `stats.at` 2027-01-01T02:48Z (Zahlen gleich wie 31.12. 01:36Z, Alter von 3
 | 2026-12-13-1 | Wombats machen würfelförmigen Kot | Tiere | kurz | 18.12. 16:00 | 92 (299 h) | **0,0 %** | Bühne (Wombat, Darm), DYK |
 | 2026-12-13-2 | Eiffelturm wächst/neigt sich | Technik | lang | 20.12. 15:54 | 231 (251 h) | 4,8 % | Bühne (Turm), DYK, Sonntag |
 | 2026-12-14-1 | Neutronenstern: Teelöffel = Berg | Weltall | kurz | 22.12. 14:36 | 227 (204 h) | 3,1 % | Bühne (Waage), DYK, 1 Kommentar |
-| 2026-12-15-2c | Mistelzweig ist ein Schmarotzer | Natur | lang | 22.12. 14:36 | 273 (204 h) | **8,8 %** | Bühne (Ast/Mistel zeigt Vorgang), Weihnachten |
-| 2026-12-17-1 | Zwiebeln: warum wir weinen | Essen | kurz | 22.12. 14:38 | 255 (204 h) | 6,7 % | Bühne (Zwiebel/Auge zeigt Vorgang), DYK |
+| 2026-12-15-2c | Mistelzweig ist ein Schmarotzer | Natur | lang | 22.12. 14:36 | 274 (237 h) | **8,8 %** | Bühne (Ast/Mistel zeigt Vorgang), Weihnachten |
+| 2026-12-17-1 | Zwiebeln: warum wir weinen | Essen | kurz | 22.12. 14:38 | 259 (237 h) | 6,6 % | Bühne (Zwiebel/Auge zeigt Vorgang), DYK – wächst langsam weiter (253 → 259) |
 | 2026-12-14-2 | Blitz: heißer als die Sonne | Physik | kurz | 23.12. 12:07 | 237 (182 h) | **1,7 %** | Bühne (Gewitter), DYK |
 | 2026-12-15-1 | Oxford älter als das Aztekenreich | Geschichte | lang 68 s | 23.12. 23:27 | 251 (171 h) | 3,6 % | Bühne (College, Tempel wachsen), kein DYK, 1 Share |
 | 2026-12-17-1b | Ananas-Pflanze braucht 2 Jahre | Essen | kurz | 24.12. 10:00 | 224 (161 h) | **2,2 %** | Bühne (Pflanze wächst im Zeitraffer), DYK, Wunsch |
@@ -44,17 +44,24 @@ Stand `stats.at` 2027-01-01T02:48Z (Zahlen gleich wie 31.12. 01:36Z, Alter von 3
 | 2026-12-23-1 | Seeotter halten Pfoten im Schlaf | Tiere | kurz 30 s | 27.12. 10:36 | 245 (88 h) | **21,2 %** | Bühne (Otter von oben, Händchenhalten), kein DYK, Sonntagvormittag – Rekord |
 | 2026-12-25-2 | Du leuchtest (1000× zu schwach fürs Auge) | Körper | lang 67 s | 28.12. 08:41 | 248 (66 h) | 4,0 % | Bühne (Büste im Dunkeln, Kamera, Wärmebild), DYK, 1 Share |
 | 2026-12-25-1 | 2,5 Mio. Ameisen pro Mensch | Tiere | kurz 32 s | 28.12. 15:05 | 249 (59 h) | **0,8 %** | Bühne (Ameisen-Reihen, Nest, Waage), kein DYK (Zahl) |
+| 2026-12-15-2 | Faultier: 40 Min. Luft anhalten (Mythos → Atem-Trick) | Tiere | lang 63 s | 30.12. 06:36 | 236 (53 h) | **1,7 %** | Bühne (Faultier schwimmt/hängt, Torso), Mythos-Hook ohne DYK, früh morgens |
+| 2026-12-27-1 | Bienentanz zeigt den Weg | Tiere | kurz 33 s | 30.12. 06:38 | 224 (53 h) | **0,9 %** | Bühne (Wabe, Acht-Tanz, Wiese), „du“-Bezug, früh morgens |
 
-Noch nicht vergleichbar (< 48 h) – Werte vom 01.01. 03:48 Berlin (≈ 45 h, unverändert seit 31.12. 02:36):
-  30.12. 06:36 gepostet (≈ 20 h): **Faultier** (15-2, lang 63 s, Mythos 40 Min. Luft anhalten – echter Atem-Trick) 236 / 4 (1,7 %).
-  30.12. 06:38 gepostet (≈ 20 h): **Bienentanz** (27-1, kurz 33 s, Schwänzeltanz zeigt den Weg) 224 / 2 (0,9 %).
-  Im Posteingang, noch nicht gepostet: Chimborazo (26-2), Himmel violett (26-2b), Ohrwurm (27-2), Freiheitsstatue (28-2), Kartenmischen (28-2b, seit 30.12. 16:32) u. a. – insgesamt ≈ 13 Entwürfe.
+Noch nicht vergleichbar (< 48 h): – (seit 30.12. morgens nichts Neues gepostet).
+  Im Posteingang, noch nicht gepostet: Chimborazo (26-2), Himmel violett (26-2b), Ohrwurm (27-2), Freiheitsstatue (28-2), Kartenmischen (28-2b), Feuerwerk (31-1), 1. Januar (31-2), Sektflasche (01-1) u. a. – insgesamt ≈ 16 Entwürfe.
 Gepostet-Zeit = wann der Besitzer den
 Entwurf im Posteingang fertigstellt (Upload „inbox“), nicht die Upload-Zeit.
 Ausgeschlossen: Oktopus + Venus (05.12.) – privat gepostet, 0–1 Aufrufe.
 
 ## Beobachtungen
 
+- (01.01.2027, abends) `stats.at` 01.01. 10:19Z. **Faultier und Bienentanz sind jetzt ≥ 48 h online:** 236 Aufrufe / 1,7 % bzw.
+  224 / 0,9 % – beide im üblichen Reichweiten-Band, aber schwache Like-Rate (beide früh um 06:36 gepostet, Tier-Themen **ohne** Gefühl/„aww“:
+  ein Mythos-Trick und eine Tanz-Anleitung). Von 10 Tier-Videos liegen nur Seeotter (21,2 %, Gefühl) und Hai (10,8 %, starke Überraschung)
+  klar vorn – „Tier“ allein reicht nicht. Sonst kaum Bewegung (Zwiebel 253 → 259, Mistel 274). Konto: 40 Videos, 1 Follower.
+  Neues Video: 940 Mio. km seit Neujahr (lang, Weltall) – **„du“-Bezug** (du bist mitgereist, ohne vom Sofa aufzustehen), neue niedliche
+  Figuren mit Gesicht (lächelnde Sonne, Erde mit Partyhut, kleiner Ur-Dino), Vorgänge statt Zahlenkolonnen (Erde kreist, Milchstraße dreht
+  sich mit der Sonne darin) und ein Neujahrs-Gefühl am Ende (Feuerwerk = eine Runde geschafft).
 - (01.01.2027, morgens) `stats.at` 01.01. 02:48Z – **weiter keine einzige Änderung**: Faultier 236 / 4 und Bienentanz 224 / 2
   (≈ 45 h) bleiben stehen, ab dem nächsten Lauf vergleichbar. Seit 30.12. nichts neu gepostet, ≈ 15 Entwürfe im Posteingang.
   Neues Video: Sektflasche hat 3× den Druck eines Autoreifens (kurz, Essen) – DYK-Hook, 4 Bühnen mit **neuen niedlichen Figuren mit

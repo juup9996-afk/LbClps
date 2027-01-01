@@ -3706,5 +3706,114 @@ window.ACTORS = (() => {
       </svg>` };
   }
 
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree, ant, bust, geoid, sky, waggle, earworm, statue, cards, bridge, greatwall, seahorse, microbe, firework, calendar, janus, bubbly };
+  /* ---------- cosmos: friendly space figures with faces. 'sun' (smiling Sun, rays turn – raySpeed), 'earth' (smiling Earth),
+     'earthparty' (Earth with a party hat), 'galaxy' (Milky Way from above: spiral arms turn with `raySpeed`, the Sun rides
+     along at half the radius; `trail` draws its orbit in gold, `glow` = "you are here" ring pulses in) ---------- */
+  function cosmos(variant) {
+    const v = variant || 'sun', id = 'cos' + (++n);
+    const face = (cx, cy, s, skin) => `<circle cx="${cx - 22 * s}" cy="${cy}" r="${10 * s}" fill="#fff" stroke="${O}" stroke-width="${3.4 * s}"/><circle cx="${cx + 22 * s}" cy="${cy}" r="${10 * s}" fill="#fff" stroke="${O}" stroke-width="${3.4 * s}"/>
+      <circle cx="${cx - 20 * s}" cy="${cy + 1 * s}" r="${5.6 * s}" fill="${O}"/><circle cx="${cx + 24 * s}" cy="${cy + 1 * s}" r="${5.6 * s}" fill="${O}"/>
+      <circle cx="${cx - 18 * s}" cy="${cy - 2 * s}" r="${2 * s}" fill="#fff"/><circle cx="${cx + 26 * s}" cy="${cy - 2 * s}" r="${2 * s}" fill="#fff"/>
+      <path d="M${cx - 12 * s} ${cy + 18 * s} q ${12 * s} ${11 * s} ${24 * s} 0" fill="none" stroke="${O}" stroke-width="${3.8 * s}" stroke-linecap="round"/>
+      <circle cx="${cx - 36 * s}" cy="${cy + 16 * s}" r="${7 * s}" fill="#ff8fab" opacity=".55"/><circle cx="${cx + 36 * s}" cy="${cy + 16 * s}" r="${7 * s}" fill="#ff8fab" opacity=".55"/>
+      <g data-part="lid" style="display:none"><circle cx="${cx - 22 * s}" cy="${cy}" r="${11.8 * s}" fill="${skin}"/><circle cx="${cx + 22 * s}" cy="${cy}" r="${11.8 * s}" fill="${skin}"/>
+        <path d="M${cx - 32 * s} ${cy + 1} q ${10 * s} ${7 * s} ${20 * s} 0 M${cx + 12 * s} ${cy + 1} q ${10 * s} ${7 * s} ${20 * s} 0" fill="none" stroke="${O}" stroke-width="${3.2 * s}" stroke-linecap="round"/></g>`;
+    if (v === 'sun') {
+      const R = 110, S = 380, C = S / 2;
+      const rays = Array.from({ length: 12 }, (_, i) => `<path d="M${C} ${C - R - 24} l 18 -50 l 18 50 z" transform="rotate(${i * 30} ${C} ${C}) translate(-18 0)" fill="${i % 2 ? '#ffc94d' : '#ffb547'}" stroke="#e07a1f" stroke-width="3" stroke-linejoin="round"/>`).join('');
+      return { w: S, h: S, anchor: 'center', pivots: { rays: [C, C], core: [C, C] },
+        svg: `<svg viewBox="0 0 ${S} ${S}" width="${S}" height="${S}" overflow="visible">
+          <defs><radialGradient id="${id}g" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#fff3b0"/><stop offset=".6" stop-color="#ffd257"/><stop offset="1" stop-color="#ffab45"/></radialGradient>
+          <radialGradient id="${id}h" r="50%"><stop offset=".55" stop-color="#ffb547" stop-opacity=".45"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></radialGradient></defs>
+          <circle data-part="halo" cx="${C}" cy="${C}" r="${C}" fill="url(#${id}h)"/>
+          <g data-part="rays">${rays}</g>
+          <g data-part="core"><circle cx="${C}" cy="${C}" r="${R}" fill="url(#${id}g)" stroke="#e07a1f" stroke-width="6"/>
+            <path d="M${C - 66} ${C - 52} q 22 -30 60 -34" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".45"/>
+            ${face(C, C + 4, 1.35, '#ffd257')}</g>
+        </svg>` };
+    }
+    if (v === 'earth' || v === 'earthparty') {
+      const R = 120, S = 300, C = S / 2, c = PLANET.earth;
+      const hat = v === 'earthparty' ? `<g transform="rotate(16 ${C + 40} ${C - R + 6})">
+          <path d="M${C + 4} ${C - R + 14} L${C + 40} ${C - R - 96} L${C + 76} ${C - R + 14} Z" fill="#ff6b9a" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M${C + 20} ${C - R - 30} L${C + 60} ${C - R - 30} M${C + 12} ${C - R - 6} L${C + 68} ${C - R - 6}" stroke="#ffe08a" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="${C + 40}" cy="${C - R - 100}" r="14" fill="#ffe08a" stroke="${O}" stroke-width="4.5"/>
+          <ellipse cx="${C + 40}" cy="${C - R + 14}" rx="40" ry="9" fill="#ffe08a" stroke="${O}" stroke-width="4.5"/></g>` : '';
+      return { w: S, h: S, anchor: 'center', pivots: {},
+        svg: `<svg viewBox="0 0 ${S} ${S}" width="${S}" height="${S}" overflow="visible">
+          <defs><clipPath id="${id}c"><circle cx="${C}" cy="${C}" r="${R}"/></clipPath>
+          <radialGradient id="${id}g" cx="36%" cy="32%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs>
+          <circle cx="${C}" cy="${C}" r="${R}" fill="${c.base}"/>
+          <g clip-path="url(#${id}c)">
+            <path d="M${C - 112} ${C - 70} c 26 -30 70 -34 88 -12 c 12 16 -8 30 -30 32 c -22 2 -34 20 -58 12 c -16 -6 -14 -20 0 -32z" fill="${c.dark}"/>
+            <path d="M${C + 30} ${C - 104} c 36 -8 80 10 84 40 c 4 26 -26 28 -44 18 c -20 -10 -44 -6 -50 -26 c -4 -14 -2 -28 10 -32z" fill="${c.dark}"/>
+            <path d="M${C - 104} ${C + 50} c 24 -10 50 0 52 22 c 2 24 -16 44 -36 44 c -20 0 -34 -26 -34 -44 c 0 -10 6 -18 18 -22z" fill="${c.dark}"/>
+            <path d="M${C + 56} ${C + 56} c 24 -6 48 8 44 28 c -4 18 -36 24 -52 12 c -12 -10 -8 -34 8 -40z" fill="${c.dark}"/>
+            <ellipse cx="${C}" cy="${C - R + 6}" rx="${R * 0.55}" ry="14" fill="#f4f8ff"/><ellipse cx="${C}" cy="${C + R - 6}" rx="${R * 0.55}" ry="14" fill="#f4f8ff"/>
+          </g>
+          <circle cx="${C}" cy="${C}" r="${R}" fill="url(#${id}g)"/>
+          <circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="${O}" stroke-width="6"/>
+          ${face(C, C - 2, 1.25, c.base)}${hat}
+        </svg>` };
+    }
+    // galaxy: Milky Way from above
+    const S = 900, C = S / 2, RS = 228;
+    let arms = '';
+    for (let k = 0; k < 4; k++) {
+      const a0 = k * Math.PI / 2; let d = '';
+      for (let i = 0; i <= 40; i++) { const u = i / 40, r = 60 + u * 360, a = a0 + u * 3.3; d += (i ? ' L' : 'M') + (C + r * Math.cos(a)).toFixed(1) + ' ' + (C + r * Math.sin(a)).toFixed(1); }
+      arms += `<path d="${d}" fill="none" stroke="#5b7bd6" stroke-width="${k % 2 ? 46 : 58}" stroke-linecap="round" opacity=".28"/><path d="${d}" fill="none" stroke="#9fb8ff" stroke-width="${k % 2 ? 14 : 20}" stroke-linecap="round" opacity=".55"/>`;
+    }
+    let stars = ''; let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 170; i++) { const u = rnd(), k = Math.floor(rnd() * 4), r = 60 + u * 360, a = k * Math.PI / 2 + u * 3.3 + (rnd() - 0.5) * 0.5;
+      stars += `<circle cx="${(C + r * Math.cos(a)).toFixed(1)}" cy="${(C + r * Math.sin(a)).toFixed(1)}" r="${(1.6 + rnd() * 3).toFixed(1)}" fill="#eaf1ff" opacity="${(0.45 + rnd() * 0.5).toFixed(2)}"/>`; }
+    // the Sun sits on an arm at radius RS (angle chosen so it lies on arm 0 at u = (RS-60)/360)
+    const uS = (RS - 60) / 360, aS = uS * 3.3, sx = C + RS * Math.cos(aS), sy = C + RS * Math.sin(aS);
+    const sunDot = `<g data-upright="${sx.toFixed(1)} ${sy.toFixed(1)}"><circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="34" fill="#ffb547" opacity=".35"/>
+      <circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="19" fill="#ffd257" stroke="#e07a1f" stroke-width="5"/>
+      <circle cx="${(sx - 6).toFixed(1)}" cy="${(sy - 2).toFixed(1)}" r="2.8" fill="${O}"/><circle cx="${(sx + 6).toFixed(1)}" cy="${(sy - 2).toFixed(1)}" r="2.8" fill="${O}"/>
+      <path d="M${(sx - 5).toFixed(1)} ${(sy + 5).toFixed(1)} q 5 5 10 0" fill="none" stroke="${O}" stroke-width="2.4" stroke-linecap="round"/>
+      <g data-part="glow"><g><circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="50" fill="none" stroke="#ffe08a" stroke-width="6" stroke-dasharray="12 9"/></g></g></g>`;
+    return { w: S, h: S, anchor: 'center', pivots: { rays: [C, C] },
+      svg: `<svg viewBox="0 0 ${S} ${S}" width="${S}" height="${S}" overflow="visible">
+        <defs><radialGradient id="${id}b" r="50%"><stop offset="0" stop-color="#fff6d0"/><stop offset=".25" stop-color="#ffd98a" stop-opacity=".9"/><stop offset=".6" stop-color="#8fa8ff" stop-opacity=".25"/><stop offset="1" stop-color="#2a3f8f" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="${C}" cy="${C}" r="${C}" fill="url(#${id}b)" opacity=".55"/>
+        <circle data-part="trail" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" cx="${C}" cy="${C}" r="${RS}" fill="none" stroke="#ffc94d" stroke-width="7" transform="rotate(${(aS * 180 / Math.PI).toFixed(1)} ${C} ${C})"/>
+        <g data-part="rays">${arms}${stars}${sunDot}</g>
+        <circle cx="${C}" cy="${C}" r="70" fill="#fff3c4" opacity=".9"/><circle cx="${C}" cy="${C}" r="40" fill="#fff"/>
+      </svg>` };
+  }
+
+  /* ---------- dino: small early dinosaur (like Eoraptor, ≈ 230 million years ago) from the side, walks on two legs (legL/legR),
+     tail swishes, blinks. Variant = colour 'teal' | 'sand'. ---------- */
+  const DINO = { teal: { body: '#35c6a8', far: '#249a83', belly: '#c9f3e6', stripe: '#1c7f6c' }, sand: { body: '#e3b26a', far: '#b98a48', belly: '#f8e6c4', stripe: '#a0733a' } };
+  function dino(variant) {
+    const c = DINO[variant] || DINO.teal;
+    const leg = (part, x, fill) => `<g data-part="${part}"><path d="M${x} 150 q -8 40 0 74 l -10 14 l 34 0 l -6 -14 q 8 -36 4 -74 z" fill="${fill}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/></g>`;
+    return { w: 320, h: 250,
+      pivots: { legL: [150, 150], legR: [176, 150], tail: [96, 128], head: [230, 110], lid: [0, 0], body: [160, 190] },
+      svg: `<svg viewBox="0 0 320 250" width="320" height="250" overflow="visible">
+        ${leg('legL', 146, c.far)}
+        <g data-part="tail"><path d="M110 112 Q 50 112 4 150 Q 56 140 112 150 Z" fill="${c.body}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M40 136 l 10 -6 M64 128 l 10 -6" stroke="${c.stripe}" stroke-width="4" stroke-linecap="round"/></g>
+        <g data-part="body">
+          <ellipse cx="160" cy="132" rx="66" ry="42" fill="${c.body}" stroke="${O}" stroke-width="5"/>
+          <ellipse cx="166" cy="150" rx="44" ry="18" fill="${c.belly}"/>
+          <path d="M130 100 l 8 -12 M156 94 l 8 -12 M182 96 l 8 -12" stroke="${c.stripe}" stroke-width="5" stroke-linecap="round"/>
+          <path d="M206 140 q 18 10 22 26 l -8 4" fill="none" stroke="${O}" stroke-width="8" stroke-linecap="round"/><path d="M206 140 q 18 10 22 26 l -8 4" fill="none" stroke="${c.body}" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        ${leg('legR', 172, c.body)}
+        <g data-part="head">
+          <path d="M200 118 Q 214 80 236 62 L 252 94 Q 236 118 222 134 Z" fill="${c.body}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+          <ellipse cx="262" cy="64" rx="48" ry="34" fill="${c.body}" stroke="${O}" stroke-width="5"/>
+          <path d="M226 38 l 6 -10 l 6 10 M242 32 l 6 -10 l 6 10" fill="${c.stripe}" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="270" cy="56" r="12" fill="#fff" stroke="${O}" stroke-width="4"/><circle cx="273" cy="57" r="6.5" fill="${O}"/><circle cx="275" cy="54" r="2.2" fill="#fff"/>
+          <g data-part="lid" style="display:none"><circle cx="270" cy="56" r="13.5" fill="${c.body}"/><path d="M258 57 q 12 8 24 0" fill="none" stroke="${O}" stroke-width="3.5" stroke-linecap="round"/></g>
+          <path d="M282 80 q 14 6 26 -4" fill="none" stroke="${O}" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="302" cy="60" r="3" fill="${O}"/><circle cx="252" cy="78" r="8" fill="#ff8fab" opacity=".5"/>
+        </g>
+      </svg>` };
+  }
+
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree, ant, bust, geoid, sky, waggle, earworm, statue, cards, bridge, greatwall, seahorse, microbe, firework, calendar, janus, bubbly, cosmos, dino };
 })();

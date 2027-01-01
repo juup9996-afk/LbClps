@@ -1,0 +1,645 @@
+{
+ "id": "2027-01-01-2",
+ "date": "2027-01-01",
+ "slot": 2,
+ "version": 1,
+ "revisionOf": null,
+ "topic": {
+  "de": "Seit letztem Neujahr bist du rund 940 Millionen Kilometer um die Sonne gereist",
+  "en": "Since last New Year you've travelled about 940 million km around the Sun"
+ },
+ "category": {
+  "de": "Weltall",
+  "en": "Space"
+ },
+ "summary": {
+  "de": "Die Erde ist im Mittel ≈ 150 Mio. km von der Sonne entfernt; eine Runde um die Sonne ist darum ≈ 940 Mio. km lang – und dauert ein Jahr. Seit letztem Neujahr hat dich die Erde also einmal herumgetragen, mit ≈ 107.000 km/h (≈ 30 km pro Sekunde: London–New York, ≈ 5.570 km, in ≈ 3 Minuten). Zweiter Fakt: Auch die Sonne kreist – mit ≈ 230 km/s um das Zentrum der Milchstraße. Eine Runde (ein „galaktisches Jahr“) dauert ≈ 230 Mio. Jahre; vor einer Runde tauchten gerade die ersten Dinosaurier auf (≈ 230 Mio. Jahre alte Funde in Argentinien und Brasilien).",
+  "en": "Earth is on average ≈ 150 million km from the Sun, so one lap around it is ≈ 940 million km long – and takes a year. Since last New Year, Earth has carried you once around, at ≈ 107,000 km/h (≈ 30 km per second: London–New York, ≈ 5,570 km, in ≈ 3 minutes). Second fact: the Sun moves too – at ≈ 230 km/s around the centre of the Milky Way. One lap (a 'galactic year') takes ≈ 230 million years; one lap ago the first dinosaurs were just appearing (≈ 230-million-year-old fossils from Argentina and Brazil)."
+ },
+ "sources": [
+  {
+   "title": "Wikipedia – Earth's orbit (940 million km per orbit, 29.78 km/s)",
+   "url": "https://en.wikipedia.org/wiki/Earth%27s_orbit"
+  },
+  {
+   "title": "NASA Imagine the Universe – Ask an Astrophysicist: How fast does Earth move around the Sun?",
+   "url": "https://webarchive.library.unt.edu/eot2008/20090813004243/http:/imagine.gsfc.nasa.gov/docs/ask_astro/answers/971028e.html"
+  },
+  {
+   "title": "Space.com – How fast is Earth moving?",
+   "url": "https://www.space.com/33527-how-fast-is-earth-moving.html"
+  },
+  {
+   "title": "Wikipedia – Galactic year",
+   "url": "https://en.wikipedia.org/wiki/Galactic_year"
+  },
+  {
+   "title": "Live Science – How many times has the Sun traveled around the Milky Way?",
+   "url": "https://www.livescience.com/space/cosmology/how-many-times-has-the-sun-traveled-around-the-milky-way"
+  },
+  {
+   "title": "USGS – When did dinosaurs live?",
+   "url": "https://pubs.usgs.gov/gip/dinosaurs/when.html"
+  },
+  {
+   "title": "AMNH – What is the earliest known dinosaur?",
+   "url": "https://www.amnh.org/explore/videos/dinosaurs-and-fossils/what-is-the-earliest-known-dinosaur"
+  }
+ ],
+ "coverAt": 3.2,
+ "post": {
+  "en": {
+   "title": "Since last New Year you've travelled 940 million km 🌍",
+   "caption": "Happy New Year – you just finished a 940-million-km lap around the Sun without leaving the sofa 🌍🎆 Where will you be for the next lap?",
+   "hashtags": [
+    "#didyouknow",
+    "#facts",
+    "#learnontiktok",
+    "#space",
+    "#astronomy",
+    "#newyear"
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "type": "stage",
+   "title": {
+    "en": "Since last New Year: *940 million km* 🎉"
+   },
+   "titleSize": "md",
+   "height": 760,
+   "groundLine": false,
+   "actors": [
+    {
+     "actor": "cosmos",
+     "variant": "sun",
+     "x": 0.5,
+     "y": 0.5,
+     "scale": 0.74,
+     "raySpeed": 14
+    },
+    {
+     "actor": "cosmos",
+     "variant": "earthparty",
+     "x": 0.5,
+     "y": 0.5,
+     "scale": 0.62,
+     "orbit": {
+      "cx": 0.5,
+      "cy": 0.5,
+      "r": 380,
+      "ry": 250,
+      "period": 6,
+      "start": 110
+     },
+     "z": 3
+    }
+   ],
+   "fx": [
+    {
+     "type": "ring",
+     "cx": 0.5,
+     "cy": 0.5,
+     "r": 380,
+     "ry": 250,
+     "tone": "sun"
+    }
+   ],
+   "say": {
+    "en": "Did you know that since last New Year, you've travelled about {940 million|nine hundred and forty million} kilometres?"
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "Without leaving the *sofa* 🛋️"
+   },
+   "height": 760,
+   "ground": 0.9,
+   "groundLine": false,
+   "actors": [
+    {
+     "actor": "cosmos",
+     "variant": "earth",
+     "x": 0.5,
+     "y": 0.86,
+     "scale": 2.1,
+     "z": 1,
+     "enter": -1
+    },
+    {
+     "visual": "emoji:🛋️",
+     "x": 0.37,
+     "y": 0.43,
+     "size": 150,
+     "z": 2,
+     "enter": 0.2
+    },
+    {
+     "actor": "person",
+     "variant": "a",
+     "x": 0.6,
+     "y": 0.535,
+     "scale": 0.9,
+     "z": 3,
+     "wave": {
+      "at": {
+       "sentence": 0,
+       "plus": 0.6
+      },
+      "dur": 2.0
+     },
+     "enter": 0.1
+    }
+   ],
+   "fx": [
+    {
+     "type": "particles",
+     "visual": "emoji:✨",
+     "x": 0.5,
+     "y": 0.2,
+     "at": 0.2,
+     "every": 0.3,
+     "life": 2.2,
+     "spread": 900,
+     "size": 0.35,
+     "rise": 60
+    }
+   ],
+   "say": {
+    "en": "And you never even left the sofa. Earth carried you once around the Sun."
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "One lap = *one year* 🔄"
+   },
+   "height": 760,
+   "groundLine": false,
+   "actors": [
+    {
+     "actor": "cosmos",
+     "variant": "sun",
+     "x": 0.5,
+     "y": 0.5,
+     "scale": 0.5,
+     "raySpeed": 14
+    },
+    {
+     "actor": "cosmos",
+     "variant": "earth",
+     "x": 0.5,
+     "y": 0.5,
+     "scale": 0.36,
+     "orbit": {
+      "cx": 0.5,
+      "cy": 0.5,
+      "r": 370,
+      "ry": 250,
+      "period": 5,
+      "start": 90
+     },
+     "z": 3
+    }
+   ],
+   "fx": [
+    {
+     "type": "ring",
+     "cx": 0.5,
+     "cy": 0.5,
+     "r": 370,
+     "ry": 250,
+     "tone": "sun",
+     "at": 0
+    },
+    {
+     "type": "beam",
+     "x1": 0.5,
+     "y1": 0.5,
+     "x2": 0.87,
+     "y2": 0.5,
+     "at": {
+      "sentence": 0,
+      "plus": 0.4
+     },
+     "dur": 1.4,
+     "tone": "sun"
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.7,
+     "y": 0.34,
+     "text": {
+      "en": "≈ *150 million km*"
+     },
+     "at": {
+      "sentence": 0,
+      "plus": 1.2
+     }
+    },
+    {
+     "x": 0.5,
+     "y": 0.95,
+     "text": {
+      "en": "🔄 a *giant* circle"
+     },
+     "at": {
+      "sentence": 1,
+      "plus": 0.2
+     }
+    }
+   ],
+   "say": {
+    "en": "The Sun is about a hundred and fifty million kilometres away. So one lap is a giant circle."
+   }
+  },
+  {
+   "type": "counter",
+   "value": 107000,
+   "from": 0,
+   "suffix": " km/h",
+   "label": {
+    "en": "Earth's speed around the Sun"
+   },
+   "visual": "gauge",
+   "sub": {
+    "en": "≈ *30 km* every second"
+   },
+   "say": {
+    "en": "To make it in one year, Earth races along at about {107,000|a hundred and seven thousand} kilometres an hour."
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "London → New York in *3 minutes* ⏱️"
+   },
+   "titleSize": "md",
+   "height": 640,
+   "groundLine": false,
+   "actors": [
+    {
+     "actor": "cosmos",
+     "variant": "earth",
+     "x": 0.14,
+     "y": 0.45,
+     "scale": 0.56,
+     "moves": [
+      {
+       "at": {
+        "sentence": 1,
+        "plus": 0.2
+       },
+       "x": 0.86,
+       "dur": 2.6,
+       "walk": false
+      }
+     ],
+     "z": 3
+    }
+   ],
+   "fx": [
+    {
+     "type": "beam",
+     "x1": 0.14,
+     "y1": 0.75,
+     "x2": 0.86,
+     "y2": 0.75,
+     "at": {
+      "sentence": 1,
+      "plus": 0.2
+     },
+     "dur": 2.6,
+     "tone": "sun"
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.15,
+     "y": 0.9,
+     "text": {
+      "en": "🇬🇧 London"
+     },
+     "at": {
+      "sentence": 0,
+      "plus": 0.2
+     }
+    },
+    {
+     "x": 0.85,
+     "y": 0.9,
+     "text": {
+      "en": "🗽 New York"
+     },
+     "at": {
+      "sentence": 0,
+      "plus": 0.6
+     }
+    },
+    {
+     "x": 0.5,
+     "y": 0.12,
+     "text": {
+      "en": "≈ *30 km* every second"
+     },
+     "at": {
+      "sentence": 0,
+      "plus": 0.3
+     }
+    }
+   ],
+   "say": {
+    "en": "That's about thirty kilometres every second. London to New York in three minutes!"
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "Here's the *twist* 🌀"
+   },
+   "height": 700,
+   "groundLine": false,
+   "actors": [
+    {
+     "actor": "cosmos",
+     "variant": "sun",
+     "x": 0.28,
+     "y": 0.5,
+     "scale": 0.62,
+     "raySpeed": 30,
+     "moves": [
+      {
+       "at": {
+        "sentence": 1,
+        "plus": 0.0
+       },
+       "x": 0.72,
+       "dur": 2.4,
+       "walk": false
+      }
+     ],
+     "motion": "shake"
+    }
+   ],
+   "fx": [
+    {
+     "type": "particles",
+     "visual": "emoji:✨",
+     "x": 0.5,
+     "y": 0.5,
+     "at": {
+      "sentence": 1,
+      "plus": 0.2
+     },
+     "every": 0.2,
+     "life": 1.6,
+     "spread": 700,
+     "size": 0.3,
+     "rise": 40
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.5,
+     "y": 0.93,
+     "text": {
+      "en": "the Sun is *moving* too!"
+     },
+     "at": {
+      "sentence": 1,
+      "plus": 0.3
+     }
+    }
+   ],
+   "say": {
+    "en": "But here's the twist. The Sun isn't standing still either."
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "The Sun circles the *Milky Way* 🌌"
+   },
+   "height": 720,
+   "groundLine": false,
+   "actors": [
+    {
+     "actor": "cosmos",
+     "variant": "galaxy",
+     "x": 0.5,
+     "y": 0.48,
+     "scale": 0.78,
+     "raySpeed": 16,
+     "trail": {
+      "at": {
+       "sentence": 0,
+       "plus": 0.3
+      },
+      "dur": 3.5
+     },
+     "glow": {
+      "at": 0.1,
+      "dur": 0.6
+     }
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.5,
+     "y": 0.97,
+     "text": {
+      "en": "☀️ ≈ *230 km* per second"
+     },
+     "at": {
+      "sentence": 0,
+      "plus": 2.6
+     }
+    }
+   ],
+   "say": {
+    "en": "It drags our whole solar system around the Milky Way, at about two hundred and thirty kilometres per second."
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "1 lap ≈ *230 million years* 🦕"
+   },
+   "titleSize": "md",
+   "height": 690,
+   "ground": 0.9,
+   "land": "earth",
+   "actors": [
+    {
+     "actor": "cosmos",
+     "variant": "galaxy",
+     "x": 0.5,
+     "y": 0.5,
+     "scale": 0.5,
+     "raySpeed": 40,
+     "trail": {
+      "at": {
+       "sentence": 0,
+       "plus": 0.2
+      },
+      "dur": 3.0
+     },
+     "exit": {
+      "sentence": 1,
+      "plus": 0.0
+     },
+     "z": 1
+    },
+    {
+     "actor": "tree",
+     "variant": "fern",
+     "x": 0.8,
+     "y": 0.9,
+     "scale": 0.3,
+     "enter": 0.2,
+     "moves": [
+      {
+       "at": {
+        "sentence": 1,
+        "plus": 0.0
+       },
+       "scale": 3.2,
+       "dur": 1.4
+      }
+     ],
+     "z": 2
+    },
+    {
+     "actor": "dino",
+     "variant": "teal",
+     "x": 0.42,
+     "y": 0.9,
+     "scale": 1.25,
+     "from": "left",
+     "enter": {
+      "sentence": 1,
+      "plus": 0.0
+     },
+     "walk": 1.6,
+     "z": 4
+    }
+   ],
+   "labels": [
+    {
+     "x": 0.5,
+     "y": 0.1,
+     "text": {
+      "en": "🌌 one lap ago …"
+     },
+     "at": {
+      "sentence": 0,
+      "plus": 1.0
+     }
+    },
+    {
+     "x": 0.42,
+     "y": 0.42,
+     "text": {
+      "en": "… the *first* dinosaurs!"
+     },
+     "at": {
+      "sentence": 1,
+      "plus": 1.4
+     }
+    }
+   ],
+   "say": {
+    "en": "One lap takes about two hundred and thirty million years. One lap ago, the very first dinosaurs were just showing up!"
+   }
+  },
+  {
+   "type": "stage",
+   "title": {
+    "en": "Fireworks = *one more lap* 🎆"
+   },
+   "height": 760,
+   "groundLine": false,
+   "actors": [
+    {
+     "actor": "firework",
+     "variant": "gold",
+     "x": 0.24,
+     "y": 0.3,
+     "scale": 0.7,
+     "shadow": false,
+     "burst": [
+      {
+       "at": 0.0,
+       "life": 3.0
+      }
+     ],
+     "z": 1
+    },
+    {
+     "actor": "firework",
+     "variant": "blue",
+     "x": 0.78,
+     "y": 0.26,
+     "scale": 0.66,
+     "shadow": false,
+     "burst": [
+      {
+       "at": 0.8,
+       "life": 3.0
+      }
+     ],
+     "z": 1
+    },
+    {
+     "actor": "firework",
+     "variant": "red",
+     "x": 0.5,
+     "y": 0.2,
+     "scale": 0.6,
+     "shadow": false,
+     "burst": [
+      {
+       "at": {
+        "sentence": 1,
+        "plus": -0.5
+       },
+       "life": 2.6
+      }
+     ],
+     "z": 1
+    },
+    {
+     "actor": "cosmos",
+     "variant": "earthparty",
+     "x": 0.5,
+     "y": 0.66,
+     "scale": 0.95,
+     "motion": "hop",
+     "z": 3
+    }
+   ],
+   "say": {
+    "en": "So those fireworks last night? They cheered Earth finishing one more lap. And you were on board!"
+   }
+  },
+  {
+   "type": "outro",
+   "title": {
+    "en": "Where will you be for the *next lap*? 🌍"
+   },
+   "sub": {
+    "en": "New facts every day"
+   },
+   "cta": {
+    "en": "Follow"
+   },
+   "visual": "globe",
+   "say": {
+    "en": "Where will you be when Earth finishes its next lap? Follow for new facts every day."
+   }
+  }
+ ]
+}
