@@ -1,0 +1,976 @@
+{
+  "id": "2027-01-02-2",
+  "date": "2027-01-02",
+  "slot": 2,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Krähen erkennen dein Gesicht – und merken es sich jahrelang",
+    "en": "Crows can recognize your face – and remember it for years"
+  },
+  "category": {
+    "de": "Tiere",
+    "en": "Animals"
+  },
+  "summary": {
+    "de": "2006 fingen Forscher der University of Washington in Seattle mit einer „gefährlichen“ Höhlenmensch-Maske sieben wilde Krähen und ließen sie wieder frei. Danach wurde jeder mit dieser Maske beschimpft und angeflogen – sogar, wenn sie verkehrt herum getragen wurde (die Krähen legten den Kopf schief). Eine freundliche Maske ließen sie meist in Ruhe. Die meisten schimpfenden Krähen waren nie gefangen worden: Sie lernten es voneinander, auch Jungvögel von ihren Eltern (Cornell, Marzluff & Pecoraro 2012). Das Schimpfen nahm etwa sieben Jahre lang zu (Höhepunkt 2013) und war erst rund 17 Jahre später, im September 2023, verklungen. Hirnscans (Marzluff u. a. 2012) zeigten: Das gefährliche Gesicht aktiviert Angst-Regionen wie die Amygdala – ähnlich wie bei uns.",
+    "en": "In 2006, University of Washington researchers in Seattle wore a 'dangerous' caveman mask while catching seven wild crows, then let them go. Afterwards anyone wearing that mask got scolded and dive-bombed – even when it was worn upside down (the crows tilted their heads). A neutral mask was mostly ignored. Most scolding crows had never been caught: they learned it from each other, young crows from their parents (Cornell, Marzluff & Pecoraro 2012). Scolding grew for about seven years (peak 2013) and had faded only about 17 years later, in September 2023. Brain scans (Marzluff et al. 2012) showed the dangerous face activates fear-related regions like the amygdala – similar to ours."
+  },
+  "sources": [
+    {
+      "title": "UW Urban@UW – Crows hold grudges against individual humans for up to 17 years",
+      "url": "https://urban.uw.edu/news/crows-hold-grudges-against-individual-humans-for-up-to-17-years"
+    },
+    {
+      "title": "Cornell, Marzluff & Pecoraro (2012) – Social learning spreads knowledge about dangerous humans among American crows, Proc. R. Soc. B",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3234554"
+    },
+    {
+      "title": "Live Science – Crows spread the word about unkind humans",
+      "url": "https://www.livescience.com/14819-crows-learn-dangerous-faces.html"
+    },
+    {
+      "title": "Audubon – Bird banders beware",
+      "url": "https://www.audubon.org/news/bird-banders-beware"
+    },
+    {
+      "title": "NPR – Crows: are they scary or just scary smart? (head tilt at the upside-down mask)",
+      "url": "https://www.npr.org/2019/09/13/760666490/crows-are-they-scary-or-just-scary-smart"
+    },
+    {
+      "title": "UW News (2012) – Crows react to threats in human-like way (brain scans)",
+      "url": "https://www.washington.edu/news/2012/09/10/crows-react-to-threats-in-human-like-way/"
+    },
+    {
+      "title": "Futura Sciences – Crows reacted to a mask for about 17 years",
+      "url": "https://www.futura-sciences.com/en/how-long-can-a-crow-hold-a-grudge-crows-at-the-university-of-washington-reacted-to-a-mask-for-about-17-years_902436/"
+    }
+  ],
+  "coverAt": 2.6,
+  "post": {
+    "en": {
+      "title": "Crows remember your face 🐦",
+      "caption": "Scare one crow and the whole neighborhood learns your face 🐦‍⬛😠 Has a crow ever scolded you?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#learnontiktok",
+        "#crows",
+        "#animals",
+        "#birds"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "Crows *remember* your face"
+      },
+      "titleSize": "md",
+      "height": 760,
+      "actors": [
+        {
+          "actor": "crow",
+          "variant": "perch",
+          "x": 0.27,
+          "y": 0.9,
+          "scale": 1.55,
+          "flap": 0,
+          "bristle": {
+            "at": {
+              "sentence": 0,
+              "plus": 1.0
+            },
+            "dur": 0.3
+          },
+          "restless": true
+        },
+        {
+          "actor": "masked",
+          "variant": "danger-e",
+          "x": 0.72,
+          "y": 0.9,
+          "scale": 1.35,
+          "from": "right",
+          "walk": 0.9
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.3,
+          "y": 0.36,
+          "text": {
+            "en": "CAW! CAW! 😠"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.1
+          }
+        },
+        {
+          "x": 0.72,
+          "y": 0.1,
+          "text": {
+            "en": "…for *years* ⏳"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.3
+          }
+        }
+      ],
+      "say": {
+        "en": "A crow can remember your face. And hold a grudge for years."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Seattle, *2006* 🎭"
+      },
+      "titleSize": "md",
+      "height": 760,
+      "actors": [
+        {
+          "actor": "masked",
+          "variant": "net-d",
+          "x": 0.27,
+          "y": 0.9,
+          "scale": 1.25,
+          "from": "left",
+          "walk": 1.0
+        },
+        {
+          "actor": "crow",
+          "variant": "perch",
+          "x": 0.6,
+          "y": 0.9,
+          "scale": 1.05,
+          "flap": 0,
+          "exit": {
+            "sentence": 1,
+            "plus": 1.3
+          }
+        },
+        {
+          "actor": "crow",
+          "variant": "perch",
+          "x": 0.74,
+          "y": 0.9,
+          "scale": 1.15,
+          "flap": 0,
+          "exit": {
+            "sentence": 1,
+            "plus": 1.3
+          },
+          "phase": 1.3
+        },
+        {
+          "actor": "crow",
+          "variant": "perch",
+          "x": 0.88,
+          "y": 0.9,
+          "scale": 1.0,
+          "flap": 0,
+          "exit": {
+            "sentence": 1,
+            "plus": 1.3
+          },
+          "phase": 2.1
+        },
+        {
+          "actor": "crow",
+          "variant": "perch",
+          "x": 0.6,
+          "y": 0.83,
+          "scale": 1.05,
+          "flapSpeed": 9,
+          "motion": "float",
+          "shadow": false,
+          "moves": [
+            {
+              "at": {
+                "sentence": 1,
+                "plus": 1.35
+              },
+              "x": 1.15,
+              "y": 0.25,
+              "dur": 1.8,
+              "walk": false
+            }
+          ],
+          "enter": {
+            "sentence": 1,
+            "plus": 1.3
+          }
+        },
+        {
+          "actor": "crow",
+          "variant": "perch",
+          "x": 0.74,
+          "y": 0.83,
+          "scale": 1.15,
+          "flapSpeed": 9,
+          "motion": "float",
+          "shadow": false,
+          "moves": [
+            {
+              "at": {
+                "sentence": 1,
+                "plus": 1.45
+              },
+              "x": 1.25,
+              "y": 0.4,
+              "dur": 1.7,
+              "walk": false
+            }
+          ],
+          "enter": {
+            "sentence": 1,
+            "plus": 1.3
+          }
+        },
+        {
+          "actor": "crow",
+          "variant": "perch",
+          "x": 0.88,
+          "y": 0.84,
+          "scale": 1.0,
+          "flapSpeed": 9,
+          "motion": "float",
+          "shadow": false,
+          "moves": [
+            {
+              "at": {
+                "sentence": 1,
+                "plus": 1.4
+              },
+              "x": 1.2,
+              "y": 0.12,
+              "dur": 1.5,
+              "walk": false
+            }
+          ],
+          "enter": {
+            "sentence": 1,
+            "plus": 1.3
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.3,
+          "y": 0.05,
+          "text": {
+            "en": "🎭 the “dangerous” mask"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.6
+          }
+        },
+        {
+          "x": 0.72,
+          "y": 0.5,
+          "text": {
+            "en": "7 crows caught…"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.4
+          },
+          "until": {
+            "sentence": 1,
+            "plus": 1.3
+          }
+        },
+        {
+          "x": 0.72,
+          "y": 0.5,
+          "text": {
+            "en": "…and set *free* 🕊️"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 1.4
+          }
+        }
+      ],
+      "say": {
+        "en": "In {2006|two thousand six}, scientists in Seattle put on a scary mask. Then they caught seven wild crows, and let them go."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Then the *scolding* began"
+      },
+      "titleSize": "md",
+      "height": 760,
+      "actors": [
+        {
+          "actor": "masked",
+          "variant": "danger-a",
+          "x": 0.3,
+          "y": 0.9,
+          "scale": 1.3,
+          "from": "left",
+          "walk": 1.0
+        },
+        {
+          "actor": "crow",
+          "variant": "perch",
+          "x": 0.6,
+          "y": 0.9,
+          "scale": 1.25,
+          "flap": 0,
+          "face": "left",
+          "bristle": {
+            "at": {
+              "sentence": 0,
+              "plus": 0.9
+            },
+            "dur": 0.3
+          },
+          "restless": true
+        },
+        {
+          "actor": "crow",
+          "variant": "perch",
+          "x": 0.88,
+          "y": 0.9,
+          "scale": 1.0,
+          "flap": 0,
+          "face": "left",
+          "bristle": {
+            "at": {
+              "sentence": 0,
+              "plus": 1.3
+            },
+            "dur": 0.3
+          },
+          "restless": true,
+          "phase": 1.7
+        },
+        {
+          "actor": "crow",
+          "variant": "perch",
+          "x": 1.15,
+          "y": 0.12,
+          "scale": 1.0,
+          "flapSpeed": 12,
+          "motion": "float",
+          "shadow": false,
+          "moves": [
+            {
+              "at": {
+                "sentence": 1,
+                "plus": 0.2
+              },
+              "x": 0.42,
+              "y": 0.3,
+              "dur": 0.9,
+              "walk": false
+            },
+            {
+              "at": {
+                "sentence": 1,
+                "plus": 1.2
+              },
+              "x": -0.2,
+              "y": 0.08,
+              "dur": 1.0,
+              "walk": false
+            }
+          ],
+          "face": "left",
+          "bristle": {
+            "at": {
+              "sentence": 1,
+              "plus": 0.3
+            },
+            "dur": 0.3
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.76,
+          "y": 0.4,
+          "text": {
+            "en": "CAW! CAW! 😠"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.0
+          }
+        },
+        {
+          "x": 0.5,
+          "y": 0.05,
+          "text": {
+            "en": "💥 *dive-bomb!*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 1.0
+          }
+        }
+      ],
+      "say": {
+        "en": "After that, anyone in that mask got scolded. Crows screamed, and even dive-bombed them."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "A *friendly* mask? 😌"
+      },
+      "titleSize": "md",
+      "height": 760,
+      "actors": [
+        {
+          "actor": "masked",
+          "variant": "neutral-b",
+          "x": 0.3,
+          "y": 0.9,
+          "scale": 1.3,
+          "from": "left",
+          "walk": 1.0
+        },
+        {
+          "actor": "crow",
+          "variant": "perch",
+          "x": 0.6,
+          "y": 0.9,
+          "scale": 1.25,
+          "flap": 0,
+          "face": "left",
+          "motion": "hop"
+        },
+        {
+          "actor": "crow",
+          "variant": "perch",
+          "x": 0.88,
+          "y": 0.9,
+          "scale": 1.0,
+          "flap": 0,
+          "face": "left",
+          "phase": 1.7
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.72,
+          "y": 0.42,
+          "text": {
+            "en": "…calm 🙂"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.8
+          }
+        },
+        {
+          "x": 0.5,
+          "y": 0.05,
+          "text": {
+            "en": "friendly mask → *ignored*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.3
+          }
+        }
+      ],
+      "say": {
+        "en": "But a person in a friendly mask? The crows mostly ignored them."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Even *upside down* 🙃"
+      },
+      "titleSize": "md",
+      "height": 760,
+      "actors": [
+        {
+          "actor": "masked",
+          "variant": "flip-c",
+          "x": 0.3,
+          "y": 0.9,
+          "scale": 1.3,
+          "from": "left",
+          "walk": 1.0
+        },
+        {
+          "actor": "crow",
+          "variant": "tilt",
+          "x": 0.68,
+          "y": 0.9,
+          "scale": 1.5,
+          "flap": 0,
+          "face": "left",
+          "bristle": {
+            "at": {
+              "sentence": 1,
+              "plus": 0.4
+            },
+            "dur": 0.6
+          },
+          "exit": {
+            "sentence": 1,
+            "plus": 2.0
+          }
+        },
+        {
+          "actor": "crow",
+          "variant": "perch",
+          "x": 0.68,
+          "y": 0.9,
+          "scale": 1.5,
+          "flap": 0,
+          "face": "left",
+          "enter": {
+            "sentence": 1,
+            "plus": 2.0
+          },
+          "bristle": {
+            "at": {
+              "sentence": 1,
+              "plus": 2.1
+            },
+            "dur": 0.3
+          },
+          "restless": true
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.3,
+          "y": 0.05,
+          "text": {
+            "en": "🙃 mask upside down"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.0
+          }
+        },
+        {
+          "x": 0.72,
+          "y": 0.36,
+          "text": {
+            "en": "still *recognized!* 😠"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 2.2
+          }
+        }
+      ],
+      "say": {
+        "en": "They even wore it upside down. The crows just tilted their heads, and scolded anyway."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Here's the *twist* 🤯"
+      },
+      "titleSize": "md",
+      "height": 760,
+      "actors": [
+        {
+          "actor": "masked",
+          "variant": "danger-e",
+          "x": 0.15,
+          "y": 0.92,
+          "scale": 1.15
+        },
+        {
+          "actor": "crow",
+          "variant": "perch",
+          "x": 0.62,
+          "y": 0.72,
+          "scale": 0.95,
+          "flap": 0,
+          "face": "left",
+          "z": 1,
+          "bristle": {
+            "at": {
+              "sentence": 0,
+              "plus": 0.5
+            },
+            "dur": 0.3
+          },
+          "restless": true,
+          "phase": 0.5
+        },
+        {
+          "actor": "crow",
+          "variant": "perch",
+          "x": 0.9,
+          "y": 0.72,
+          "scale": 0.95,
+          "flap": 0,
+          "face": "left",
+          "z": 1,
+          "bristle": {
+            "at": {
+              "sentence": 0,
+              "plus": 1.2
+            },
+            "dur": 0.3
+          },
+          "restless": true,
+          "phase": 2.0
+        },
+        {
+          "actor": "crow",
+          "variant": "band",
+          "x": 0.45,
+          "y": 0.93,
+          "scale": 1.2,
+          "flap": 0,
+          "face": "left",
+          "z": 2,
+          "bristle": {
+            "at": {
+              "sentence": 0,
+              "plus": 0.3
+            },
+            "dur": 0.3
+          },
+          "restless": true
+        },
+        {
+          "actor": "crow",
+          "variant": "perch",
+          "x": 0.76,
+          "y": 0.93,
+          "scale": 1.2,
+          "flap": 0,
+          "face": "left",
+          "z": 2,
+          "bristle": {
+            "at": {
+              "sentence": 0,
+              "plus": 0.9
+            },
+            "dur": 0.3
+          },
+          "restless": true,
+          "phase": 1.3
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.37,
+          "y": 0.52,
+          "text": {
+            "en": "🟡 caught"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.3
+          }
+        },
+        {
+          "x": 0.62,
+          "y": 0.3,
+          "text": {
+            "en": "most were *never caught!*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 1.0
+          }
+        }
+      ],
+      "say": {
+        "en": "But here's the twist. Most of the angry crows had never been caught."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "They *learned* it 👀"
+      },
+      "titleSize": "md",
+      "height": 760,
+      "actors": [
+        {
+          "actor": "masked",
+          "variant": "danger-a",
+          "x": 0.19,
+          "y": 0.9,
+          "scale": 1.2
+        },
+        {
+          "actor": "crow",
+          "variant": "perch",
+          "x": 0.53,
+          "y": 0.9,
+          "scale": 1.45,
+          "flap": 0,
+          "face": "left",
+          "bristle": {
+            "at": {
+              "sentence": 0,
+              "plus": 0.3
+            },
+            "dur": 0.3
+          },
+          "restless": true
+        },
+        {
+          "actor": "crow",
+          "variant": "young",
+          "x": 0.82,
+          "y": 0.9,
+          "scale": 1.0,
+          "flap": 0,
+          "face": "left",
+          "from": "right",
+          "walk": 0.9,
+          "bristle": {
+            "at": {
+              "sentence": 1,
+              "plus": 1.6
+            },
+            "dur": 0.3
+          },
+          "restless": true
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.82,
+          "y": 0.55,
+          "text": {
+            "en": "👀 watching…"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.2
+          },
+          "until": {
+            "sentence": 1,
+            "plus": 1.5
+          }
+        },
+        {
+          "x": 0.74,
+          "y": 0.3,
+          "text": {
+            "en": "young crows *join in!*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 1.7
+          }
+        }
+      ],
+      "say": {
+        "en": "They learned it from other crows. Even young crows picked it up from their parents."
+      }
+    },
+    {
+      "type": "timeline",
+      "sync": true,
+      "title": {
+        "en": "A grudge for *17 years* ⏳"
+      },
+      "items": [
+        {
+          "label": "2006",
+          "sub": {
+            "en": "crows caught 🎭"
+          },
+          "value": 2006
+        },
+        {
+          "label": "2013",
+          "sub": {
+            "en": "most scolding 😠"
+          },
+          "value": 2013
+        },
+        {
+          "label": "2023",
+          "sub": {
+            "en": "finally quiet 🤫"
+          },
+          "value": 2023
+        }
+      ],
+      "spans": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": {
+            "en": "growing"
+          },
+          "sentence": 0
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": {
+            "en": "fading"
+          },
+          "sentence": 1
+        }
+      ],
+      "say": {
+        "en": "The scolding grew for about seven years. It faded away about seventeen years after the start."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Inside a *crow brain* 🧠"
+      },
+      "titleSize": "md",
+      "height": 760,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "masked",
+          "variant": "face-danger",
+          "x": 0.15,
+          "y": 0.4,
+          "scale": 1.15,
+          "enter": 0.2
+        },
+        {
+          "actor": "crow",
+          "variant": "brain",
+          "x": 0.62,
+          "y": 0.47,
+          "scale": 1.15,
+          "bristle": {
+            "at": {
+              "sentence": 1,
+              "plus": 0.5
+            },
+            "dur": 0.8
+          }
+        }
+      ],
+      "fx": [
+        {
+          "type": "beam",
+          "x1": 0.22,
+          "y1": 0.4,
+          "x2": 0.7,
+          "y2": 0.38,
+          "at": {
+            "sentence": 0,
+            "plus": 0.6
+          },
+          "dur": 0.8,
+          "repeat": 1.6
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.6,
+          "y": 0.88,
+          "text": {
+            "en": "fear center *lights up* ⚡"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.9
+          }
+        },
+        {
+          "x": 0.18,
+          "y": 0.62,
+          "text": {
+            "en": "a lot like *ours*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 2.6
+          }
+        }
+      ],
+      "say": {
+        "en": "Brain scans showed why. The scary face lit up their fear center, a lot like ours."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Be *kind* to crows 💙"
+      },
+      "titleSize": "md",
+      "height": 760,
+      "actors": [
+        {
+          "actor": "person",
+          "variant": "a",
+          "x": 0.3,
+          "y": 0.9,
+          "scale": 1.3,
+          "wave": {
+            "at": {
+              "sentence": 0,
+              "plus": 0.4
+            },
+            "dur": 1.6
+          }
+        },
+        {
+          "actor": "crow",
+          "variant": "perch",
+          "x": 0.68,
+          "y": 0.9,
+          "scale": 1.45,
+          "flap": 0,
+          "face": "left",
+          "motion": "hop"
+        }
+      ],
+      "fx": [
+        {
+          "type": "hearts",
+          "x": 0.66,
+          "y": 0.6,
+          "at": {
+            "sentence": 0,
+            "plus": 1.0
+          },
+          "every": 0.6,
+          "spread": 50,
+          "size": 0.6,
+          "rise": 120
+        }
+      ],
+      "say": {
+        "en": "So be kind to your local crows. They remember."
+      }
+    },
+    {
+      "type": "outro",
+      "title": {
+        "en": "Ever been *scolded* by a crow?"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "visual": "bird",
+      "say": {
+        "en": "Has a crow ever scolded you? Follow for new facts every day."
+      }
+    }
+  ]
+}

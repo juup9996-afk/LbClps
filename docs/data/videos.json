@@ -4439,7 +4439,77 @@
           ]
         }
       }
+    },
+    {
+      "id": "2027-01-02-2",
+      "date": "2027-01-02",
+      "slot": 2,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2027-01-02T14:32:05+00:00",
+      "topic": {
+        "de": "Krähen erkennen dein Gesicht – und merken es sich jahrelang",
+        "en": "Crows can recognize your face – and remember it for years"
+      },
+      "category": {
+        "de": "Tiere",
+        "en": "Animals"
+      },
+      "summary": {
+        "de": "2006 fingen Forscher der University of Washington in Seattle mit einer „gefährlichen“ Höhlenmensch-Maske sieben wilde Krähen und ließen sie wieder frei. Danach wurde jeder mit dieser Maske beschimpft und angeflogen – sogar, wenn sie verkehrt herum getragen wurde (die Krähen legten den Kopf schief). Eine freundliche Maske ließen sie meist in Ruhe. Die meisten schimpfenden Krähen waren nie gefangen worden: Sie lernten es voneinander, auch Jungvögel von ihren Eltern (Cornell, Marzluff & Pecoraro 2012). Das Schimpfen nahm etwa sieben Jahre lang zu (Höhepunkt 2013) und war erst rund 17 Jahre später, im September 2023, verklungen. Hirnscans (Marzluff u. a. 2012) zeigten: Das gefährliche Gesicht aktiviert Angst-Regionen wie die Amygdala – ähnlich wie bei uns.",
+        "en": "In 2006, University of Washington researchers in Seattle wore a 'dangerous' caveman mask while catching seven wild crows, then let them go. Afterwards anyone wearing that mask got scolded and dive-bombed – even when it was worn upside down (the crows tilted their heads). A neutral mask was mostly ignored. Most scolding crows had never been caught: they learned it from each other, young crows from their parents (Cornell, Marzluff & Pecoraro 2012). Scolding grew for about seven years (peak 2013) and had faded only about 17 years later, in September 2023. Brain scans (Marzluff et al. 2012) showed the dangerous face activates fear-related regions like the amygdala – similar to ours."
+      },
+      "sources": [
+        {
+          "title": "UW Urban@UW – Crows hold grudges against individual humans for up to 17 years",
+          "url": "https://urban.uw.edu/news/crows-hold-grudges-against-individual-humans-for-up-to-17-years"
+        },
+        {
+          "title": "Cornell, Marzluff & Pecoraro (2012) – Social learning spreads knowledge about dangerous humans among American crows, Proc. R. Soc. B",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3234554"
+        },
+        {
+          "title": "Live Science – Crows spread the word about unkind humans",
+          "url": "https://www.livescience.com/14819-crows-learn-dangerous-faces.html"
+        },
+        {
+          "title": "Audubon – Bird banders beware",
+          "url": "https://www.audubon.org/news/bird-banders-beware"
+        },
+        {
+          "title": "NPR – Crows: are they scary or just scary smart? (head tilt at the upside-down mask)",
+          "url": "https://www.npr.org/2019/09/13/760666490/crows-are-they-scary-or-just-scary-smart"
+        },
+        {
+          "title": "UW News (2012) – Crows react to threats in human-like way (brain scans)",
+          "url": "https://www.washington.edu/news/2012/09/10/crows-react-to-threats-in-human-like-way/"
+        },
+        {
+          "title": "Futura Sciences – Crows reacted to a mask for about 17 years",
+          "url": "https://www.futura-sciences.com/en/how-long-can-a-crow-hold-a-grudge-crows-at-the-university-of-washington-reacted-to-a-mask-for-about-17-years_902436/"
+        }
+      ],
+      "coverMs": 2600,
+      "script": "content/2027-01-02-2/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2027-01-02-2/en.mp4",
+          "cover": "media/2027-01-02-2/cover-en.jpg",
+          "duration": 65.96,
+          "sizeBytes": 7387621,
+          "title": "Crows remember your face 🐦",
+          "caption": "Scare one crow and the whole neighborhood learns your face 🐦‍⬛😠 Has a crow ever scolded you?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#learnontiktok",
+            "#crows",
+            "#animals",
+            "#birds"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2027-01-02T05:56:11+00:00"
+  "updatedAt": "2027-01-02T14:32:05+00:00"
 }

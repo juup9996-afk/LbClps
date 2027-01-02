@@ -3923,5 +3923,150 @@ window.ACTORS = (() => {
     };
   }
 
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree, ant, bust, geoid, sky, waggle, earworm, statue, cards, bridge, greatwall, seahorse, microbe, firework, calendar, janus, bubbly, cosmos, dino, tickle };
+  /* ---------- crow: American crow & friends (crows remember faces). Side view facing right, foot anchor.
+     `perch` (default, 260 × 210) = crow standing; parts like `bird` (wingL flaps – `flap: 0` = perched, wingR, tail, head,
+     lid, legL/legR hop). **`bristle: {at, dur, until?}`** = scolds: beak opens, angry brows, raised head feathers,
+     golden shout lines (add `restless: true` for an agitated head). `tilt` = same crow, **`bristle`** = cocks its head
+     (≈ 50°, beak up) and a "?" appears. `band` = perch with a golden leg band (= caught and banded). `young` = fledgling (lighter, fluffier, pale blue eyes, pink gape), bristle = scolds.
+     Flying = `perch` with `motion: "float"`, `shadow: false`, `moves` + `walk: false`. `brain` (480 × 360, centre anchor) =
+     big crow head in profile with the brain inside; **`bristle`** = the fear centre glows (rings) + angry brow. ---------- */
+  function crow(variant) {
+    const v = variant || 'perch', young = v === 'young', id = 'cr' + (++n);
+    const c = young ? { body: '#4a5788', far: '#343f69', wing: '#3b477a', sheen: '#8aa4e6', beak: '#4d5a84', leg: '#4d5a84', eye: '#9fd4ff' }
+      : { body: '#3a4673', far: '#252e52', wing: '#2b355e', sheen: '#7d9be0', beak: '#46527c', leg: '#46527c', eye: '#0a1020' };
+    if (v === 'brain') {
+      return {
+        w: 480, h: 360, anchor: 'center', pivots: {},
+        bristle: [{ part: 'fear', op: [0, 1], pivot: [236, 204], scale: [[0.5, 0.5], [1, 1]] }, { part: 'angry', op: [0, 1] }, { part: 'calmEye', op: [1, 0] }],
+        svg: `<svg viewBox="0 0 480 360" width="480" height="360" overflow="visible">
+          <defs><radialGradient id="${id}f" r="50%"><stop offset=".25" stop-color="#ff6b5a" stop-opacity=".95"/><stop offset=".6" stop-color="#ffc94d" stop-opacity=".55"/><stop offset="1" stop-color="#ffc94d" stop-opacity="0"/></radialGradient></defs>
+          
+          <circle cx="210" cy="176" r="142" fill="${c.body}" stroke="${O}" stroke-width="6"/>
+          <path d="M96 100 q 30 -40 80 -50 M86 150 q 20 -30 56 -40 M300 72 q 30 20 40 50" fill="none" stroke="${c.sheen}" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+          <path d="M342 126 C 390 124, 440 134, 476 160 C 440 170, 392 172, 346 168 Z" fill="${c.beak}" stroke="${O}" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M346 168 C 392 176, 434 176, 466 164 C 436 188, 392 196, 348 192 Z" fill="${c.beak}" stroke="${O}" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M352 138 C 392 136, 428 142, 456 154" fill="none" stroke="#8ea4d6" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+          <path d="M120 150 C 118 96, 178 70, 236 86 C 290 100, 304 160, 280 204 C 262 238, 214 250, 172 240 C 132 230, 122 196, 120 150 Z" fill="#f7a8c8" fill-opacity=".9" stroke="${O}" stroke-width="5"/>
+          <path d="M138 118 q 18 -18 40 -6 q 14 -16 36 -6 q 16 -12 34 0 M128 150 q 20 -14 38 0 q 18 -16 40 -2 q 18 -14 44 2 M134 186 q 16 -12 34 2 q 14 -12 30 0 M150 222 q 18 -10 36 2 M262 124 q 14 16 0 32 M272 176 q -16 10 -8 28" fill="none" stroke="#d9789f" stroke-width="5" stroke-linecap="round"/>
+          <g data-part="fear" style="opacity:0">
+            <circle cx="236" cy="204" r="70" fill="url(#${id}f)"/>
+            <circle cx="236" cy="204" r="46" fill="none" stroke="#ffc94d" stroke-width="4" stroke-dasharray="8 8"/>
+            <circle cx="236" cy="204" r="70" fill="none" stroke="#ff8a5a" stroke-width="3" stroke-dasharray="6 10" opacity=".8"/>
+          </g>
+          <ellipse cx="236" cy="204" rx="13" ry="9" fill="#c94f7c" stroke="${O}" stroke-width="3.5"/>
+          <circle cx="312" cy="120" r="22" fill="#d9e4ff" stroke="${O}" stroke-width="5"/>
+          <g data-part="calmEye"><circle cx="316" cy="121" r="12" fill="${c.eye}"/><circle cx="320" cy="116" r="4" fill="#fff"/></g>
+          <g data-part="angry" style="opacity:0"><circle cx="316" cy="124" r="11" fill="${c.eye}"/><circle cx="320" cy="120" r="3.5" fill="#fff"/>
+            <path d="M284 92 L 340 112" stroke="${O}" stroke-width="12" stroke-linecap="round"/><path d="M288 98 L 336 114 L 336 104 Z" fill="${c.body}"/></g>
+        </svg>`,
+      };
+    }
+    const wing = `<path d="M148 92 C 122 80, 74 88, 48 122 C 30 146, 26 158, 22 166 C 56 160, 96 146, 126 128 C 142 118, 150 106, 148 92 Z" fill="${c.wing}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M124 106 C 100 112, 76 126, 58 144 M128 118 C 104 128, 84 142, 70 154" fill="none" stroke="${c.sheen}" stroke-width="3" stroke-linecap="round" opacity=".6"/>`;
+    const leg = (part, x) => `<g data-part="${part}"><path d="M${x} 150 L ${x - 3} 194" stroke="${O}" stroke-width="10" stroke-linecap="round"/><path d="M${x} 150 L ${x - 3} 194" stroke="${c.leg}" stroke-width="5" stroke-linecap="round"/>
+      <path d="M${x - 20} 198 h 32 M${x - 3} 196 l 14 -2" stroke="${O}" stroke-width="9" stroke-linecap="round"/><path d="M${x - 20} 198 h 32" stroke="${c.leg}" stroke-width="4" stroke-linecap="round"/>${v === 'band' && part === 'legR' ? `<rect x="${x - 10}" y="166" width="16" height="14" rx="3" fill="#ffc94d" stroke="${O}" stroke-width="3.5"/>` : ''}</g>`;
+    const hx = 192, hy = 70;
+    const head = `
+        <g data-part="tiltg">
+          <path d="M150 104 C 156 84, 170 72, 184 70 L 200 110 C 184 120, 164 118, 150 104 Z" fill="${c.body}"/>
+          <circle cx="${hx}" cy="${hy}" r="${young ? 32 : 30}" fill="${c.body}" stroke="${O}" stroke-width="5"/>
+          ${young ? `<path d="M168 44 l 4 -12 l 6 10 l 6 -12 l 4 12" fill="${c.body}" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>` : ''}
+          <path d="M172 52 q 14 -10 30 -4" fill="none" stroke="${c.sheen}" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+          <g data-part="gape" style="opacity:0"><path d="M214 72 L 250 66 L 250 96 Z" fill="#c2415e" stroke="${O}" stroke-width="4" stroke-linejoin="round"/></g>
+          <g data-part="beakLow"><path d="M214 76 C 228 80, 240 82, ${young ? 240 : 250} 80 C 238 90, 226 92, 214 88 Z" fill="${c.beak}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/></g>
+          <path d="M212 58 C 228 58, 244 64, ${young ? 244 : 256} 76 C 240 80, 226 80, 212 78 Z" fill="${c.beak}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M218 63 C 230 64, 240 68, 246 73" fill="none" stroke="#8ea4d6" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+          ${young ? `<circle cx="214" cy="80" r="5" fill="#ff9fb4" stroke="${O}" stroke-width="3"/>` : ''}
+          <circle cx="200" cy="62" r="9" fill="#d9e4ff" stroke="${O}" stroke-width="3.5"/>
+          <circle cx="201.5" cy="62.5" r="5.5" fill="${c.eye}"/><circle cx="203.5" cy="59.5" r="2" fill="#fff"/>
+          <g data-part="lid"><circle cx="200" cy="62" r="10" fill="${c.body}"/><path d="M191 63 h 18" stroke="${O}" stroke-width="4" stroke-linecap="round"/></g>
+          <g data-part="angry" style="opacity:0"><path d="M186 46 L 212 56" stroke="${O}" stroke-width="7" stroke-linecap="round"/></g>
+          <g data-part="ruff" style="opacity:0"><path d="M162 50 l -10 -16 l 14 6 l -2 -18 l 12 12 l 2 -16 l 8 16" fill="${c.body}" stroke="${O}" stroke-width="4" stroke-linejoin="round"/></g>
+          <g data-part="caw" style="opacity:0"><path d="M264 56 l 18 -12 M268 76 h 22 M264 96 l 18 12" stroke="#ffc94d" stroke-width="6" stroke-linecap="round"/></g>
+        </g>
+        <g data-part="q" style="opacity:0"><text x="206" y="18" font-family="Nunito, Arial, sans-serif" font-weight="900" font-size="54" fill="#ffc94d" stroke="${O}" stroke-width="5" paint-order="stroke">?</text></g>`;
+    const scold = [{ part: 'beakLow', rot: [0, 24], pivot: [214, 80] }, { part: 'gape', op: [0, 1] }, { part: 'angry', op: [0, 1] },
+      { part: 'ruff', op: [0, 1] }, { part: 'caw', op: [0, 1], pivot: [256, 76], scale: [[0.4, 0.4], [1, 1]] }];
+    return {
+      w: 260, h: 210,
+      pivots: { wingL: [146, 96], wingR: [144, 90], tail: [72, 128], head: [176, 100], body: [120, 150], legL: [108, 150], legR: [132, 150], lid: [0, 0] },
+      bristle: v === 'tilt' ? [{ part: 'tiltg', rot: [0, -48], pivot: [180, 96] }, { part: 'q', op: [0, 1] }] : scold,
+      svg: `<svg viewBox="0 0 260 210" width="260" height="210" overflow="visible">
+        <g data-part="wingR"><path d="M150 86 C 128 66, 86 66, 60 88 C 86 100, 118 104, 150 98 Z" fill="${c.far}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/></g>
+        <g data-part="tail"><path d="M80 118 C 56 128, 26 146, 6 ${young ? 160 : 172} L 20 ${young ? 170 : 184} C 44 170, 70 152, 92 136 Z" fill="${c.far}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/></g>
+        ${leg('legL', 108)}${leg('legR', 134)}
+        <g data-part="body">
+          <path d="M68 124 C 64 96, 100 78, 142 78 C 178 80, 196 100, 190 128 C 184 152, 150 164, 118 160 C 90 156, 70 146, 68 124 Z" fill="${c.body}" stroke="${O}" stroke-width="5"/>
+          ${young ? `<path d="M132 158 q 6 8 14 0 q 6 8 14 -2" fill="none" stroke="${O}" stroke-width="3.5" stroke-linecap="round"/>` : ''}
+        </g>
+        <g data-part="wingL">${wing}</g>
+        <g data-part="head">${head}</g>
+      </svg>`,
+    };
+  }
+
+  /* ---------- masked: person wearing a rubber mask (crows & faces, disguises). Person style (200 × 352), variant
+     `<mask>-<colour>` with colour a–e like `person` (e.g. `danger-e`). `danger` = shaggy caveman mask (the "dangerous"
+     face), `neutral` = calm pale mask, `flip` = the caveman mask worn upside down, `net` = caveman mask + hoop net on a
+     pole held up to the right (hoop ≈ 160·scale px right of the figure, 300·scale px up). Walks/points like `person`.
+     `face-danger` / `face-neutral` (140 × 160, centre anchor) = the mask alone. ---------- */
+  function masked(variant) {
+    const [m0, pc] = (variant || 'danger').split('-');
+    const m = m0 || 'danger';
+    const caveman = (cx, cy, s = 1) => `<g transform="translate(${cx} ${cy}) scale(${s})">
+        <path d="M-58 -10 C -66 -56, -30 -74, 0 -72 C 34 -74, 68 -54, 58 -8 C 66 26, 52 58, 30 66 L -30 66 C -54 56, -66 26, -58 -10 Z" fill="#6b4a32" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M-46 -20 C -46 -52, -22 -62, 0 -62 C 24 -62, 46 -52, 46 -20 C 48 18, 30 50, 0 52 C -30 50, -48 18, -46 -20 Z" fill="#e3b98f" stroke="${O}" stroke-width="5"/>
+        <path d="M-42 -26 C -26 -40, -10 -38, -4 -28 C 4 -38, 24 -40, 42 -26 C 34 -14, 20 -18, 4 -16 L -4 -16 C -20 -18, -34 -14, -42 -26 Z" fill="#4a3020" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+        <ellipse cx="-18" cy="-8" rx="9" ry="7" fill="#1a0f08"/><ellipse cx="18" cy="-8" rx="9" ry="7" fill="#1a0f08"/>
+        <circle cx="-16" cy="-9" r="2.6" fill="#fff"/><circle cx="20" cy="-9" r="2.6" fill="#fff"/>
+        <path d="M-10 0 C -12 12, -18 18, -10 22 C -4 24, 4 24, 10 22 C 18 18, 12 12, 10 0" fill="#d7a57a" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M-24 32 C -10 40, 10 40, 24 32 L 20 42 C 8 48, -8 48, -20 42 Z" fill="#fff8ee" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M-12 34 v 10 M0 36 v 11 M12 34 v 10" stroke="${O}" stroke-width="2.5"/>
+      </g>`;
+    const calm = (cx, cy, s = 1) => `<g transform="translate(${cx} ${cy}) scale(${s})">
+        <path d="M-46 -22 C -46 -54, -22 -64, 0 -64 C 24 -64, 46 -54, 46 -22 C 48 18, 30 52, 0 54 C -30 52, -48 18, -46 -22 Z" fill="#f4e6d4" stroke="${O}" stroke-width="5"/>
+        <path d="M-30 -22 q 10 -8 20 0 M10 -22 q 10 -8 20 0" fill="none" stroke="#8a7560" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="-19" cy="-8" rx="7" ry="5" fill="#1a0f08"/><ellipse cx="19" cy="-8" rx="7" ry="5" fill="#1a0f08"/>
+        <path d="M0 0 v 14 q -4 4 -8 2" fill="none" stroke="#b89a7c" stroke-width="4" stroke-linecap="round"/>
+        <path d="M-14 30 q 14 8 28 0" fill="none" stroke="#8a7560" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="-30" cy="16" r="7" fill="#ffb3a8" opacity=".45"/><circle cx="30" cy="16" r="7" fill="#ffb3a8" opacity=".45"/>
+      </g>`;
+    if (m === 'face') {
+      const f = pc === 'neutral' ? calm(70, 82, 1.05) : caveman(70, 86, 1.02);
+      return { w: 140, h: 160, anchor: 'center', pivots: {}, svg: `<svg viewBox="0 0 140 160" width="140" height="160" overflow="visible">${f}</svg>` };
+    }
+    const c = PERSON[pc] || PERSON[m === 'neutral' ? 'b' : 'e'];
+    const leg = (part, x) => `<g data-part="${part}"><rect x="${x}" y="250" width="30" height="92" rx="14" fill="${c.pants}" stroke="${O}" stroke-width="5"/><path d="M${x - 4} 330 h 40 a 8 8 0 0 1 8 8 v 4 a 6 6 0 0 1 -6 6 h -42 a 6 6 0 0 1 -6 -6 v -6 a 6 6 0 0 1 6 -6z" fill="${c.shoe}" stroke="${O}" stroke-width="4"/></g>`;
+    const arm = (part, x) => `<g data-part="${part}"><rect x="${x}" y="158" width="26" height="100" rx="13" fill="${c.shirt}" stroke="${O}" stroke-width="5"/><circle cx="${x + 13}" cy="262" r="15" fill="${c.skin}" stroke="${O}" stroke-width="5"/></g>`;
+    const stick = (x1, y1, x2, y2) => `<path d="M${x1} ${y1} L ${x2} ${y2}" stroke="${O}" stroke-width="36" stroke-linecap="round"/><path d="M${x1} ${y1} L ${x2} ${y2}" stroke="${c.shirt}" stroke-width="26" stroke-linecap="round"/>`;
+    const armR = m === 'net'
+      ? `<g data-part="armR">${stick(150, 172, 212, 150)}
+          <path d="M210 152 L 262 -10" stroke="${O}" stroke-width="12" stroke-linecap="round"/><path d="M210 152 L 262 -10" stroke="#c98a57" stroke-width="6" stroke-linecap="round"/>
+          <ellipse cx="274" cy="-52" rx="40" ry="46" fill="#86aef0" fill-opacity=".12" stroke="${O}" stroke-width="9"/>
+          <ellipse cx="274" cy="-52" rx="40" ry="46" fill="none" stroke="#c9d6f2" stroke-width="4"/>
+          <path d="M246 -84 L 302 -20 M240 -56 L 290 0 M258 -96 L 312 -40 M302 -84 L 246 -20 M310 -56 L 258 0 M290 -96 L 236 -40" stroke="#c9d6f2" stroke-width="2" opacity=".7"/>
+          <circle cx="212" cy="150" r="15" fill="${c.skin}" stroke="${O}" stroke-width="5"/></g>`
+      : arm('armR', 137);
+    const face = m === 'neutral' ? calm(101, 90, 1.02) : m === 'flip' ? `<g transform="rotate(180 101 90)">${caveman(101, 86, 1)}</g>` : caveman(101, 90, 1);
+    return {
+      w: 200, h: 352,
+      pivots: { legL: [81, 254], legR: [119, 254], armL: [52, 166], armR: [150, 166], head: [101, 140], body: [101, 250] },
+      svg: `<svg viewBox="0 0 200 352" width="200" height="352" overflow="visible">
+        ${m === 'net' ? '' : armR}${leg('legR', 104)}${leg('legL', 66)}
+        <g data-part="body"><path d="M56 170 q 0 -22 22 -24 h 46 q 22 2 22 24 v 74 q 0 16 -16 16 h -58 q -16 0 -16 -16z" fill="${c.shirt}" stroke="${O}" stroke-width="5"/>
+          <path d="M84 148 q 17 16 34 0" fill="none" stroke="${O}" stroke-width="4" stroke-linecap="round"/></g>
+        ${arm('armL', 39)}
+        <g data-part="head">
+          ${c.long ? `<path d="M48 92 q -4 64 12 70 h 82 q 16 -6 12 -70z" fill="${c.hair}" stroke="${O}" stroke-width="5"/>` : ''}
+          <circle cx="101" cy="88" r="52" fill="${c.skin}" stroke="${O}" stroke-width="5"/>
+          <path d="M49 84 q 2 -50 52 -50 q 50 0 52 50 q -20 -26 -52 -24 q -34 -2 -52 24z" fill="${c.hair}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M50 92 h 102" stroke="${O}" stroke-width="3" opacity=".6"/>
+          ${face}
+        </g>
+        ${m === 'net' ? armR : ''}
+      </svg>`,
+    };
+  }
+
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree, ant, bust, geoid, sky, waggle, earworm, statue, cards, bridge, greatwall, seahorse, microbe, firework, calendar, janus, bubbly, cosmos, dino, tickle, crow, masked };
 })();

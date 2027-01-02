@@ -546,6 +546,17 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   **`bristle`** = goldene Stoppuhr erscheint = Verzögerung; bei `scale` 1.35 an x 0.73 kitzelt er die zeigende Hand einer Person an x 0.3).
   `brain` (Gehirn von der Seite mit Gesicht, Mitte-Anker, 640 × 420, Kleinhirn türkis hinten unten, rechts eine 5-Balken-„Gefühl“-Anzeige):
   **`bristle`** = Kleinhirn leuchtet golden, die oberen 3 Balken verblassen (Gefühl gedämpft) – Beispiel `content/2027-01-02-1`.
+  `crow` (Amerikanerkrähe von der Seite, Blick nach rechts, 260 × 210, Teile wie `bird`: `flap: 0` = sitzt, fliegt mit `motion: "float"`,
+  `shadow: false`, `moves` + `walk: false`, `flapSpeed` ≈ 9–12): Standard-Variante `perch`; **`bristle: {at, dur}`** = schimpft (Schnabel auf,
+  böse Braue, gesträubte Kopffedern, goldene Schrei-Striche – mit `restless: true` zuckt der Kopf, Label „CAW! CAW!“ dazu). `band` = mit
+  goldenem Fußring (= gefangen/beringt), `young` = Jungkrähe (heller, flauschig, hellblaue Augen, rosa Schnabelwinkel), `tilt` =
+  **`bristle`** legt den Kopf schief (≈ 50°) + goldenes „?“ (danach per `exit`/`enter` gegen eine schimpfende `perch` tauschen).
+  `brain` (Mitte-Anker, 480 × 360) = großer Krähenkopf mit Gehirn; **`bristle`** = Angst-Zentrum glüht mit Ringen, Blick wird böse
+  (Auge bei Figur-x + 72·scale px, y − 60·scale px – Ziel für `fx beam`). Mehrere Krähen: Abstand ≥ 0.27 bei `scale` 1.2, sonst in
+  zwei Reihen (hintere `y` ≈ 0.72, kleineres `z`). `masked` (Person mit Gummimaske, Personen-Stil 200 × 352, Variante `<maske>-<farbe>`,
+  z. B. `danger-e`): `danger` = zottelige Höhlenmensch-Maske („gefährliches“ Gesicht), `neutral` = ruhige helle Maske, `flip` =
+  Höhlenmensch-Maske verkehrt herum, `net` = mit Kescher an einer Stange nach oben rechts; `face-danger`/`face-neutral` = nur die
+  Maske (Mitte-Anker, 140 × 160) – Beispiel `content/2027-01-02-2`.
   `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),

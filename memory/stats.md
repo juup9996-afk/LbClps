@@ -55,6 +55,7 @@ Ausgeschlossen: Oktopus + Venus (05.12.) – privat gepostet, 0–1 Aufrufe.
 
 ## Beobachtungen
 
+- (02.01.2027, abends) `stats.at` 02.01. 10:54Z: keine Änderung bei den Zahlen (Seeotter 246 / 21,1 %, Zwiebel 260). Weiter nichts Neues gepostet; Entwürfe stauen sich im Posteingang.
 - (02.01.2027, morgens) `stats.at` 02.01. 03:44Z: kaum Bewegung (Zwiebel 259 → 260, Seeotter 245 → 246, sonst gleich).
   Seit 30.12. wurde nichts Neues gepostet – ohne neue Posts lernen wir nichts dazu; ≈ 17 Entwürfe warten im Posteingang.
 - (01.01.2027, abends) `stats.at` 01.01. 10:19Z. **Faultier und Bienentanz sind jetzt ≥ 48 h online:** 236 Aufrufe / 1,7 % bzw.

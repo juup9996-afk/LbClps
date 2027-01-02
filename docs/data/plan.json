@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T05:56:23Z",
+  "updatedAt": "2027-01-02T14:32:24Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -1504,14 +1504,18 @@
         "de": "Krähen erkennen dein Gesicht – und merken es sich jahrelang",
         "en": "Crows can recognize your face – and remember it for years"
       },
-      "facts": "Uni Washington (Marzluff, ab 2006): Forscher mit „gefährlicher“ Maske fingen 7 Krähen – danach schimpften die Krähen auf dem Campus jahrelang jeden mit dieser Maske an, auch wenn sie verkehrt herum oder mit Hut getragen wurde; eine neutrale Maske ließen sie in Ruhe. Auch Krähen, die nie gefangen wurden, machten mit (wohl voneinander gelernt).",
+      "facts": "Uni Washington (Marzluff, 2006): Forscher mit „gefährlicher“ Höhlenmensch-Maske fingen 7 Krähen in Seattle und ließen sie frei. Danach wurde jeder mit dieser Maske beschimpft und angeflogen – auch verkehrt herum (die Krähen legten den Kopf schief); eine neutrale Maske blieb meist unbehelligt. Die meisten Schimpfenden waren nie gefangen: soziales Lernen, auch Jungvögel von den Eltern (Cornell u. a. 2012). Schimpfen nahm ≈ 7 Jahre zu (Höhepunkt 2013), erst ≈ 17 Jahre später (Sept. 2023) verklungen. Hirnscans: Angst-Regionen (Amygdala) aktiv, ähnlich wie bei uns.",
       "visualIdea": "Bühne: Krähe auf einem Ast, Person mit Maske läuft vorbei → Krähe schimpft, andere Krähen kommen dazu; Kalender blättert Jahre weiter",
       "sources": [
-        "https://www.allaboutbirds.org/news/?p=177",
-        "https://nwf.org/Magazines/National-Wildlife/2020/June-July/Conservation/Crow-Smarts"
+        "https://urban.uw.edu/news/crows-hold-grudges-against-individual-humans-for-up-to-17-years",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3234554",
+        "https://www.livescience.com/14819-crows-learn-dangerous-faces.html",
+        "https://www.audubon.org/news/bird-banders-beware",
+        "https://www.npr.org/2019/09/13/760666490/crows-are-they-scary-or-just-scary-smart",
+        "https://www.washington.edu/news/2012/09/10/crows-react-to-threats-in-human-like-way/"
       ],
-      "status": "planned",
-      "time": "15:30"
+      "status": "produced",
+      "time": "15:32"
     },
     {
       "id": "2027-01-03-1",
@@ -1775,6 +1779,28 @@
       ],
       "status": "planned",
       "time": "07:00"
+    },
+    {
+      "id": "2027-01-09-2",
+      "date": "2027-01-09",
+      "slot": 2,
+      "category": {
+        "de": "Tiere",
+        "en": "Animals"
+      },
+      "topic": {
+        "de": "Delfine rufen sich beim „Namen“ – und erkennen alte Freunde noch nach 20 Jahren",
+        "en": "Dolphins call each other by 'name' – and recognize old friends after 20 years"
+      },
+      "facts": "Große Tümmler haben einen eigenen Erkennungspfiff (Signature Whistle) und antworten, wenn ihr Pfiff nachgeahmt wird. Bruck 2013 (Proc. R. Soc. B): Delfine erkannten die Pfiffe früherer Beckengenossen nach über 20 Jahren Trennung (Bailey erkannte Allie nach 20 Jahren und 6 Monaten) – das längste bekannte soziale Gedächtnis eines Tieres außer dem Menschen.",
+      "visualIdea": "Bühne: zwei Delfine mit Gesicht, Pfiff als goldene Welle (beam), Namens-Pfiff als Notenlinie; Kalender/Zeitstrahl 20 Jahre; Wiedersehen mit Herz",
+      "sources": [
+        "https://news.uchicago.edu/story/dolphins-keep-lifelong-social-memories-longest-non-human-species",
+        "https://www.smithsonianmag.com/legacy_blog/dolphins-can-remember-their-friends-after-twenty-years-apart/",
+        "https://www.npr.org/2013/08/07/209462717/dolphins-recognize-the-calls-of-long-lost-friends"
+      ],
+      "status": "planned",
+      "time": "15:30"
     }
   ],
   "ideas": [
@@ -1811,9 +1837,9 @@
     "Kraken haben eine Art Traumschlaf – dabei wechselt ihre Haut die Farbe (Tiere, Vorgang + Gefühl wie beim Seeotter)",
     "Die kürzeste Kriegsdauer der Geschichte (Anglo-Sansibar-Krieg, ~38 Min.)",
     "Eisbären haben schwarze Haut – und ihr Fell ist gar nicht weiß, sondern durchsichtig",
-    "Delfine rufen sich gegenseitig beim „Namen“ – mit eigenen Erkennungspfiffen (Tiere, Gefühl)",
     "Dein Gehirn wiegt nur rund 2 % deines Körpers, verbraucht aber etwa 20 % deiner Energie (Körper, „du“-Bezug)",
-    "Chili-Schärfe ist kein Geschmack, sondern ein Schmerz-Signal – dein Körper meldet „heiß“ (Essen, „du“-Bezug)"
+    "Chili-Schärfe ist kein Geschmack, sondern ein Schmerz-Signal – dein Körper meldet „heiß“ (Essen, „du“-Bezug)",
+    "Kleopatra lebte zeitlich näher an der Mondlandung als am Bau der Großen Pyramide (Geschichte, Zeitvergleich)"
   ],
   "trendsAt": "2026-12-06T09:42:52.050Z",
   "ideasDoneAt": "2026-12-09T16:37:38.362Z"
