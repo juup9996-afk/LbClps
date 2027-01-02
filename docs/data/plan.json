@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T14:28:00Z",
+  "updatedAt": "2027-01-02T05:56:23Z",
   "note": "Plan wird bei jeder Produktion aktualisiert. Fakten werden vor dem Rendern nochmals geprüft. Zeiten = Produktionszeiten (Einstellungen).",
   "items": [
     {
@@ -1481,14 +1481,16 @@
         "de": "Du kannst dich nicht selbst kitzeln – dein Gehirn sagt die Berührung voraus",
         "en": "You can't tickle yourself – your brain predicts the touch"
       },
-      "facts": "Das Kleinhirn sagt die Folgen eigener Bewegungen voraus und dämpft das Gefühl (Blakemore, Wolpert & Frith 1998: Hirnregionen für Kitzeln weniger aktiv beim Selbstkitzeln). Mit einem Roboter und kleiner Verzögerung kitzelt es wieder. Die Erklärung ist verbreitet, aber nicht ganz unumstritten (Monash 2013) – ehrlich formulieren.",
+      "facts": "Das Gehirn – vor allem das Kleinhirn – sagt voraus, was die eigene Bewegung auslöst, und dämpft das Gefühl (Blakemore, Wolpert & Frith 1998: Tast-Regionen weniger aktiv beim Selbstkitzeln). Roboter-Versuch (1999): Selbstkitzeln über einen Roboterarm; mit 0,1–0,3 s Verzögerung fühlte es sich wieder kitzlig an, fast wie von einer anderen Person.",
       "visualIdea": "Bühne: Person kitzelt sich selbst (Feder) – Gehirn-Icon zeigt „vorhergesagt ✓“, Gefühl bleibt klein; dann kitzelt eine zweite Person – Signal-Ausschlag groß; Roboterarm mit Verzögerung.",
       "sources": [
-        "https://pubmed.ncbi.nlm.nih.gov/10943682/",
-        "https://www.ucl.ac.uk/news/headlines/2016/sep/why-cant-i-tickle-myself"
+        "https://link.springer.com/article/10.1038/2870",
+        "https://wolpertlab.neuroscience.columbia.edu/sites/default/files/content/papers/BlaWolFri99.pdf",
+        "https://theconversation.com/why-we-cant-tickle-ourselves-59698",
+        "https://www.scientificamerican.com/article/why-cant-a-person-tickle/"
       ],
-      "status": "planned",
-      "time": "07:00"
+      "status": "produced",
+      "time": "06:56"
     },
     {
       "id": "2027-01-02-2",
@@ -1752,6 +1754,27 @@
       ],
       "status": "planned",
       "time": "15:30"
+    },
+    {
+      "id": "2027-01-09-1b",
+      "date": "2027-01-09",
+      "slot": 1,
+      "category": {
+        "de": "Natur",
+        "en": "Nature"
+      },
+      "topic": {
+        "de": "Bambus kann an einem einzigen Tag fast einen Meter wachsen",
+        "en": "Bamboo can grow almost a metre in a single day"
+      },
+      "facts": "Manche Bambusarten wachsen bis zu ≈ 91 cm pro Tag (Guinness: schnellste Pflanze der Welt). Der Spross ist im Boden schon fertig angelegt und schiebt sich wie ein Teleskop hoch – alle Abschnitte strecken sich gleichzeitig. Der Spitzenwert gilt nur in der kurzen Wachstumsphase junger Sprosse – ehrlich formulieren („up to“).",
+      "visualIdea": "Bühne: Bambus-Spross wächst im Zeitraffer neben einer Person (Stoppuhr, Maßband), dann Querschnitt: Teleskop-Abschnitte schieben sich auseinander; Panda schaut staunend zu.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/world-records/fastest-growing-plant",
+        "https://www.discoverwildlife.com/plant-facts/fastest-growing-plant"
+      ],
+      "status": "planned",
+      "time": "07:00"
     }
   ],
   "ideas": [
@@ -1789,8 +1812,8 @@
     "Die kürzeste Kriegsdauer der Geschichte (Anglo-Sansibar-Krieg, ~38 Min.)",
     "Eisbären haben schwarze Haut – und ihr Fell ist gar nicht weiß, sondern durchsichtig",
     "Delfine rufen sich gegenseitig beim „Namen“ – mit eigenen Erkennungspfiffen (Tiere, Gefühl)",
-    "Bambus kann an einem einzigen Tag fast einen Meter wachsen (Natur, Vorgang im Zeitraffer)",
-    "Dein Gehirn wiegt nur rund 2 % deines Körpers, verbraucht aber etwa 20 % deiner Energie (Körper, „du“-Bezug)"
+    "Dein Gehirn wiegt nur rund 2 % deines Körpers, verbraucht aber etwa 20 % deiner Energie (Körper, „du“-Bezug)",
+    "Chili-Schärfe ist kein Geschmack, sondern ein Schmerz-Signal – dein Körper meldet „heiß“ (Essen, „du“-Bezug)"
   ],
   "trendsAt": "2026-12-06T09:42:52.050Z",
   "ideasDoneAt": "2026-12-09T16:37:38.362Z"

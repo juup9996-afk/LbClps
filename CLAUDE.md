@@ -537,6 +537,15 @@ Bühne = 1000 × `height` px; `x`/`y` sind Anteile 0–1. Zeiten: Sekunden ab Sz
   (10–40), die kleine Sonne mit Gesicht fährt auf halbem Radius mit; **`trail`** = ihre Umlaufbahn zeichnet sich golden,
   **`glow`** = gestrichelter Ring markiert sie. `dino` (kleiner früher Dinosaurier wie Eoraptor, ≈ 230 Mio. Jahre, 320 × 250,
   `teal`/`sand`): läuft auf zwei Beinen mit `from`/`moves`, Schwanz wedelt – passt zu `tree` `fern` – Beispiel `content/2027-01-01-2`.
+  `tickle` (Kitzeln, Gefühle, Vorhersage im Gehirn): Personen im `person`-Stil (200 × 352, Farbbuchstabe als Anhang, z. B. `self-b`,
+  `giggle-d`, `friend-c`) – `self` = kitzelt sich mit einer Feder selbst am Bauch, gelangweiltes Gesicht; `giggle` = ohne Feder (kann mit
+  `point` zeigen); `friend` = hält eine Feder nach rechts (Federspitze bei `scale` s ≈ 240·s px rechts der Figur, auf Bauchhöhe – Gegenüber
+  bei x + 0.38 mit gleicher `scale`). Feder wackelt mit `flap` ≈ 0.38 + `flapSpeed` ≈ 16. Alle drei: **`bristle: {at, dur}`** = lacht los
+  (^ ^-Augen, offener Mund, Tränchen, Lach-Striche); Wechsel lachend ↔ gelangweilt = eine Figur mit `exit`, die andere mit `enter` an
+  derselben Stelle. `robot` (Roboterarm mit Bildschirm-Gesicht, 260 × 330, schaut nach links, Unterarm schwingt, Feder am Greifer;
+  **`bristle`** = goldene Stoppuhr erscheint = Verzögerung; bei `scale` 1.35 an x 0.73 kitzelt er die zeigende Hand einer Person an x 0.3).
+  `brain` (Gehirn von der Seite mit Gesicht, Mitte-Anker, 640 × 420, Kleinhirn türkis hinten unten, rechts eine 5-Balken-„Gefühl“-Anzeige):
+  **`bristle`** = Kleinhirn leuchtet golden, die oberen 3 Balken verblassen (Gefühl gedämpft) – Beispiel `content/2027-01-02-1`.
   `flow` funktioniert für jede Figur mit einem Teil `flow` (gestrichelte Pfade = Fluss: Wasser, Strom, Blut …), `sink` für Teil `sinker`.
   Oder **`visual`** (Lucide-Icon/Emoji wie sonst) + `size` (px, Standard 200) – Notlösung, wenn keine Figur passt.
 - **Actor-Felder:** `actor` + `variant` | `visual` + `size`, `x`, `y` (Standfläche; bei Planet/Sonne/Icon die Mitte),

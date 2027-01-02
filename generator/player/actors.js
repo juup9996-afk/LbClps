@@ -3815,5 +3815,113 @@ window.ACTORS = (() => {
       </svg>` };
   }
 
-  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree, ant, bust, geoid, sky, waggle, earworm, statue, cards, bridge, greatwall, seahorse, microbe, firework, calendar, janus, bubbly, cosmos, dino };
+  /* ---------- tickle: tickling & the self-predicting brain. Variants (person style, 200 × 352, foot anchor; colour letter
+     as suffix, e.g. `self-b`, `giggle-a`, `friend-c`):
+     `self` = person tickles their own belly with a feather (part wingL wiggles with `flap` ≈ 0.35 + `flapSpeed` ≈ 16),
+     bored face; `giggle` = person without feather; `friend` = person holding a feather out to the right (use `face: "left"`
+     to flip). All three: **`bristle: {at, dur, until?}`** = bursts out laughing (eyes ^ ^, open mouth, tears, laugh lines).
+     `robot` (260 × 330, foot anchor, faces left): friendly robot arm with screen face; forearm (part tail) sways, feather
+     at the gripper wiggles; **`bristle`** = golden stopwatch appears (delay). `brain` (640 × 420, centre anchor): brain from
+     the side with a face, cerebellum (teal, lower back) + a 5-bar "feeling" meter; **`bristle`** = cerebellum glows gold and
+     the top 3 bars fade (feeling turned down; `until` = back up). ---------- */
+  function tickle(variant) {
+    const [v0, pc] = (variant || 'self').split('-'), v = v0 || 'self', id = 'tk' + (++n);
+    const feather = (x, y, deg, s = 1) => `<g transform="translate(${x} ${y}) rotate(${deg}) scale(${s})">
+        <path d="M-10 0 C -28 -24, -74 -28, -104 -4 C -76 16, -32 18, -10 0 Z" fill="#f4f8ff" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M-30 -3 l -9 -13 M-50 -4 l -9 -14 M-70 -4 l -8 -12 M-88 -3 l -6 -8 M-30 3 l -9 11 M-50 4 l -9 12 M-70 4 l -8 10" stroke="#a9c2ee" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M6 0 L -98 -2" stroke="#ffc94d" stroke-width="4" stroke-linecap="round"/></g>`;
+    if (v === 'self' || v === 'giggle' || v === 'friend') {
+      const c = PERSON[pc] || PERSON[v === 'friend' ? 'c' : v === 'giggle' ? 'b' : 'd'];
+      const leg = (part, x) => `<g data-part="${part}"><rect x="${x}" y="250" width="30" height="92" rx="14" fill="${c.pants}" stroke="${O}" stroke-width="5"/><path d="M${x - 4} 330 h 40 a 8 8 0 0 1 8 8 v 4 a 6 6 0 0 1 -6 6 h -42 a 6 6 0 0 1 -6 -6 v -6 a 6 6 0 0 1 6 -6z" fill="${c.shoe}" stroke="${O}" stroke-width="4"/></g>`;
+      const arm = (part, x) => `<g data-part="${part}"><rect x="${x}" y="158" width="26" height="100" rx="13" fill="${c.shirt}" stroke="${O}" stroke-width="5"/><circle cx="${x + 13}" cy="262" r="15" fill="${c.skin}" stroke="${O}" stroke-width="5"/></g>`;
+      const stick = (x1, y1, x2, y2) => `<path d="M${x1} ${y1} L ${x2} ${y2}" stroke="${O}" stroke-width="36" stroke-linecap="round"/><path d="M${x1} ${y1} L ${x2} ${y2}" stroke="${c.shirt}" stroke-width="26" stroke-linecap="round"/>`;
+      let armBack = arm('armR', 137), armFront = '';
+      if (v === 'self') { armBack = ''; armFront = `<g data-part="armR">${stick(150, 172, 104, 238)}<g data-part="wingL">${feather(104, 242, 38)}</g><circle cx="102" cy="244" r="15" fill="${c.skin}" stroke="${O}" stroke-width="5"/></g>`; }
+      if (v === 'friend') { armBack = `<g data-part="armR">${stick(150, 172, 236, 178)}<g data-part="wingL">${feather(246, 178, 186)}</g><circle cx="244" cy="178" r="15" fill="${c.skin}" stroke="${O}" stroke-width="5"/></g>`; }
+      const calmEyes = v === 'self'
+        ? `<circle cx="83" cy="93" r="6.5" fill="${O}"/><circle cx="119" cy="93" r="6.5" fill="${O}"/><rect x="73" y="80" width="20" height="12" fill="${c.skin}"/><rect x="109" y="80" width="20" height="12" fill="${c.skin}"/>
+           <path d="M74 91 h 18 M110 91 h 18" stroke="${O}" stroke-width="4" stroke-linecap="round"/><path d="M90 115 h 22" stroke="${O}" stroke-width="5" stroke-linecap="round"/>`
+        : `<circle cx="83" cy="92" r="6.5" fill="${O}"/><circle cx="119" cy="92" r="6.5" fill="${O}"/><circle cx="85" cy="90" r="2" fill="#fff"/><circle cx="121" cy="90" r="2" fill="#fff"/>
+           <g data-part="lid"><rect x="74" y="84" width="18" height="12" rx="6" fill="${c.skin}"/><rect x="110" y="84" width="18" height="12" rx="6" fill="${c.skin}"/><path d="M76 92 h 14 M112 92 h 14" stroke="${O}" stroke-width="4" stroke-linecap="round"/></g>
+           <path d="M88 112 q 13 ${v === 'friend' ? 14 : 9} 26 0" fill="none" stroke="${O}" stroke-width="5" stroke-linecap="round"/>`;
+      return {
+        w: 200, h: 352,
+        pivots: { legL: [81, 254], legR: [119, 254], armL: [52, 166], armR: [150, 166], head: [101, 140], body: [101, 250], wingL: v === 'self' ? [104, 242] : [246, 178] },
+        bristle: [{ part: 'calm', op: [1, 0] }, { part: 'laugh', op: [0, 1] }],
+        svg: `<svg viewBox="0 0 200 352" width="200" height="352" overflow="visible">
+          ${armBack}${leg('legR', 104)}${leg('legL', 66)}
+          <g data-part="body"><path d="M56 170 q 0 -22 22 -24 h 46 q 22 2 22 24 v 74 q 0 16 -16 16 h -58 q -16 0 -16 -16z" fill="${c.shirt}" stroke="${O}" stroke-width="5"/>
+            <path d="M84 148 q 17 16 34 0" fill="none" stroke="${O}" stroke-width="4" stroke-linecap="round"/></g>
+          ${arm('armL', 39)}
+          <g data-part="head">
+            ${c.long ? `<path d="M48 92 q -4 64 12 70 h 82 q 16 -6 12 -70z" fill="${c.hair}" stroke="${O}" stroke-width="5"/>` : ''}
+            <circle cx="101" cy="88" r="52" fill="${c.skin}" stroke="${O}" stroke-width="5"/>
+            <path d="M49 84 q 2 -50 52 -50 q 50 0 52 50 q -20 -26 -52 -24 q -34 -2 -52 24z" fill="${c.hair}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+            <g data-part="calm">${calmEyes}<circle cx="72" cy="108" r="7" fill="#ff8fab" opacity=".45"/><circle cx="130" cy="108" r="7" fill="#ff8fab" opacity=".45"/></g>
+            <g data-part="laugh" style="opacity:0">
+              <path d="M74 95 q 9 -12 18 0 M110 95 q 9 -12 18 0" fill="none" stroke="${O}" stroke-width="5" stroke-linecap="round"/>
+              <path d="M82 106 q 19 30 38 0 z" fill="#7a1f3d" stroke="${O}" stroke-width="4.5" stroke-linejoin="round"/>
+              <path d="M91 120 q 10 -8 20 0 q -10 6 -20 0z" fill="#ff7a9c"/>
+              <circle cx="70" cy="110" r="9" fill="#ff8fab" opacity=".75"/><circle cx="132" cy="110" r="9" fill="#ff8fab" opacity=".75"/>
+              <path d="M70 96 q -6 10 0 14 q 6 -4 0 -14z M132 96 q 6 10 0 14 q -6 -4 0 -14z" fill="#7fd4ff" stroke="${O}" stroke-width="2.5"/>
+              <path d="M36 58 l -16 -10 M30 86 h -20 M36 112 l -16 8 M166 58 l 16 -10 M172 86 h 20 M166 112 l 16 8" stroke="#ffc94d" stroke-width="6" stroke-linecap="round"/>
+            </g>
+          </g>
+          ${armFront}
+        </svg>`,
+      };
+    }
+    if (v === 'robot') {
+      return {
+        w: 260, h: 330, pivots: { tail: [170, 112], wingL: [56, 168] },
+        bristle: [{ part: 'clock', op: [0, 1], pivot: [200, 40], scale: [[0.4, 0.4], [1, 1]] }],
+        svg: `<svg viewBox="0 0 260 330" width="260" height="330" overflow="visible">
+          <rect x="70" y="300" width="200" height="26" rx="10" fill="#2a4a8a" stroke="${O}" stroke-width="5"/>
+          <path d="M170 300 V 118" stroke="${O}" stroke-width="40" stroke-linecap="round"/><path d="M170 300 V 118" stroke="#c9d6f2" stroke-width="28" stroke-linecap="round"/>
+          <rect x="104" y="196" width="132" height="104" rx="22" fill="#3b82f6" stroke="${O}" stroke-width="5"/>
+          <rect x="120" y="212" width="100" height="62" rx="14" fill="#0f1d40" stroke="${O}" stroke-width="4"/>
+          <path d="M140 240 q 9 -12 18 0 M182 240 q 9 -12 18 0" fill="none" stroke="#7fd4ff" stroke-width="5" stroke-linecap="round"/>
+          <path d="M156 254 q 14 10 28 0" fill="none" stroke="#7fd4ff" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="132" cy="286" r="5" fill="#ffc94d"/><circle cx="208" cy="286" r="5" fill="#22c3a6"/>
+          <g data-part="tail">
+            <path d="M170 116 L 62 164" stroke="${O}" stroke-width="36" stroke-linecap="round"/><path d="M170 116 L 62 164" stroke="#c9d6f2" stroke-width="24" stroke-linecap="round"/>
+            <g data-part="wingL">${feather(44, 170, 16, 0.95)}</g>
+            <path d="M66 150 l -20 -8 M66 178 l -20 6" stroke="${O}" stroke-width="12" stroke-linecap="round"/><path d="M66 150 l -20 -8 M66 178 l -20 6" stroke="#6f86b8" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="64" cy="164" r="16" fill="#ffc94d" stroke="${O}" stroke-width="5"/>
+          </g>
+          <circle cx="170" cy="114" r="20" fill="#ffc94d" stroke="${O}" stroke-width="5"/>
+          <g data-part="clock" style="opacity:0">
+            <rect x="193" y="-4" width="14" height="14" rx="3" fill="#ffc94d" stroke="${O}" stroke-width="4"/>
+            <circle cx="200" cy="40" r="30" fill="#f4f8ff" stroke="${O}" stroke-width="5"/><circle cx="200" cy="40" r="23" fill="none" stroke="#ffc94d" stroke-width="4"/>
+            <path d="M200 40 V 24 M200 40 L 212 46" stroke="${O}" stroke-width="5" stroke-linecap="round"/><circle cx="200" cy="40" r="4" fill="${O}"/>
+          </g>
+        </svg>`,
+      };
+    }
+    // brain: side view facing right, with face, teal cerebellum and a 5-bar feeling meter
+    const W = 640, H = 420;
+    const eye = (x, y) => `<circle cx="${x}" cy="${y}" r="12" fill="#fff" stroke="${O}" stroke-width="4"/><circle cx="${x + 3}" cy="${y + 1}" r="6.5" fill="${O}"/><circle cx="${x + 5}" cy="${y - 2}" r="2.2" fill="#fff"/>`;
+    const bars = (from, to) => Array.from({ length: to - from }, (_, k) => { const i = from + k, h = 36 + i * 30, col = ['#22c3a6', '#7fd4ff', '#ffc94d', '#ff9f5a', '#ff6b8a'][i];
+      return `<rect x="${500 + i * 26}" y="${392 - h}" width="18" height="${h}" rx="5" fill="${col}" stroke="${O}" stroke-width="4"/>`; }).join('');
+    return {
+      w: W, h: H, anchor: 'center', pivots: {},
+      bristle: [{ part: 'cbGlow', op: [0, 1] }, { part: 'mhigh', op: [1, 0.12] }],
+      svg: `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" overflow="visible">
+        <defs><radialGradient id="${id}g" r="50%"><stop offset=".3" stop-color="#ffc94d" stop-opacity=".95"/><stop offset="1" stop-color="#ffc94d" stop-opacity="0"/></radialGradient></defs>
+        <path d="M262 262 C 262 310 272 350 292 392 L 336 392 C 318 350 312 310 314 262 Z" fill="#e58db0" stroke="${O}" stroke-width="6" stroke-linejoin="round"/>
+        <g data-part="cbGlow" style="opacity:0"><ellipse cx="176" cy="296" rx="128" ry="96" fill="url(#${id}g)"/></g>
+        <ellipse cx="180" cy="292" rx="82" ry="52" fill="#22c3a6" stroke="${O}" stroke-width="6"/>
+        <path d="M112 280 q 66 -22 136 0 M108 300 q 72 -20 144 2 M118 320 q 62 -16 124 0" fill="none" stroke="#138a76" stroke-width="5" stroke-linecap="round"/>
+        <path d="M92 248 C 48 212 50 132 100 92 C 150 48 236 28 318 34 C 404 40 476 86 494 152 C 510 210 482 262 430 276 C 392 286 350 276 316 270 C 280 266 250 276 212 272 C 160 268 120 272 92 248 Z" fill="#f7a8c8" stroke="${O}" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M120 120 q 40 -30 80 -6 q 30 -34 74 -14 M96 178 q 44 -26 84 0 q 34 -30 76 -4 M130 232 q 36 -20 70 2 q 30 -22 66 -2 M260 88 q 40 -22 90 0 M240 160 q 16 30 -6 60 M300 200 q 30 -18 64 0" fill="none" stroke="#d9789f" stroke-width="6" stroke-linecap="round"/>
+        ${eye(392, 170)}${eye(444, 170)}
+        <path d="M400 208 q 24 18 48 0" fill="none" stroke="${O}" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="376" cy="204" r="10" fill="#ff6b9a" opacity=".5"/><circle cx="470" cy="204" r="10" fill="#ff6b9a" opacity=".5"/>
+        <g data-part="lid" style="display:none"><circle cx="392" cy="170" r="14" fill="#f7a8c8"/><circle cx="444" cy="170" r="14" fill="#f7a8c8"/><path d="M380 171 q 12 8 24 0 M432 171 q 12 8 24 0" fill="none" stroke="${O}" stroke-width="4" stroke-linecap="round"/></g>
+        <g data-part="mlow">${bars(0, 2)}</g><g data-part="mhigh">${bars(2, 5)}</g>
+      </svg>`,
+    };
+  }
+
+  return { cow, planet, globe, sun, person, bird, maze, jar, pterosaur, reindeer, mountain, plate, penguin, nest, shark, tree, bee, honey, comb, skin, cat, rocket, phone, lander, rope, wombat, scat, rock, gut, tower, balance, mistletoe, berry, branch, storm, college, temple, cactus, pineapple, sloth, torso, starship, launchtower, pairs, eyeview, flamingo, shrimp, onion, eye, plutomap, countrymap, probe, spine, heightboard, elephant, cloud, peanut, snow, otter, reflector, tides, shell, xmastree, ant, bust, geoid, sky, waggle, earworm, statue, cards, bridge, greatwall, seahorse, microbe, firework, calendar, janus, bubbly, cosmos, dino, tickle };
 })();

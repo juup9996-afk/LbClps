@@ -4377,7 +4377,69 @@
           ]
         }
       }
+    },
+    {
+      "id": "2027-01-02-1",
+      "date": "2027-01-02",
+      "slot": 1,
+      "version": 1,
+      "revisionOf": null,
+      "createdAt": "2027-01-02T05:56:11+00:00",
+      "topic": {
+        "de": "Du kannst dich nicht selbst kitzeln – dein Gehirn sagt die Berührung voraus",
+        "en": "You can't tickle yourself – your brain predicts the touch"
+      },
+      "category": {
+        "de": "Körper",
+        "en": "Body"
+      },
+      "summary": {
+        "de": "Sich selbst zu kitzeln klappt kaum: Das Gehirn – vor allem das Kleinhirn – sagt voraus, was die eigene Bewegung auslöst, und dämpft das Gefühl (Blakemore, Wolpert & Frith 1998: weniger Aktivität in den Tast-Regionen beim Selbstkitzeln). Im Roboter-Versuch (1999) kitzelten sich Menschen über einen Roboterarm selbst – mit einer Verzögerung von nur 0,1–0,3 Sekunden fühlte es sich wieder kitzlig an, fast wie von einer anderen Person.",
+        "en": "Tickling yourself barely works: your brain – especially the cerebellum – predicts what your own movement will cause and turns the feeling down (Blakemore, Wolpert & Frith 1998: less activity in touch areas during self-tickling). In a robot experiment (1999) people tickled themselves through a robot arm – with a delay of just 0.1–0.3 seconds it felt ticklish again, almost like another person."
+      },
+      "sources": [
+        {
+          "title": "Blakemore, Wolpert & Frith (1998) – Central cancellation of self-produced tickle sensation, Nature Neuroscience",
+          "url": "https://link.springer.com/article/10.1038/2870"
+        },
+        {
+          "title": "Blakemore, Frith & Wolpert (1999) – Spatio-temporal prediction modulates the perception of self-produced stimuli",
+          "url": "https://wolpertlab.neuroscience.columbia.edu/sites/default/files/content/papers/BlaWolFri99.pdf"
+        },
+        {
+          "title": "The Conversation – Why we can't tickle ourselves",
+          "url": "https://theconversation.com/why-we-cant-tickle-ourselves-59698"
+        },
+        {
+          "title": "Scientific American – Why can't a person tickle themselves?",
+          "url": "https://www.scientificamerican.com/article/why-cant-a-person-tickle/"
+        },
+        {
+          "title": "UCL News – Why can't I tickle myself?",
+          "url": "https://www.ucl.ac.uk/news/headlines/2016/sep/why-cant-i-tickle-myself"
+        }
+      ],
+      "coverMs": 5200,
+      "script": "content/2027-01-02-1/script.json",
+      "langs": {
+        "en": {
+          "video": "media/2027-01-02-1/en.mp4",
+          "cover": "media/2027-01-02-1/cover-en.jpg",
+          "duration": 30.709,
+          "sizeBytes": 3251699,
+          "title": "You can't tickle yourself 🪶",
+          "caption": "Your brain is always one step ahead of your own fingers 🪶🧠 Where are you most ticklish?",
+          "hashtags": [
+            "#didyouknow",
+            "#facts",
+            "#learnontiktok",
+            "#brain",
+            "#science",
+            "#tickle"
+          ]
+        }
+      }
     }
   ],
-  "updatedAt": "2027-01-01T14:28:20+00:00"
+  "updatedAt": "2027-01-02T05:56:11+00:00"
 }

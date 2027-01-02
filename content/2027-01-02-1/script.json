@@ -1,0 +1,364 @@
+{
+  "id": "2027-01-02-1",
+  "date": "2027-01-02",
+  "slot": 1,
+  "version": 1,
+  "revisionOf": null,
+  "topic": {
+    "de": "Du kannst dich nicht selbst kitzeln – dein Gehirn sagt die Berührung voraus",
+    "en": "You can't tickle yourself – your brain predicts the touch"
+  },
+  "category": {
+    "de": "Körper",
+    "en": "Body"
+  },
+  "summary": {
+    "de": "Sich selbst zu kitzeln klappt kaum: Das Gehirn – vor allem das Kleinhirn – sagt voraus, was die eigene Bewegung auslöst, und dämpft das Gefühl (Blakemore, Wolpert & Frith 1998: weniger Aktivität in den Tast-Regionen beim Selbstkitzeln). Im Roboter-Versuch (1999) kitzelten sich Menschen über einen Roboterarm selbst – mit einer Verzögerung von nur 0,1–0,3 Sekunden fühlte es sich wieder kitzlig an, fast wie von einer anderen Person.",
+    "en": "Tickling yourself barely works: your brain – especially the cerebellum – predicts what your own movement will cause and turns the feeling down (Blakemore, Wolpert & Frith 1998: less activity in touch areas during self-tickling). In a robot experiment (1999) people tickled themselves through a robot arm – with a delay of just 0.1–0.3 seconds it felt ticklish again, almost like another person."
+  },
+  "sources": [
+    {
+      "title": "Blakemore, Wolpert & Frith (1998) – Central cancellation of self-produced tickle sensation, Nature Neuroscience",
+      "url": "https://link.springer.com/article/10.1038/2870"
+    },
+    {
+      "title": "Blakemore, Frith & Wolpert (1999) – Spatio-temporal prediction modulates the perception of self-produced stimuli",
+      "url": "https://wolpertlab.neuroscience.columbia.edu/sites/default/files/content/papers/BlaWolFri99.pdf"
+    },
+    {
+      "title": "The Conversation – Why we can't tickle ourselves",
+      "url": "https://theconversation.com/why-we-cant-tickle-ourselves-59698"
+    },
+    {
+      "title": "Scientific American – Why can't a person tickle themselves?",
+      "url": "https://www.scientificamerican.com/article/why-cant-a-person-tickle/"
+    },
+    {
+      "title": "UCL News – Why can't I tickle myself?",
+      "url": "https://www.ucl.ac.uk/news/headlines/2016/sep/why-cant-i-tickle-myself"
+    }
+  ],
+  "coverAt": 5.2,
+  "post": {
+    "en": {
+      "title": "You can't tickle yourself 🪶",
+      "caption": "Your brain is always one step ahead of your own fingers 🪶🧠 Where are you most ticklish?",
+      "hashtags": [
+        "#didyouknow",
+        "#facts",
+        "#learnontiktok",
+        "#brain",
+        "#science",
+        "#tickle"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "stage",
+      "title": {
+        "en": "You *can't* tickle yourself 🪶"
+      },
+      "titleSize": "md",
+      "height": 760,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "tickle",
+          "variant": "self-d",
+          "x": 0.5,
+          "y": 0.95,
+          "scale": 1.55,
+          "flap": 0.38,
+          "flapSpeed": 16
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.8,
+          "y": 0.3,
+          "text": {
+            "en": "…nothing 😐"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.6
+          }
+        }
+      ],
+      "say": {
+        "en": "Did you know that you can't really tickle yourself?"
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Friend: 😂 · You: 😐"
+      },
+      "titleSize": "md",
+      "height": 760,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "tickle",
+          "variant": "friend-c",
+          "x": 0.3,
+          "y": 0.95,
+          "scale": 1.35,
+          "flap": 0.38,
+          "flapSpeed": 16,
+          "from": "left",
+          "walk": 0.8,
+          "exit": {
+            "sentence": 1,
+            "plus": 0.0
+          }
+        },
+        {
+          "actor": "tickle",
+          "variant": "giggle-b",
+          "x": 0.68,
+          "y": 0.95,
+          "scale": 1.35,
+          "bristle": {
+            "at": {
+              "sentence": 0,
+              "plus": 0.9
+            },
+            "dur": 0.35
+          },
+          "enter": 0.1,
+          "exit": {
+            "sentence": 1,
+            "plus": 0.0
+          }
+        },
+        {
+          "actor": "tickle",
+          "variant": "self-b",
+          "x": 0.68,
+          "y": 0.95,
+          "scale": 1.35,
+          "flap": 0.38,
+          "flapSpeed": 16,
+          "enter": {
+            "sentence": 1,
+            "plus": 0.05
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.68,
+          "y": 0.22,
+          "text": {
+            "en": "ha ha! 😂"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.1
+          },
+          "until": {
+            "sentence": 1,
+            "plus": 0.0
+          }
+        },
+        {
+          "x": 0.32,
+          "y": 0.3,
+          "text": {
+            "en": "your own tickle: *almost nothing*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.3
+          }
+        }
+      ],
+      "say": {
+        "en": "A friend's tickle makes you giggle. Your own? Almost nothing."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "Your brain *predicts* it 🧠"
+      },
+      "titleSize": "md",
+      "height": 700,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "tickle",
+          "variant": "brain",
+          "x": 0.5,
+          "y": 0.46,
+          "scale": 1.28,
+          "bristle": {
+            "at": {
+              "sentence": 0,
+              "plus": 1.6
+            },
+            "dur": 1.1
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.3,
+          "y": 0.93,
+          "text": {
+            "en": "🧠 predicted ✓"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.2
+          }
+        },
+        {
+          "x": 0.78,
+          "y": 0.93,
+          "text": {
+            "en": "feeling *turned down* 🔉"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 2.9
+          }
+        },
+        {
+          "x": 0.5,
+          "y": 0.05,
+          "text": {
+            "en": "no surprise = *no tickle*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.2
+          }
+        }
+      ],
+      "say": {
+        "en": "Your brain predicts your own moves, so it turns the feeling down. No surprise, no tickle."
+      }
+    },
+    {
+      "type": "stage",
+      "title": {
+        "en": "The *robot* test 🤖"
+      },
+      "titleSize": "md",
+      "height": 760,
+      "groundLine": false,
+      "actors": [
+        {
+          "actor": "tickle",
+          "variant": "giggle-d",
+          "x": 0.3,
+          "y": 0.95,
+          "scale": 1.35,
+          "point": {
+            "at": {
+              "sentence": 0,
+              "plus": 0.6
+            },
+            "side": "right"
+          },
+          "bristle": {
+            "at": {
+              "sentence": 1,
+              "plus": 2.4
+            },
+            "dur": 0.35
+          }
+        },
+        {
+          "actor": "tickle",
+          "variant": "robot",
+          "x": 0.73,
+          "y": 0.95,
+          "scale": 1.35,
+          "flap": 0.38,
+          "flapSpeed": 16,
+          "bristle": {
+            "at": {
+              "sentence": 1,
+              "plus": 0.6
+            },
+            "dur": 0.6
+          },
+          "enter": 0.2
+        }
+      ],
+      "labels": [
+        {
+          "x": 0.5,
+          "y": 0.06,
+          "text": {
+            "en": "🕹️ you move it → it tickles you"
+          },
+          "at": {
+            "sentence": 0,
+            "plus": 1.0
+          },
+          "until": {
+            "sentence": 1,
+            "plus": 0.3
+          }
+        },
+        {
+          "x": 0.5,
+          "y": 0.06,
+          "text": {
+            "en": "⏱️ + a *fraction of a second*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 0.7
+          }
+        },
+        {
+          "x": 0.3,
+          "y": 0.98,
+          "text": {
+            "en": "ticklish *again!*"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 2.6
+          }
+        },
+        {
+          "x": 0.27,
+          "y": 0.18,
+          "text": {
+            "en": "ha ha! 😂"
+          },
+          "at": {
+            "sentence": 1,
+            "plus": 2.6
+          }
+        }
+      ],
+      "say": {
+        "en": "In one experiment, people tickled themselves through a robot. With a tiny delay, just a fraction of a second, it tickled again!"
+      }
+    },
+    {
+      "type": "outro",
+      "title": {
+        "en": "Where are you most *ticklish*? 🪶"
+      },
+      "sub": {
+        "en": "New facts every day"
+      },
+      "cta": {
+        "en": "Follow"
+      },
+      "visual": "smile",
+      "say": {
+        "en": "Where are you most ticklish? Follow for new facts every day."
+      }
+    }
+  ]
+}
